@@ -47,4 +47,3 @@ Thumbs.db
 node_modules
 .angular
 package-lock.json
-angular.json
