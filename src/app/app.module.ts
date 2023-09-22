@@ -5,18 +5,18 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { NavbarModule } from './navbar/navbar.module';
 import { AdministracionModuleModule } from './administracion/administracion.module';
+import { SidebarModule } from './sidebar/sidebar.module';
 
 @NgModule({
-  declarations: [	
-    AppComponent
-   ],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
     NavbarModule,
-    AdministracionModuleModule
+    AdministracionModuleModule,
+    SidebarModule,
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
