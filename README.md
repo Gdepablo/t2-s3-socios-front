@@ -1,3 +1,8 @@
+# Ejecucion
+For the first iteration, it is recommended to use the `npm run start` command, which creates a new build of the project, and then ng serve should work fine.
+Alternatively, maybe, ng build & ng serve 
+
+
 # SociosFront
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.1.4.
