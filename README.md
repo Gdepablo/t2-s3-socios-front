@@ -2,6 +2,11 @@
 For the first iteration, it is recommended to use the `npm run start` command, which creates a new build of the project, and then ng serve should work fine.
 Alternatively, maybe, ng build & ng serve 
 
+# Revisar (próximo día laboral)
+https://www.youtube.com/watch?v=ZgT6tQodLnM
+https://angular.io/tutorial/first-app/first-app-lesson-12
+https://galactic-sunset-226019.postman.co/workspace/team-UTN-Workspace~ff0b8f75-d5cc-4eef-bfe7-110189b92dc2/request/28171044-2a6f8e06-5150-4aeb-8858-ad15dfdf4d3f
+
 
 # SociosFront
 

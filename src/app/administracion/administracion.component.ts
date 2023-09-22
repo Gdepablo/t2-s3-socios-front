@@ -2,8 +2,7 @@ import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-administracion',
-  templateUrl: './administracion.component.html',
-  styleUrls: ['./administracion.component.css']
+  templateUrl: './administracion.component.html'
 })
 export class AdministracionComponent implements OnInit {
 
@@ -11,5 +10,7 @@ export class AdministracionComponent implements OnInit {
 
   ngOnInit() {
   }
+
+  showForm() {}
 
 }
