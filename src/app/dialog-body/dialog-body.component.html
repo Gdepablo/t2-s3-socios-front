@@ -1,0 +1,28 @@
+<button mat-icon-button style = "float: right;"[mat-dialog-close]="true"> <!-- cierra el popup-->
+    <mat-icon>close</mat-icon>
+</button>
+<mat-dialog-content>
+    <header><h1>Agregar nuevo socio</h1></header>
+    <form (ngSubmit)="saveData()"><div class="form-field">
+        <mat-form-field>
+            <input matInput placeholder="Usuario" autocomplete="on">
+            <mat-icon matSuffix>username</mat-icon>
+        </mat-form-field>
+    </div>
+    <div class="form-field">
+        <mat-form-field>
+            <input matInput placeholder="Contraseña" type="password" autocomplete="off">
+            <mat-icon matSuffix>password</mat-icon>
+        </mat-form-field>
+    </div>
+    <div class="form-field">
+        <mat-form-field>
+          <mat-select name="typeOfMember" placeholder="Click para desplegar" [(ngModel)]="formData.typeOfMember">
+            <mat-option *ngFor="let tipo of stringKeys" [value]="tipo">{{ tipo }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    <!-- Se usan divs para que aparezcan uno abajo del otro-->
+    <button mat-raised-button color="primary" type="submit">Guardar</button>
+</form>
+</mat-dialog-content>
