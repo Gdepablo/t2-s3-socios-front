@@ -1,5 +1,6 @@
 import { Injectable, EventEmitter, Output } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
+import { environment } from 'src/environments/environment.development';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -13,15 +14,7 @@ export class GenerateUserService {
    }
 
    public saveUser(formData: any): Observable<Object> {
-    return this.http.post<any>('/socios',formData)//Cuando haya auth vamos a tener que cambiar esto.
-   }
-
-   public setNotes(notes: any[]) {
-    this.notesArray = notes;
-   }
-
-   public getNotes() {
-    return this.notesArray;
+    return this.http.post<any>(`${environment.apiUrl}/socios`,formData)//Cuando haya auth vamos a tener que cambiar esto.
    }
 
 }

@@ -3,25 +3,97 @@
 </button>
 <mat-dialog-content>
     <header><h1>Agregar nuevo socio</h1></header>
-    <form (ngSubmit)="saveData()"><div class="form-field">
+    <form (ngSubmit)="saveData()" [formGroup]="formData"><div class="form-field"> <!-- formGroup bindea el HTML con la variable del formulario. Es bidireccional-->
         <mat-form-field>
-            <input matInput placeholder="Usuario" autocomplete="on">
+            <input [class.is-invalid]="formData.get('username').touched && formData.get('username').invalid" matInput placeholder="Usuario" autocomplete="on" formControlName="username">
             <mat-icon matSuffix>username</mat-icon>
         </mat-form-field>
     </div>
     <div class="form-field">
         <mat-form-field>
-            <input matInput placeholder="Contraseña" type="password" autocomplete="off">
+            <input matInput placeholder="Contraseña" type="password" autocomplete="off" formControlName="password">
             <mat-icon matSuffix>password</mat-icon>
         </mat-form-field>
     </div>
     <div class="form-field">
         <mat-form-field>
-          <mat-select name="typeOfMember" placeholder="Click para desplegar" [(ngModel)]="formData.typeOfMember">
-            <mat-option *ngFor="let tipo of stringKeys" [value]="tipo">{{ tipo }}</mat-option>
+          <mat-select name="tipo de Usuario" placeholder="Click para desplegar" [(ngModel)]="formData.tipoDeUsuario" formControlName="tipoDeUsuario"> <!-- el name entiendo que es innecesario a menos que cambies algo del mat select en otro lado-->
+            <mat-option *ngFor="let tipo of tipoDeUsuario" [value]="tipo">{{ tipo }}</mat-option>
           </mat-select>
         </mat-form-field>
       </div>
+      <div class="form-field">
+        <mat-form-field>
+            <input matInput placeholder="Acronimo" autocomplete="on" formControlName="Acronimo">
+            <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
+        </mat-form-field>
+        </div>
+    <div class="form-field">
+        <mat-form-field>
+            <input matInput placeholder="Razon Social" autocomplete="on" formControlName="razonSocial">
+            <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
+        </mat-form-field>
+    </div>
+    <div class="form-field">
+        <mat-form-field>
+            <input matInput placeholder="CUIT" autocomplete="on" formControlName="CUIT">
+            <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
+        </mat-form-field>
+    </div>
+    <div class="form-field">
+        <mat-form-field>
+        <mat-select name="tipoDeSocio" placeholder="Click para desplegar" [(ngModel)]="formData.tipoDeSocio" formControlName="tipoDeSocio">
+          <mat-option *ngFor="let tipo of tipoDeSocio" [value]="tipo">{{ tipo }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form-field">
+        <mat-form-field>
+            <input matInput placeholder="URL de la empresa" autocomplete="on" formControlName="urlEmpresa">
+            <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
+        </mat-form-field>
+    </div>
+    <!----<div class="form-field">
+        <mat-form-field>
+            <input matInput placeholder="Usuario" autocomplete="on" >  esto hay que verlo bien, no sé cómo hacer
+            <mat-icon matSuffix>sarasa</mat-icon>  borrar / cambiar por un icono
+        </mat-form-field> 
+    </div> -->
+    <div class="form-field">
+        <mat-form-field>
+        <mat-select name="Area" placeholder="Seleccione area de expertise" [(ngModel)]="formData.Area">
+          <mat-option *ngFor="let area of Area" [value]="area">{{ area }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form-field">
+        <mat-form-field>
+            <input matInput placeholder="Domicilio" autocomplete="on">
+            <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
+        </mat-form-field>
+    </div> <!-- SHIFT + TAB BORRA TABULACIONES.-->
+    <div class="form-field">
+        <mat-form-field>
+            <input matInput placeholder="Altura" autocomplete="on"> 
+            <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
+        </mat-form-field>
+        <mat-form-field>
+            <input matInput placeholder="Piso" autocomplete="on"> 
+            <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
+        </mat-form-field>
+    </div>
+    <div class="form-field">
+        <mat-form-field>
+            <mat-select name="Provincia" placeholder="Seleccione la provincia" [(ngModel)]="formData.Provincia">
+              <mat-option *ngFor="let provincia of Provincia" [value]="provincia">{{ provincia }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        <mat-form-field>
+            <input matInput placeholder="Logo URL" autocomplete="on">
+            <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
+        </mat-form-field>
+    </div>
+    
     <!-- Se usan divs para que aparezcan uno abajo del otro-->
     <button mat-raised-button color="primary" type="submit">Guardar</button>
 </form>

@@ -3,10 +3,10 @@ For the first iteration, it is recommended to use the `npm run start` command, w
 Alternatively, maybe, ng build & ng serve 
 
 # Revisar (próximo día laboral)
-https://www.youtube.com/watch?v=ZgT6tQodLnM
-https://angular.io/tutorial/first-app/first-app-lesson-12
 https://galactic-sunset-226019.postman.co/workspace/team-UTN-Workspace~ff0b8f75-d5cc-4eef-bfe7-110189b92dc2/request/28171044-2a6f8e06-5150-4aeb-8858-ad15dfdf4d3f
-VER TEMA ENDPOINTS JUNTO A LAS VALIDACIONES DEL FORM Y EL SERVICE QUE LE PEGA AL BACK
+ARREGLAR FORM JUNTO CON LAS VALIDACIONES
+VALIDAR MAT SELECTOR DE LOS ENUMS
+VERIFICAR QUE SE MANDE BIEN AL BACK EL JSON 
 
 # SociosFront
 

@@ -1,6 +1,6 @@
 export const environment = {
     production:false,
-    apiUrl: 'https://localhost:8080',
-    databaseUsername:'admin', //TODO cambiar por el usuario de la base de datos
-    databasePassword:'admin' //TODO
+    apiUrl: 'http://localhost:8080',
+    databaseUsername:'root', //TODO cambiar por el usuario de la base de datos
+    databasePassword: '1234' //TODO
   };
