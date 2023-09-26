@@ -13,6 +13,7 @@ import { DialogModule } from '@angular/cdk/dialog';
 import { DialogBodyComponent } from '../dialog-body/dialog-body.component';
 import {MatSelectModule} from '@angular/material/select';
 import {MatOptionModule} from '@angular/material/core';
+import { HttpClientModule } from '@angular/common/http';
 
 
 
@@ -30,7 +31,8 @@ import {MatOptionModule} from '@angular/material/core';
     MatDialogModule,
     DialogModule,
     MatSelectModule,
-    MatOptionModule
+    MatOptionModule,
+    HttpClientModule
   ],
   exports: [AdministracionComponent, FormsModule]
 })

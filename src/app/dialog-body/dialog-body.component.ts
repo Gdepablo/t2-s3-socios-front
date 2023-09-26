@@ -1,3 +1,4 @@
+import { GenerateUserService } from './../addMember/generateUser.service';
 import { MatDialogRef } from '@angular/material/dialog';
 import { Component, OnInit } from "@angular/core";
 
@@ -33,13 +34,13 @@ export class DialogBodyComponent implements OnInit {
     .keys(TypeOfMember)
     .filter((valorDeEnum) => isNaN(Number(valorDeEnum))) // NAN: Not A Number
 
-  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>) {}
+  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private userService: GenerateUserService) {}
 
   saveData(): void {
     // Aquí puedes hacer lo que necesites con los datos del formulario
     // Por ejemplo, puedes convertirlos a JSON y cerrar el diálogo
     const jsonData = JSON.stringify(this.formData);
-    console.log(jsonData);
+    this.userService.saveUser(this.formData).subscribe();
 
     // Cierra el diálogo
     this.dialogRef.close();
