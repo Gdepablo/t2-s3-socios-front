@@ -88,7 +88,7 @@ export class DialogBodyComponent implements OnInit {
     telefono: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
     CUIT: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(12)]),
     tipoDeSocio: new FormControl(null,Validators.required),
-    urlEmpresa: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
+    urlEmpresa: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
     area: new FormControl(null,Validators.required),
     domicilio: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(100)]),
     altura: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(4)]),
