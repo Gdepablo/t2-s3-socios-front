@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AdministracionComponent } from './administracion.component';
 import { FormsModule, ReactiveFormsModule }   from '@angular/forms';
-import { formComponent } from './formComponent.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -18,7 +17,7 @@ import { HttpClientModule } from '@angular/common/http';
 
 
 @NgModule({
-  declarations: [AdministracionComponent, formComponent, DialogBodyComponent],
+  declarations: [AdministracionComponent, DialogBodyComponent],
   imports: [
     CommonModule,
     FormsModule,
@@ -33,7 +32,7 @@ import { HttpClientModule } from '@angular/common/http';
     MatSelectModule,
     MatOptionModule,
     HttpClientModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
   exports: [AdministracionComponent, FormsModule]
 })

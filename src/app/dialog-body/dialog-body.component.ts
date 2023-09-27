@@ -1,5 +1,5 @@
-import { GenerateUserService } from './../addMember/generateUser.service';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { SocioService } from '../SocioService/socioService.service';
+import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { Component, OnInit } from "@angular/core";
 
@@ -62,43 +62,44 @@ export enum Provincia {
   TUCUMÁN
 }
 
-
-//TODO: ADD FORM VALIDATION.
-
 @Component({
   selector: 'app-dialog-body',
   templateUrl: './dialog-body.component.html',
   styleUrls: ['./dialog-body.component.css']
 })
 export class DialogBodyComponent implements OnInit {
+  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService, private formBuilder:FormBuilder) {}
+
   ngOnInit() {
-    this.formData = {
+    this.formData.patchValue({
       tipoDeUsuario: null,
       tipoDeSocio: null,
       area: null,
       provincia: null,
-    };
+    });
   }
 
   formData: any = new FormGroup({
     username: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
     password: new FormControl(null,[Validators.required, Validators.minLength(8), Validators.maxLength(30)]),
-    tipoDeUsuario: new FormControl('',Validators.required),
-    acronimo: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(10)]),
-    razonSocial: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(70)]),
+    tipoDeUsuario: new FormControl(TypeOfUsuario.ADMINISTRADOR,Validators.required),
+    nombreEmpresa: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(10)]), //Siglas
+    razonSocial: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(70)]), //Nombre completo
+    telefono: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
     CUIT: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(12)]),
-    tipoDeSocio: new FormControl('',Validators.required),
+    tipoDeSocio: new FormControl(null,Validators.required),
     urlEmpresa: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
-    area: new FormControl('',Validators.required),
+    area: new FormControl(null,Validators.required),
     domicilio: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(100)]),
     altura: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(4)]),
     piso: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(4)]),
-    provincia: new FormControl('',Validators.required),
+    codigoPostal: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(4)]),
+    provincia: new FormControl(null,Validators.required),
     logoUrl: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(90)]),
-  });// Objeto para almacenar los datos del formulario
-  tipoDeUsuario = Object
-    .keys(TypeOfUsuario)
-    .filter((valorDeEnum) => isNaN(Number(valorDeEnum))) // NAN: Not A Number
+  });// Este form es el que esta vinculado al HTML. 
+  tipoDeUsuario: string[] =  Object
+  .keys(TypeOfUsuario)
+  .filter((valorDeEnum) => isNaN(Number(valorDeEnum))) //NaN: Not a Number
 
   tipoDeSocio = Object
     .keys(TypeOfSocio)
@@ -112,15 +113,11 @@ export class DialogBodyComponent implements OnInit {
     .keys(Provincia)
     .filter((valorDeEnum) => isNaN(Number(valorDeEnum)))
 
-  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private userService: GenerateUserService) {}
-
   saveData(): void {
     // Aquí puedes hacer lo que necesites con los datos del formulario
     // Por ejemplo, puedes convertirlos a JSON y cerrar el diálogo
-    const jsonData = JSON.stringify(this.formData);
-    this.userService.saveUser(this.formData).subscribe();
-
-    // Cierra el diálogo
+    this.socioService.saveUser(this.formData).subscribe();
+    // Cierra el diálogo (modal)
     this.dialogRef.close();
   }
 
