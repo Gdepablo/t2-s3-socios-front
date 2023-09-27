@@ -6,6 +6,7 @@ module.exports = {
       colors: {
         primary: '#283549',
         secondary: '#67B4C0',
+        tertiary: '#F3F3F3',
       },
       fontFamily: {
         sans: ['Montserrat'],
