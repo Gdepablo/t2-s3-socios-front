@@ -25,14 +25,15 @@ jobs:
 
       - 
         name: Build Docker Image
-        run: |
-          pwd
         uses: docker/build-push-action@v5.0.0
         with:
+          run: pwd
           context: .
           file: ./Dockerfile
           tags: ${{ env.REGISTRY }}/${{env.IMAGE_NAME}}:${{ github.sha }}
           outputs: type=docker, dest=/tmp/angular-image.tar
+    
+
 
       - 
         name: Save Docker Image
