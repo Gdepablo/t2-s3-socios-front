@@ -1,12 +1,14 @@
 import { Injectable, EventEmitter, Output } from '@angular/core';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
+import {HttpClient} from '@angular/common/http';
 import { environment } from 'src/environments/environment.development';
-import { Observable } from 'rxjs';
+import {Observable, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SocioService {
+  @Output() public notificarComponente: EventEmitter<any> = new EventEmitter();
+  private editarSocioSubject = new Subject<String>();
 
   constructor(private http: HttpClient) {
    }
@@ -18,6 +20,7 @@ export class SocioService {
 
     // Eliminar espacios en blanco de cada valor y agregarlos a la lista de correos electrónicos
       let telefonoList: string[] = telefonoArray.map((email: string) => email.trim());
+      //telefonoList.forEach((telefono: string) => {telefono.replace(/[^0-9,]/g, '');}); (Esto debería ir en el HTML o algo asi)
     const formJSON = {
       nombreDeEmpresa: formData.get('nombreEmpresa').value,
       razonSocial: formData.get('razonSocial').value,
@@ -50,9 +53,24 @@ export class SocioService {
     return this.http.put<any>(`${environment.apiUrl}/socios`,formData)
   }
 
-   public getUser(): Observable<Object> {
+   public getUser(id: String): Observable<Object> {
+    return this.http.get<any>(`${environment.apiUrl}/socios/${id}`)
+   }
+
+   public findAll(): Observable<Object> {
     return this.http.get<any>(`${environment.apiUrl}/socios`)
    }
+
+   public editarSocio(id: String): void {
+    this.editarSocioSubject.next(id); //Emito el mensaje
+    console.log("Emiti el mensaje")
+   }
+
+   // Método para suscribirse al evento
+  onEditarSocio() {
+    return this.editarSocioSubject.asObservable();
+  }
+
 
 
    /*public mostrarJSON(formData: any) {

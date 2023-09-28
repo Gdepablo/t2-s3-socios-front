@@ -1,7 +1,7 @@
 import { SocioService } from '../SocioService/socioService.service';
-import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit} from "@angular/core";
 
 export enum TypeOfUsuario {
   ADMINISTRADOR,
@@ -68,7 +68,9 @@ export enum Provincia {
   styleUrls: ['./dialog-body.component.css']
 })
 export class DialogBodyComponent implements OnInit {
-  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService, private formBuilder:FormBuilder) {}
+  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService) {}
+  editMode:boolean = false
+  allSocios: any[] = []
 
   ngOnInit() {
     this.formData.patchValue({
@@ -76,6 +78,9 @@ export class DialogBodyComponent implements OnInit {
       tipoDeSocio: null,
       area: null,
       provincia: null,
+    });
+    this.socioService.notificarComponente.subscribe((id: String) => {
+      this.editarSocio(id)
     });
   }
 
@@ -115,12 +120,39 @@ export class DialogBodyComponent implements OnInit {
     .filter((valorDeEnum) => isNaN(Number(valorDeEnum)))
 
   saveData(): void {
-    // Aquí puedes hacer lo que necesites con los datos del formulario
-    // Por ejemplo, puedes convertirlos a JSON y cerrar el diálogo.
-    //this.socioService.saveUser(this.formData).subscribe();
+   //Llama al servicio para que persista el usuario
     this.socioService.saveUser(this.formData).subscribe();
     // Cierra el diálogo (modal)
     this.dialogRef.close();
   }
 
-}
+  editarSocio(id: String):void {
+    this.socioService.findAll().subscribe((socios: any) => {
+      this.allSocios = socios;
+    }) //Asigno los socios a la lista de socios
+      let socio = this.allSocios.find((socio) => {return socio.id === id}) //Busco el socio por ID
+      console.log("He sido llamado dialog-body")
+      
+
+    this.formData.setValue({
+      nombreDeEmpresa: socio.nombreDeEmpresa,
+      razonSocial: socio.razonSocial,
+      CUIT: socio.CUIT,
+      area: socio.area,
+      tipoDeSocio: socio.tipoDeSocio,
+      tipoDeUsuario: socio.usuario.tipoDeUsuario,
+      nombre: socio.usuario.nombre,
+      contrasenia: socio.usuario.contrasenia,
+      calle: socio.ubicacion.calle,
+      altura: socio.ubicacion.altura,
+      piso: socio.ubicacion.piso,
+      codigoPostal: socio.ubicacion.codigoPostal,
+      provincia: socio.ubicacion.provincia,
+      mail: socio.contacto.mail,
+      telefono: socio.contacto.numeroTelefono,
+      urlEmpresa: socio.urlEmpresa,
+      logoUrl: socio.logoUrl,
+    });
+
+    this.editMode = true
+}}
