@@ -1,3 +1,13 @@
+# Ejecucion
+For the first iteration, it is recommended to use the `npm run start` command, which creates a new build of the project, and then ng serve should work fine.
+Alternatively, maybe, ng build & ng serve 
+
+# Revisar (próximo día laboral)
+https://galactic-sunset-226019.postman.co/workspace/team-UTN-Workspace~ff0b8f75-d5cc-4eef-bfe7-110189b92dc2/request/28171044-2a6f8e06-5150-4aeb-8858-ad15dfdf4d3f
+ARREGLAR FORM JUNTO CON LAS VALIDACIONES
+VALIDAR MAT SELECTOR DE LOS ENUMS
+VERIFICAR QUE SE MANDE BIEN AL BACK EL JSON
+
 # SociosFront
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.1.4.
