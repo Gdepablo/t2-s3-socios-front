@@ -22,16 +22,16 @@ jobs:
       -
         name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3.0.0
+        run: |
+            pwd
+            ls -la
+            tree .
 
       - 
         name: Build Docker Image
         uses: docker/build-push-action@v5.0.0
         with:
           context: .
-          run: |
-            pwd
-            ls -la
-            tree .
           file: ./socios-front/Dockerfile
           tags: ${{ env.REGISTRY }}/${{env.IMAGE_NAME}}:${{ github.sha }}
           outputs: type=docker, dest=/tmp/angular-image.tar
