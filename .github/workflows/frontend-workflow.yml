@@ -28,7 +28,6 @@ jobs:
           pwd
           ls -la
           tree .
-        working-directory: ./socios-front
 
       - 
         name: Build Docker Image
