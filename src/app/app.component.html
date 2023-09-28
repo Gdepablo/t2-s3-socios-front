@@ -1,12 +1,9 @@
 <div class="flex flex-col min-h-screen relative">
   <!-- nav -->
-  <app-navbar></app-navbar>
+  <app-navbar class="fixed top-0 left-0 w-full"></app-navbar>
+  <app-sidebar class="fixed top-0 left-0"></app-sidebar>
   <!-- content -->
-  <main class="w-full h-full grow bg-primary">
+  <main class="w-full h-full grow bg-primary mt-[100px]">
     <router-outlet></router-outlet>
-    <app-administracion></app-administracion>
   </main>
-  <app-sidebar></app-sidebar>
-  <!-- footer -->
-  <!-- <app-footer></app-footer> -->
 </div>

@@ -1,10 +1,14 @@
 <aside
   id="sidebar"
-  class="flex flex-col w-72 -translate-x-[200%] absolute top-[100px] h-full transition-transform duration-200 bg-white pl-4 pt-4 z-50"
+  class="flex flex-col w-72 -translate-x-[200%] fixed h-full transition-transform duration-200 bg-white pl-4 pt-4 z-50"
 >
-  <ul>
+  <ul class="mt-[100px]">
     <li>
-      <a href="/gestionsocios" class="flex flex-row gap-4">
+      <a
+        routerLink="/gestion-de-socios"
+        routerLinkActive="active"
+        class="flex flex-row gap-4 cursor-pointer"
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           class="icon icon-tabler icon-tabler-users-group"
