@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.table_header{
+
+    @apply font-Monserrat w-[90%] mx-auto overflow-hidden max-w-screen-xl
+
+}
