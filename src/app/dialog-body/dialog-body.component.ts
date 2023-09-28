@@ -86,11 +86,12 @@ export class DialogBodyComponent implements OnInit {
     nombreEmpresa: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(10)]), //Siglas
     razonSocial: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(70)]), //Nombre completo
     telefono: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
+    mail: new FormControl(null,[Validators.required, Validators.minLength(10), Validators.maxLength(90)]),
     CUIT: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(12)]),
     tipoDeSocio: new FormControl(null,Validators.required),
     urlEmpresa: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
     area: new FormControl(null,Validators.required),
-    domicilio: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(100)]),
+    calle: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(100)]),
     altura: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(4)]),
     piso: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(4)]),
     codigoPostal: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(4)]),
@@ -115,7 +116,8 @@ export class DialogBodyComponent implements OnInit {
 
   saveData(): void {
     // Aquí puedes hacer lo que necesites con los datos del formulario
-    // Por ejemplo, puedes convertirlos a JSON y cerrar el diálogo
+    // Por ejemplo, puedes convertirlos a JSON y cerrar el diálogo.
+    //this.socioService.saveUser(this.formData).subscribe();
     this.socioService.saveUser(this.formData).subscribe();
     // Cierra el diálogo (modal)
     this.dialogRef.close();

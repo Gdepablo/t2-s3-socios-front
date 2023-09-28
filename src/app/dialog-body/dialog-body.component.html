@@ -38,13 +38,19 @@
     </div>
     <div class="form-field">
         <mat-form-field>
-            <input matInput placeholder="Telefono de la empresa" autocomplete="on" formControlName="telefono" maxlength="30" minlength="1">
+            <input matInput placeholder="Telefono de la empresa" autocomplete="on" formControlName="telefono" maxlength="30" minlength="1" type="number">
             <mat-icon matSuffix>cellphone</mat-icon> <!-- borrar / cambiar por un icono-->
         </mat-form-field>
     </div>
     <div class="form-field">
         <mat-form-field>
-            <input matInput placeholder="CUIT" autocomplete="on" formControlName="CUIT" maxlength="12" minlength="1">
+            <input matInput placeholder="CUIT" autocomplete="on" formControlName="CUIT" maxlength="12" minlength="1" type="number">
+            <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
+        </mat-form-field>
+    </div>
+    <div class="form-field">
+        <mat-form-field>
+            <input matInput placeholder="Email" autocomplete="on" formControlName="mail" maxlength="90" minlength="10">
             <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
         </mat-form-field>
     </div>
@@ -70,23 +76,23 @@
     </div>
     <div class="form-field">
         <mat-form-field>
-            <input matInput placeholder="Domicilio" autocomplete="on" formControlName="domicilio" maxlength="100" minlength="1">
+            <input matInput placeholder="Calle" autocomplete="on" formControlName="calle" maxlength="100" minlength="1" type="text">
             <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
         </mat-form-field>
     </div> <!-- SHIFT + TAB BORRA TABULACIONES.-->
     <div class="form-field">
         <mat-form-field>
-            <input matInput placeholder="Codigo Postal" autocomplete="on" formControlName="codigoPostal" maxlength="4" minlength="1">
-            <mat-icon matSuffix>sarasa</mat-icon>
+            <input matInput placeholder="Codigo Postal" autocomplete="on" formControlName="codigoPostal" max="9999" type="number">
+            <mat-icon matSuffix>sarasa</mat-icon> <!-- al configurarlo como number, ignora el maxLength y minLength. -->
         </mat-form-field> 
     </div>
     <div class="form-field">
         <mat-form-field>
-            <input matInput placeholder="Altura" autocomplete="on" formControlName="altura" maxlength="4" minlength="1"> 
+            <input matInput placeholder="Altura" autocomplete="on" formControlName="altura" max="9999" type="number" type="number"> 
             <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
         </mat-form-field>
         <mat-form-field>
-            <input matInput placeholder="Piso" autocomplete="on" formControlName="piso" maxlength="4" minlength="1"> 
+            <input matInput placeholder="Piso" autocomplete="on" formControlName="piso" maxlength="4" minlength="1" type="number"> 
             <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
         </mat-form-field>
     </div>
