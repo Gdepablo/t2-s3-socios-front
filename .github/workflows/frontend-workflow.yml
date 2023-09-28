@@ -23,6 +23,13 @@ jobs:
         name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3.0.0
 
+      - name: Print Directory
+        run:
+          pwd
+          ls -la
+          tree .
+        working-directory: ./socios-front
+
       - 
         name: Build Docker Image
         uses: docker/build-push-action@v5.0.0
