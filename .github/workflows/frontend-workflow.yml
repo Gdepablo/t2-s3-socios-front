@@ -31,8 +31,6 @@ jobs:
           file: ./Dockerfile
           tags: ${{ env.REGISTRY }}/${{env.IMAGE_NAME}}:${{ github.sha }}
           outputs: type=docker, dest=/tmp/angular-image.tar
-        run: |
-          pwd && ls -la && tree .
 
       - 
         name: Save Docker Image
