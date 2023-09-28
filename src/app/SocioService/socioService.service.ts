@@ -13,16 +13,17 @@ export class SocioService {
 
    public saveUser(formData: any): Observable<Object> {
 
-    const inputEmails = formData.get('mail').value; // Obtener la cadena de entrada
-    const emailArray = inputEmails.split(','); // Dividir la cadena en un arreglo
+    const telefonos = formData.get('telefono').value.toString(); // Obtener la cadena de entrada
+    const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
 
     // Eliminar espacios en blanco de cada valor y agregarlos a la lista de correos electrónicos
-      let emailList: string[] = emailArray.map((email: string) => email.trim());
+      let telefonoList: string[] = telefonoArray.map((email: string) => email.trim());
     const formJSON = {
       nombreDeEmpresa: formData.get('nombreEmpresa').value,
       razonSocial: formData.get('razonSocial').value,
       cuit: formData.get('CUIT').value,
       area: formData.get('area').value,
+      tipoDeSocio: formData.get('tipoDeSocio').value,
       usuario: {
         tipoDeUsuario: formData.get('tipoDeUsuario').value,
         nombre: formData.get('username').value,
@@ -36,12 +37,21 @@ export class SocioService {
         provincia: formData.get('provincia').value,  
       },
       contacto: {
-        mail: emailList,
-        numeroTelefono: formData.get('telefono').value, //ingresar los valores de telefono separados por coma. Por ej 5555555, 666666
+        mail: formData.get('mail').value,
+        numeroTelefono: telefonoList, //ingresar los valores de telefono separados por coma. Por ej 5555555, 666666
       }
       //Url del logo
     } 
     return this.http.post<any>(`${environment.apiUrl}/socios`,formJSON)//Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
+   }
+
+   
+   public updateUser(formData: any): Observable<Object> {
+    return this.http.put<any>(`${environment.apiUrl}/socios`,formData)
+  }
+
+   public getUser(): Observable<Object> {
+    return this.http.get<any>(`${environment.apiUrl}/socios`)
    }
 
 
