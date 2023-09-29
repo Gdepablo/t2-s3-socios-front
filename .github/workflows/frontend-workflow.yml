@@ -28,7 +28,7 @@ jobs:
         with:
           run: pwd
           context: .
-          file: ./Dockerfile
+          file: ./socios-front/Dockerfile
           tags: ${{ env.REGISTRY }}/${{env.IMAGE_NAME}}:${{ github.sha }}-${{ github.ref_name }}
           outputs: type=docker, dest=/tmp/angular-image.tar 
       - 
