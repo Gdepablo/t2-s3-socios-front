@@ -77,7 +77,7 @@ jobs:
           GIT_SSH_COMMAND: 'ssh -vvv'
         with:
           git_push_flags: '-vvv'
-          git_remote_url: 'ssh://${{ secrets.USERNAME_DOKKU }}@${{ secrets.HOST }}:${{ secrets.PORT }}/~/acc-squad-m1s3-front-dev'
+          git_remote_url: 'ssh://${{ secrets.USERNAME_DOKKU }}@${{ secrets.HOST }}/acc-squad-m1s3-front-dev'
           ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
           ssh_host_key: ${{ secrets.SSH_HOST_KEY }}
           docker_image: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-${{ github.ref_name }}
