@@ -74,9 +74,9 @@ jobs:
         name: Deploy to Dokku
         uses: dokku/github-action@master
         env:
-          GIT_SSH_COMMAND: 'ssh -vvv -o IPQoS=none'
+          GIT_SSH_COMMAND: "ssh -vvv -o -o ProxyCommand='nc %h %p'"
         with:
-          git_push_flags: '-vvv -o IPQoS=none'
+          git_push_flags: "-vvv -o ProxyCommand='nc %h %p'"
           git_remote_url: 'ssh://${{ secrets.USERNAME_DOKKU }}@${{ secrets.HOST }}/acc-squad-m1s3-front-dev'
           ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
           ssh_host_key: ${{ secrets.SSH_HOST_KEY }}
