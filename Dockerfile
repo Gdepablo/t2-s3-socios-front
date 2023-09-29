@@ -1,21 +1,14 @@
-FROM alpine:3.18
-
-RUN mkdir -p /home/angular-app
-WORKDIR /home/angular-app
-COPY . /home/angular-app
-
-RUN apk update
-RUN apk fix
-RUN apk add nodejs
-RUN apk add npm
-RUN apk add git
+FROM node:20-alpine3.17 AS builder
 
 
-WORKDIR /home/angular-app/socios-front
-RUN npm install -g @angular/cli
-RUN npm install -g typescript
+WORKDIR /app
+COPY ./ /app/
 RUN npm install
 
-EXPOSE 4200
+RUN npm run build --prod 
 
-CMD ["ng", "serve", "--host", "0.0.0.0", "--disable-host-check"]
+
+FROM nginx:stable-alpine
+COPY --from=builder /app/dist/socios-front /usr/share/nginx/html
+
+CMD ["nginx", "-g", "daemon off;"]
