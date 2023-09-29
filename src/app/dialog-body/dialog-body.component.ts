@@ -1,19 +1,24 @@
 import { SocioService } from '../SocioService/socioService.service';
-import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
+import {
+  FormGroup,
+  FormControl,
+  Validators,
+  FormBuilder,
+} from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit } from '@angular/core';
 
 export enum TypeOfUsuario {
   ADMINISTRADOR,
   ADHERENTE,
-  PLENARIO
+  PLENARIO,
 }
 
 export enum TypeOfSocio {
   GRANDE,
   MEDIANA,
   PEQUENIA,
-  MICROPYME
+  MICROPYME,
 }
 
 export enum Area {
@@ -32,7 +37,7 @@ export enum Area {
   FISCALES,
   LABORALES,
   LEGALES,
-  ENVASES
+  ENVASES,
 }
 
 export enum Provincia {
@@ -59,16 +64,20 @@ export enum Provincia {
   SANTA_FE,
   SANTIAGO_DEL_ESTERO,
   TIERRA_DEL_FUEGO,
-  TUCUMÁN
+  TUCUMÁN,
 }
 
 @Component({
   selector: 'app-dialog-body',
   templateUrl: './dialog-body.component.html',
-  styleUrls: ['./dialog-body.component.css']
+  styleUrls: ['./dialog-body.component.css'],
 })
 export class DialogBodyComponent implements OnInit {
-  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService, private formBuilder:FormBuilder) {}
+  constructor(
+    private dialogRef: MatDialogRef<DialogBodyComponent>,
+    private socioService: SocioService,
+    private formBuilder: FormBuilder
+  ) {}
 
   ngOnInit() {
     this.formData.patchValue({
@@ -80,39 +89,92 @@ export class DialogBodyComponent implements OnInit {
   }
 
   formData: any = new FormGroup({
-    username: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
-    password: new FormControl(null,[Validators.required, Validators.minLength(8), Validators.maxLength(30)]),
-    tipoDeUsuario: new FormControl(TypeOfUsuario.ADMINISTRADOR,Validators.required),
-    nombreEmpresa: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(10)]), //Siglas
-    razonSocial: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(70)]), //Nombre completo
-    telefono: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
-    mail: new FormControl(null,[Validators.required, Validators.minLength(10), Validators.maxLength(90)]),
-    CUIT: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(12)]),
-    tipoDeSocio: new FormControl(null,Validators.required),
-    urlEmpresa: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
-    area: new FormControl(null,Validators.required),
-    calle: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(100)]),
-    altura: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(4)]),
-    piso: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(4)]),
-    codigoPostal: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(4)]),
-    provincia: new FormControl(null,Validators.required),
-    logoUrl: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(90)]),
-  });// Este form es el que esta vinculado al HTML. 
-  tipoDeUsuario: string[] =  Object
-  .keys(TypeOfUsuario)
-  .filter((valorDeEnum) => isNaN(Number(valorDeEnum))) //NaN: Not a Number
+    username: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(1),
+      Validators.maxLength(30),
+    ]),
+    password: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(8),
+      Validators.maxLength(30),
+    ]),
+    tipoDeUsuario: new FormControl(
+      TypeOfUsuario.ADMINISTRADOR,
+      Validators.required
+    ),
+    nombreEmpresa: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(1),
+      Validators.maxLength(10),
+    ]), //Siglas
+    razonSocial: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(1),
+      Validators.maxLength(70),
+    ]), //Nombre completo
+    telefono: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(1),
+      Validators.maxLength(30),
+    ]),
+    mail: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(10),
+      Validators.maxLength(90),
+    ]),
+    CUIT: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(1),
+      Validators.maxLength(12),
+    ]),
+    tipoDeSocio: new FormControl(null, Validators.required),
+    urlEmpresa: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(1),
+      Validators.maxLength(50),
+    ]),
+    area: new FormControl(null, Validators.required),
+    calle: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(1),
+      Validators.maxLength(100),
+    ]),
+    altura: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(1),
+      Validators.maxLength(4),
+    ]),
+    piso: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(1),
+      Validators.maxLength(4),
+    ]),
+    codigoPostal: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(1),
+      Validators.maxLength(4),
+    ]),
+    provincia: new FormControl(null, Validators.required),
+    logoUrl: new FormControl(null, [
+      Validators.required,
+      Validators.minLength(1),
+      Validators.maxLength(90),
+    ]),
+  }); // Este form es el que esta vinculado al HTML.
+  tipoDeUsuario: string[] = Object.keys(TypeOfUsuario).filter((valorDeEnum) =>
+    isNaN(Number(valorDeEnum))
+  ); //NaN: Not a Number
 
-  tipoDeSocio = Object
-    .keys(TypeOfSocio)
-    .filter((valorDeEnum) => isNaN(Number(valorDeEnum)))
+  tipoDeSocio = Object.keys(TypeOfSocio).filter((valorDeEnum) =>
+    isNaN(Number(valorDeEnum))
+  );
 
-  Area = Object
-    .keys(Area)
-    .filter((valorDeEnum) => isNaN(Number(valorDeEnum)))
+  Area = Object.keys(Area).filter((valorDeEnum) => isNaN(Number(valorDeEnum)));
 
-  Provincia = Object
-    .keys(Provincia)
-    .filter((valorDeEnum) => isNaN(Number(valorDeEnum)))
+  Provincia = Object.keys(Provincia).filter((valorDeEnum) =>
+    isNaN(Number(valorDeEnum))
+  );
 
   saveData(): void {
     // Aquí puedes hacer lo que necesites con los datos del formulario
@@ -122,5 +184,4 @@ export class DialogBodyComponent implements OnInit {
     // Cierra el diálogo (modal)
     this.dialogRef.close();
   }
-
 }
