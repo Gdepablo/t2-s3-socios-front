@@ -2,9 +2,9 @@ name: Frontend CI Workflow
 
 on:
   push:
-    branches: feature-deployment
+    branches: [main, dev]
   pull_request:
-    branches: feature-deployment
+    branches: [main, dev]
 
 env:
   REGISTRY: ghcr.io
