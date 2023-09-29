@@ -72,25 +72,19 @@ jobs:
     needs: registry-and-push-ghcr
 
     steps:
-      - name: Configure SSH
-        run: |
-          eval $(ssh-agent -s)
-          echo $PRIV_KEY | tr -d '\r' | ssh-add -
-          mkdir -p ~/.ssh
-          chmod -R 400 ~/.ssh
-          ssh-keyscan $HOST >> ~/.ssh/known_hosts
-          echo $PUB_KEY >> ~/.ssh/id_rsa.pub
-          chmod 600 ~/.ssh/id_rsa.pub
-        shell: bash
-        env:
-          PRIV_KEY : ${{ secrets.SSH_PRIVATE_KEY }}
-          PUB_KEY : ${{ secrets.SSH_HOST_KEY }}
-
       -
         name: Deploy to Dokku
-        run: |
-          ssh ssh://${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} registry:login ${{ env.REGISTRY }} ${{ github.actor }} ${{ secrets.GITHUB_TOKEN }}
-          ssh ssh://${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:22 -- git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-${{ github.ref_name }} 
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            registry:login ${{ env.REGISTRY }} ${{ github.actor }} ${{ secrect.GITHUB_TOKEN }}
+            git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-${{ github.refname }}
+
+
 
             
             
