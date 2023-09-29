@@ -66,6 +66,10 @@ export class SocioService {
     console.log("Emiti el mensaje")
    }
 
+   public deleteSocio(id: String): Observable<Object> {
+    return this.http.delete<any>(`${environment.apiUrl}/socios/${id}`);
+   }
+
    // Método para suscribirse al evento
   onEditarSocio() {
     return this.editarSocioSubject.asObservable();

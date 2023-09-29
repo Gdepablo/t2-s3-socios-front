@@ -1,6 +1,6 @@
 import { SocioService } from '../SocioService/socioService.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import {MatDialogRef } from '@angular/material/dialog';
 import { Component, OnInit} from "@angular/core";
 
 export enum TypeOfUsuario {
@@ -68,7 +68,9 @@ export enum Provincia {
   styleUrls: ['./dialog-body.component.css']
 })
 export class DialogBodyComponent implements OnInit {
-  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService) {}
+  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService) {
+ // Si se proporcionaron datos desde el componente padre, úsalos para inicializar el formulario
+  }
   editMode:boolean = false
   allSocios: any[] = []
 
@@ -126,13 +128,16 @@ export class DialogBodyComponent implements OnInit {
     this.dialogRef.close();
   }
 
+  
+  deleteSocio(id:String):void { //Borrar socio
+    this.socioService.deleteSocio(id).subscribe();
+  }
+
   editarSocio(id: String):void {
     this.socioService.findAll().subscribe((socios: any) => {
       this.allSocios = socios;
     }) //Asigno los socios a la lista de socios
       let socio = this.allSocios.find((socio) => {return socio.id === id}) //Busco el socio por ID
-      console.log("He sido llamado dialog-body")
-      
 
     this.formData.setValue({
       nombreDeEmpresa: socio.nombreDeEmpresa,

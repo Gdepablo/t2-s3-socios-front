@@ -34,6 +34,6 @@ import { HttpClientModule } from '@angular/common/http';
     HttpClientModule,
     ReactiveFormsModule,
   ],
-  exports: [AdministracionComponent, FormsModule]
+  exports: [AdministracionComponent, FormsModule, DialogBodyComponent]
 })
 export class AdministracionModuleModule { }

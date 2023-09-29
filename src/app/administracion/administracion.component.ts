@@ -1,6 +1,7 @@
+import { timer } from 'rxjs';
 import { DialogBodyComponent } from './../dialog-body/dialog-body.component';
 import { SocioService } from './../SocioService/socioService.service';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component,OnInit,ViewChild} from '@angular/core';
 import {MatDialog} from '@angular/material/dialog';
 
 
@@ -10,8 +11,9 @@ import {MatDialog} from '@angular/material/dialog';
 })
 export class AdministracionComponent implements OnInit, AfterViewInit {
   socios: any[] = []
-  @ViewChild(DialogBodyComponent) dialogBodyComponent!: DialogBodyComponent;
-  constructor(private matDialog: MatDialog, private socioService: SocioService) // ESTO ES MALA PRACTICA PERO DA IGUAL EN ESTE PUNTO TODO: DEUDA TECNICA
+  @ViewChild(DialogBodyComponent) dialogBodyComponent!: DialogBodyComponent; //Esta llegando como undefined
+
+  constructor(private matDialog: MatDialog, private socioService: SocioService)
   { 
    }
   ngAfterViewInit(): void {
@@ -22,7 +24,6 @@ export class AdministracionComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     this.socioService.findAll().subscribe((socios: any) => {
       this.socios = socios;
-      console.log(this.socios)
     })
   }
 
@@ -32,13 +33,19 @@ export class AdministracionComponent implements OnInit, AfterViewInit {
      // this.dialogRef = dialogRef;
     const dialogRef = this.matDialog.open(DialogBodyComponent, { //Aca te abre el html de dialog-body
     })
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe(() => {
       console.log('El diálogo se ha cerrado');
       // Puedes manejar el resultado aquí si es necesario
     });}
 
-    editarSocio(id :String):void {
-      const dialogRef = this.matDialog.open(DialogBodyComponent, {}) //TODO: WIP
-      this.dialogBodyComponent.editarSocio(id);
+    editarSocio(id: string): void {
+      this.socioService.updateUser(id).subscribe(
+
+      ); //Rellenar con el form data despues
+      //this.dialogBodyComponent.get(0).editarSocio(id);
+    }
+
+    borrarSocio(id: String):void {
+      this.socioService.deleteSocio(id).subscribe();
     }
 }
