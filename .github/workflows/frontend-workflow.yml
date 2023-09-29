@@ -2,9 +2,9 @@ name: Frontend CI Workflow
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main, dev, fix-deploy-jobs]
   pull_request:
-    branches: [main, dev]
+    branches: [main, dev, fix-deploy-jobs]
 
 env:
   REGISTRY: ghcr.io
@@ -73,7 +73,7 @@ jobs:
 
     steps:
       -
-        name: Deploy to Dokku
+        name: Login to GHCR
         uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.SSH_HOST }}
@@ -82,8 +82,17 @@ jobs:
           port: ${{ secrets.SSH_PORT }}
           script: |
             registry:login ${{ env.REGISTRY }} ${{ github.actor }} ${{ secrets.GITHUB_TOKEN }}
-            git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-${{ github.refname }}
 
+      -
+        name: Deploy to Dokku
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-${{ github.refname }}
 
 
             
