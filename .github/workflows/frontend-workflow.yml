@@ -93,8 +93,6 @@ jobs:
           port: ${{ secrets.SSH_PORT }}
           script: |
             git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-dev
-
-
             
             
 
