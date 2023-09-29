@@ -2,9 +2,9 @@ name: Frontend CI Workflow
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main, dev, fix-deploy-jobs]
   pull_request:
-    branches: [main, dev]
+    branches: [main, dev, fix-deploy-jobs]
 
 env:
   REGISTRY: ghcr.io
@@ -27,7 +27,7 @@ jobs:
         with:
           context: "{{defaultContext}}:socios-front"
           file: ./Dockerfile
-          tags: ${{ env.REGISTRY }}/${{env.IMAGE_NAME}}:${{ github.sha }}-${{ github.ref_name }}
+          tags: ${{ env.REGISTRY }}/${{env.IMAGE_NAME}}:${{ github.sha }}-dev
           outputs: type=docker, dest=/tmp/angular-image.tar 
       - 
         name: Save Docker Image
@@ -64,7 +64,7 @@ jobs:
       - 
         name: Push to Github Container Registry
         run: |
-          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-${{ github.ref_name }}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-dev
 
 
   deploy-to-dokku:
@@ -92,7 +92,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
           script: |
-            git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-${{ github.refname }}
+            git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-dev
 
 
             
