@@ -13,31 +13,22 @@
               type="text"
               id="usuario"
               class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+              placeholder="Usuario"
+              autocomplete="on"
+              maxlength="30"
+              minlength="1"
             />
           </label>
-          <!-- 
-            The reason the code commented below is not working is because
-            the formControlName is not binded to the formGroup.
-           -->
-          <!-- <div class="form-field">
-            <mat-form-field>
-              <input
-                matInput
-                placeholder="Usuario"
-                autocomplete="on"
-                formControlName="username"
-                maxlength="30"
-                minlength="1"
-              />
-              <mat-icon matSuffix>username</mat-icon>
-            </mat-form-field>
-          </div> -->
           <label for="password" class="flex items-end gap-2">
             <span class="min-w-[120px]">Contraseña</span>
             <input
               type="password"
               id="password"
               class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+              placeholder="Contraseña"
+              autocomplete="off"
+              maxlength="30"
+              minlength="8"
             />
           </label>
           <label for="tipo-usuario" class="flex items-end gap-2">
@@ -47,6 +38,9 @@
               id="tipo-usuario"
               class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
             >
+              <option value="" disabled selected hidden>
+                Click para desplegar
+              </option>
               <option value="Administrador">Administrador</option>
               <option value="Adherente">Adherente</option>
               <option value="Plenario">Plenario</option>
@@ -66,6 +60,10 @@
                 type="text"
                 id="razon-social"
                 class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+                placeholder="Razón Social"
+                autocomplete="on"
+                maxlength="70"
+                minlength="1"
               />
             </label>
             <label for="acronimo" class="flex items-end gap-2">
