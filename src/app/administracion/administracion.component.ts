@@ -1,9 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { timer } from 'rxjs';
 import { Area, DialogBodyComponent, Provincia, TypeOfSocio, TypeOfUsuario } from './../dialog-body/dialog-body.component';
 import { SocioService } from './../SocioService/socioService.service';
-import { AfterViewInit, Component,OnInit,ViewChild} from '@angular/core';
-import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
+import { Component,Inject,OnInit} from '@angular/core';
+import {MAT_DIALOG_DATA, MatDialog} from '@angular/material/dialog';
 import { environment } from 'src/environments/environment.development';
 
 
@@ -13,39 +12,52 @@ import { environment } from 'src/environments/environment.development';
 })
 export class AdministracionComponent implements OnInit {
   socios: any[] = []
-  constructor(private matDialog: MatDialog, private socioService: SocioService, private http: HttpClient)
-  { 
-   }
- 
- 
+  editdata: any
+  formData: any
+  constructor(private matDialog: MatDialog, private socioService: SocioService, private http: HttpClient, @Inject(MAT_DIALOG_DATA) public dialog_data: any){}
 
   ngOnInit() {
+    
     this.socioService.findAll().subscribe((socios: any) => {
       this.socios = socios.content;
     })
+
+    this.socioService.prueba.subscribe((data: any) => {
+      this.formData = data
+    })
+    
   }
 
   openDialog() : void {
      // Abre el diálogo y guarda una referencia a MatDialogRef
      // Puedes guardar la referencia en una propiedad de clase si necesitas acceder a ella más tarde
-     // this.dialogRef = dialogRef;
-    const dialogRef = this.matDialog.open(DialogBodyComponent, { //Aca te abre el html de dialog-body
-    })
-    dialogRef.afterClosed().subscribe(() => {
-      console.log('El diálogo se ha cerrado');
-      // Puedes manejar el resultado aquí si es necesario
-    });}
+     this.matDialog.open(DialogBodyComponent, { //Aca te abre el html de dialog-body
+    })}
 
-    editarSocio(id: string): void {
-      const dialogRef = this.matDialog.open(DialogBodyComponent, { //Aca te abre el html de dialog-body
-
-        //LOGICA DEL EDITAR SOCIO SEGUN ESTE ARTICULO  https://blog.angular-university.io/angular-material-dialog/
-      })
-      //this.socioService.updateUser(id).subscribe(
-
-       //Rellenar con el form data despues
-      //this.dialogBodyComponent.get(0).editarSocio(id);
-    }
+    updateUser(id: String): void {
+        this.socioService.getUserById(id).subscribe((item: any) => {
+          this.editdata = item;
+          this.formData.patchValue({
+            id: this.editdata.id,
+            nombreEmpresa: this.editdata.nombreDeEmpresa,
+            razonSocial: this.editdata.razonSocial,
+            CUIT: this.editdata.CUIT,
+            area: this.editdata.area,
+            tipoDeSocio: this.editdata.tipoDeSocio,
+            tipoDeUsuario: this.editdata.usuario.tipoDeUsuario,
+            username: this.editdata.usuario.nombre, //La contraseña no se muestra
+            calle: this.editdata.ubicacion.calle,
+            altura: this.editdata.ubicacion.altura,
+            piso: this.editdata.ubicacion.piso,
+            codigoPostal: this.editdata.ubicacion.codigoPostal,
+            provincia: this.editdata.ubicacion.provincia,
+            mail: this.editdata.contacto.mail,
+            telefono: this.editdata.contacto.numeroTelefono,
+            urlEmpresa: this.editdata.urlEmpresa,
+            logoUrl:this.editdata.logoUrl})})
+        const dialogRef = this.matDialog.open(DialogBodyComponent, this.dialog_data) //Abro el dialog con el template del DialogBodyComponent y los datos del dialogConfig
+   }
+  
 
     borrarSocio(id: String):void {
       this.socioService.deleteSocio(id).subscribe();
