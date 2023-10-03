@@ -11,7 +11,7 @@ module.exports = {
         "ligth-blue": "#67b4c0"
       },
       fontFamily: {
-        sans: ['Montserrat'],
+        "Monserrat":['"Montserrat"']
       },
       backgroundImage:{
         "eliminar-socio": "url('../images/icon_delete.png')",
