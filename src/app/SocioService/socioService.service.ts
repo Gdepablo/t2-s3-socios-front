@@ -4,7 +4,7 @@ import { environment } from 'src/environments/environment.development';
 import {Observable} from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SocioService {
   prueba: EventEmitter<any>= new EventEmitter();
@@ -56,7 +56,7 @@ export class SocioService {
         altura: formData.get('altura').value,
         piso: formData.get('piso').value,
         codigoPostal: formData.get('codigoPostal').value,
-        provincia: formData.get('provincia').value,  
+        provincia: formData.get('provincia').value,
       },
       contacto: {
         mail: formData.get('mail').value,

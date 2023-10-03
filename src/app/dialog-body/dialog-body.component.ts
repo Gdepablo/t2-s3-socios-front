@@ -6,14 +6,14 @@ import { Component, Inject, OnInit} from "@angular/core";
 export enum TypeOfUsuario {
   ADMINISTRADOR,
   ADHERENTE,
-  PLENARIO
+  PLENARIO,
 }
 
 export enum TypeOfSocio {
   GRANDE,
   MEDIANA,
   PEQUENIA,
-  MICROPYME
+  MICROPYME,
 }
 
 export enum Area {
@@ -32,7 +32,7 @@ export enum Area {
   FISCALES,
   LABORALES,
   LEGALES,
-  ENVASES
+  ENVASES,
 }
 
 export enum Provincia {
@@ -59,13 +59,13 @@ export enum Provincia {
   SANTA_FE,
   SANTIAGO_DEL_ESTERO,
   TIERRA_DEL_FUEGO,
-  TUCUMÁN
+  TUCUMÁN,
 }
 
 @Component({
   selector: 'app-dialog-body',
   templateUrl: './dialog-body.component.html',
-  styleUrls: ['./dialog-body.component.css']
+  styleUrls: ['./dialog-body.component.css'],
 })
 export class DialogBodyComponent implements OnInit {
   constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService) {
@@ -109,17 +109,15 @@ export class DialogBodyComponent implements OnInit {
   .keys(TypeOfUsuario)
   .filter((valorDeEnum) => isNaN(Number(valorDeEnum))) //NaN: Not a Number
 
-  tipoDeSocio = Object
-    .keys(TypeOfSocio)
-    .filter((valorDeEnum) => isNaN(Number(valorDeEnum)))
+  tipoDeSocio = Object.keys(TypeOfSocio).filter((valorDeEnum) =>
+    isNaN(Number(valorDeEnum))
+  );
 
-  Area = Object
-    .keys(Area)
-    .filter((valorDeEnum) => isNaN(Number(valorDeEnum)))
+  Area = Object.keys(Area).filter((valorDeEnum) => isNaN(Number(valorDeEnum)));
 
-  Provincia = Object
-    .keys(Provincia)
-    .filter((valorDeEnum) => isNaN(Number(valorDeEnum)))
+  Provincia = Object.keys(Provincia).filter((valorDeEnum) =>
+    isNaN(Number(valorDeEnum))
+  );
 
   saveData(): void {
 

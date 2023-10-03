@@ -8,7 +8,7 @@ import { environment } from 'src/environments/environment.development';
 
 @Component({
   selector: 'app-administracion',
-  templateUrl: './administracion.component.html'
+  templateUrl: './administracion.component.html',
 })
 export class AdministracionComponent implements OnInit {
   socios: any[] = []
@@ -94,4 +94,7 @@ export class AdministracionComponent implements OnInit {
       }).subscribe();
     }
 
+  showModal(): void {
+    document.getElementById('nuevo-socio-modal')?.classList.remove('hidden');
+  }
 }
