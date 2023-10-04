@@ -1,19 +1,19 @@
 import { SocioService } from '../SocioService/socioService.service';
-import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
-import { Component, OnInit } from "@angular/core";
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import {MAT_DIALOG_DATA, MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
+import { Component, Inject, OnInit} from "@angular/core";
 
 export enum TypeOfUsuario {
   ADMINISTRADOR,
   ADHERENTE,
-  PLENARIO
+  PLENARIO,
 }
 
 export enum TypeOfSocio {
   GRANDE,
   MEDIANA,
   PEQUENIA,
-  MICROPYME
+  MICROPYME,
 }
 
 export enum Area {
@@ -32,7 +32,7 @@ export enum Area {
   FISCALES,
   LABORALES,
   LEGALES,
-  ENVASES
+  ENVASES,
 }
 
 export enum Provincia {
@@ -59,27 +59,34 @@ export enum Provincia {
   SANTA_FE,
   SANTIAGO_DEL_ESTERO,
   TIERRA_DEL_FUEGO,
-  TUCUMÁN
+  TUCUMÁN,
 }
 
 @Component({
   selector: 'app-dialog-body',
   templateUrl: './dialog-body.component.html',
-  styleUrls: ['./dialog-body.component.css']
+  styleUrls: ['./dialog-body.component.css'],
 })
 export class DialogBodyComponent implements OnInit {
-  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService, private formBuilder:FormBuilder) {}
+  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService) {
+  }
+  editMode:boolean = false
+  allSocios: any[] = []
 
   ngOnInit() {
+    
     this.formData.patchValue({
       tipoDeUsuario: null,
       tipoDeSocio: null,
       area: null,
       provincia: null,
-    });
+    })
+
+    this.socioService.prueba.emit(this.formData)
   }
 
   formData: any = new FormGroup({
+    id: new FormControl(null,null),
     username: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
     password: new FormControl(null,[Validators.required, Validators.minLength(8), Validators.maxLength(30)]),
     tipoDeUsuario: new FormControl(TypeOfUsuario.ADMINISTRADOR,Validators.required),
@@ -102,25 +109,24 @@ export class DialogBodyComponent implements OnInit {
   .keys(TypeOfUsuario)
   .filter((valorDeEnum) => isNaN(Number(valorDeEnum))) //NaN: Not a Number
 
-  tipoDeSocio = Object
-    .keys(TypeOfSocio)
-    .filter((valorDeEnum) => isNaN(Number(valorDeEnum)))
+  tipoDeSocio = Object.keys(TypeOfSocio).filter((valorDeEnum) =>
+    isNaN(Number(valorDeEnum))
+  );
 
-  Area = Object
-    .keys(Area)
-    .filter((valorDeEnum) => isNaN(Number(valorDeEnum)))
+  Area = Object.keys(Area).filter((valorDeEnum) => isNaN(Number(valorDeEnum)));
 
-  Provincia = Object
-    .keys(Provincia)
-    .filter((valorDeEnum) => isNaN(Number(valorDeEnum)))
+  Provincia = Object.keys(Provincia).filter((valorDeEnum) =>
+    isNaN(Number(valorDeEnum))
+  );
 
   saveData(): void {
-    // Aquí puedes hacer lo que necesites con los datos del formulario
-    // Por ejemplo, puedes convertirlos a JSON y cerrar el diálogo.
-    //this.socioService.saveUser(this.formData).subscribe();
-    this.socioService.saveUser(this.formData).subscribe();
+
+    if(this.formData.get('id').value != null){
+      this.socioService.updateUser(this.formData.get('id').value, this.formData).subscribe();
+   //Llama al servicio para que persista el usuario
+    }
+   else {
+    this.socioService.saveUser(this.formData).subscribe();}
     // Cierra el diálogo (modal)
     this.dialogRef.close();
-  }
-
-}
+  }}

@@ -1,0 +1,198 @@
+<section class="w-full max-w-[1126px] mx-auto pt-4">
+  <form (ngSubmit)="saveData()" class="flex flex-col gap-8">
+    <!-- [formGroup]="formData" -->
+    <span class="flex flex-row justify-between gap-4 lg:gap-8">
+      <span class="grow">
+        <h2 class="text-2xl text-center bg-primary text-white py-2 px-2">
+          Datos de Usuario
+        </h2>
+        <span class="flex flex-col gap-2 pt-2">
+          <label for="usuario" class="flex items-end gap-2">
+            <span class="min-w-[120px]">Usuario</span>
+            <input
+              type="text"
+              id="usuario"
+              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+              placeholder="Usuario"
+              autocomplete="on"
+              maxlength="30"
+              minlength="1"
+            />
+          </label>
+          <label for="password" class="flex items-end gap-2">
+            <span class="min-w-[120px]">Contraseña</span>
+            <input
+              type="password"
+              id="password"
+              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+              placeholder="Contraseña"
+              autocomplete="off"
+              maxlength="30"
+              minlength="8"
+            />
+          </label>
+          <label for="tipo-usuario" class="flex items-end gap-2">
+            <span class="min-w-[120px]">Tipo de Usuario</span>
+            <select
+              name="tipo-usuario"
+              id="tipo-usuario"
+              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+            >
+              <option value="" disabled selected hidden>
+                Click para desplegar
+              </option>
+              <option value="Administrador">Administrador</option>
+              <option value="Adherente">Adherente</option>
+              <option value="Plenario">Plenario</option>
+            </select>
+          </label>
+        </span>
+      </span>
+      <div class="grow">
+        <h2 class="text-2xl text-center bg-primary text-white py-2 px-2">
+          Datos de Socio
+        </h2>
+        <span class="flex flex-col gap-2 pt-2">
+          <span class="flex flex-row gap-4">
+            <label for="razon-social" class="flex items-end gap-2 grow">
+              <span class="min-w-[100px]">Razón Social</span>
+              <input
+                type="text"
+                id="razon-social"
+                class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+                placeholder="Razón Social"
+                autocomplete="on"
+                maxlength="70"
+                minlength="1"
+              />
+            </label>
+            <label for="acronimo" class="flex items-end gap-2">
+              <span class="min-w-[80px]">Acronimo</span>
+              <input
+                type="text"
+                id="acronimo"
+                class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+              />
+            </label>
+          </span>
+          <label for="cuit" class="flex items-end gap-2">
+            <span class="min-w-[100px]">CUIT</span>
+            <input
+              type="number"
+              id="cuit"
+              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+            />
+          </label>
+          <label for="tipo-socio" class="flex items-end gap-2">
+            <span class="min-w-[100px]">Tipo de Socio</span>
+            <input
+              type="text"
+              id="tipo-socio"
+              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+            />
+          </label>
+          <label for="area" class="flex items-end gap-2">
+            <span class="min-w-[100px]">Area</span>
+            <select
+              name="area"
+              id="area"
+              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+            >
+              <option value="1">Administración</option>
+              <option value="2">Socios</option>
+            </select>
+          </label>
+          <label for="domicilio" class="flex items-end gap-2">
+            <span class="min-w-[100px]">Domicilio</span>
+            <input
+              type="text"
+              id="domicilio"
+              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+            />
+          </label>
+          <span class="flex flex-row gap-4">
+            <label for="altura" class="flex items-end gap-2 grow">
+              <span class="min-w-[100px]">Altura</span>
+              <input
+                type="number"
+                id="altura"
+                class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+              />
+            </label>
+            <label for="piso" class="flex items-end gap-2">
+              <span class="min-w-[80px]">Piso</span>
+              <input
+                type="number"
+                id="piso"
+                class="bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+              />
+            </label>
+          </span>
+          <span class="flex flex-row gap-4">
+            <label for="provincia" class="flex items-end gap-2 grow">
+              <span class="min-w-[100px]">Provincia</span>
+              <select
+                name="provincia"
+                id="provincia"
+                class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+              >
+                <option value="1">Buenos Aires</option>
+                <option value="2">Córdoba</option>
+              </select>
+            </label>
+            <label for="cp" class="flex items-end gap-2">
+              <span class="min-w-[80px]">CP</span>
+              <input
+                type="number"
+                id="cp"
+                class="bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+              />
+            </label>
+          </span>
+          <label for="telefono" class="flex items-end gap-2">
+            <span class="min-w-[100px]">Teléfono</span>
+            <input
+              type="number"
+              id="telefono"
+              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+            />
+          </label>
+          <label for="email" class="flex items-end gap-2">
+            <span class="min-w-[100px]">Email</span>
+            <input
+              type="email"
+              id="email"
+              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+            />
+          </label>
+          <label for="website" class="flex items-end gap-2">
+            <span class="min-w-[100px]">URL Web</span>
+            <input
+              type="url"
+              id="website"
+              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+            />
+          </label>
+          <label for="logo" class="flex items-end gap-2">
+            <span class="min-w-[100px]">URL Logo</span>
+            <input
+              type="url"
+              id="logo"
+              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
+            />
+          </label>
+        </span>
+      </div>
+    </span>
+
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      [disabled]="!formData.valid"
+      class="ml-auto mt-4 bg-primary text-white py-2 px-4 cursor-pointer"
+    >
+      Guardar
+    </button>
+  </form>
+</section>
