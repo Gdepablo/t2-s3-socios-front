@@ -13,7 +13,7 @@ import { DialogBodyComponent } from '../dialog-body/dialog-body.component';
 import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
 import { HttpClientModule } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @NgModule({
   declarations: [AdministracionComponent, DialogBodyComponent],
@@ -33,6 +33,7 @@ import { RouterLink } from '@angular/router';
     HttpClientModule,
     ReactiveFormsModule,
     RouterLink,
+    RouterOutlet
   ],
   exports: [AdministracionComponent, FormsModule, DialogBodyComponent],
   providers: [

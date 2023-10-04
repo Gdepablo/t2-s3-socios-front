@@ -1,22 +1,21 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule,RouterOutlet, Routes } from '@angular/router';
 
 // Import routed components
-import { GestionDeSociosComponent } from './gestion-de-socios/gestion-de-socios.component';
-import { AgregarSocioComponent } from './agregar-socio/agregar-socio.component';
+
 import { PageNotFoundComponent } from './page-not-found-component/page-not-found-component.component';
 import { AdministracionComponent } from './administracion/administracion.component';
+import { DialogBodyComponent } from './dialog-body/dialog-body.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/gestion-de-socios', pathMatch: 'full' }, // Redirecciona a la ruta /gestion-de-socios
   {
     path: 'gestion-de-socios',
-    component: GestionDeSociosComponent,
     children: [
       { path: '', component: AdministracionComponent }, // Redirecciona a la ruta /gestion-de-socios/agregar-socio
       {
-        path: 'agregar-socio',
-        component: AgregarSocioComponent,
+        path: 'agregar-socio', /*TODO: Fixear sacar el modal */
+        component: DialogBodyComponent,
       }, // Formulario para agregar un socio
     ],
   }, // Gestión de socios
@@ -25,6 +24,6 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule, RouterOutlet],
 })
 export class AppRoutingModule {}
