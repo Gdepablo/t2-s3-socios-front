@@ -1,88 +1,59 @@
-<div class="relative overflow-x-auto">
-  <div class="py-4 flex flex-row justify-end">
-    <a
-      routerLink="agregar-socio"
-      color="primary"
-      class="text-white select-none bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 mt-2 mr-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700 cursor-pointer"
-    >
-      Agregar nuevo socio
-    </a>
-  </div>
+<div class="relative overflow-x-auto shadow-md sm:rounded-lg">
 
-  <table class="rounded-none">
-    <thead>
-      <tr class="bg-primary text-white">
-        <th class="text-center py-2 w-1/5">Logo del Socio</th>
-        <th class="text-center py-2 w-1/5">Nombre</th>
-        <th class="text-center py-2 w-1/5">Tipo de Socio</th>
-        <th class="text-center py-2 w-1/5">Estado</th>
-        <th class="text-center py-2 w-1/5">Acciones</th>
-      </tr>
-    </thead>
-
-    <!-- each row alternate bg -->
-    <tbody class="bg-white divide-y divide-gray-200">
-      <tr class="table-row">
-        <td class="text-center py-2 w-1/5">
-          <img
-            class="w-full max-h-[100px] object-contain"
-            src="https://copal.org.ar/wp-content/uploads/2020/03/ADIAC-1.jpg"
-            alt=""
-          />
-        </td>
-        <td class="text-center py-2 w-1/5">Socio_1</td>
-        <td class="text-center py-2 w-1/5">Camara</td>
-        <td>
-          <!-- <img
-            class="mx-auto text-sm"
-            src="images/Icono_Inactivo.png"
-            alt="Estado Socio"
-          /> -->
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="text-green-400 mx-auto cursor-pointer icon icon-tabler icon-tabler-circle-filled"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <title>Activo</title>
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path
-              d="M7 3.34a10 10 0 1 1 -4.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 4.995 -8.336z"
-              stroke-width="0"
-              fill="currentColor"
-            ></path>
-          </svg>
-        </td>
-        <td class="flex justify-center py-2 items-center h-full">
-          <a href="./">
-            <img
-              class="px-1 text-sm"
-              src="images/Icono_Ver.png"
-              alt="Ver Socio"
-            />
-          </a>
-          <a href="./">
-            <img
-              class="px-1 text-sm"
-              src="images/Icono_Editar.png"
-              alt="Editar Socio"
-            />
-          </a>
-          <a href="./">
-            <img
-              class="px-1 text-sm"
-              src="images/Icono_Eliminar.png"
-              alt="Eliminar Socio"
-            />
-          </a>
-        </td>
-      </tr>
-    </tbody>
+  
+  
+    <button mat-raised-button color="primary" class="text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 
+    focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700 mt-2" (click)="openDialog()" >Agregar nuevo socio </button>
+    <button mat-raised-button color="primary" class="text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 
+    focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700 mt-2" (click)="insertarUsuarioDePrueba()" >Agregar usuario de prueba </button>
+  
+  
+  
+  <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+      <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+          <tr>
+              <th scope="col" class="px-6 py-3">
+                  Nombre
+              </th>
+              <th scope="col" class="px-6 py-3">
+                  Razon Social
+              </th>
+              <th scope="col" class="px-6 py-3">
+                  Area
+              </th>
+              <th scope="col" class="px-6 py-3">
+                  Codigo Postal
+              </th>
+              <th scope="col" class="px-6 py-3">
+                  CUIT
+              </th>
+          </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let socio of socios" class="bg-white border-b dark:bg-gray-900 dark:border-gray-700">
+          <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+            {{ socio.nombreDeEmpresa }} <!-- en algun lado lo tengo definido como nombreDeEmpresa, pero no sé dónde-->
+          </th>
+          <td class="px-6 py-4">
+            {{ socio.razonSocial }}
+          </td>
+          <td class="px-6 py-4">
+            {{ socio.area }}
+          </td>
+          <td class="px-6 py-4">
+            {{ socio.ubicacion.codigoPostal }} <!-- ver tema nombres por que no me muestra
+            El ID de Contacto no me lo muestra porque no está en mi formulario, creo. Se podría llegar a agregar.-->
+          </td>
+          <td class="px-6 py-4">
+            {{ socio.cuit }} <!-- es case sensitive, ojo-->
+          </td>
+          <td class="px-6 py-4">
+            <button class="font-medium text-blue-600 dark:text-blue-500 hover:underline" (click)="updateUser(socio.id)">Editar</button>
+          </td>
+          <td class="px-6 py-4">
+            <button class="font-medium text-blue-600 dark:text-blue-500 hover:underline" (click)="borrarSocio(socio.id)">Borrar</button>
+          </td>
+        </tr>
+      </tbody>
   </table>
 </div>

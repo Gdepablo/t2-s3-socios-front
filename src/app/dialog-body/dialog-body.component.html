@@ -3,21 +3,12 @@
   <mat-icon>close</mat-icon>
 </button>
 <mat-dialog-content>
-  <header><h1>Agregar nuevo socio</h1></header>
-  <form (ngSubmit)="saveData()" [formGroup]="formData">
-    <div class="form-field">
-      <!-- formGroup bindea el HTML con la variable del formulario. Es bidireccional-->
-      <mat-form-field>
-        <input
-          matInput
-          placeholder="Usuario"
-          autocomplete="on"
-          formControlName="username"
-          maxlength="30"
-          minlength="1"
-        />
-        <mat-icon matSuffix>username</mat-icon>
-      </mat-form-field>
+    <header><h1>Agregar nuevo socio</h1></header>
+    <form (ngSubmit)="saveData()" [formGroup]="formData"><div class="form-field"> <!-- formGroup bindea el HTML con la variable del formulario. Es bidireccional-->
+        <mat-form-field>
+            <input matInput placeholder="Usuario" autocomplete="on" formControlName="username" maxlength="30" minlength="1">
+            <mat-icon matSuffix>username</mat-icon>
+        </mat-form-field>
     </div>
     <div class="form-field">
       <mat-form-field>
@@ -77,19 +68,10 @@
       </mat-form-field>
     </div>
     <div class="form-field">
-      <mat-form-field>
-        <input
-          matInput
-          placeholder="Telefono de la empresa"
-          autocomplete="on"
-          formControlName="telefono"
-          maxlength="30"
-          minlength="1"
-          type="number"
-        />
-        <mat-icon matSuffix>cellphone</mat-icon>
-        <!-- borrar / cambiar por un icono-->
-      </mat-form-field>
+        <mat-form-field>
+            <input matInput placeholder="Telefono de la empresa" autocomplete="on" formControlName="telefono" maxlength="30" minlength="1" type="text">
+            <mat-icon matSuffix>cellphone</mat-icon> <!-- borrar / cambiar por un icono-->
+        </mat-form-field>
     </div>
     <div class="form-field">
       <mat-form-field>
@@ -107,18 +89,10 @@
       </mat-form-field>
     </div>
     <div class="form-field">
-      <mat-form-field>
-        <input
-          matInput
-          placeholder="Email"
-          autocomplete="on"
-          formControlName="mail"
-          maxlength="90"
-          minlength="10"
-        />
-        <mat-icon matSuffix>sarasa</mat-icon>
-        <!-- borrar / cambiar por un icono-->
-      </mat-form-field>
+        <mat-form-field>
+            <input matInput placeholder="Email" autocomplete="on" formControlName="mail" maxlength="90" minlength="10" type="email">
+            <mat-icon matSuffix>sarasa</mat-icon> <!-- borrar / cambiar por un icono-->
+        </mat-form-field>
     </div>
     <div class="form-field">
       <mat-form-field>
@@ -245,14 +219,6 @@
     </div>
 
     <!-- Se usan divs para que aparezcan uno abajo del otro-->
-    <button
-      mat-raised-button
-      color="primary"
-      type="submit"
-      [disabled]="!formData.valid"
-    >
-      Guardar
-    </button>
-    <!-- invalida el formulario si hay campos mal llenados-->
-  </form>
+<button mat-raised-button color="primary" type="submit" (click)="saveData()" [disabled] = "!formData.valid">Guardar</button> <!-- invalida el formulario si hay campos mal llenados-->
+</form>
 </mat-dialog-content>
