@@ -76,15 +76,7 @@
     </div>
     <div class="form-field">
       <mat-form-field>
-        <input
-          matInput
-          placeholder="CUIT"
-          autocomplete="on"
-          formControlName="CUIT"
-          maxlength="12"
-          minlength="1"
-          type="number"
-        />
+        <input matInput placeholder="cuit" autocomplete="on" formControlName="cuit" maxlength="12" minlength="1">
         <mat-icon matSuffix>sarasa</mat-icon>
         <!-- borrar / cambiar por un icono-->
       </mat-form-field>
@@ -220,6 +212,6 @@
     </div>
 
     <!-- Se usan divs para que aparezcan uno abajo del otro-->
-<button mat-raised-button color="primary" type="submit" (click)="saveData()" [disabled] = "!formData.valid">Guardar</button> <!-- invalida el formulario si hay campos mal llenados-->
+<button mat-raised-button color="primary" type="submit" (click)="saveData()" [disabled] = "!formData.valid" >Guardar</button> <!-- invalida el formulario si hay campos mal llenados-->
 </form>
 </mat-dialog-content>

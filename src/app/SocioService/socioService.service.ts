@@ -8,6 +8,7 @@ import {Observable} from 'rxjs';
 })
 export class SocioService {
   prueba: EventEmitter<any>= new EventEmitter();
+  soloEdicion: EventEmitter<any>= new EventEmitter();
 
   constructor(private http: HttpClient) {
    }
@@ -43,7 +44,7 @@ export class SocioService {
     return {
       nombreDeEmpresa: formData.get('nombreEmpresa').value,
       razonSocial: formData.get('razonSocial').value,
-      cuit: formData.get('CUIT').value,
+      cuit: formData.get('cuit').value,
       area: formData.get('area').value,
       tipoDeSocio: formData.get('tipoDeSocio').value,
       usuario: {
@@ -63,4 +64,25 @@ export class SocioService {
         numeroTelefono: telefonoList, //ingresar los valores de telefono separados por coma. Por ej 5555555, 666666
       }
   }}
+
+  patchearFormulario(formData:any, editdata:any) { //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
+      formData.patchValue({
+      id: editdata.id,
+      nombreEmpresa: editdata.nombreDeEmpresa,
+      razonSocial: editdata.razonSocial,
+      cuit: editdata.cuit,
+      area: editdata.area,
+      tipoDeSocio: editdata.tipoDeSocio,
+      tipoDeUsuario: editdata.usuario.tipoDeUsuario,
+      username: editdata.usuario.nombre, //La contraseña no se muestra
+      calle: editdata.ubicacion.calle,
+      altura: editdata.ubicacion.altura,
+      piso: editdata.ubicacion.piso,
+      codigoPostal: editdata.ubicacion.codigoPostal,
+      provincia: editdata.ubicacion.provincia,
+      mail: editdata.contacto.mail,
+      telefono:editdata.contacto.numeroTelefono,
+      urlEmpresa: editdata.urlEmpresa,
+      logoUrl:editdata.logoUrl})
+  }
 }

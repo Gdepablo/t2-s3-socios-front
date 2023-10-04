@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Area, DialogBodyComponent, Provincia, TypeOfSocio, TypeOfUsuario } from './../dialog-body/dialog-body.component';
 import { SocioService } from './../SocioService/socioService.service';
-import { Component,Inject,OnInit} from '@angular/core';
+import { Component,Inject,OnDestroy,OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialog} from '@angular/material/dialog';
 import { environment } from 'src/environments/environment.development';
 
@@ -14,7 +14,11 @@ export class AdministracionComponent implements OnInit {
   socios: any[] = []
   editdata: any
   formData: any
-  constructor(private matDialog: MatDialog, private socioService: SocioService, private http: HttpClient, @Inject(MAT_DIALOG_DATA) public dialog_data: any){}
+  editMode: boolean 
+  constructor(private matDialog: MatDialog, private socioService: SocioService, private http: HttpClient, @Inject(MAT_DIALOG_DATA) public dialog_data: any){
+    this.editMode = false
+  }
+
 
   ngOnInit() {
     
@@ -35,32 +39,26 @@ export class AdministracionComponent implements OnInit {
     })}
 
     updateUser(id: String): void {
-        this.socioService.getUserById(id).subscribe((item: any) => {
-          this.editdata = item;
-          this.formData.patchValue({
-            id: this.editdata.id,
-            nombreEmpresa: this.editdata.nombreDeEmpresa,
-            razonSocial: this.editdata.razonSocial,
-            CUIT: this.editdata.CUIT,
-            area: this.editdata.area,
-            tipoDeSocio: this.editdata.tipoDeSocio,
-            tipoDeUsuario: this.editdata.usuario.tipoDeUsuario,
-            username: this.editdata.usuario.nombre, //La contraseña no se muestra
-            calle: this.editdata.ubicacion.calle,
-            altura: this.editdata.ubicacion.altura,
-            piso: this.editdata.ubicacion.piso,
-            codigoPostal: this.editdata.ubicacion.codigoPostal,
-            provincia: this.editdata.ubicacion.provincia,
-            mail: this.editdata.contacto.mail,
-            telefono: this.editdata.contacto.numeroTelefono,
-            urlEmpresa: this.editdata.urlEmpresa,
-            logoUrl:this.editdata.logoUrl})})
-        const dialogRef = this.matDialog.open(DialogBodyComponent, this.dialog_data) //Abro el dialog con el template del DialogBodyComponent y los datos del dialogConfig
-   }
+      this.socioService.getUserById(id).subscribe((item: any) => {
+        this.editdata = item;
+       this.socioService.patchearFormulario(this.formData, this.editdata)})
+      this.matDialog.open(DialogBodyComponent, this.dialog_data) //Abro el dialog con el template del DialogBodyComponent y los datos del dialogConfig
+ }
   
 
     borrarSocio(id: String):void {
       this.socioService.deleteSocio(id).subscribe();
+    }
+
+    verSocio(id:String) {
+      this.socioService.getUserById(id).subscribe((item: any) => {
+        this.editdata = item; //Guardo el item que me devuelve el servicio en editdata
+        this.socioService.soloEdicion.emit(true)
+        this.editMode = true
+        this.socioService.patchearFormulario(this.formData, this.editdata)
+
+      })
+      this.matDialog.open(DialogBodyComponent, {data: this.editdata})
     }
 
     public insertarUsuarioDePrueba(): void {

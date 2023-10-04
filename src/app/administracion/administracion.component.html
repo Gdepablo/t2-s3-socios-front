@@ -55,7 +55,7 @@
 
           <td class=" flex justify-center py-2">
             <button>
-                <img class=" px-1" src="assets/Icono_Ver.png" alt="Ver Socio"> <!-- redirect a otra pantalla con todos los datos-->
+                <img class=" px-1" (click)="verSocio(socio.id)" src="assets/Icono_Ver.png" alt="Ver Socio"> <!-- redirect a otra pantalla con todos los datos-->
             </button>
             <button (click)="updateUser(socio.id)">
                 <img class=" px-1" src="assets/Icono_Editar.png" alt="Editar Socio">

@@ -1,7 +1,7 @@
 import { SocioService } from '../SocioService/socioService.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import {MAT_DIALOG_DATA, MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
-import { Component, Inject, OnInit} from "@angular/core";
+import { Component, Inject, OnDestroy, OnInit} from "@angular/core";
 
 export enum TypeOfUsuario {
   ADMINISTRADOR,
@@ -83,6 +83,9 @@ export class DialogBodyComponent implements OnInit {
     })
 
     this.socioService.prueba.emit(this.formData)
+    this.socioService.soloEdicion.subscribe( (valor: boolean) => 
+      this.editMode = valor
+    )
   }
 
   formData: any = new FormGroup({
@@ -94,7 +97,7 @@ export class DialogBodyComponent implements OnInit {
     razonSocial: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(70)]), //Nombre completo
     telefono: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
     mail: new FormControl(null,[Validators.required, Validators.minLength(10), Validators.maxLength(90)]),
-    CUIT: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(12)]),
+    cuit: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(12)]),
     tipoDeSocio: new FormControl(null,Validators.required),
     urlEmpresa: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
     area: new FormControl(null,Validators.required),
@@ -121,12 +124,17 @@ export class DialogBodyComponent implements OnInit {
 
   saveData(): void {
 
-    if(this.formData.get('id').value != null){
-      this.socioService.updateUser(this.formData.get('id').value, this.formData).subscribe();
+    if(this.formData.get('id').value != null ){
+      if(this.editMode == true) {
+      this.socioService.updateUser(this.formData.get('id').value, this.formData).subscribe();}
+      else {
+        this.editMode = true
+      }
    //Llama al servicio para que persista el usuario
     }
    else {
     this.socioService.saveUser(this.formData).subscribe();}
     // Cierra el diálogo (modal)
     this.dialogRef.close();
-  }}
+  }
+}
