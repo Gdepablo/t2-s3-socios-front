@@ -29,7 +29,7 @@ export class AdministracionComponent implements OnInit {
     this.socioService.prueba.subscribe((data: any) => {
       this.formData = data
     })
-    
+
   }
 
   openDialog() : void {
@@ -58,7 +58,11 @@ export class AdministracionComponent implements OnInit {
         this.socioService.patchearFormulario(this.formData, this.editdata)
 
       })
-      this.matDialog.open(DialogBodyComponent, {data: this.editdata})
+      this.matDialog.open(DialogBodyComponent, {
+        data: {
+          editdata: this.editdata,
+          disableSaveButton: true
+        }})
     }
 
     public insertarUsuarioDePrueba(): void {

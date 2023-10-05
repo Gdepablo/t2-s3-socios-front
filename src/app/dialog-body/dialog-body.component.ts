@@ -68,10 +68,12 @@ export enum Provincia {
   styleUrls: ['./dialog-body.component.css'],
 })
 export class DialogBodyComponent implements OnInit {
-  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService) {
+  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService, @Inject(MAT_DIALOG_DATA) public data: any) {
+    this.disableSaveButton = data.disableSaveButton;
   }
   editMode:boolean = false
   allSocios: any[] = []
+  disableSaveButton: boolean = false
 
   ngOnInit() {
     

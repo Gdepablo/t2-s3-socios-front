@@ -212,6 +212,6 @@
     </div>
 
     <!-- Se usan divs para que aparezcan uno abajo del otro-->
-<button mat-raised-button color="primary" type="submit" (click)="saveData()" [disabled] = "!formData.valid" >Guardar</button> <!-- invalida el formulario si hay campos mal llenados-->
+<button mat-raised-button color="primary" type="submit" (click)="saveData()" [disabled] = "!formData.valid" *ngIf="!disableSaveButton">Guardar</button> <!-- invalida el formulario si hay campos mal llenados-->
 </form>
 </mat-dialog-content>
