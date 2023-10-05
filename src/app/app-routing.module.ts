@@ -17,6 +17,14 @@ const routes: Routes = [
         path: 'agregar-socio', /*TODO: Fixear sacar el modal */
         component: DialogBodyComponent,
       }, // Formulario para agregar un socio
+      {
+        path: 'editar-socio', /*TODO: Fixear sacar el modal */
+        component: DialogBodyComponent,
+      }, // Formulario para agregar un socio
+      {
+        path: 'ver-socio', /*TODO: Fixear sacar el modal */
+        component: DialogBodyComponent,
+      }, // Formulario para agregar un socio
     ],
   }, // Gestión de socios
   { path: '**', component: PageNotFoundComponent }, // Redirecciona a la ruta /gestion-de-socios

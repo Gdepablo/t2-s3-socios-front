@@ -16,7 +16,7 @@ export class AdministracionComponent implements OnInit {
   editdata: any
   formData: any
   editMode: boolean 
-  constructor(private matDialog: MatDialog, private socioService: SocioService, private http: HttpClient, @Inject(MAT_DIALOG_DATA) public dialog_data: any, private router: Router){
+  constructor(private socioService: SocioService, private http: HttpClient,  private router: Router){
     this.editMode = false
   }
 
@@ -33,12 +33,7 @@ export class AdministracionComponent implements OnInit {
 
   }
 
-  openDialog() : void {
-     // Abre el diálogo y guarda una referencia a MatDialogRef
-     // Puedes guardar la referencia en una propiedad de clase si necesitas acceder a ella más tarde
-     /*this.matDialog.open(DialogBodyComponent, { //Aca te abre el html de dialog-body
-    })*/
-    
+  openDialog() : void {  
     this.router.navigate(["/gestion-de-socios/agregar-socio"])
   
   }
@@ -47,7 +42,7 @@ export class AdministracionComponent implements OnInit {
       this.socioService.getUserById(id).subscribe((item: any) => {
         this.editdata = item;
        this.socioService.patchearFormulario(this.formData, this.editdata)})
-      this.matDialog.open(DialogBodyComponent, this.dialog_data) //Abro el dialog con el template del DialogBodyComponent y los datos del dialogConfig
+      //this.matDialog.open(DialogBodyComponent, this.dialog_data) //Abro el dialog con el template del DialogBodyComponent y los datos del dialogConfig
  }
   
 
@@ -63,11 +58,11 @@ export class AdministracionComponent implements OnInit {
         this.socioService.patchearFormulario(this.formData, this.editdata)
 
       })
-      this.matDialog.open(DialogBodyComponent, {
+      /*this.matDialog.open(DialogBodyComponent, {
         data: {
           editdata: this.editdata,
           disableSaveButton: true
-        }})
+        }})*/
     }
 
     public insertarUsuarioDePrueba(): void {

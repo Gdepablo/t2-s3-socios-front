@@ -1,66 +1,67 @@
 import { SocioService } from '../SocioService/socioService.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import {MAT_DIALOG_DATA, MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
-import { Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { Component, OnInit} from "@angular/core";
+import { Router } from '@angular/router';
 
 export enum TypeOfUsuario {
-  ADMINISTRADOR,
-  ADHERENTE,
-  PLENARIO,
+  ADMINISTRADOR = "ADMINISTRADOR",
+  ADHERENTE = "ADHERENTE",
+  PLENARIO = "PLENARIO",
 }
 
 export enum TypeOfSocio {
-  GRANDE,
-  MEDIANA,
-  PEQUENIA,
-  MICROPYME,
+  GRANDE = "GRANDE",
+  MEDIANA = "MEDIANA",
+  PEQUENIA = "PEQUEÑA",
+  MICROPYME = "MICROPYME",
 }
 
 export enum Area {
-  NORMATIVA,
-  RRII, //RELACIONES INTERNACIONALES
-  AMBIENTE,
-  COMITE_EJECUTIVO,
-  COMISION,
-  DIRECTIVA,
-  EMPRESAS,
-  CAMARAS,
-  PRESIDENTES,
-  GERENTES,
-  COMEX,
-  PYME,
-  FISCALES,
-  LABORALES,
-  LEGALES,
-  ENVASES,
+  NORMATIVA = "NORMATIVA",
+  RRII = "RELACIONES INTERNACIONALES",
+  AMBIENTE = "AMBIENTE",
+  COMITE_EJECUTIVO = "COMITÉ EJECUTIVO",
+  COMISION = "COMISIÓN",
+  DIRECTIVA = "DIRECTIVA",
+  EMPRESAS = "EMPRESAS",
+  CAMARAS = "CÁMARAS",
+  PRESIDENTES = "PRESIDENTES",
+  GERENTES = "GERENTES",
+  COMEX = "COMEX",
+  PYME = "PYME",
+  FISCALES = "FISCALES",
+  LABORALES = "LABORALES",
+  LEGALES = "LEGALES",
+  ENVASES = "ENVASES",
 }
 
 export enum Provincia {
-  BUENOS_AIRES,
-  CABA,
-  CATAMARCA,
-  CHACO,
-  CHUBUT,
-  CORDOBA,
-  CORRIENTES,
-  ENTRE_RIOS,
-  FORMOSA,
-  JUJUY,
-  LA_PAMPA,
-  LA_RIOJA,
-  MENDOZA,
-  MISIONES,
-  NEUQUEN,
-  RIO_NEGRO,
-  SALTA,
-  SAN_JUAN,
-  SAN_LUIS,
-  SANTA_CRUZ,
-  SANTA_FE,
-  SANTIAGO_DEL_ESTERO,
-  TIERRA_DEL_FUEGO,
-  TUCUMÁN,
+  BUENOS_AIRES = "BUENOS AIRES",
+  CABA = "CABA",
+  CATAMARCA = "CATAMARCA",
+  CHACO = "CHACO",
+  CHUBUT = "CHUBUT",
+  CORDOBA = "CORDOBA",
+  CORRIENTES = "CORRIENTES",
+  ENTRE_RIOS = "ENTRE RIOS",
+  FORMOSA = "FORMOSA",
+  JUJUY = "JUJUY",
+  LA_PAMPA = "LA PAMPA",
+  LA_RIOJA = "LA RIOJA",
+  MENDOZA = "MENDOZA",
+  MISIONES = "MISIONES",
+  NEUQUEN = "NEUQUEN",
+  RIO_NEGRO = "RIO NEGRO",
+  SALTA = "SALTA",
+  SAN_JUAN = "SAN JUAN",
+  SAN_LUIS = "SAN LUIS",
+  SANTA_CRUZ = "SANTA CRUZ",
+  SANTA_FE = "SANTA FE",
+  SANTIAGO_DEL_ESTERO = "SANTIAGO DEL ESTERO",
+  TIERRA_DEL_FUEGO = "TIERRA DEL FUEGO",
+  TUCUMAN = "TUCUMAN",
 }
+
 
 @Component({
   selector: 'app-dialog-body',
@@ -68,8 +69,7 @@ export enum Provincia {
   styleUrls: ['./dialog-body.component.css'],
 })
 export class DialogBodyComponent implements OnInit {
-  constructor(private dialogRef: MatDialogRef<DialogBodyComponent>, private socioService: SocioService, @Inject(MAT_DIALOG_DATA) public data: any) {
-    this.disableSaveButton = data.disableSaveButton;
+  constructor(/*private dialogRef: MatDialogRef<DialogBodyComponent>,*/ private socioService: SocioService, private router: Router) {
   }
   editMode:boolean = false
   allSocios: any[] = []
@@ -136,7 +136,6 @@ export class DialogBodyComponent implements OnInit {
     }
    else {
     this.socioService.saveUser(this.formData).subscribe();}
-    // Cierra el diálogo (modal)
-    this.dialogRef.close();
+    this.router.navigate(['']);
   }
 }

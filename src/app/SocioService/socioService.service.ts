@@ -45,8 +45,9 @@ export class SocioService {
       nombreDeEmpresa: formData.get('nombreEmpresa').value,
       razonSocial: formData.get('razonSocial').value,
       cuit: formData.get('cuit').value,
-      area: formData.get('area').value,
-      tipoDeSocio: formData.get('tipoDeSocio').value,
+      area: {nombreArea: formData.get('area').value},
+      tipoDeSocio: {
+        nombreTipoSocio: formData.get('tipoDeSocio').value},
       usuario: {
         tipoDeUsuario: formData.get('tipoDeUsuario').value,
         nombre: formData.get('username').value,
@@ -82,7 +83,7 @@ export class SocioService {
       provincia: editdata.ubicacion.provincia,
       mail: editdata.contacto.mail,
       telefono:editdata.contacto.numeroTelefono,
-      urlEmpresa: editdata.urlEmpresa,
-      logoUrl:editdata.logoUrl})
+      urlSocio: editdata.urlEmpresa,
+      urlLogo:editdata.logoUrl})
   }
 }
