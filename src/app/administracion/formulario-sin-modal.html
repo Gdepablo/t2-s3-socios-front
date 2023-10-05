@@ -1,51 +1,57 @@
 <section class="w-full max-w-[1126px] mx-auto pt-4">
-  <form (ngSubmit)="saveData()" class="flex flex-col gap-8">
-    <!-- [formGroup]="formData" -->
+  <form
+    (ngSubmit)="saveData()"
+    [formGroup]="formData"
+    class="flex flex-col gap-8"
+  >
     <span class="flex flex-row justify-between gap-4 lg:gap-8">
       <span class="grow">
         <h2 class="text-2xl text-center bg-primary text-white py-2 px-2">
           Datos de Usuario
         </h2>
         <span class="flex flex-col gap-2 pt-2">
-          <label for="usuario" class="flex items-end gap-2">
-            <span class="min-w-[120px]">Usuario</span>
-            <input
-              type="text"
-              id="usuario"
-              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-              placeholder="Usuario"
-              autocomplete="on"
-              maxlength="30"
-              minlength="1"
-            />
-          </label>
-          <label for="password" class="flex items-end gap-2">
-            <span class="min-w-[120px]">Contraseña</span>
-            <input
-              type="password"
-              id="password"
-              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-              placeholder="Contraseña"
-              autocomplete="off"
-              maxlength="30"
-              minlength="8"
-            />
-          </label>
-          <label for="tipo-usuario" class="flex items-end gap-2">
-            <span class="min-w-[120px]">Tipo de Usuario</span>
-            <select
-              name="tipo-usuario"
-              id="tipo-usuario"
-              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-            >
-              <option value="" disabled selected hidden>
-                Click para desplegar
-              </option>
-              <option value="Administrador">Administrador</option>
-              <option value="Adherente">Adherente</option>
-              <option value="Plenario">Plenario</option>
-            </select>
-          </label>
+          <div class="form-field">
+            <mat-form-field>
+              <input
+                matInput
+                placeholder="Usuario"
+                autocomplete="on"
+                formControlName="username"
+                maxlength="30"
+                minlength="1"
+              />
+              <mat-icon matSuffix>username</mat-icon>
+            </mat-form-field>
+          </div>
+          <div class="form-field">
+            <mat-form-field>
+              <input
+                matInput
+                placeholder="Contraseña"
+                type="password"
+                autocomplete="off"
+                formControlName="password"
+                maxlength="30"
+                minlength="8"
+              />
+              <mat-icon matSuffix>password</mat-icon>
+            </mat-form-field>
+          </div>
+          <div class="form-field">
+            <mat-form-field>
+              <mat-select
+                name="tipo de Usuario"
+                placeholder="Click para desplegar"
+                formControlName="tipoDeUsuario"
+              >
+                <!-- el name entiendo que es innecesario a menos que cambies algo del mat select en otro lado-->
+                <!-- NO USAR ngModel si estas usando formControl PORQUE ROMPE-->
+                <mat-option *ngFor="let tipo of tipoDeUsuario" [value]="tipo"
+                  >{{ tipo }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+          </div>
         </span>
       </span>
       <div class="grow">
@@ -53,135 +59,204 @@
           Datos de Socio
         </h2>
         <span class="flex flex-col gap-2 pt-2">
-          <span class="flex flex-row gap-4">
-            <label for="razon-social" class="flex items-end gap-2 grow">
-              <span class="min-w-[100px]">Razón Social</span>
+          <div class="form-field">
+            <mat-form-field>
               <input
-                type="text"
-                id="razon-social"
-                class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-                placeholder="Razón Social"
+                matInput
+                placeholder="nombreEmpresa"
                 autocomplete="on"
+                formControlName="nombreEmpresa"
+                maxlength="10"
+                minlength="1"
+              />
+              <mat-icon matSuffix>sarasa</mat-icon>
+              <!-- borrar / cambiar por un icono-->
+            </mat-form-field>
+          </div>
+          <div class="form-field">
+            <mat-form-field>
+              <input
+                matInput
+                placeholder="Razon Social"
+                autocomplete="on"
+                formControlName="razonSocial"
                 maxlength="70"
                 minlength="1"
               />
-            </label>
-            <label for="acronimo" class="flex items-end gap-2">
-              <span class="min-w-[80px]">Acronimo</span>
-              <input
-                type="text"
-                id="acronimo"
-                class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-              />
-            </label>
-          </span>
-          <label for="cuit" class="flex items-end gap-2">
-            <span class="min-w-[100px]">CUIT</span>
-            <input
-              type="number"
-              id="cuit"
-              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-            />
-          </label>
-          <label for="tipo-socio" class="flex items-end gap-2">
-            <span class="min-w-[100px]">Tipo de Socio</span>
-            <input
-              type="text"
-              id="tipo-socio"
-              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-            />
-          </label>
-          <label for="area" class="flex items-end gap-2">
-            <span class="min-w-[100px]">Area</span>
-            <select
-              name="area"
-              id="area"
-              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-            >
-              <option value="1">Administración</option>
-              <option value="2">Socios</option>
-            </select>
-          </label>
-          <label for="domicilio" class="flex items-end gap-2">
-            <span class="min-w-[100px]">Domicilio</span>
-            <input
-              type="text"
-              id="domicilio"
-              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-            />
-          </label>
-          <span class="flex flex-row gap-4">
-            <label for="altura" class="flex items-end gap-2 grow">
-              <span class="min-w-[100px]">Altura</span>
-              <input
-                type="number"
-                id="altura"
-                class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-              />
-            </label>
-            <label for="piso" class="flex items-end gap-2">
-              <span class="min-w-[80px]">Piso</span>
-              <input
-                type="number"
-                id="piso"
-                class="bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-              />
-            </label>
-          </span>
-          <span class="flex flex-row gap-4">
-            <label for="provincia" class="flex items-end gap-2 grow">
-              <span class="min-w-[100px]">Provincia</span>
-              <select
-                name="provincia"
-                id="provincia"
-                class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-              >
-                <option value="1">Buenos Aires</option>
-                <option value="2">Córdoba</option>
-              </select>
-            </label>
-            <label for="cp" class="flex items-end gap-2">
-              <span class="min-w-[80px]">CP</span>
-              <input
-                type="number"
-                id="cp"
-                class="bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-              />
-            </label>
-          </span>
-          <label for="telefono" class="flex items-end gap-2">
-            <span class="min-w-[100px]">Teléfono</span>
-            <input
-              type="number"
-              id="telefono"
-              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-            />
-          </label>
-          <label for="email" class="flex items-end gap-2">
-            <span class="min-w-[100px]">Email</span>
-            <input
-              type="email"
-              id="email"
-              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-            />
-          </label>
-          <label for="website" class="flex items-end gap-2">
-            <span class="min-w-[100px]">URL Web</span>
-            <input
-              type="url"
-              id="website"
-              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-            />
-          </label>
-          <label for="logo" class="flex items-end gap-2">
-            <span class="min-w-[100px]">URL Logo</span>
-            <input
-              type="url"
-              id="logo"
-              class="grow bg-transparent border-0 focus:outline-none focus:ring-0 border-b-2 border-[#67B4C0]"
-            />
-          </label>
+              <mat-icon matSuffix>sarasa</mat-icon>
+              <!-- borrar / cambiar por un icono-->
+            </mat-form-field>
+          </div>
         </span>
+        <div class="form-field">
+          <mat-form-field>
+            <input
+              matInput
+              placeholder="Telefono de la empresa"
+              autocomplete="on"
+              formControlName="telefono"
+              maxlength="30"
+              minlength="1"
+              type="text"
+            />
+            <mat-icon matSuffix>cellphone</mat-icon>
+            <!-- borrar / cambiar por un icono-->
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <mat-form-field>
+            <input
+              matInput
+              placeholder="cuit"
+              autocomplete="on"
+              formControlName="cuit"
+              maxlength="12"
+              minlength="1"
+            />
+            <mat-icon matSuffix>sarasa</mat-icon>
+            <!-- borrar / cambiar por un icono-->
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <mat-form-field>
+            <input
+              matInput
+              placeholder="Email"
+              autocomplete="on"
+              formControlName="mail"
+              maxlength="90"
+              minlength="10"
+              type="email"
+            />
+            <mat-icon matSuffix>sarasa</mat-icon>
+            <!-- borrar / cambiar por un icono-->
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <mat-form-field>
+            <mat-select
+              name="tipoDeSocio"
+              placeholder="Click para desplegar"
+              formControlName="tipoDeSocio"
+            >
+              <mat-option *ngFor="let tipo of tipoDeSocio" [value]="tipo"
+                >{{ tipo }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <mat-form-field>
+            <input
+              matInput
+              placeholder="URL de la empresa"
+              autocomplete="on"
+              formControlName="urlEmpresa"
+              maxlength="50"
+              minlength="1"
+            />
+            <mat-icon matSuffix>sarasa</mat-icon>
+            <!-- borrar / cambiar por un icono-->
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <mat-form-field>
+            <mat-select
+              name="Area"
+              placeholder="Seleccione area de expertise"
+              formControlName="area"
+            >
+              <mat-option *ngFor="let area of Area" [value]="area"
+                >{{ area }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <mat-form-field>
+            <input
+              matInput
+              placeholder="Calle"
+              autocomplete="on"
+              formControlName="calle"
+              maxlength="100"
+              minlength="1"
+              type="text"
+            />
+            <mat-icon matSuffix>sarasa</mat-icon>
+            <!-- borrar / cambiar por un icono-->
+          </mat-form-field>
+        </div>
+        <!-- SHIFT + TAB BORRA TABULACIONES.-->
+        <div class="form-field">
+          <mat-form-field>
+            <input
+              matInput
+              placeholder="Codigo Postal"
+              autocomplete="on"
+              formControlName="codigoPostal"
+              max="9999"
+              type="number"
+            />
+            <mat-icon matSuffix>sarasa</mat-icon>
+            <!-- al configurarlo como number, ignora el maxLength y minLength. -->
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <mat-form-field>
+            <input
+              matInput
+              placeholder="Altura"
+              autocomplete="on"
+              formControlName="altura"
+              max="9999"
+              type="number"
+              type="number"
+            />
+            <mat-icon matSuffix>sarasa</mat-icon>
+            <!-- borrar / cambiar por un icono-->
+          </mat-form-field>
+          <mat-form-field>
+            <input
+              matInput
+              placeholder="Piso"
+              autocomplete="on"
+              formControlName="piso"
+              maxlength="4"
+              minlength="1"
+              type="number"
+            />
+            <mat-icon matSuffix>sarasa</mat-icon>
+            <!-- borrar / cambiar por un icono-->
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <mat-form-field>
+            <mat-select
+              name="Provincia"
+              placeholder="Seleccione la provincia"
+              formControlName="provincia"
+            >
+              <mat-option
+                *ngFor="let provincia of Provincia"
+                [value]="provincia"
+                >{{ provincia }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field>
+            <input
+              matInput
+              placeholder="Logo URL"
+              autocomplete="on"
+              formControlName="logoUrl"
+              maxlength="90"
+              minlength="1"
+            />
+            <mat-icon matSuffix>sarasa</mat-icon>
+            <!-- borrar / cambiar por un icono-->
+          </mat-form-field>
+        </div>
       </div>
     </span>
 
