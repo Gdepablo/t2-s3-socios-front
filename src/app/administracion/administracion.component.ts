@@ -4,6 +4,7 @@ import { SocioService } from './../SocioService/socioService.service';
 import { Component,Inject,OnDestroy,OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialog} from '@angular/material/dialog';
 import { environment } from 'src/environments/environment.development';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -15,7 +16,7 @@ export class AdministracionComponent implements OnInit {
   editdata: any
   formData: any
   editMode: boolean 
-  constructor(private matDialog: MatDialog, private socioService: SocioService, private http: HttpClient, @Inject(MAT_DIALOG_DATA) public dialog_data: any){
+  constructor(private matDialog: MatDialog, private socioService: SocioService, private http: HttpClient, @Inject(MAT_DIALOG_DATA) public dialog_data: any, private router: Router){
     this.editMode = false
   }
 
@@ -35,8 +36,12 @@ export class AdministracionComponent implements OnInit {
   openDialog() : void {
      // Abre el diálogo y guarda una referencia a MatDialogRef
      // Puedes guardar la referencia en una propiedad de clase si necesitas acceder a ella más tarde
-     this.matDialog.open(DialogBodyComponent, { //Aca te abre el html de dialog-body
-    })}
+     /*this.matDialog.open(DialogBodyComponent, { //Aca te abre el html de dialog-body
+    })*/
+    
+    this.router.navigate(["/gestion-de-socios/agregar-socio"])
+  
+  }
 
     updateUser(id: String): void {
       this.socioService.getUserById(id).subscribe((item: any) => {
@@ -68,6 +73,10 @@ export class AdministracionComponent implements OnInit {
     public insertarUsuarioDePrueba(): void {
       const telefonos = "4542352"; // Obtener la cadena de entrada
       const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
+      this.http.post<any>(`${environment.apiUrl}/area`,{ //TODO FIX
+          "nombreArea": "COMITE_EJECUTIVO"
+
+      }).subscribe();
       this.http.post<any>(`${environment.apiUrl}/socios`,{
         usuario: {
           tipoDeUsuario: TypeOfUsuario.PLENARIO,
@@ -87,13 +96,15 @@ export class AdministracionComponent implements OnInit {
         },
         nombreDeEmpresa: "Quackity", //Siglas
         razonSocial: "Un nombre random", //Nombre completo
-        mail: "uanchope@gmail.com",
         cuit: 253540,
-        tipoDeSocio: TypeOfSocio.GRANDE,
+        tipoDeSocio: {
+          nombreTipoSocio: TypeOfSocio.GRANDE},
         urlEmpresa: "https://www.google.com/",
-        area: Area.COMITE_EJECUTIVO,
+        area: {nombreArea: Area.COMITE_EJECUTIVO},
         logoUrl: "imgref",
       }).subscribe();
+
+      //console.log(this.formData.get('nombreTipoSocio').value)
     }
 
   showModal(): void {
