@@ -1,4 +1,4 @@
-<section class="w-full max-w-[1126px] mx-auto pt-4">
+<section class="w-full max-w-[1126px] mx-auto py-4 px-4 xl:px-0">
   <form
     (ngSubmit)="saveData()"
     [formGroup]="formData"
@@ -11,7 +11,8 @@
         </h2>
         <span class="flex flex-col gap-2 pt-2">
           <div class="form-field">
-            <mat-form-field>
+            <mat-form-field class="w-full">
+              <mat-label>Nombre de usuario</mat-label>
               <input
                 matInput
                 placeholder="Usuario"
@@ -20,11 +21,12 @@
                 maxlength="30"
                 minlength="1"
               />
-              <mat-icon matSuffix>username</mat-icon>
+              <mat-icon matSuffix>account_circle</mat-icon>
             </mat-form-field>
           </div>
           <div class="form-field">
-            <mat-form-field>
+            <mat-form-field class="w-full">
+              <mat-label>Contraseña</mat-label>
               <input
                 matInput
                 placeholder="Contraseña"
@@ -38,7 +40,8 @@
             </mat-form-field>
           </div>
           <div class="form-field">
-            <mat-form-field>
+            <mat-form-field class="w-full">
+              <mat-label>Tipo de usuario</mat-label>
               <mat-select
                 name="tipo de Usuario"
                 placeholder="Click para desplegar"
@@ -46,9 +49,9 @@
               >
                 <!-- el name entiendo que es innecesario a menos que cambies algo del mat select en otro lado-->
                 <!-- NO USAR ngModel si estas usando formControl PORQUE ROMPE-->
-                <mat-option *ngFor="let tipo of tipoDeUsuario" [value]="tipo"
-                  >{{ tipo }}</mat-option
-                >
+                <mat-option *ngFor="let tipo of tipoDeUsuario" [value]="tipo">{{
+                  tipo
+                }}</mat-option>
               </mat-select>
             </mat-form-field>
           </div>
@@ -60,7 +63,8 @@
         </h2>
         <span class="flex flex-col gap-2 pt-2">
           <div class="form-field">
-            <mat-form-field>
+            <mat-form-field class="w-full">
+              <mat-label>Nombre de la empresa</mat-label>
               <input
                 matInput
                 placeholder="nombreEmpresa"
@@ -69,12 +73,13 @@
                 maxlength="10"
                 minlength="1"
               />
-              <mat-icon matSuffix>sarasa</mat-icon>
+              <mat-icon matSuffix>business</mat-icon>
               <!-- borrar / cambiar por un icono-->
             </mat-form-field>
           </div>
           <div class="form-field">
-            <mat-form-field>
+            <mat-form-field class="w-full">
+              <mat-label>Razon Social</mat-label>
               <input
                 matInput
                 placeholder="Razon Social"
@@ -83,13 +88,14 @@
                 maxlength="70"
                 minlength="1"
               />
-              <mat-icon matSuffix>sarasa</mat-icon>
+              <mat-icon matSuffix>gavel</mat-icon>
               <!-- borrar / cambiar por un icono-->
             </mat-form-field>
           </div>
         </span>
         <div class="form-field">
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>Telefono de la empresa</mat-label>
             <input
               matInput
               placeholder="Telefono de la empresa"
@@ -99,12 +105,13 @@
               minlength="1"
               type="text"
             />
-            <mat-icon matSuffix>cellphone</mat-icon>
+            <mat-icon matSuffix>phone</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
         <div class="form-field">
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>CUIT</mat-label>
             <input
               matInput
               placeholder="cuit"
@@ -113,12 +120,13 @@
               maxlength="12"
               minlength="1"
             />
-            <mat-icon matSuffix>sarasa</mat-icon>
+            <mat-icon matSuffix>grid_goldenratio</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
         <div class="form-field">
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>Email</mat-label>
             <input
               matInput
               placeholder="Email"
@@ -128,25 +136,27 @@
               minlength="10"
               type="email"
             />
-            <mat-icon matSuffix>sarasa</mat-icon>
+            <mat-icon matSuffix>alternate_email</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
         <div class="form-field">
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>Tamaño de la empresa</mat-label>
             <mat-select
               name="tipoDeSocio"
               placeholder="Click para desplegar"
               formControlName="tipoDeSocio"
             >
-              <mat-option *ngFor="let tipo of tipoDeSocio" [value]="tipo"
-                >{{ tipo }}</mat-option
-              >
+              <mat-option *ngFor="let tipo of tipoDeSocio" [value]="tipo">{{
+                tipo
+              }}</mat-option>
             </mat-select>
           </mat-form-field>
         </div>
         <div class="form-field">
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>URL de la empresa</mat-label>
             <input
               matInput
               placeholder="URL de la empresa"
@@ -155,25 +165,27 @@
               maxlength="50"
               minlength="1"
             />
-            <mat-icon matSuffix>sarasa</mat-icon>
+            <mat-icon matSuffix>link</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
         <div class="form-field">
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>Area de expertise</mat-label>
             <mat-select
               name="Area"
               placeholder="Seleccione area de expertise"
               formControlName="area"
             >
-              <mat-option *ngFor="let area of Area" [value]="area"
-                >{{ area }}</mat-option
-              >
+              <mat-option *ngFor="let area of Area" [value]="area">{{
+                area
+              }}</mat-option>
             </mat-select>
           </mat-form-field>
         </div>
         <div class="form-field">
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>Calle</mat-label>
             <input
               matInput
               placeholder="Calle"
@@ -189,7 +201,8 @@
         </div>
         <!-- SHIFT + TAB BORRA TABULACIONES.-->
         <div class="form-field">
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>Codigo Postal</mat-label>
             <input
               matInput
               placeholder="Codigo Postal"
@@ -203,7 +216,8 @@
           </mat-form-field>
         </div>
         <div class="form-field">
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>Altura</mat-label>
             <input
               matInput
               placeholder="Altura"
@@ -216,7 +230,8 @@
             <mat-icon matSuffix>sarasa</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>Piso</mat-label>
             <input
               matInput
               placeholder="Piso"
@@ -231,7 +246,8 @@
           </mat-form-field>
         </div>
         <div class="form-field">
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>Provincia</mat-label>
             <mat-select
               name="Provincia"
               placeholder="Seleccione la provincia"
@@ -244,7 +260,8 @@
               >
             </mat-select>
           </mat-form-field>
-          <mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>Logo URL</mat-label>
             <input
               matInput
               placeholder="Logo URL"
@@ -253,7 +270,7 @@
               maxlength="90"
               minlength="1"
             />
-            <mat-icon matSuffix>sarasa</mat-icon>
+            <mat-icon matSuffix>link</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
@@ -264,8 +281,9 @@
       mat-raised-button
       color="primary"
       type="button"
-      (click)="saveData()" [disabled]="!formData.valid"
-      class="ml-auto mt-4 bg-primary text-white py-2 px-4 cursor-pointer"
+      (click)="saveData()"
+      [disabled]="!formData.valid"
+      class="ml-auto mt-4 bg-primary text-white py-4 px-8 cursor-pointer"
     >
       Guardar
     </button>
