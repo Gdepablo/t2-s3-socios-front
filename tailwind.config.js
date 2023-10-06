@@ -7,9 +7,11 @@ module.exports = {
         primary: '#283549',
         secondary: '#67B4C0',
         tertiary: '#F3F3F3',
+        "dark-blue": "#283549",
+        "ligth-blue": "#67b4c0"
       },
       fontFamily: {
-        sans: ['Montserrat'],
+        "Monserrat":['"Montserrat"']
       },
     },
     plugins: [],

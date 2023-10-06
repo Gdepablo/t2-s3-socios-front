@@ -6,15 +6,22 @@ import { AppComponent } from './app.component';
 import { NavbarModule } from './navbar/navbar.module';
 import { SidebarModule } from './sidebar/sidebar.module';
 import { AdministracionModuleModule } from './administracion/administracion.module';
+import { PageNotFoundComponent } from './page-not-found-component/page-not-found-component.component';
+import { RouterOutlet } from '@angular/router';
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [
+    AppComponent,
+    PageNotFoundComponent,
+
+  ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     NavbarModule,
     AdministracionModuleModule,
     SidebarModule,
+    RouterOutlet
   ],
   providers: [],
   bootstrap: [AppComponent],
