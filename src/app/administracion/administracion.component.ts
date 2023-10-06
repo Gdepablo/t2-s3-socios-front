@@ -1,5 +1,4 @@
 import { HttpClient } from '@angular/common/http';
-import { Area, TypeOfSocio, TypeOfUsuario } from './../dialog-body/dialog-body.component';
 import { SocioService } from './../SocioService/socioService.service';
 import { Component,OnInit} from '@angular/core';
 import { environment } from 'src/environments/environment.development';
@@ -67,14 +66,14 @@ export class AdministracionComponent implements OnInit {
       const telefonos = "4542352"; // Obtener la cadena de entrada
       const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
       this.http.post<any>(`${environment.apiUrl}/area`,{
-        "nombreArea": Area.RRII
+        "nombreArea": "RRII"
     }).subscribe();
       this.http.post<any>(`${environment.apiUrl}/tipoDeSocio`,{ 
-          "nombreTipoSocio": TypeOfSocio.GRANDE
+          "nombreTipoSocio": "GRANDE"
       }).subscribe();
       this.http.post<any>(`${environment.apiUrl}/socios`,{
         usuario: {
-          tipoDeUsuario: TypeOfUsuario.PLENARIO,
+          //tipoDeUsuario: TypeOfUsuario.PLENARIO,
           nombre: "Sarasa",
           contrasenia: "123456789",
         },
@@ -93,14 +92,11 @@ export class AdministracionComponent implements OnInit {
         nombreDeEmpresa: "Quackity", //Siglas
         razonSocial: "Un nombre random", //Nombre completo
         cuit: 253540,
-        tipoDeSocio: {
-          nombreTipoSocio: TypeOfSocio.GRANDE},
+        tipoDeSocioId: 1,
         urlSocio: "https://www.google.com/",
-        area: {nombreArea: Area.RRII},
+        areaId: 1,
         urlLogo: "imgref",
       }).subscribe();
-
-      //console.log(this.formData.get('nombreTipoSocio').value)
     }
 
   showModal(): void {

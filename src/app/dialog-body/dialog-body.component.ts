@@ -5,38 +5,6 @@ import { Component, OnInit} from "@angular/core";
 import { Router } from '@angular/router';
 import { environment } from 'src/environments/environment.development';
 
-export enum TypeOfUsuario {
-  ADMINISTRADOR = "ADMINISTRADOR",
-  ADHERENTE = "ADHERENTE",
-  PLENARIO = "PLENARIO",
-}
-
-export enum TypeOfSocio {
-  GRANDE = "GRANDE",
-  MEDIANA = "MEDIANA",
-  PEQUENIA = "PEQUEÑA",
-  MICROPYME = "MICROPYME",
-}
-
-export enum Area {
-  NORMATIVA = "NORMATIVA",
-  RRII = "RELACIONES INTERNACIONALES",
-  AMBIENTE = "AMBIENTE",
-  COMITE_EJECUTIVO = "COMITÉ EJECUTIVO",
-  COMISION = "COMISIÓN",
-  DIRECTIVA = "DIRECTIVA",
-  EMPRESAS = "EMPRESAS",
-  CAMARAS = "CÁMARAS",
-  PRESIDENTES = "PRESIDENTES",
-  GERENTES = "GERENTES",
-  COMEX = "COMEX",
-  PYME = "PYME",
-  FISCALES = "FISCALES",
-  LABORALES = "LABORALES",
-  LEGALES = "LEGALES",
-  ENVASES = "ENVASES",
-}
-
 @Component({
   selector: 'app-dialog-body',
   templateUrl: './dialog-body.component.html',
@@ -48,6 +16,9 @@ export class DialogBodyComponent implements OnInit {
   editMode:boolean = false
   allSocios: any[] = []
   provinciasArray: any[] = []
+  tipoDeSociosArray: any[] = []
+  tipoDeUsuariosArray:any[] = []
+  areasArray: any[] = []
   disableSaveButton: boolean = false
 
   ngOnInit() { 
@@ -55,7 +26,7 @@ export class DialogBodyComponent implements OnInit {
       tipoDeUsuario: null,
       tipoDeSocio: null,
       area: null,
-      provincia: null,
+      provincia: null, //Ahora que no es enum chequear si esto es necesario
     })
 
     this.socioService.prueba.emit(this.formData)
@@ -66,7 +37,7 @@ export class DialogBodyComponent implements OnInit {
     idProvincia: new FormControl(null,null),
     username: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
     password: new FormControl(null,[Validators.required, Validators.minLength(8), Validators.maxLength(30)]),
-    tipoDeUsuario: new FormControl(TypeOfUsuario.ADMINISTRADOR,Validators.required),
+    tipoDeUsuario: new FormControl(null,Validators.required),
     nombreEmpresa: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(10)]), //Siglas
     razonSocial: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(70)]), //Nombre completo
     telefono: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
@@ -82,15 +53,28 @@ export class DialogBodyComponent implements OnInit {
     provincia: new FormControl(null,Validators.required),
     urlLogo: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(90)]),
   });// Este form es el que esta vinculado al HTML. 
-  tipoDeUsuario: string[] =  Object
-  .keys(TypeOfUsuario)
-  .filter((valorDeEnum) => isNaN(Number(valorDeEnum))) //NaN: Not a Number
 
-  tipoDeSocio = Object.keys(TypeOfSocio).filter((valorDeEnum) =>
-    isNaN(Number(valorDeEnum))
-  );
+  TipoDeUsuario = this.socioService.getTipoDeUsuario().subscribe((tipoDeUsuarioJSON: any) => { //Consume el endpoint del back de areas y lo agrega al array. 
+    tipoDeUsuarioJSON.forEach((tipoDeUsuario: any) => {
+    this.socioService.tipoDeUsuariosArray.push({nombre: tipoDeUsuario.nombreTipoDeUsuario, id: tipoDeUsuario.id});
+  })
+  this.tipoDeUsuariosArray = this.socioService.tipoDeUsuariosArray;
+})
 
-  Area = Object.keys(Area).filter((valorDeEnum) => isNaN(Number(valorDeEnum)));
+TipoDeSocio = this.socioService.getTipoDeSocio().subscribe((tipoDeSocioJSON: any) => { //Consume el endpoint del back de areas y lo agrega al array. 
+  tipoDeSocioJSON.forEach((tipoDeSocio: any) => {
+  this.socioService.tipoDeSociosArray.push({tipoDeSocio: tipoDeSocio.nombreTipoSocio, id: tipoDeSocio.id}); //nombreTipoSocio viene del back, asi se llama en el JSON.
+})
+this.tipoDeSociosArray= this.socioService.tipoDeSociosArray;
+})
+
+
+  Area = this.socioService.getAreas().subscribe((areasJSON: any) => { //Consume el endpoint del back de areas y lo agrega al array. 
+    areasJSON.forEach((area: any) => {
+    this.socioService.areasArray.push({area: area.area, id: area.id});
+  })
+  this.areasArray = this.socioService.areasArray;
+})
 
     Provincia = this.socioService.getProvincias().subscribe((provinciasJSON: any) => { //Consume el endpoint del back de provincias y lo agrega al array.
       provinciasJSON.provincias.forEach((provincia: any) => {

@@ -9,13 +9,15 @@ import {Observable} from 'rxjs';
 export class SocioService {
   prueba: EventEmitter<any>= new EventEmitter();
   provincias: any[] = []
-
+  tipoDeSociosArray: any[] = []
+  tipoDeUsuariosArray:any[] = []
+  areasArray: any[] = []
   constructor(private http: HttpClient) {
    }
 
    public saveUser(formData: any): Observable<Object> {
     let formJSON = this.formatearJSON(formData)
-    console.log(formJSON)
+    console.log(formData.get('area').value.id)
     return this.http.post<any>(`${environment.apiUrl}/socios`,formJSON)//Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
    }
    
@@ -48,11 +50,10 @@ export class SocioService {
       cuit: formData.get('cuit').value,
       urlSocio: formData.get('urlSocio').value,
       urlLogo: formData.get('urlLogo').value,
-      area: {nombreArea: formData.get('area').value},
-      tipoDeSocio: {
-        nombreTipoSocio: formData.get('tipoDeSocio').value},
+      areaId: formData.get('area').value.id, //Undefined, o sea que hay algo que falta.
+      tipoDeSocioId: formData.get('tipoDeSocio').value.id,
       usuario: {
-        tipoDeUsuario: formData.get('tipoDeUsuario').value,
+        //tipoDeUsuario: formData.get('tipoDeUsuario').value, Cuando pusheen los de back lo arreglo
         nombre: formData.get('username').value,
         contrasenia: formData.get('password').value,
       },
@@ -62,7 +63,7 @@ export class SocioService {
         piso: formData.get('piso').value,
         codigoPostal: formData.get('codigoPostal').value,
         nombreProvincia: formData.get('provincia').value.nombre,
-        idProvincia: formData.get('provincia').value.id //this.getProvinciaPorNombre(formData.get('provincia').value)
+        idProvincia: formData.get('provincia').value.id
       },
       contacto: {
         mail: formData.get('mail').value,
@@ -72,6 +73,7 @@ export class SocioService {
 }
 
   patchearFormulario(formData:any, editdata:any) { //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
+    /* FIXEAR LUEGO CON LOS CAMBIOS AL JSON* */
       formData.patchValue({
       id: editdata.id,
       idProvincia: editdata.ubicacion.idProvincia,
@@ -96,4 +98,16 @@ export class SocioService {
   getProvincias(): Observable<Object> {
     return this.http.get<any>(`${environment.apiUrl}/provincias`);
 }
+
+  getAreas(): Observable<Object> {
+    return this.http.get<any>(`${environment.apiUrl}/area`);
+  }
+
+  getTipoDeUsuario(): Observable<Object> {
+    return this.http.get<any>(`${environment.apiUrl}/tipoDeUsuario`); //No usar si el back no lo pusheo, sino va a romper
+  }
+
+  getTipoDeSocio(): Observable<Object> {
+    return this.http.get<any>(`${environment.apiUrl}/tipoDeUsuario`);
+  }
 }
