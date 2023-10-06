@@ -45,6 +45,8 @@ export class SocioService {
       nombreDeEmpresa: formData.get('nombreEmpresa').value,
       razonSocial: formData.get('razonSocial').value,
       cuit: formData.get('cuit').value,
+      urlSocio: formData.get('urlSocio').value,
+      urlLogo: formData.get('urlLogo').value,
       area: {nombreArea: formData.get('area').value},
       tipoDeSocio: {
         nombreTipoSocio: formData.get('tipoDeSocio').value},

@@ -1,8 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { Area, DialogBodyComponent, Provincia, TypeOfSocio, TypeOfUsuario } from './../dialog-body/dialog-body.component';
+import { Area, Provincia, TypeOfSocio, TypeOfUsuario } from './../dialog-body/dialog-body.component';
 import { SocioService } from './../SocioService/socioService.service';
-import { Component,Inject,OnDestroy,OnInit} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialog} from '@angular/material/dialog';
+import { Component,OnInit} from '@angular/core';
 import { environment } from 'src/environments/environment.development';
 import { Router } from '@angular/router';
 
@@ -33,9 +32,8 @@ export class AdministracionComponent implements OnInit {
 
   }
 
-  openDialog() : void {  
+  agregarSocio() : void {  
     this.router.navigate(["/gestion-de-socios/agregar-socio"])
-  
   }
 
     updateUser(id: String): void {
@@ -68,14 +66,16 @@ export class AdministracionComponent implements OnInit {
     public insertarUsuarioDePrueba(): void {
       const telefonos = "4542352"; // Obtener la cadena de entrada
       const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
-      this.http.post<any>(`${environment.apiUrl}/area`,{ //TODO FIX
-          "nombreArea": "COMITE_EJECUTIVO"
-
+      this.http.post<any>(`${environment.apiUrl}/area`,{
+        "nombreArea": Area.RRII
+    }).subscribe();
+      this.http.post<any>(`${environment.apiUrl}/tipoDeSocio`,{ 
+          "nombreTipoSocio": TypeOfSocio.GRANDE
       }).subscribe();
       this.http.post<any>(`${environment.apiUrl}/socios`,{
         usuario: {
           tipoDeUsuario: TypeOfUsuario.PLENARIO,
-          nombre: "pepitoElCarnicero",
+          nombre: "Sarasa",
           contrasenia: "123456789",
         },
         ubicacion: {
@@ -94,9 +94,9 @@ export class AdministracionComponent implements OnInit {
         cuit: 253540,
         tipoDeSocio: {
           nombreTipoSocio: TypeOfSocio.GRANDE},
-        urlEmpresa: "https://www.google.com/",
-        area: {nombreArea: Area.COMITE_EJECUTIVO},
-        logoUrl: "imgref",
+        urlSocio: "https://www.google.com/",
+        area: {nombreArea: Area.RRII},
+        urlLogo: "imgref",
       }).subscribe();
 
       //console.log(this.formData.get('nombreTipoSocio').value)
