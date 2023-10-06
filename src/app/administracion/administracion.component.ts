@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Area, Provincia, TypeOfSocio, TypeOfUsuario } from './../dialog-body/dialog-body.component';
+import { Area, TypeOfSocio, TypeOfUsuario } from './../dialog-body/dialog-body.component';
 import { SocioService } from './../SocioService/socioService.service';
 import { Component,OnInit} from '@angular/core';
 import { environment } from 'src/environments/environment.development';
@@ -17,6 +17,7 @@ export class AdministracionComponent implements OnInit {
   editMode: boolean 
   constructor(private socioService: SocioService, private http: HttpClient,  private router: Router){
     this.editMode = false
+    disableSaveButton: true //Pasarselo al ts del dialog-body
   }
 
 
@@ -51,8 +52,7 @@ export class AdministracionComponent implements OnInit {
     verSocio(id:String) {
       this.socioService.getUserById(id).subscribe((item: any) => {
         this.editdata = item; //Guardo el item que me devuelve el servicio en editdata
-        this.socioService.soloEdicion.emit(true)
-        this.editMode = true
+
         this.socioService.patchearFormulario(this.formData, this.editdata)
 
       })
@@ -83,7 +83,8 @@ export class AdministracionComponent implements OnInit {
           altura: 32,
           piso: 10,
           codigoPostal: 3030,
-          provincia: Provincia.CABA,
+          nombreProvincia: "BUENOS AIRES",
+          idProvincia: 6
         },
         contacto: {
           numeroTelefono: ["1513213", "565465123"],

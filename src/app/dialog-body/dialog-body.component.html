@@ -237,11 +237,11 @@
               placeholder="Seleccione la provincia"
               formControlName="provincia"
             >
-              <mat-option
-                *ngFor="let provincia of Provincia"
+               <mat-option
+                *ngFor="let provincia of provinciasArray"
                 [value]="provincia"
-                >{{ provincia }}</mat-option
-              >
+                >{{ provincia.nombre }}</mat-option
+              > 
             </mat-select>
           </mat-form-field>
           <mat-form-field>
@@ -264,7 +264,7 @@
       mat-raised-button
       color="primary"
       type="button"
-      (click)="saveData()" [disabled]="!formData.valid"
+      (click)="saveData()" [disabled]="!formData.valid" *ngIf="!disableSaveButton"
       class="ml-auto mt-4 bg-primary text-white py-2 px-4 cursor-pointer"
     >
       Guardar

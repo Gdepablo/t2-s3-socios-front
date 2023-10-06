@@ -8,13 +8,14 @@ import {Observable} from 'rxjs';
 })
 export class SocioService {
   prueba: EventEmitter<any>= new EventEmitter();
-  soloEdicion: EventEmitter<any>= new EventEmitter();
+  provincias: any[] = []
 
   constructor(private http: HttpClient) {
    }
 
    public saveUser(formData: any): Observable<Object> {
     let formJSON = this.formatearJSON(formData)
+    console.log(formJSON)
     return this.http.post<any>(`${environment.apiUrl}/socios`,formJSON)//Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
    }
    
@@ -34,6 +35,10 @@ export class SocioService {
    public deleteSocio(id: String): Observable<Object> {
     return this.http.delete<any>(`${environment.apiUrl}/socios/${id}`);
    }
+
+   getProvinciaPorNombre(nombreProvincia: String) {
+    this.provincias.find((provincia:any) => provincia.nombre === nombreProvincia);
+  }
 
    public formatearJSON(formData: any) {
     const telefonos = formData.get('telefono').value.toString(); // Obtener la cadena de entrada
@@ -60,17 +65,20 @@ export class SocioService {
         altura: formData.get('altura').value,
         piso: formData.get('piso').value,
         codigoPostal: formData.get('codigoPostal').value,
-        provincia: formData.get('provincia').value,
+        nombreProvincia: formData.get('provincia').value.nombre,
+        idProvincia: formData.get('provincia').value.id //this.getProvinciaPorNombre(formData.get('provincia').value)
       },
       contacto: {
         mail: formData.get('mail').value,
         numeroTelefono: telefonoList, //ingresar los valores de telefono separados por coma. Por ej 5555555, 666666
       }
-  }}
+  }
+}
 
   patchearFormulario(formData:any, editdata:any) { //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
       formData.patchValue({
       id: editdata.id,
+      idProvincia: editdata.ubicacion.idProvincia,
       nombreEmpresa: editdata.nombreDeEmpresa,
       razonSocial: editdata.razonSocial,
       cuit: editdata.cuit,
@@ -82,10 +90,14 @@ export class SocioService {
       altura: editdata.ubicacion.altura,
       piso: editdata.ubicacion.piso,
       codigoPostal: editdata.ubicacion.codigoPostal,
-      provincia: editdata.ubicacion.provincia,
+      provincia: editdata.ubicacion.nombreProvincia,
       mail: editdata.contacto.mail,
       telefono:editdata.contacto.numeroTelefono,
       urlSocio: editdata.urlEmpresa,
       urlLogo:editdata.logoUrl})
   }
+
+  getProvincias(): Observable<Object> {
+    return this.http.get<any>(`${environment.apiUrl}/provincias`);
+}
 }
