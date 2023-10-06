@@ -2,7 +2,11 @@ name: Frontend CI Workflow
 
 on:
   push:
-    branches: [main, dev]
+    branches: 
+      - main
+      - dev
+      - 'feature/**'
+      - 'fix/**'
   pull_request:
     branches: [main, dev]
 
@@ -25,34 +29,36 @@ jobs:
         name: Build Docker Image
         uses: docker/build-push-action@v5.0.0
         with:
-          context: "{{defaultContext}}:socios-front"
+          context: .
           file: ./Dockerfile
-          tags: ${{ env.REGISTRY }}/${{env.IMAGE_NAME}}:${{ github.sha }}-${{ github.ref_name }}
+          tags: ${{ env.REGISTRY }}/${{env.IMAGE_NAME}}-${{github.ref_name}}:${{ github.sha }}
           outputs: type=docker, dest=/tmp/angular-image.tar 
-      - 
-        name: Save Docker Image
-        uses: actions/upload-artifact@v3.1.3
-        with:
-          name: angular-image
-          path: /tmp/angular-image.tar
-
+  
   registry-and-push-ghcr:
+    #if: github.ref_name == 'main' || github.ref_name == 'dev'
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - 
+        name: Checkout code
+        uses: actions/checkout@v4
       -
         name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3.0.0
-      -
-        name: Download Docker Image  
-        uses: actions/download-artifact@v2.1.1
+      - 
+        name: Build Docker Image
+        uses: docker/build-push-action@v5.0.0
         with:
-          name: angular-image
-          path: /tmp
+          context: .
+          file: ./Dockerfile
+          tags: ${{ env.REGISTRY }}/${{env.IMAGE_NAME}}-${{github.ref_name}}:${{ github.sha }}
+          outputs: type=docker, dest=/tmp/angular-image.tar 
       -
         name: Load and Check Docker Image
         run: |
+          echo "Cargando el . tar a docker"
           docker load --input /tmp/angular-image.tar
+          echo "Verificando que exista"
           docker image ls -a
       - 
         name: Docker Login Registry
@@ -64,14 +70,26 @@ jobs:
       - 
         name: Push to Github Container Registry
         run: |
-          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-${{ github.ref_name }}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ github.ref_name }}:${{ github.sha }}
 
 
   deploy-to-dokku:
+    #if: github.ref_name == 'main' || github.ref_name == 'dev'
     runs-on: ubuntu-latest
     needs: registry-and-push-ghcr
 
     steps:
+      -
+        name: Login to GHCR
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            registry:login ${{ env.REGISTRY }} ${{ github.actor }} ${{ secrets.GITHUB_TOKEN }}
+
       -
         name: Deploy to Dokku
         uses: appleboy/ssh-action@v1.0.0
@@ -81,12 +99,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
           script: |
-            registry:login ${{ env.REGISTRY }} ${{ github.actor }} ${{ secrets.GITHUB_TOKEN }}
-            git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-${{ github.refname }}
+            git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ github.ref_name }}:${{ github.sha }}
 
-
-
-            
-            
 
 
