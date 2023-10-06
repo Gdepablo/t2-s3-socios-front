@@ -1,6 +1,6 @@
 export const environment = {
-    production:false,
-    apiUrl: 'http://localhost:8080',
-    databaseUsername:'root', //TODO cambiar por el usuario de la base de datos
-    databasePassword: '1234' //TODO
+    production: false,
+    apiUrl: 'http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar/',
+    databaseUsername:'mariadb'
+    databasePassword: '02716620c758783d'
   };
