@@ -36,10 +36,6 @@ export class SocioService {
     return this.http.delete<any>(`${environment.apiUrl}/socios/${id}`);
    }
 
-   getProvinciaPorNombre(nombreProvincia: String) {
-    this.provincias.find((provincia:any) => provincia.nombre === nombreProvincia);
-  }
-
    public formatearJSON(formData: any) {
     const telefonos = formData.get('telefono').value.toString(); // Obtener la cadena de entrada
     const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
