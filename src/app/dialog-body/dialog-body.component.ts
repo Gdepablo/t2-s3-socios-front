@@ -109,7 +109,6 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       else {
         this.editMode = true
       }
-   //Llama al servicio para que persista el usuario
     }
    else {
     this.socioService.saveUser(this.formData).subscribe();}
