@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { MatDialogRef, MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-dialog-confirm-delete',
