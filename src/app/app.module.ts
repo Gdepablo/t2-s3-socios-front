@@ -14,7 +14,6 @@ import { DialogConfirmDeleteComponent } from './dialog-confirm-delete/dialog-con
   declarations: [
     AppComponent,
     PageNotFoundComponent,
-    DialogConfirmDeleteComponent,
   ],
   imports: [
     BrowserModule,

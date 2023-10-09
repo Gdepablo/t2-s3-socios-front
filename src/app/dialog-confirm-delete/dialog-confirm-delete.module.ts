@@ -10,7 +10,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
     MatIconModule,
     MatDialogModule,
     DialogModule,
-    MatDialog
+    MatDialogModule,
   ],
   exports: [DialogConfirmDeleteComponent, MatDialogModule],
 })
