@@ -1,4 +1,4 @@
-import { OnDestroy } from '@angular/core';
+import { HostListener, OnDestroy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SocioService } from './../SocioService/socioService.service';
 import { Component,OnInit} from '@angular/core';
@@ -50,23 +50,11 @@ export class AdministracionComponent implements OnInit, OnDestroy {
       this.socioService.getUserById(id).subscribe((usuario: any) => {
       this.usuarioAEditar = usuario;
        this.socioService.patchearFormulario(this.formData, this.usuarioAEditar)})
-       
-      //this.matDialog.open(DialogBodyComponent, this.dialog_data) //Abro el dialog con el template del DialogBodyComponent y los datos del dialogConfig
  }
   
 
     borrarSocio(id: String):void {
-      //Hacer que salte un modal (matDialog) que diga "¿Estas seguro que queres borrar este socio?" y si apreta si, ahi recien se borra. (O hacerlo directamente, como quieran
       this.matDialog.open(DialogConfirmDeleteComponent, {data:id})
-      // const dialogConfig = new MatDialogConfig();
-      //this.socioService.deleteSocio(id).subscribe(); 
-
-      // open dialog, return true/false
-      // const confirmDelete = DialogConfirmDeleteComponent;
-
-      // if (confirmDelete) {
-      //   this.socioService.deleteSocio(id).subscribe();
-      // }
     }
 
     verSocio(id:String) {
@@ -76,11 +64,6 @@ export class AdministracionComponent implements OnInit, OnDestroy {
        this.socioService.patchearFormulario(this.formData, this.usuarioAEditar)
 
       })
-      /*this.matDialog.open(DialogBodyComponent, {
-        data: {
-          editdata: this.editdata,
-          disableSaveButton: true
-        }})*/
     }
 
     insertarNecesario():void {
@@ -101,7 +84,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
       this.insertarNecesario();
       this.http.post<any>(`${environment.apiUrl}/socios`,{
         usuario: {
-          nombre: "Capusotto",
+          nombre: "CapusottoO3",
           contrasenia: "123456789",
           tipoDeUsuarioId: 1,
         },
@@ -129,4 +112,12 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   showModal(): void {
     document.getElementById('nuevo-socio-modal')?.classList.remove('hidden');
   }
-}
+
+  @HostListener('window:popstate', ['$event'])
+  onPopState(event: Event): void {
+    // Verifica si se activó el botón de retroceso
+    if (event.type === 'popstate') { //WIP
+      // Recarga la página al hacer clic en el botón de retroceso
+      location.reload();
+    }
+}}
