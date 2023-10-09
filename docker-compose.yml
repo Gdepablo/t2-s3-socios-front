@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  database_app:
+    image: mysql:8.1
+    ports:
+      - 3306:3306
+    environment:
+      MYSQL_DATABASE: proyectoCopal
+      MYSQL_ROOT_PASSWORD: 12345678
+      MYSQL_USER: pepe
+      MYSQL_PASSWORD: 1234
+
+  frontend_app:
+    build: . 
+    ports:
+      - 4200:80
+    environment:
+      - URL_BACKEND=http://backend_app:8080
+      - DB_USERNAME=pepe
+      - DB_PASSWORD=1234
+
+  backend_app:
+    build:
+      context: ../t2-s3-socios-back
+    links:
+      - database_app
+      - frontend_app
+    ports: 
+      - 8080:80
+    environment:
+      - FRONTEND_URL=http://frontend_app:4200
+      - DB_URL=jdbc:mariadb://database_app:3306/proyectoCopal?allowPublicKeyRetrieval=true&useSSL=false
+      - DB_USERNAME=pepe
+      - DB_PASSWORD=1234
+      - SPRINGBOOT_HIBERNATE_DDL_AUTO=create
+      - SPRINGBOOT_PORT=80
+    restart: on-failure
