@@ -15,7 +15,6 @@
               <mat-label>Nombre de usuario</mat-label>
               <input
                 matInput
-                placeholder="Usuario"
                 autocomplete="on"
                 formControlName="username"
                 maxlength="30"
@@ -29,7 +28,6 @@
               <mat-label>Contraseña</mat-label>
               <input
                 matInput
-                placeholder="Contraseña"
                 type="password"
                 autocomplete="off"
                 formControlName="password"
@@ -44,7 +42,6 @@
               <mat-label>Tipo de usuario</mat-label>
               <mat-select
                 name="tipo de Usuario"
-                placeholder="Click para desplegar"
                 formControlName="tipoDeUsuario"
               >
                 <!-- el name entiendo que es innecesario a menos que cambies algo del mat select en otro lado-->
@@ -68,7 +65,6 @@
               <mat-label>Nombre de la empresa</mat-label>
               <input
                 matInput
-                placeholder="nombreEmpresa"
                 autocomplete="on"
                 formControlName="nombreEmpresa"
                 maxlength="10"
@@ -83,7 +79,6 @@
               <mat-label>Razon Social</mat-label>
               <input
                 matInput
-                placeholder="Razon Social"
                 autocomplete="on"
                 formControlName="razonSocial"
                 maxlength="70"
@@ -99,7 +94,6 @@
             <mat-label>Telefono de la empresa</mat-label>
             <input
               matInput
-              placeholder="Telefono de la empresa"
               autocomplete="on"
               formControlName="telefono"
               maxlength="30"
@@ -115,7 +109,6 @@
             <mat-label>CUIT</mat-label>
             <input
               matInput
-              placeholder="cuit"
               autocomplete="on"
               formControlName="cuit"
               maxlength="12"
@@ -130,7 +123,6 @@
             <mat-label>Email</mat-label>
             <input
               matInput
-              placeholder="Email"
               autocomplete="on"
               formControlName="mail"
               maxlength="90"
@@ -146,10 +138,9 @@
             <mat-label>Tipo de Socio</mat-label>
             <mat-select
               name="tipoDeSocio"
-              placeholder="Click para desplegar"
               formControlName="tipoDeSocio"
-            >
-              <mat-option *ngFor="let tipo of tipoDeSociosArray" [value]="tipo">{{
+            ><!-- [value]="tipo"-->
+              <mat-option *ngFor="let tipo of tipoDeSociosArray" >{{ 
                 tipo.tipoDeSocio
               }}</mat-option>
             </mat-select>
@@ -160,7 +151,6 @@
             <mat-label>URL de la empresa</mat-label>
             <input
               matInput
-              placeholder="URL del Socio"
               autocomplete="on"
               formControlName="urlSocio"
               maxlength="50"
@@ -175,7 +165,6 @@
             <mat-label>Area de expertise</mat-label>
             <mat-select
               name="Area"
-              placeholder="Seleccione area de expertise"
               formControlName="area" >
               <mat-option *ngFor="let area of areasArray" [value]="area">{{
                 area.area
@@ -188,7 +177,6 @@
             <mat-label>Calle</mat-label>
             <input
               matInput
-              placeholder="Calle"
               autocomplete="on"
               formControlName="calle"
               maxlength="100"
@@ -205,7 +193,6 @@
             <mat-label>Codigo Postal</mat-label>
             <input
               matInput
-              placeholder="Codigo Postal"
               autocomplete="on"
               formControlName="codigoPostal"
               max="9999"
@@ -220,7 +207,6 @@
             <mat-label>Altura</mat-label>
             <input
               matInput
-              placeholder="Altura"
               autocomplete="on"
               formControlName="altura"
               max="9999"
@@ -234,7 +220,6 @@
             <mat-label>Piso</mat-label>
             <input
               matInput
-              placeholder="Piso"
               autocomplete="on"
               formControlName="piso"
               maxlength="4"
@@ -250,7 +235,6 @@
             <mat-label>Provincia</mat-label>
             <mat-select
               name="Provincia"
-              placeholder="Seleccione la provincia"
               formControlName="provincia"
             >
                <mat-option
@@ -264,7 +248,6 @@
             <mat-label>Logo URL</mat-label>
             <input
               matInput
-              placeholder="Logo URL"
               autocomplete="on"
               formControlName="urlLogo"
               maxlength="90"

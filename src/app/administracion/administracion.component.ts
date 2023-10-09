@@ -1,6 +1,7 @@
+import { OnDestroy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SocioService } from './../SocioService/socioService.service';
-import { Component,HostListener,OnInit} from '@angular/core';
+import { Component,OnInit} from '@angular/core';
 import { environment } from 'src/environments/environment.development';
 import { Router } from '@angular/router';
 
@@ -12,19 +13,18 @@ import { DialogConfirmDeleteComponent } from '../dialog-confirm-delete/dialog-co
   selector: 'app-administracion',
   templateUrl: './administracion.component.html',
 })
-export class AdministracionComponent implements OnInit {
+export class AdministracionComponent implements OnInit, OnDestroy {
   socios: any[] = []
-  editdata: any
+  usuarioAEditar: any
   formData: any
   editMode: boolean 
-  constructor(private socioService: SocioService, private http: HttpClient,  private router: Router){
+  constructor(private socioService: SocioService, private http: HttpClient,  private router: Router, private matDialog: MatDialog){
     this.editMode = false
     disableSaveButton: true //Pasarselo al ts del dialog-body
   }
 
 
   ngOnInit() {
-    
     this.socioService.findAll().subscribe((socios: any) => {
       this.socios = socios.content;
 
@@ -33,8 +33,13 @@ export class AdministracionComponent implements OnInit {
     this.socioService.prueba.subscribe((data: any) => {
       this.formData = data
     })
-
+    
   }
+
+  ngOnDestroy(): void {
+    //this.socioService.prueba.unsubscribe(); No entiendo por qué rompe si me desuscribo.
+    this.socios = []
+}
 
   agregarSocio() : void {  
     this.router.navigate(["/gestion-de-socios/agregar-socio"])
@@ -42,16 +47,19 @@ export class AdministracionComponent implements OnInit {
     
     updateUser(id: String): void {
       this.router.navigate(['/gestion-de-socios/editar-socio']); //FUNCIONA! Falta editar la funcion patchearFormulario
-      this.socioService.getUserById(id).subscribe((item: any) => {
-        this.editdata = item;
-       this.socioService.patchearFormulario(this.formData, this.editdata)})
+      this.socioService.getUserById(id).subscribe((usuario: any) => {
+      this.usuarioAEditar = usuario;
+       this.socioService.patchearFormulario(this.formData, this.usuarioAEditar)})
        
       //this.matDialog.open(DialogBodyComponent, this.dialog_data) //Abro el dialog con el template del DialogBodyComponent y los datos del dialogConfig
  }
   
 
     borrarSocio(id: String):void {
-      this.socioService.deleteSocio(id).subscribe(); //Hacer que salte un modal (matDialog) que diga "¿Estas seguro que queres borrar este socio?" y si apreta si, ahi recien se borra. (O hacerlo directamente, como quieran
+      //Hacer que salte un modal (matDialog) que diga "¿Estas seguro que queres borrar este socio?" y si apreta si, ahi recien se borra. (O hacerlo directamente, como quieran
+      this.matDialog.open(DialogConfirmDeleteComponent, {data:id})
+      // const dialogConfig = new MatDialogConfig();
+      //this.socioService.deleteSocio(id).subscribe(); 
 
       // open dialog, return true/false
       // const confirmDelete = DialogConfirmDeleteComponent;
@@ -62,11 +70,10 @@ export class AdministracionComponent implements OnInit {
     }
 
     verSocio(id:String) {
-      console.log(this.socioService.tipoDeUsuariosArray)
       this.router.navigate(['/gestion-de-socios/ver-socio']);
       this.socioService.getUserById(id).subscribe((item: any) => {
-        this.editdata = item; //Guardo el item que me devuelve el servicio en editdata
-       this.socioService.patchearFormulario(this.formData, this.editdata)
+        this.usuarioAEditar = item; //Guardo el item que me devuelve el servicio en editdata
+       this.socioService.patchearFormulario(this.formData, this.usuarioAEditar)
 
       })
       /*this.matDialog.open(DialogBodyComponent, {

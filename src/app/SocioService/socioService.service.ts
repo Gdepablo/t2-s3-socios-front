@@ -1,3 +1,4 @@
+import { OnDestroy } from '@angular/core';
 import { EventEmitter, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import { environment } from 'src/environments/environment.development';
@@ -6,7 +7,7 @@ import {Observable} from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-export class SocioService {
+export class SocioService implements OnDestroy{
   prueba: EventEmitter<any>= new EventEmitter();
   provincias: any[] = []
   tipoDeSociosArray: any[] = []
@@ -14,6 +15,13 @@ export class SocioService {
   areasArray: any[] = []
   constructor(private http: HttpClient) {
    }
+  ngOnDestroy(): void {
+      this.provincias = []
+      this.tipoDeSociosArray = []
+      this.tipoDeUsuariosArray = []
+      this.areasArray = []
+  }
+  
 
    public saveUser(formData: any): Observable<Object> {
     let formJSON = this.formatearJSON(formData)
@@ -71,29 +79,28 @@ export class SocioService {
   }
 }
 
-  patchearFormulario(formData:any, editdata:any) { //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
-    console.log(editdata.area.nombre)
-    console.log(editdata.id)
-    /* FIXEAR LUEGO CON LOS CAMBIOS AL JSON* */
+  patchearFormulario(formData:any, usuarioAEditar:any) { //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
+    console.log(usuarioAEditar)
+    console.log(formData)
       formData.patchValue({
-      id: editdata.id,
-      idProvincia: editdata.ubicacion.idProvincia,
-      nombreEmpresa: editdata.nombreDeEmpresa,
-      razonSocial: editdata.razonSocial,
-      cuit: editdata.cuit,
-      area: editdata.area, //esto
-      tipoDeSocio: editdata.tipoDeSocio,
-      tipoDeUsuario: editdata.usuario.tipoDeUsuario.nombre, //Esto. Sospecho que como los enum inicializan en null no trae nada
-      username: editdata.usuario.nombre, //La contraseña no se muestra
-      calle: editdata.ubicacion.calle,
-      altura: editdata.ubicacion.altura,
-      piso: editdata.ubicacion.piso,
-      codigoPostal: editdata.ubicacion.codigoPostal,
-      provincia: editdata.ubicacion.nombreProvincia.value, //esto
-      mail: editdata.contacto.mail,
-      telefono:editdata.contacto.numeroTelefono,
-      urlSocio: editdata.urlSocio,
-      urlLogo:editdata.urlLogo 
+      id: usuarioAEditar.id,
+      idProvincia: usuarioAEditar.ubicacion.idProvincia,
+      nombreEmpresa: usuarioAEditar.nombreDeEmpresa,
+      razonSocial: usuarioAEditar.razonSocial,
+      cuit: usuarioAEditar.cuit,
+      area: usuarioAEditar.area.area, //esto
+      tipoDeSocio: usuarioAEditar.tipoDeSocio,
+      tipoDeUsuario: usuarioAEditar.usuario.tipoDeUsuario.nombre, //Esto. Sospecho que como los enum inicializan en null no trae nada
+      username: usuarioAEditar.usuario.nombre, //La contraseña no se muestra
+      calle: usuarioAEditar.ubicacion.calle,
+      altura: usuarioAEditar.ubicacion.altura,
+      piso: usuarioAEditar.ubicacion.piso,
+      codigoPostal: usuarioAEditar.ubicacion.codigoPostal,
+      provincia: usuarioAEditar.ubicacion.nombreProvincia.value, //esto
+      mail: usuarioAEditar.contacto.mail,
+      telefono:usuarioAEditar.contacto.numeroTelefono,
+      urlSocio: usuarioAEditar.urlSocio,
+      urlLogo:usuarioAEditar.urlLogo 
     })
   }
 

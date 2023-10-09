@@ -21,7 +21,7 @@
         <p>Este proceso es IRREVERSIBLE</p>
     </div>
     <div mat-dialog-actions>
-        <button mat-button (click)="onCancelClick()">CANCELAR</button>
+        <button mat-button [mat-dialog-close] = true (click)="onCancelClick()">CANCELAR</button>
         <button mat-button color="warn" (click)="onDeleteClick()">ELIMINAR SOCIO</button>
     </div>
 </mat-dialog-content>

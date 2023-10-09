@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { SocioService } from '../SocioService/socioService.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { Component, HostListener, OnInit} from "@angular/core";
+import { Component, HostListener, OnDestroy, OnInit} from "@angular/core";
 import { Router } from '@angular/router';
 
 @Component({
@@ -9,7 +9,7 @@ import { Router } from '@angular/router';
   templateUrl: './dialog-body.component.html',
   styleUrls: ['./dialog-body.component.css'],
 })
-export class DialogBodyComponent implements OnInit {
+export class DialogBodyComponent implements OnInit, OnDestroy {
   constructor(private socioService: SocioService, private router: Router) {
   }
   editMode:boolean = false
@@ -20,15 +20,62 @@ export class DialogBodyComponent implements OnInit {
   areasArray: any[] = []
   disableSaveButton: boolean = false
 
-  ngOnInit() { 
-    /*this.formData.patchValue({
-      tipoDeUsuario: null,
-      tipoDeSocio: null,
-      area: null,
-      provincia: null, //Ahora que no es enum chequear si esto es necesario
-    })*/
+  ngOnInit() {  //Tengo la sensación de que el array NO se vacia.
+    this.obtenerTipoDeUsuario();
+    this.obtenerTipoDeSocio();
+    this.obtenerAreas();
+    this.obtenerProvincias();
 
     this.socioService.prueba.emit(this.formData)
+  }
+
+  private obtenerTipoDeUsuario() {
+    if(this.tipoDeUsuariosArray.length == 0)
+    this.socioService.getTipoDeUsuario().subscribe((tipoDeUsuarioJSON: any) => {
+      tipoDeUsuarioJSON.forEach((tipoDeUsuario: any) => {
+        this.socioService.tipoDeUsuariosArray.push({ nombre: tipoDeUsuario.nombreTipoUsuario, id: tipoDeUsuario.id });
+      });
+      this.tipoDeUsuariosArray = this.socioService.tipoDeUsuariosArray;
+    });
+  }
+
+  private obtenerTipoDeSocio() {
+    this.socioService.getTipoDeSocio().subscribe((tipoDeSocioJSON: any) => {
+      tipoDeSocioJSON.forEach((tipoDeSocio: any) => {
+        this.socioService.tipoDeSociosArray.push({ tipoDeSocio: tipoDeSocio.nombreTipoSocio, id: tipoDeSocio.id }); //nombreTipoSocio viene del back, asi se llama en el JSON.
+      }); //Por algun motivo me los está trayendo duplicados, REVISAR. ES SOLO EN EL UPDATE. EN EL VER NO PASA.
+      this.tipoDeSociosArray = this.socioService.tipoDeSociosArray;
+    });
+  }
+
+  private obtenerAreas() {
+    this.socioService.getAreas().subscribe((areasJSON: any) => {
+      areasJSON.forEach((area: any) => {
+        this.socioService.areasArray.push({ area: area.area, id: area.id });
+      });
+      this.areasArray = this.socioService.areasArray;
+    });
+  }
+
+  private obtenerProvincias() {
+    this.socioService.getProvincias().subscribe((provinciasJSON: any) => {
+      provinciasJSON.provincias.forEach((provincia: any) => {
+        this.socioService.provincias.push({ nombre: provincia.nombre, id: provincia.id });
+      });
+      this.provinciasArray = this.socioService.provincias;
+    });
+  }
+
+  ngOnDestroy(): void { 
+    console.log(this.allSocios)
+      this.allSocios = []
+      console.log(this.allSocios)
+      console.log(this.provinciasArray)
+      this.provinciasArray = []
+      console.log(this.provinciasArray)
+      this.tipoDeSociosArray = []
+      this.tipoDeUsuariosArray = []
+      this.areasArray = []
   }
 
   formData: any = new FormGroup({
@@ -51,35 +98,6 @@ export class DialogBodyComponent implements OnInit {
     provincia: new FormControl(null,Validators.required),
     urlLogo: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(90)]),
   });// Este form es el que esta vinculado al HTML. 
-
-  TipoDeUsuario = this.socioService.getTipoDeUsuario().subscribe((tipoDeUsuarioJSON: any) => { //Consume el endpoint del back de areas y lo agrega al array. 
-    tipoDeUsuarioJSON.forEach((tipoDeUsuario: any) => {
-    this.socioService.tipoDeUsuariosArray.push({nombre: tipoDeUsuario.nombreTipoUsuario, id: tipoDeUsuario.id});
-  })
-  this.tipoDeUsuariosArray = this.socioService.tipoDeUsuariosArray;
-})
-
-TipoDeSocio = this.socioService.getTipoDeSocio().subscribe((tipoDeSocioJSON: any) => { 
-  tipoDeSocioJSON.forEach((tipoDeSocio: any) => {
-  this.socioService.tipoDeSociosArray.push({tipoDeSocio: tipoDeSocio.nombreTipoSocio, id: tipoDeSocio.id}); //nombreTipoSocio viene del back, asi se llama en el JSON.
-}) //Por algun motivo me los está trayendo duplicados, REVISAR.
-this.tipoDeSociosArray= this.socioService.tipoDeSociosArray;
-})
-
-
-  Area = this.socioService.getAreas().subscribe((areasJSON: any) => { 
-    areasJSON.forEach((area: any) => {
-    this.socioService.areasArray.push({area: area.area, id: area.id});
-  })
-  this.areasArray = this.socioService.areasArray;
-})
-
-  Provincia = this.socioService.getProvincias().subscribe((provinciasJSON: any) => {
-    provinciasJSON.provincias.forEach((provincia: any) => {
-      this.socioService.provincias.push({nombre: provincia.nombre, id: provincia.id});
-    })
-    this.provinciasArray = this.socioService.provincias;
-  })
   
 
   saveData(): void {
