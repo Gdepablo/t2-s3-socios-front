@@ -9,6 +9,7 @@ import { AdministracionModuleModule } from './administracion/administracion.modu
 import { PageNotFoundComponent } from './page-not-found-component/page-not-found-component.component';
 import { RouterOutlet } from '@angular/router';
 import { DialogConfirmDeleteComponent } from './dialog-confirm-delete/dialog-confirm-delete.component';
+import { dialogConfirmDeleteModuleModule } from './dialog-confirm-delete/dialog-confirm-delete.module';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,8 @@ import { DialogConfirmDeleteComponent } from './dialog-confirm-delete/dialog-con
     NavbarModule,
     AdministracionModuleModule,
     SidebarModule,
-    RouterOutlet
+    RouterOutlet,
+    dialogConfirmDeleteModuleModule
   ],
   providers: [],
   bootstrap: [AppComponent],
