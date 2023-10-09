@@ -8,12 +8,13 @@ import { SidebarModule } from './sidebar/sidebar.module';
 import { AdministracionModuleModule } from './administracion/administracion.module';
 import { PageNotFoundComponent } from './page-not-found-component/page-not-found-component.component';
 import { RouterOutlet } from '@angular/router';
+import { DialogConfirmDeleteComponent } from './dialog-confirm-delete/dialog-confirm-delete.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     PageNotFoundComponent,
-
+    DialogConfirmDeleteComponent,
   ],
   imports: [
     BrowserModule,

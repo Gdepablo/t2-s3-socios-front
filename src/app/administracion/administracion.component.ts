@@ -4,6 +4,9 @@ import { Component,HostListener,OnInit} from '@angular/core';
 import { environment } from 'src/environments/environment.development';
 import { Router } from '@angular/router';
 
+import { MatDialog, MatDialogConfig, MatDialogContainer } from '@angular/material/dialog';
+import { DialogConfirmDeleteComponent } from '../dialog-confirm-delete/dialog-confirm-delete.component';
+
 
 @Component({
   selector: 'app-administracion',
@@ -49,6 +52,13 @@ export class AdministracionComponent implements OnInit {
 
     borrarSocio(id: String):void {
       this.socioService.deleteSocio(id).subscribe(); //Hacer que salte un modal (matDialog) que diga "¿Estas seguro que queres borrar este socio?" y si apreta si, ahi recien se borra. (O hacerlo directamente, como quieran
+
+      // open dialog, return true/false
+      // const confirmDelete = DialogConfirmDeleteComponent;
+
+      // if (confirmDelete) {
+      //   this.socioService.deleteSocio(id).subscribe();
+      // }
     }
 
     verSocio(id:String) {
