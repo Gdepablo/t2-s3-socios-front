@@ -21,12 +21,12 @@ export class DialogBodyComponent implements OnInit {
   disableSaveButton: boolean = false
 
   ngOnInit() { 
-    this.formData.patchValue({
+    /*this.formData.patchValue({
       tipoDeUsuario: null,
       tipoDeSocio: null,
       area: null,
       provincia: null, //Ahora que no es enum chequear si esto es necesario
-    })
+    })*/
 
     this.socioService.prueba.emit(this.formData)
   }
@@ -36,7 +36,7 @@ export class DialogBodyComponent implements OnInit {
     username: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
     password: new FormControl(null,[Validators.required, Validators.minLength(8), Validators.maxLength(30)]),
     tipoDeUsuario: new FormControl(null,Validators.required),
-    nombreEmpresa: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(10)]), //Siglas
+    nombreEmpresa: new FormControl(null,[Validators.required, Validators.minLength(3), Validators.maxLength(50)]), //Siglas
     razonSocial: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(70)]), //Nombre completo
     telefono: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
     mail: new FormControl(null,[Validators.required, Validators.minLength(10), Validators.maxLength(90)]),

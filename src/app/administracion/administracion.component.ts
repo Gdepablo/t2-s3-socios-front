@@ -54,10 +54,7 @@ export class AdministracionComponent implements OnInit {
       this.router.navigate(['/gestion-de-socios/ver-socio']);
       this.socioService.getUserById(id).subscribe((item: any) => {
         this.editdata = item; //Guardo el item que me devuelve el servicio en editdata
-        //Asignaciones OK. Form data undefined, revisar eso.
-        //console.log(this.formData)
-
-        this.socioService.patchearFormulario(this.formData, this.editdata)
+       this.socioService.patchearFormulario(this.formData, this.editdata)
 
       })
       /*this.matDialog.open(DialogBodyComponent, {
@@ -67,10 +64,8 @@ export class AdministracionComponent implements OnInit {
         }})*/
     }
 
-    public insertarUsuarioDePrueba(): void {
-      const telefonos = "4542352"; // Obtener la cadena de entrada
-      const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
-      this.http.post<any>(`${environment.apiUrl}/area`,{ //Tipo de usuario no encontrado??? Por que?
+    insertarNecesario():void {
+         this.http.post<any>(`${environment.apiUrl}/area`,{ //Tipo de usuario no encontrado??? Por que?
         "nombreArea": "RRII"
     }).subscribe();
       this.http.post<any>(`${environment.apiUrl}/tipoDeSocio`,{ 
@@ -79,6 +74,12 @@ export class AdministracionComponent implements OnInit {
       this.http.post<any>(`${environment.apiUrl}/tipoDeUsuario`,{
         "nombreTipoDeUsuario": "ADMINISTRADOR"
     }).subscribe();
+    }
+
+    public insertarUsuarioDePrueba(): void {
+      const telefonos = "4542352"; // Obtener la cadena de entrada
+      const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
+      this.insertarNecesario();
       this.http.post<any>(`${environment.apiUrl}/socios`,{
         usuario: {
           nombre: "Capusotto",
