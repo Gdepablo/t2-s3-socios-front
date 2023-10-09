@@ -49,10 +49,10 @@ export class SocioService {
       cuit: formData.get('cuit').value,
       urlSocio: formData.get('urlSocio').value,
       urlLogo: formData.get('urlLogo').value,
-      areaId: formData.get('area').value.id, //Undefined, o sea que hay algo que falta.
+      areaId: formData.get('area').value.id,
       tipoDeSocioId: formData.get('tipoDeSocio').value.id,
       usuario: {
-        tipoDeUsuarioId: formData.get('tipoDeUsuario').value.id, //Chequear este campo
+        tipoDeUsuarioId: formData.get('tipoDeUsuario').value.id,
         nombre: formData.get('username').value,
         contrasenia: formData.get('password').value,
       },
@@ -72,9 +72,8 @@ export class SocioService {
 }
 
   patchearFormulario(formData:any, editdata:any) { //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
-
-    console.log(formData)
-    console.log(editdata.usuario.tipoDeUsuario.nombreTipoUsuario)
+    console.log(editdata.area.nombre)
+    console.log(editdata.id)
     /* FIXEAR LUEGO CON LOS CAMBIOS AL JSON* */
       formData.patchValue({
       id: editdata.id,
@@ -84,7 +83,7 @@ export class SocioService {
       cuit: editdata.cuit,
       area: editdata.area, //esto
       tipoDeSocio: editdata.tipoDeSocio,
-      tipoDeUsuario: editdata.usuario.tipoDeUsuario.nombreTipoUsuario, //Esto. Sospecho que como los enum inicializan en null no trae nada
+      tipoDeUsuario: editdata.usuario.tipoDeUsuario.nombre, //Esto. Sospecho que como los enum inicializan en null no trae nada
       username: editdata.usuario.nombre, //La contraseña no se muestra
       calle: editdata.ubicacion.calle,
       altura: editdata.ubicacion.altura,
@@ -111,6 +110,6 @@ export class SocioService {
   }
 
   getTipoDeSocio(): Observable<Object> {
-    return this.http.get<any>(`${environment.apiUrl}/tipoDeUsuario`);
+    return this.http.get<any>(`${environment.apiUrl}/tipoDeSocio`);
   }
 }

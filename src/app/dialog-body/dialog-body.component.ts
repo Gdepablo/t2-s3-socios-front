@@ -54,27 +54,27 @@ export class DialogBodyComponent implements OnInit {
 
   TipoDeUsuario = this.socioService.getTipoDeUsuario().subscribe((tipoDeUsuarioJSON: any) => { //Consume el endpoint del back de areas y lo agrega al array. 
     tipoDeUsuarioJSON.forEach((tipoDeUsuario: any) => {
-    this.socioService.tipoDeUsuariosArray.push({nombre: tipoDeUsuario.nombreTipoDeUsuario, id: tipoDeUsuario.id});
+    this.socioService.tipoDeUsuariosArray.push({nombre: tipoDeUsuario.nombreTipoUsuario, id: tipoDeUsuario.id});
   })
   this.tipoDeUsuariosArray = this.socioService.tipoDeUsuariosArray;
 })
 
-TipoDeSocio = this.socioService.getTipoDeSocio().subscribe((tipoDeSocioJSON: any) => { //Consume el endpoint del back de areas y lo agrega al array. 
+TipoDeSocio = this.socioService.getTipoDeSocio().subscribe((tipoDeSocioJSON: any) => { 
   tipoDeSocioJSON.forEach((tipoDeSocio: any) => {
   this.socioService.tipoDeSociosArray.push({tipoDeSocio: tipoDeSocio.nombreTipoSocio, id: tipoDeSocio.id}); //nombreTipoSocio viene del back, asi se llama en el JSON.
-})
+}) //Por algun motivo me los está trayendo duplicados, REVISAR.
 this.tipoDeSociosArray= this.socioService.tipoDeSociosArray;
 })
 
 
-  Area = this.socioService.getAreas().subscribe((areasJSON: any) => { //Consume el endpoint del back de areas y lo agrega al array. 
+  Area = this.socioService.getAreas().subscribe((areasJSON: any) => { 
     areasJSON.forEach((area: any) => {
     this.socioService.areasArray.push({area: area.area, id: area.id});
   })
   this.areasArray = this.socioService.areasArray;
 })
 
-  Provincia = this.socioService.getProvincias().subscribe((provinciasJSON: any) => { //Consume el endpoint del back de provincias y lo agrega al array.
+  Provincia = this.socioService.getProvincias().subscribe((provinciasJSON: any) => {
     provinciasJSON.provincias.forEach((provincia: any) => {
       this.socioService.provincias.push({nombre: provincia.nombre, id: provincia.id});
     })

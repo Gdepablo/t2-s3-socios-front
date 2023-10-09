@@ -24,6 +24,7 @@ export class AdministracionComponent implements OnInit {
     
     this.socioService.findAll().subscribe((socios: any) => {
       this.socios = socios.content;
+
     })
 
     this.socioService.prueba.subscribe((data: any) => {
@@ -51,6 +52,7 @@ export class AdministracionComponent implements OnInit {
     }
 
     verSocio(id:String) {
+      console.log(this.socioService.tipoDeUsuariosArray)
       this.router.navigate(['/gestion-de-socios/ver-socio']);
       this.socioService.getUserById(id).subscribe((item: any) => {
         this.editdata = item; //Guardo el item que me devuelve el servicio en editdata

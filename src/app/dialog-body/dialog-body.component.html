@@ -49,8 +49,9 @@
               >
                 <!-- el name entiendo que es innecesario a menos que cambies algo del mat select en otro lado-->
                 <!-- NO USAR ngModel si estas usando formControl PORQUE ROMPE-->
-                <mat-option *ngFor="let tipo of tipoDeUsuariosArray" [value]="tipo">{{
-                  tipo
+                <!-- esto es la propiedad del array (el .nombre). Usar esas, no las del JSON-->
+                <mat-option *ngFor="let tipo of tipoDeUsuariosArray" [value]="tipo" >{{
+                  tipo.nombre 
                 }}</mat-option>
               </mat-select>
             </mat-form-field>
@@ -149,7 +150,7 @@
               formControlName="tipoDeSocio"
             >
               <mat-option *ngFor="let tipo of tipoDeSociosArray" [value]="tipo">{{
-                tipo.nombreTipoSocio
+                tipo.tipoDeSocio
               }}</mat-option>
             </mat-select>
           </mat-form-field>
