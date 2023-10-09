@@ -14,7 +14,7 @@ const routes: Routes = [
     children: [
       { path: '', component: AdministracionComponent }, // Redirecciona a la ruta /gestion-de-socios/agregar-socio
       {
-        path: 'agregar-socio', /*TODO: Fixear sacar el modal */
+        path: 'agregar-socio',
         component: DialogBodyComponent,
       }, // Formulario para agregar un socio
       {

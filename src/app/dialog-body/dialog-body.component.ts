@@ -1,9 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { SocioService } from '../SocioService/socioService.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { Component, OnInit} from "@angular/core";
+import { Component, HostListener, OnInit} from "@angular/core";
 import { Router } from '@angular/router';
-import { environment } from 'src/environments/environment.development';
 
 @Component({
   selector: 'app-dialog-body',
@@ -11,7 +10,7 @@ import { environment } from 'src/environments/environment.development';
   styleUrls: ['./dialog-body.component.css'],
 })
 export class DialogBodyComponent implements OnInit {
-  constructor(private http: HttpClient, private socioService: SocioService, private router: Router) {
+  constructor(private socioService: SocioService, private router: Router) {
   }
   editMode:boolean = false
   allSocios: any[] = []
@@ -33,8 +32,7 @@ export class DialogBodyComponent implements OnInit {
   }
 
   formData: any = new FormGroup({
-    id: new FormControl(null,null),
-    idProvincia: new FormControl(null,null),
+    id: new FormControl(null,null), //Ponemos el campo idTipoDeSocio y eso o no vale la pena? Saque el idProvincia
     username: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
     password: new FormControl(null,[Validators.required, Validators.minLength(8), Validators.maxLength(30)]),
     tipoDeUsuario: new FormControl(null,Validators.required),
@@ -76,19 +74,20 @@ this.tipoDeSociosArray= this.socioService.tipoDeSociosArray;
   this.areasArray = this.socioService.areasArray;
 })
 
-    Provincia = this.socioService.getProvincias().subscribe((provinciasJSON: any) => { //Consume el endpoint del back de provincias y lo agrega al array.
-      provinciasJSON.provincias.forEach((provincia: any) => {
-        this.socioService.provincias.push({nombre: provincia.nombre, id: provincia.id});
-      })
-      this.provinciasArray = this.socioService.provincias;
+  Provincia = this.socioService.getProvincias().subscribe((provinciasJSON: any) => { //Consume el endpoint del back de provincias y lo agrega al array.
+    provinciasJSON.provincias.forEach((provincia: any) => {
+      this.socioService.provincias.push({nombre: provincia.nombre, id: provincia.id});
     })
+    this.provinciasArray = this.socioService.provincias;
+  })
   
 
   saveData(): void {
 
     if(this.formData.get('id').value != null ){
       if(this.editMode == true) {
-      this.socioService.updateUser(this.formData.get('id').value, this.formData).subscribe();}
+      this.socioService.updateUser(this.formData.get('id').value, this.formData).subscribe();
+      }
       else {
         this.editMode = true
       }
@@ -98,4 +97,5 @@ this.tipoDeSociosArray= this.socioService.tipoDeSociosArray;
     this.socioService.saveUser(this.formData).subscribe();}
     this.router.navigate(['']);
   }
+
 }

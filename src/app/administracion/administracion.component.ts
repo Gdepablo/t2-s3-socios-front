@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { SocioService } from './../SocioService/socioService.service';
-import { Component,OnInit} from '@angular/core';
+import { Component,HostListener,OnInit} from '@angular/core';
 import { environment } from 'src/environments/environment.development';
 import { Router } from '@angular/router';
 
@@ -35,22 +35,27 @@ export class AdministracionComponent implements OnInit {
   agregarSocio() : void {  
     this.router.navigate(["/gestion-de-socios/agregar-socio"])
   }
-
+    
     updateUser(id: String): void {
+      this.router.navigate(['/gestion-de-socios/editar-socio']); //FUNCIONA! Falta editar la funcion patchearFormulario
       this.socioService.getUserById(id).subscribe((item: any) => {
         this.editdata = item;
        this.socioService.patchearFormulario(this.formData, this.editdata)})
+       
       //this.matDialog.open(DialogBodyComponent, this.dialog_data) //Abro el dialog con el template del DialogBodyComponent y los datos del dialogConfig
  }
   
 
     borrarSocio(id: String):void {
-      this.socioService.deleteSocio(id).subscribe();
+      this.socioService.deleteSocio(id).subscribe(); //Hacer que salte un modal (matDialog) que diga "¿Estas seguro que queres borrar este socio?" y si apreta si, ahi recien se borra. (O hacerlo directamente, como quieran
     }
 
     verSocio(id:String) {
+      this.router.navigate(['/gestion-de-socios/ver-socio']);
       this.socioService.getUserById(id).subscribe((item: any) => {
         this.editdata = item; //Guardo el item que me devuelve el servicio en editdata
+        //Asignaciones OK. Form data undefined, revisar eso.
+        //console.log(this.formData)
 
         this.socioService.patchearFormulario(this.formData, this.editdata)
 
@@ -65,25 +70,28 @@ export class AdministracionComponent implements OnInit {
     public insertarUsuarioDePrueba(): void {
       const telefonos = "4542352"; // Obtener la cadena de entrada
       const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
-      this.http.post<any>(`${environment.apiUrl}/area`,{
+      this.http.post<any>(`${environment.apiUrl}/area`,{ //Tipo de usuario no encontrado??? Por que?
         "nombreArea": "RRII"
     }).subscribe();
       this.http.post<any>(`${environment.apiUrl}/tipoDeSocio`,{ 
           "nombreTipoSocio": "GRANDE"
       }).subscribe();
+      this.http.post<any>(`${environment.apiUrl}/tipoDeUsuario`,{
+        "nombreTipoDeUsuario": "ADMINISTRADOR"
+    }).subscribe();
       this.http.post<any>(`${environment.apiUrl}/socios`,{
         usuario: {
-          //tipoDeUsuario: TypeOfUsuario.PLENARIO,
-          nombre: "Sarasa",
+          nombre: "Capusotto",
           contrasenia: "123456789",
+          tipoDeUsuarioId: 1,
         },
         ubicacion: {
           calle: 25,
           altura: 32,
           piso: 10,
           codigoPostal: 3030,
-          nombreProvincia: "BUENOS AIRES",
-          idProvincia: 6
+          idProvincia: 6,
+          nombreProvincia: "BUENOS AIRES"
         },
         contacto: {
           numeroTelefono: ["1513213", "565465123"],
@@ -96,8 +104,7 @@ export class AdministracionComponent implements OnInit {
         urlSocio: "https://www.google.com/",
         areaId: 1,
         urlLogo: "imgref",
-      }).subscribe();
-    }
+      }).subscribe() }
 
   showModal(): void {
     document.getElementById('nuevo-socio-modal')?.classList.remove('hidden');
