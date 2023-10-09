@@ -27,7 +27,7 @@ const routes: Routes = [
       }, // Formulario para agregar un socio
     ],
   }, // Gestión de socios
-  { path: '**', component: PageNotFoundComponent }, // Redirecciona a la ruta /gestion-de-socios
+  { path: '**', component: PageNotFoundComponent }, // Not found
 ];
 
 @NgModule({
