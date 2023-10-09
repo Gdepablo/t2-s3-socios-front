@@ -17,7 +17,6 @@ export class SocioService {
 
    public saveUser(formData: any): Observable<Object> {
     let formJSON = this.formatearJSON(formData)
-    console.log(formData.get('area').value.id)
     return this.http.post<any>(`${environment.apiUrl}/socios`,formJSON)//Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
    }
    
@@ -53,7 +52,7 @@ export class SocioService {
       areaId: formData.get('area').value.id, //Undefined, o sea que hay algo que falta.
       tipoDeSocioId: formData.get('tipoDeSocio').value.id,
       usuario: {
-        //tipoDeUsuario: formData.get('tipoDeUsuario').value, Cuando pusheen los de back lo arreglo
+        tipoDeUsuarioId: formData.get('tipoDeUsuario').value.id, //Chequear este campo
         nombre: formData.get('username').value,
         contrasenia: formData.get('password').value,
       },
@@ -73,6 +72,9 @@ export class SocioService {
 }
 
   patchearFormulario(formData:any, editdata:any) { //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
+
+    console.log(formData)
+    console.log(editdata.usuario.tipoDeUsuario.nombreTipoUsuario)
     /* FIXEAR LUEGO CON LOS CAMBIOS AL JSON* */
       formData.patchValue({
       id: editdata.id,
@@ -80,19 +82,20 @@ export class SocioService {
       nombreEmpresa: editdata.nombreDeEmpresa,
       razonSocial: editdata.razonSocial,
       cuit: editdata.cuit,
-      area: editdata.area,
+      area: editdata.area, //esto
       tipoDeSocio: editdata.tipoDeSocio,
-      tipoDeUsuario: editdata.usuario.tipoDeUsuario,
+      tipoDeUsuario: editdata.usuario.tipoDeUsuario.nombreTipoUsuario, //Esto. Sospecho que como los enum inicializan en null no trae nada
       username: editdata.usuario.nombre, //La contraseña no se muestra
       calle: editdata.ubicacion.calle,
       altura: editdata.ubicacion.altura,
       piso: editdata.ubicacion.piso,
       codigoPostal: editdata.ubicacion.codigoPostal,
-      provincia: editdata.ubicacion.nombreProvincia,
+      provincia: editdata.ubicacion.nombreProvincia.value, //esto
       mail: editdata.contacto.mail,
       telefono:editdata.contacto.numeroTelefono,
-      urlSocio: editdata.urlEmpresa,
-      urlLogo:editdata.logoUrl})
+      urlSocio: editdata.urlSocio,
+      urlLogo:editdata.urlLogo 
+    })
   }
 
   getProvincias(): Observable<Object> {
