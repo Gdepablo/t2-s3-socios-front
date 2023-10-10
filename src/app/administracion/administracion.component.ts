@@ -14,6 +14,8 @@ import { DialogConfirmDeleteComponent } from '../dialog-confirm-delete/dialog-co
   templateUrl: './administracion.component.html',
 })
 export class AdministracionComponent implements OnInit, OnDestroy {
+  cantElementosPorPagina: number = 5 //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
+  paginaActual: number = 1
   socios: any[] = []
   usuarioAEditar: any
   formData: any
@@ -120,4 +122,21 @@ export class AdministracionComponent implements OnInit, OnDestroy {
       // Recarga la página al hacer clic en el botón de retroceso
       location.reload();
     }
-}}
+  }
+
+  buscarPagina(numeroPagina: number) { //Si queremos hacerlo por paginación, entonces hay que cambiar un poco el código porque hace el get en el onInit.
+    this.socioService.getSociosPorPagina(numeroPagina, this.cantElementosPorPagina).subscribe((socios: any) => {
+      this.socios = socios.content;
+      this.paginaActual = numeroPagina
+    })
+    location.reload()
+  }
+
+  buscarSocioSegunNombre(nombre: string) {
+    let sociosFiltrados:any = this.socios.filter((socio) => socio.nombre == nombre)
+    this.socios = []
+    this.socios = sociosFiltrados //testear esto.
+
+  }
+
+}
