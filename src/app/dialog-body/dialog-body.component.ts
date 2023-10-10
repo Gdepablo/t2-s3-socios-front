@@ -101,19 +101,84 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
   
 
   saveData(): void {
+    // Creating the variable of each form control
+    const id = this.formData.get('id').value;
+    let username: string = this.formData.get('username').value;
+    let password = this.formData.get('password').value;
+    let tipoDeUsuario = this.formData.get('tipoDeUsuario').value;
+    let nombreEmpresa: string = this.formData.get('nombreEmpresa').value;
+    let razonSocial = this.formData.get('razonSocial').value;
+    let telefono = this.formData.get('telefono').value;
+    let mail = this.formData.get('mail').value;
+    let cuit = this.formData.get('cuit').value;
+    let tipoDeSocio = this.formData.get('tipoDeSocio').value;
+    let urlSocio = this.formData.get('urlSocio').value;
+    let area = this.formData.get('area').value;
+    let calle = this.formData.get('calle').value;
+    let altura = this.formData.get('altura').value;
+    let piso = this.formData.get('piso').value;
+    let codigoPostal = this.formData.get('codigoPostal').value;
+    let provincia = this.formData.get('provincia').value;
+    let urlLogo = this.formData.get('urlLogo').value;
 
-    if(this.formData.get('id').value != null ){
-      if(this.editMode == true) {
-      this.socioService.updateUser(this.formData.get('id').value, this.formData).subscribe();
-      }
-      else {
-        this.editMode = true
-      }
-   //Llama al servicio para que persista el usuario
+    // Sanitizing the data
+    // username: trim, lowercase, only letters and numbers
+    // username = username.trim().toLowerCase().replace(/[^a-zA-Z0-9]/g, '');
+    // nombreEmpresa: trim, only letters and numbers
+
+    let isFormValid: boolean = true;
+
+    // Validating the form
+    if (
+    // username
+    username === null || username === '' || username === undefined || username.length < 1 || username.length > 30 ||
+    username.match(/[^a-zA-Z0-9]/g) ||
+    // password
+    password === null || password === '' || password === undefined || password.length < 8 || password.length > 30 ||
+    // tipoDeUsuario
+    tipoDeUsuario === null || tipoDeUsuario === '' || tipoDeUsuario === undefined || this.tipoDeUsuariosArray.includes(tipoDeUsuario) === false ||
+    // nombreEmpresa
+    nombreEmpresa === null || nombreEmpresa === '' || nombreEmpresa === undefined || nombreEmpresa.length < 3 || nombreEmpresa.length > 50 ||
+    nombreEmpresa.match(/[^a-zA-Z ]/g) ||  // pepsi
+    // razonSocial
+    razonSocial === null || razonSocial === '' || razonSocial === undefined || razonSocial.length < 1 || razonSocial.length > 70 ||
+    razonSocial.match(/[^a-zA-Z .]/g) ||  // pepsi co SRL
+    // telefono
+    telefono === null || telefono === '' || telefono === undefined || telefono.length < 1 || telefono.length > 30 ||
+    // telefono.match(/[^0-9,+\(\) \-]/g) || // +54 (11) 1234-5678, +54 (11) 1234-5679
+    // 
+    // mail
+    mail === null || mail === '' || mail === undefined || mail.length < 10 || mail.length > 90 ||
+    // cuit
+    cuit === null || cuit === '' || cuit === undefined || cuit.length < 1 || cuit.length > 12 ||
+    // tipoDeSocio
+    tipoDeSocio === null || tipoDeSocio === '' || tipoDeSocio === undefined || this.tipoDeSociosArray.includes(tipoDeSocio) === false ||
+    // urlSocio
+    urlSocio === null || urlSocio === '' || urlSocio === undefined || urlSocio.length < 1 || urlSocio.length > 50 ||
+    // area
+    area === null || area === '' || area === undefined || this.areasArray.includes(area) === false ||
+    // calle
+    calle === null || calle === '' || calle === undefined || calle.length < 1 || calle.length > 100 ||
+    // altura
+    altura === null || altura === '' || altura === undefined || altura.length < 1 || altura.length > 4 ||
+    // piso
+    piso === null || piso === '' || piso === undefined || piso.length < 1 || piso.length > 4 ||
+    // codigoPostal
+    codigoPostal === null || codigoPostal === '' || codigoPostal === undefined || codigoPostal.length < 1 || codigoPostal.length > 4 ||
+    // provincia
+    provincia === null || provincia === '' || provincia === undefined || this.provinciasArray.includes(provincia) === false ||
+    // urlLogo
+    urlLogo === null || urlLogo === '' || urlLogo === undefined || urlLogo.length < 1 || urlLogo.length > 90) {
+      isFormValid = false;
     }
-   else {
-    this.socioService.saveUser(this.formData).subscribe();}
+
+    if (id === null && isFormValid) {
+      this.socioService.saveUser(this.formData).subscribe();
+    } else if (this.editMode === true && isFormValid) {
+      this.socioService.updateUser(this.formData.get('id').value, this.formData).subscribe();
+    } else {
+      this.editMode = true
+    }
     this.router.navigate(['']);
   }
-
 }
