@@ -108,7 +108,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     let tipoDeUsuario = this.formData.get('tipoDeUsuario').value;
     let nombreEmpresa: string = this.formData.get('nombreEmpresa').value;
     let razonSocial = this.formData.get('razonSocial').value;
-    let telefono = this.formData.get('telefono').value;
+    let telefono: string = this.formData.get('telefono').value;
     let mail = this.formData.get('mail').value;
     let cuit = this.formData.get('cuit').value;
     let tipoDeSocio = this.formData.get('tipoDeSocio').value;
@@ -125,6 +125,12 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     // username: trim, lowercase, only letters and numbers
     // username = username.trim().toLowerCase().replace(/[^a-zA-Z0-9]/g, '');
     // nombreEmpresa: trim, only letters and numbers
+
+    // telefono: +54? (11)|11 1234-5678, +54? (11)|11 1234-?5679
+    const telefonoRegex = /(\+?[\d]{1,4})?[\d]{1,4}(\d{4,10})/g;
+    // Se eliminan todo menos los numeros, el + y la ,
+    // luego se matchea con el regex y se vuelve a unir
+    telefono = telefono.replace(/[^0-9,\+]/g, '').match(telefonoRegex)?.join('') || '';
 
     let isFormValid: boolean = true;
 
