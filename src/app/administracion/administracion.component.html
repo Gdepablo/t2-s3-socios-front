@@ -29,7 +29,7 @@
                 <th class=" text-center py-2 w-1/5">Logo del Socio</th>
                 <th class=" text-center py-2 w-1/5">Nombre</th>
                 <th class=" text-center py-2 w-1/5">Tipo de Socio</th>
-                <th class=" text-center py-2 w-1/5">Estado</th>
+                <th class=" text-center py-2 w-1/5">Provincia</th>
                 <th class=" text-center py-2 w-1/5">Acciones</th>   
             </tr>
       </thead>
@@ -45,13 +45,11 @@
              </td>
           
           <td class="text-center py-2 w-1/5">
-            {{ socio.area.area}} <!-- lo de arriba X2, es un tema de nombres. Supongo tiene que ver con como lo trae el array de socios-->
+            {{socio.area.area}} <!-- lo de arriba X2, es un tema de nombres. Supongo tiene que ver con como lo trae el array de socios-->
           </td>
-
-          <!-- Hay que crear una variable que devuelva el estado del socio, por el momento lo dejo hardcodeado -->
-          <td class="justify-center" > 
-            <img  class="mx-auto" src="assets/Icono_Inactivo.png" alt="Estado Socio">
-             </td>  
+          <td class="text-center py-2 w-1/5">
+            {{socio.ubicacion.nombreProvincia}}
+            </td>  
 
           <td class=" flex justify-center py-2">
             <button>
@@ -73,8 +71,8 @@
          </td> 
          <td class="text-center py-2 w-1/5" >Socio_1</td>
             <td class="text-center py-2 w-1/5" >Camara</td>
-            <td class="justify-center" > 
-                <img  class="mx-auto" src="assets/Icono_Inactivo.png" alt="Estado Socio">
+            <td class="text-center py-2 w-1/5" > 
+                MISIONES
             </td>
          <td class=" flex justify-center py-2" >
             <a href="./" >
@@ -96,7 +94,6 @@
 <div class = "bg-white font-Monserrat text-sm flex mx-auto w-[90%] py-5 justify-center relative">
     <div class="">
         <pagination-controls (pageChange)="this.paginaActual = $event" ></pagination-controls>
-        <a href="" class="elemento_paginacion"></a>
         
         <!--<button (click) = "buscarPagina(1)" class="elemento_paginacion">1</button> 
         <button (click) = "buscarPagina(2)" class="elemento_paginacion">2</button>
