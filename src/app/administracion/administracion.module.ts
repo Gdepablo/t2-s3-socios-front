@@ -14,6 +14,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   declarations: [AdministracionComponent, DialogBodyComponent],
@@ -34,6 +35,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
     ReactiveFormsModule,
     RouterLink,
     RouterOutlet,
+    NgxPaginationModule
   ],
   exports: [AdministracionComponent, FormsModule, DialogBodyComponent],
   providers: [

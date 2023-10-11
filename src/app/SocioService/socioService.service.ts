@@ -49,13 +49,16 @@ export class SocioService implements OnDestroy{
    public formatearJSON(formData: any) {
     const telefonos = formData.get('telefono').value.toString(); // Obtener la cadena de entrada
     const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
+    
+
+    
 
     // Eliminar espacios en blanco de cada valor y agregarlos a la lista de correos electrónicos
     let telefonoList: string[] = telefonoArray.map((email: string) => email.trim());
     return {
       nombreDeEmpresa: formData.get('nombreEmpresa').value,
       razonSocial: formData.get('razonSocial').value,
-      cuit: formData.get('cuit').value,
+      cuit: formData.get('cuit').value.replace(/[^\d]/g, ''), // << llena aca
       urlSocio: formData.get('urlSocio').value,
       urlLogo: formData.get('urlLogo').value,
       areaId: formData.get('area').value.id,
