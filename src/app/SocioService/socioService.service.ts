@@ -1,21 +1,31 @@
+import { OnDestroy } from '@angular/core';
 import { EventEmitter, Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import { environment } from 'src/environments/environment.development';
 import {Observable} from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-export class SocioService {
+export class SocioService implements OnDestroy{
   prueba: EventEmitter<any>= new EventEmitter();
   provincias: any[] = []
-
+  tipoDeSociosArray: any[] = []
+  tipoDeUsuariosArray:any[] = []
+  areasArray: any[] = []
+  sociosYProvincias: any[] = []
   constructor(private http: HttpClient) {
    }
+  ngOnDestroy(): void {
+      this.provincias = []
+      this.tipoDeSociosArray = []
+      this.tipoDeUsuariosArray = []
+      this.areasArray = []
+  }
+  
 
    public saveUser(formData: any): Observable<Object> {
     let formJSON = this.formatearJSON(formData)
-    console.log(formJSON)
     return this.http.post<any>(`${environment.apiUrl}/socios`,formJSON)//Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
    }
    
@@ -48,11 +58,10 @@ export class SocioService {
       cuit: formData.get('cuit').value,
       urlSocio: formData.get('urlSocio').value,
       urlLogo: formData.get('urlLogo').value,
-      area: {nombreArea: formData.get('area').value},
-      tipoDeSocio: {
-        nombreTipoSocio: formData.get('tipoDeSocio').value},
+      areaId: formData.get('area').value.id,
+      tipoDeSocioId: formData.get('tipoDeSocio').value.id,
       usuario: {
-        tipoDeUsuario: formData.get('tipoDeUsuario').value,
+        tipoDeUsuarioId: formData.get('tipoDeUsuario').value.id,
         nombre: formData.get('username').value,
         contrasenia: formData.get('password').value,
       },
@@ -62,7 +71,7 @@ export class SocioService {
         piso: formData.get('piso').value,
         codigoPostal: formData.get('codigoPostal').value,
         nombreProvincia: formData.get('provincia').value.nombre,
-        idProvincia: formData.get('provincia').value.id //this.getProvinciaPorNombre(formData.get('provincia').value)
+        idProvincia: formData.get('provincia').value.id
       },
       contacto: {
         mail: formData.get('mail').value,
@@ -71,29 +80,53 @@ export class SocioService {
   }
 }
 
-  patchearFormulario(formData:any, editdata:any) { //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
+  patchearFormulario(formData:any, usuarioAEditar:any) { //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
+    console.log(usuarioAEditar.ubicacion)
+    let provinciaSocio:any[] = [];
+    provinciaSocio.push({nombreProvincia: usuarioAEditar.ubicacion.nombreProvincia, idProvincia: usuarioAEditar.ubicacion.idProvincia})
+    console.log(provinciaSocio)
+
       formData.patchValue({
-      id: editdata.id,
-      idProvincia: editdata.ubicacion.idProvincia,
-      nombreEmpresa: editdata.nombreDeEmpresa,
-      razonSocial: editdata.razonSocial,
-      cuit: editdata.cuit,
-      area: editdata.area,
-      tipoDeSocio: editdata.tipoDeSocio,
-      tipoDeUsuario: editdata.usuario.tipoDeUsuario,
-      username: editdata.usuario.nombre, //La contraseña no se muestra
-      calle: editdata.ubicacion.calle,
-      altura: editdata.ubicacion.altura,
-      piso: editdata.ubicacion.piso,
-      codigoPostal: editdata.ubicacion.codigoPostal,
-      provincia: editdata.ubicacion.nombreProvincia,
-      mail: editdata.contacto.mail,
-      telefono:editdata.contacto.numeroTelefono,
-      urlSocio: editdata.urlEmpresa,
-      urlLogo:editdata.logoUrl})
+      id: usuarioAEditar.id,
+      idProvincia: usuarioAEditar.ubicacion.idProvincia,
+      nombreEmpresa: usuarioAEditar.nombreDeEmpresa,
+      razonSocial: usuarioAEditar.razonSocial,
+      cuit: usuarioAEditar.cuit, //Tiene que ser un CUIT valido y real
+      area: usuarioAEditar.area.area, //esto
+      tipoDeSocio: usuarioAEditar.tipoDeSocio,
+      tipoDeUsuario: usuarioAEditar.usuario.tipoDeUsuario.nombre, //Esto. Sospecho que como los enum inicializan en null no trae nada
+      username: usuarioAEditar.usuario.nombre, //La contraseña no se muestra
+      calle: usuarioAEditar.ubicacion.calle,
+      altura: usuarioAEditar.ubicacion.altura,
+      piso: usuarioAEditar.ubicacion.piso,
+      codigoPostal: usuarioAEditar.ubicacion.codigoPostal,
+      provincia: provinciaSocio, //Seleccionar 1
+      mail: usuarioAEditar.contacto.mail,
+      telefono:usuarioAEditar.contacto.numeroTelefono,
+      urlSocio: usuarioAEditar.urlSocio,
+      urlLogo:usuarioAEditar.urlLogo 
+    })
   }
 
   getProvincias(): Observable<Object> {
     return this.http.get<any>(`${environment.apiUrl}/provincias`);
 }
+
+  getAreas(): Observable<Object> {
+    return this.http.get<any>(`${environment.apiUrl}/area`);
+  }
+
+  getTipoDeUsuario(): Observable<Object> {
+    return this.http.get<any>(`${environment.apiUrl}/tipoDeUsuario`); //No usar si el back no lo pusheo, sino va a romper
+  }
+
+  getTipoDeSocio(): Observable<Object> {
+    return this.http.get<any>(`${environment.apiUrl}/tipoDeSocio`);
+  }
+
+  getSociosPorPagina(numeroPagina: number, cantSociosPorPagina: number) {
+    return this.http.get<any>(`${environment.apiUrl}/socios?page=${numeroPagina}&size=${cantSociosPorPagina}`);
+    //Funciona la pag 1 pero las demás no.
+  }
+
 }

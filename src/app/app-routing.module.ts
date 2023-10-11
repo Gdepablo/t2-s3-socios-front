@@ -14,20 +14,20 @@ const routes: Routes = [
     children: [
       { path: '', component: AdministracionComponent }, // Redirecciona a la ruta /gestion-de-socios/agregar-socio
       {
-        path: 'agregar-socio', /*TODO: Fixear sacar el modal */
+        path: 'agregar-socio',
         component: DialogBodyComponent,
       }, // Formulario para agregar un socio
       {
-        path: 'editar-socio', /*TODO: Fixear sacar el modal */
+        path: 'editar-socio', 
         component: DialogBodyComponent,
-      }, // Formulario para agregar un socio
+      },
       {
-        path: 'ver-socio', /*TODO: Fixear sacar el modal */
+        path: 'ver-socio',
         component: DialogBodyComponent,
-      }, // Formulario para agregar un socio
+      },
     ],
   }, // Gestión de socios
-  { path: '**', component: PageNotFoundComponent }, // Redirecciona a la ruta /gestion-de-socios
+  { path: '**', component: PageNotFoundComponent }, // Not found
 ];
 
 @NgModule({

@@ -15,7 +15,8 @@
               <mat-label>Nombre de usuario</mat-label>
               <input
                 matInput
-                placeholder="Usuario"
+                type ="text"
+                required title = "Completar"
                 autocomplete="on"
                 formControlName="username"
                 maxlength="30"
@@ -29,8 +30,8 @@
               <mat-label>Contraseña</mat-label>
               <input
                 matInput
-                placeholder="Contraseña"
                 type="password"
+                required title = "Completar"
                 autocomplete="off"
                 formControlName="password"
                 maxlength="30"
@@ -44,13 +45,13 @@
               <mat-label>Tipo de usuario</mat-label>
               <mat-select
                 name="tipo de Usuario"
-                placeholder="Click para desplegar"
                 formControlName="tipoDeUsuario"
               >
                 <!-- el name entiendo que es innecesario a menos que cambies algo del mat select en otro lado-->
                 <!-- NO USAR ngModel si estas usando formControl PORQUE ROMPE-->
-                <mat-option *ngFor="let tipo of tipoDeUsuario" [value]="tipo">{{
-                  tipo
+                <!-- esto es la propiedad del array (el .nombre). Usar esas, no las del JSON-->
+                <mat-option *ngFor="let tipo of tipoDeUsuariosArray" [value]="tipo" >{{
+                  tipo.nombre 
                 }}</mat-option>
               </mat-select>
             </mat-form-field>
@@ -67,7 +68,8 @@
               <mat-label>Nombre de la empresa</mat-label>
               <input
                 matInput
-                placeholder="nombreEmpresa"
+                type ="text"
+                required title = "Completar"
                 autocomplete="on"
                 formControlName="nombreEmpresa"
                 maxlength="10"
@@ -82,7 +84,8 @@
               <mat-label>Razon Social</mat-label>
               <input
                 matInput
-                placeholder="Razon Social"
+                type ="text"
+                required title = "Completar"
                 autocomplete="on"
                 formControlName="razonSocial"
                 maxlength="70"
@@ -98,12 +101,12 @@
             <mat-label>Telefono de la empresa</mat-label>
             <input
               matInput
-              placeholder="Telefono de la empresa"
               autocomplete="on"
+              required title = "Completar"
               formControlName="telefono"
               maxlength="30"
               minlength="1"
-              type="text"
+              type="tel"
             />
             <mat-icon matSuffix>phone</mat-icon>
             <!-- borrar / cambiar por un icono-->
@@ -114,7 +117,8 @@
             <mat-label>CUIT</mat-label>
             <input
               matInput
-              placeholder="cuit"
+              type ="text"
+              required title = "Completar"
               autocomplete="on"
               formControlName="cuit"
               maxlength="12"
@@ -129,8 +133,8 @@
             <mat-label>Email</mat-label>
             <input
               matInput
-              placeholder="Email"
               autocomplete="on"
+              required title = "Completar"
               formControlName="mail"
               maxlength="90"
               minlength="10"
@@ -142,14 +146,13 @@
         </div>
         <div class="form-field">
           <mat-form-field class="w-full">
-            <mat-label>Tamaño de la empresa</mat-label>
+            <mat-label>Tipo de Socio</mat-label>
             <mat-select
               name="tipoDeSocio"
-              placeholder="Click para desplegar"
               formControlName="tipoDeSocio"
             >
-              <mat-option *ngFor="let tipo of tipoDeSocio" [value]="tipo">{{
-                tipo
+              <mat-option *ngFor="let tipo of tipoDeSociosArray" [value]="tipo" >{{ 
+                tipo.tipoDeSocio
               }}</mat-option>
             </mat-select>
           </mat-form-field>
@@ -159,7 +162,8 @@
             <mat-label>URL de la empresa</mat-label>
             <input
               matInput
-              placeholder="URL del Socio"
+              type="url"
+              required title = "Completar"
               autocomplete="on"
               formControlName="urlSocio"
               maxlength="50"
@@ -174,11 +178,9 @@
             <mat-label>Area de expertise</mat-label>
             <mat-select
               name="Area"
-              placeholder="Seleccione area de expertise"
-              formControlName="area"
-            >
-              <mat-option *ngFor="let area of Area" [value]="area">{{
-                area
+              formControlName="area" >
+              <mat-option *ngFor="let area of areasArray" [value]="area">{{
+                area.area
               }}</mat-option>
             </mat-select>
           </mat-form-field>
@@ -188,7 +190,7 @@
             <mat-label>Calle</mat-label>
             <input
               matInput
-              placeholder="Calle"
+              required title = "Completar"
               autocomplete="on"
               formControlName="calle"
               maxlength="100"
@@ -205,7 +207,7 @@
             <mat-label>Codigo Postal</mat-label>
             <input
               matInput
-              placeholder="Codigo Postal"
+              required title = "Completar"
               autocomplete="on"
               formControlName="codigoPostal"
               max="9999"
@@ -220,11 +222,10 @@
             <mat-label>Altura</mat-label>
             <input
               matInput
-              placeholder="Altura"
+              required title = "Completar"
               autocomplete="on"
               formControlName="altura"
               max="9999"
-              type="number"
               type="number"
             />
             <mat-icon matSuffix>sarasa</mat-icon>
@@ -234,7 +235,7 @@
             <mat-label>Piso</mat-label>
             <input
               matInput
-              placeholder="Piso"
+              required title = "Completar"
               autocomplete="on"
               formControlName="piso"
               maxlength="4"
@@ -246,25 +247,24 @@
           </mat-form-field>
         </div>
         <div class="form-field">
-          <mat-form-field class="w-full">
-            <mat-label>Provincia</mat-label>
-            <mat-select
+          <mat-form-field class="w-full" name="provincia">
+            <mat-label for="Provincia">Provincia</mat-label>
+            <mat-select 
               name="Provincia"
-              placeholder="Seleccione la provincia"
               formControlName="provincia"
+              id="Provincia"
             >
-               <mat-option
+              <mat-option
                 *ngFor="let provincia of provinciasArray"
                 [value]="provincia"
-                >{{ provincia.nombre }}</mat-option
-              > 
+              >{{ provincia.nombreProvincia }}</mat-option>
             </mat-select>
           </mat-form-field>
           <mat-form-field class="w-full">
             <mat-label>Logo URL</mat-label>
             <input
               matInput
-              placeholder="Logo URL"
+              required title = "Completar"
               autocomplete="on"
               formControlName="urlLogo"
               maxlength="90"

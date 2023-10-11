@@ -16,7 +16,7 @@
                 AGREGAR USUARIO DE PRUEBA 
             </button>
             <div class="flex justify-center">
-                <input type="text" placeholder="Buscar" class="font-Monserrat border-2 border-ligth-blue pl-2 contrast-more:border-ligth-blue focus:border-ligth-blue focus:outline-none">
+                <input type="text" placeholder="Buscar" id="buscar" class="font-Monserrat border-2 border-ligth-blue pl-2 contrast-more:border-ligth-blue focus:border-ligth-blue focus:outline-none">
                 <button class="flex justify-items-center">
                     <i class="fa-solid fa-magnifying-glass text-white  bg-ligth-blue px-3 py-3.5"></i>
                 </button>
@@ -97,14 +97,20 @@
 
     <div class="">
         <a href="" class="elemento_paginacion"></a>
-        <a href="" class="elemento_paginacion">1</a>
-        <a href="" class="elemento_paginacion">2</a>
-        <a href="" class="elemento_paginacion">3</a>
+        <button (click) = "buscarPagina(1)" class="elemento_paginacion">1</button> <!-- Deberiamos hacer algo tipo un INPUT para que el usuario ponga un numero y mandarselo al TS.
+        @gerardo hace el input y de ultima vemos como mandarselo al html con ViewChild o algo. -->
+        <button (click) = "buscarPagina(2)" class="elemento_paginacion">2</button>
+        <button (click) = "buscarPagina(3)" class="elemento_paginacion">3</button>
         <span class="elemento_paginacion"> ...</span> <!----TODO FIXEAR ESTO */ -->
-        <a href="" class="elemento_paginacion">5</a> 
+        <button (click) = "buscarPagina(5)" class="elemento_paginacion">5</button> 
         <a href="" class="elemento_paginacion">></a>
     </div>
 
-    <span class="absolute right-6 text-sm font-bold font-Monserrat text-dark-blue "> Mostrando 1 de 5</span>
+    <span class="absolute right-6 text-sm font-bold font-Monserrat text-dark-blue "> Mostrando {{this.paginaActual}} de 5</span>
+    <div class="card-footer pb-0 pt-3">
+    </div>
+    <!-- cómo conseguir la cant de paginas totales ni idea. Investiga si queres-->
     
+</div>
+
 </div>
