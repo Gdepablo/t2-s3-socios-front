@@ -35,7 +35,7 @@
       </thead>
       <tbody class="bg-white">
        
-        <tr *ngFor="let socio of socios" class="bg-white">
+        <tr *ngFor="let socio of socios | paginate: {itemsPerPage: cantElementosPorPagina, currentPage: paginaActual, totalItems: sociosTotales}" class="bg-white">
             <td class="text-center py-2 w-1/5">
                 <img class="w-8" src= "assets/Icono_Activo.png" alt="Icono Empresa"> <!--{{socio.logoUrl}}-->
                 <!-- cambiar el url por {socio.logoUrl}-->
@@ -94,23 +94,17 @@
 </div>
 
 <div class = "bg-white font-Monserrat text-sm flex mx-auto w-[90%] py-5 justify-center relative">
-
     <div class="">
+        <pagination-controls (pageChange)="this.paginaActual = $event" ></pagination-controls>
         <a href="" class="elemento_paginacion"></a>
-        <button (click) = "buscarPagina(1)" class="elemento_paginacion">1</button> <!-- Deberiamos hacer algo tipo un INPUT para que el usuario ponga un numero y mandarselo al TS.
-        @gerardo hace el input y de ultima vemos como mandarselo al html con ViewChild o algo. -->
+        
+        <!--<button (click) = "buscarPagina(1)" class="elemento_paginacion">1</button> 
         <button (click) = "buscarPagina(2)" class="elemento_paginacion">2</button>
         <button (click) = "buscarPagina(3)" class="elemento_paginacion">3</button>
-        <span class="elemento_paginacion"> ...</span> <!----TODO FIXEAR ESTO */ -->
+        <span class="elemento_paginacion"> ...</span> 
         <button (click) = "buscarPagina(5)" class="elemento_paginacion">5</button> 
-        <a href="" class="elemento_paginacion">></a>
+        <a href="" class="elemento_paginacion">></a> -->
     </div>
-
-    <span class="absolute right-6 text-sm font-bold font-Monserrat text-dark-blue "> Mostrando {{this.paginaActual}} de 5</span>
-    <div class="card-footer pb-0 pt-3">
-    </div>
-    <!-- cómo conseguir la cant de paginas totales ni idea. Investiga si queres-->
-    
 </div>
 
 </div>

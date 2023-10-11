@@ -16,7 +16,7 @@
               <input
                 matInput
                 type ="text"
-                required title = "Completar"
+                required
                 autocomplete="on"
                 formControlName="username"
                 maxlength="30"
@@ -31,7 +31,7 @@
               <input
                 matInput
                 type="password"
-                required title = "Completar"
+                required
                 autocomplete="off"
                 formControlName="password"
                 maxlength="30"
@@ -69,7 +69,7 @@
               <input
                 matInput
                 type ="text"
-                required title = "Completar"
+                required
                 autocomplete="on"
                 formControlName="nombreEmpresa"
                 maxlength="10"
@@ -85,7 +85,7 @@
               <input
                 matInput
                 type ="text"
-                required title = "Completar"
+                required
                 autocomplete="on"
                 formControlName="razonSocial"
                 maxlength="70"
@@ -102,11 +102,12 @@
             <input
               matInput
               autocomplete="on"
-              required title = "Completar"
+              required
               formControlName="telefono"
+              pattern="(/(\+?[\d]{1,4})?[\d]{1,4}(\d{4,10})/g)]"
               maxlength="30"
               minlength="1"
-              type="tel"
+              type="text"
             />
             <mat-icon matSuffix>phone</mat-icon>
             <!-- borrar / cambiar por un icono-->
@@ -118,7 +119,7 @@
             <input
               matInput
               type ="text"
-              required title = "Completar"
+              required
               autocomplete="on"
               formControlName="cuit"
               maxlength="12"
@@ -134,7 +135,7 @@
             <input
               matInput
               autocomplete="on"
-              required title = "Completar"
+              required
               formControlName="mail"
               maxlength="90"
               minlength="10"
@@ -163,7 +164,8 @@
             <input
               matInput
               type="url"
-              required title = "Completar"
+              required
+              pattern="^(https?:\/\/|www\.)[A-Za-z0-9-._~:/?#[\]@!$&'()*+,;=%]+\.([A-Za-z]{2,}|xn--[A-Za-z0-9]+)"
               autocomplete="on"
               formControlName="urlSocio"
               maxlength="50"
@@ -190,7 +192,7 @@
             <mat-label>Calle</mat-label>
             <input
               matInput
-              required title = "Completar"
+              required
               autocomplete="on"
               formControlName="calle"
               maxlength="100"
@@ -207,7 +209,7 @@
             <mat-label>Codigo Postal</mat-label>
             <input
               matInput
-              required title = "Completar"
+              required
               autocomplete="on"
               formControlName="codigoPostal"
               max="9999"
@@ -222,7 +224,7 @@
             <mat-label>Altura</mat-label>
             <input
               matInput
-              required title = "Completar"
+              required
               autocomplete="on"
               formControlName="altura"
               max="9999"
@@ -235,11 +237,9 @@
             <mat-label>Piso</mat-label>
             <input
               matInput
-              required title = "Completar"
+              required
               autocomplete="on"
               formControlName="piso"
-              maxlength="4"
-              minlength="1"
               type="number"
             />
             <mat-icon matSuffix>sarasa</mat-icon>
@@ -264,7 +264,7 @@
             <mat-label>Logo URL</mat-label>
             <input
               matInput
-              required title = "Completar"
+              required
               autocomplete="on"
               formControlName="urlLogo"
               maxlength="90"

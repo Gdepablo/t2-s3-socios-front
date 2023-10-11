@@ -81,20 +81,20 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
 
   formData: any = new FormGroup({
     id: new FormControl(null,null), //Ponemos el campo idTipoDeSocio y eso o no vale la pena? Saque el idProvincia
-    username: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30),Validators.pattern(/[^a-zA-Z0-9]/g)]),
+    username: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30),Validators.pattern(/[a-zA-Z0-9]/g)]),
     password: new FormControl(null,[Validators.required, Validators.minLength(8), Validators.maxLength(30)]),
     tipoDeUsuario: new FormControl(null,Validators.required),
-    nombreEmpresa: new FormControl(null,[Validators.required, Validators.minLength(3), Validators.maxLength(50),Validators.pattern(/[^a-zA-Z ]/g)]), //Siglas
-    razonSocial: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(70),Validators.pattern(/[^a-zA-Z \.]/g)]), //Nombre completo
+    nombreEmpresa: new FormControl(null,[Validators.required, Validators.minLength(3), Validators.maxLength(50),Validators.pattern(/[a-zA-Z ]/g)]), //Siglas
+    razonSocial: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(70),Validators.pattern(/[a-zA-Z \.]/g)]), //Nombre completo
     telefono: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30),Validators.pattern(/(\+?[\d]{1,4})?[\d]{1,4}(\d{4,10})/g)]),//DUDOSA EXPRESION
     mail: new FormControl(null,[Validators.required, Validators.minLength(10), Validators.maxLength(90),Validators.email]),
-    cuit: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(12),Validators.pattern(/^(20|23|24|27|30|33|34)([0-9]{9}|-[0-9]{8}-[0-9]{1})$/g)]),
+    cuit: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(12),Validators.pattern(/(20|23|24|27|30|33|34)([0-9]{9}|-[0-9]{8}-[0-9]{1})$/g)]),
     tipoDeSocio: new FormControl(null,Validators.required),
     urlSocio: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(250)]),
     area: new FormControl(null,Validators.required),
-    calle: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(100),Validators.pattern(/[^a-zA-Z ]/g)]),
-    altura: new FormControl(null,[Validators.required, Validators.minLength(1)]),
-    piso: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(3)]),
+    calle: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(100),Validators.pattern(/[a-zA-Z ]/g)]),
+    altura: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.min(1), Validators.max(200000)]),
+    piso: new FormControl(null,[Validators.required,Validators.min(1), Validators.max(165)]),
     codigoPostal: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(4)]),
     provincia: new FormControl(null,Validators.required),
     urlLogo: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(90)]),
@@ -147,7 +147,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     const mailRegex = /[a-zA-Z0-9][a-zA-Z0-9\.\+]*[@]{1}([a-zA-Z\-0-9]+[\.]){1,6}[\.][a-zA-Z]{1,5}/g;
     mail = mail.trim().match(mailRegex)?.join('') || '';
 
-    const urlRegex = /(https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,}|www\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,}|https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9]+\.[^\s]{2,}|www\.[a-zA-Z0-9]+\.[^\s]{2,})/g;
+    const urlRegex = /^(https?:\/\/|www\.)[A-Za-z0-9-._~:/?#[\]@!$&'()*+,;=%]+\.([A-Za-z]{2,}|xn--[A-Za-z0-9]+)/g;
     urlSocio = urlSocio.trim().match(urlRegex)?.join('') || '';
 
     // Nota: faltan tildes, y la ñ

@@ -8,6 +8,7 @@ import { MatDialog} from '@angular/material/dialog';
 import { DialogConfirmDeleteComponent } from '../dialog-confirm-delete/dialog-confirm-delete.component';
 import { catchError, tap, of, forkJoin } from 'rxjs';
 import {concatMap} from 'rxjs/operators'
+import { PaginationInstance } from 'ngx-pagination';
 
 
 @Component({
@@ -17,19 +18,28 @@ import {concatMap} from 'rxjs/operators'
 export class AdministracionComponent implements OnInit, OnDestroy {
   cantElementosPorPagina: number = 1 //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
   paginaActual: number = 1
+  sociosTotales:number= 0
   socios: any[] = []
   usuarioAEditar: any
   formData: any
   editMode: boolean 
+
+  paginationInstance: PaginationInstance = {
+    id: 'socios-pagination', // ID para la instancia de paginación
+    currentPage: this.paginaActual,
+    itemsPerPage: this.cantElementosPorPagina
+  };
   constructor(private socioService: SocioService, private http: HttpClient,  private router: Router, private matDialog: MatDialog){
     this.editMode = false
     disableSaveButton: true //Pasarselo al ts del dialog-body
   }
 
+ 
 
   ngOnInit() {
     this.socioService.findAll().subscribe((socios: any) => {
       this.socios = socios.content;
+      this.sociosTotales = this.socios.length; // Fixed the error by removing the parentheses after length
 
     })
 
@@ -87,7 +97,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
           console.log('Los tipos de usuario, socio y área ya existen en la base de datos. Solo se insertará el socio');
           this.http.post(`${environment.apiUrl}/socios`, {
             usuario: {
-              nombre: "CapusottoOficial223",
+              nombre: "CapusottoOfici342al22343",
               contrasenia: "123456789",
               tipoDeUsuarioId: 1,
             },
@@ -103,7 +113,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
               numeroTelefono: ["1513213", "565465123"],
               mail: "uanchope@gmail.com",
             },
-            nombreDeEmpresa: "Quackity", //Siglas
+            nombreDeEmpresa: "ElMessias", //Siglas
             razonSocial: "Un nombre random", //Nombre completo
             cuit: 23941305679,
             tipoDeSocioId: 1,
@@ -130,7 +140,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
             concatMap(() => {
               return this.http.post(`${environment.apiUrl}/socios`, {
                 usuario: {
-                  nombre: "CapusottoOficial223",
+                  nombre: "CapusottoOficial243252233",
                   contrasenia: "123456789",
                   tipoDeUsuarioId: 1,
                 },
@@ -146,7 +156,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
                   numeroTelefono: ["1513213", "565465123"],
                   mail: "uanchope@gmail.com",
                 },
-                nombreDeEmpresa: "Quackity", //Siglas
+                nombreDeEmpresa: "ElMessias", //Siglas
                 razonSocial: "Un nombre random", //Nombre completo
                 cuit: 253540,
                 tipoDeSocioId: 1,
@@ -160,8 +170,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
               return of(null); // Continuar con otras acciones
             })
           ).subscribe(() => {
-            console.log('Socio insertado con éxito.');
-            // Continuar con otras acciones
+            location.reload()
           });
         }
       });}
@@ -170,14 +179,14 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     document.getElementById('nuevo-socio-modal')?.classList.remove('hidden');
   }
 
-  @HostListener('window:popstate', ['$event'])
+  /*@HostListener('window:popstate', ['$event'])
   onPopState(event: Event): void {
     // Verifica si se activó el botón de retroceso
     if (event.type === 'popstate') { //WIP
       // Recarga la página al hacer clic en el botón de retroceso
       location.reload();
     }
-  }
+  }*/
 
   buscarPagina(numeroPagina: number) { //Si queremos hacerlo por paginación, entonces hay que cambiar un poco el código porque hace el get en el onInit.
     this.socioService.getSociosPorPagina(numeroPagina, this.cantElementosPorPagina).subscribe((socios: any) => {
