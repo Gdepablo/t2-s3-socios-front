@@ -4,8 +4,7 @@ WORKDIR /app
 COPY ./ /app/
 RUN npm install
 
-RUN npm run build --prod
-
+RUN npm run build:development
 
 FROM nginx:stable-alpine
 RUN ls -l

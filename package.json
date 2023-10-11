@@ -35,10 +35,10 @@
   "scripts": {
     "build": "ng build",
     "ng": "ng",
-    "production": "ng build --watch --configuration production",
+    "build:production": "ng build --configuration production",
     "start": "ng serve",
     "test": "ng test",
-    "watch": "ng build --watch --configuration development"
+    "build:development": "ng build --configuration development"
   },
   "version": "0.0.0"
 }
