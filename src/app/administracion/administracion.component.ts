@@ -15,7 +15,7 @@ import {concatMap} from 'rxjs/operators'
   templateUrl: './administracion.component.html',
 })
 export class AdministracionComponent implements OnInit, OnDestroy {
-  cantElementosPorPagina: number = 5 //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
+  cantElementosPorPagina: number = 1 //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
   paginaActual: number = 1
   socios: any[] = []
   usuarioAEditar: any
@@ -86,7 +86,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
           console.log('Los tipos de usuario, socio y área ya existen en la base de datos. Solo se insertará el socio');
           this.http.post(`${environment.apiUrl}/socios`,{
             usuario: {
-              nombre: "CapusottoOficial2",
+              nombre: "CapusottoOficial223",
               contrasenia: "123456789",
               tipoDeUsuarioId: 1,
             },
@@ -174,7 +174,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
       this.socios = socios.content;
       this.paginaActual = numeroPagina
     })
-    location.reload()
+    //location.reload() Esto hace que el pagination no me funcione
   }
 
   buscarSocioSegunNombre(nombre: string) {

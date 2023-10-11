@@ -121,8 +121,8 @@ export class SocioService implements OnDestroy{
   }
 
   getSociosPorPagina(numeroPagina: number, cantSociosPorPagina: number) {
-    const options = numeroPagina ? { params: new HttpParams().set('numeroPagina', numeroPagina).set('cantSociosPorPagina', cantSociosPorPagina)} : {};
-    return this.http.get<any>(`${environment.apiUrl}/socios`, options);
+    return this.http.get<any>(`${environment.apiUrl}/socios?page=${numeroPagina}&size=${cantSociosPorPagina}`);
+    //Funciona la pag 1 pero las demás no.
   }
 
 }
