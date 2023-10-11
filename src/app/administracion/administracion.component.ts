@@ -4,10 +4,10 @@ import { SocioService } from './../SocioService/socioService.service';
 import { Component,OnInit} from '@angular/core';
 import { environment } from 'src/environments/environment.development';
 import { Router } from '@angular/router';
-
-import { MatDialog, MatDialogConfig, MatDialogContainer } from '@angular/material/dialog';
+import { MatDialog} from '@angular/material/dialog';
 import { DialogConfirmDeleteComponent } from '../dialog-confirm-delete/dialog-confirm-delete.component';
-import { concatMap } from 'rxjs';
+import { catchError, tap, of, forkJoin } from 'rxjs';
+import {concatMap} from 'rxjs/operators'
 
 
 @Component({
@@ -70,44 +70,91 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     }
 
     public insertarUsuarioDePrueba(): void {
-    
-      const telefonos = "4542352"; // Obtener la cadena de entrada
-      const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
-      this.http.post(`${environment.apiUrl}/area`, {
-        "nombreArea": "RRII"
-      }).pipe(
-        concatMap(() => this.http.post(`${environment.apiUrl}/tipoDeSocio`, {
-          "nombreTipoSocio": "GRANDE"
-        })),
-        concatMap(() => this.http.post(`${environment.apiUrl}/tipoDeUsuario`, {
-          "nombreTipoDeUsuario": "ADMINISTRADOR"
-        })), concatMap(() => this.http.post<any>(`${environment.apiUrl}/socios`,{
-          usuario: {
-            nombre: "CapusottoO3",
-            contrasenia: "123456789",
-            tipoDeUsuarioId: 1,
-          },
-          ubicacion: {
-            calle: 25,
-            altura: 32,
-            piso: 10,
-            codigoPostal: 3030,
-            idProvincia: 6,
-            nombreProvincia: "BUENOS AIRES"
-          },
-          contacto: {
-            numeroTelefono: ["1513213", "565465123"],
-            mail: "uanchope@gmail.com",
-          },
-          nombreDeEmpresa: "Quackity", //Siglas
-          razonSocial: "Un nombre random", //Nombre completo
-          cuit: 253540,
-          tipoDeSocioId: 1,
-          urlSocio: "https://www.google.com/",
-          areaId: 1,
-          urlLogo: "imgref",
-        }))
-      ).subscribe();}
+      //El concatMap con el pipe es para que ejecute secuencialmente los métodos HTTP. Si no, se ejecutan todos al mismo tiempo. Luego el tap es para recargar la página si tuvo
+      // éxito la solicitud. El catchError es para manejar el error.
+
+// Verificar si los tipos de usuario, socio y área ya existen en la base de datos
+    const verificaciones = forkJoin([
+      this.http.get(`${environment.apiUrl}/area/1`),
+      this.http.get(`${environment.apiUrl}/tipoDeSocio/1`),
+      this.http.get(`${environment.apiUrl}/tipoDeUsuario/1`)
+      ]);
+
+      verificaciones.subscribe(([area, tipoSocio, tipoUsuario]) => {
+        if (area && tipoSocio && tipoUsuario) {
+          // Los tipos de usuario, socio y área existen en la base de datos, no es necesario hacer las solicitudes POST
+          console.log('Los tipos de usuario, socio y área ya existen en la base de datos. Solo se insertará el socio');
+          this.http.post(`${environment.apiUrl}/socios`,{
+            usuario: {
+              nombre: "CapusottoOficial2",
+              contrasenia: "123456789",
+              tipoDeUsuarioId: 1,
+            },
+            ubicacion: {
+              calle: 25,
+              altura: 32,
+              piso: 10,
+              codigoPostal: 3030,
+              idProvincia: 6,
+              nombreProvincia: "BUENOS AIRES"
+            },
+            contacto: {
+              numeroTelefono: ["1513213", "565465123"],
+              mail: "uanchope@gmail.com",
+            },
+            nombreDeEmpresa: "Quackity", //Siglas
+            razonSocial: "Un nombre random", //Nombre completo
+            cuit: 253540,
+            tipoDeSocioId: 1,
+            urlSocio: "https://www.google.com/",
+            areaId: 1,
+            urlLogo: "imgref",
+        }).subscribe(() => {
+            // Recargar la página si tuvo éxito la solicitud
+            location.reload();
+          });
+        } else {
+          // Al menos uno de los tipos de usuario, socio o área no existe en la base de datos, es necesario hacer las solicitudes POST
+          console.log('Al menos uno de los tipos de usuario, socio o área no existe en la base de datos. Se insertarán los tres tipos y el socio');
+          forkJoin([
+            this.http.post(`${environment.apiUrl}/tipoDeUsuario`, {nombre: 'Tipo de usuario de prueba'}),
+            this.http.post(`${environment.apiUrl}/tipoDeSocio`, {nombre: 'Tipo de socio de prueba'}),
+            this.http.post(`${environment.apiUrl}/area`, {nombre: 'Área de prueba'}),
+          ]).pipe(
+            concatMap(() => {
+              return this.http.post(`${environment.apiUrl}/socios`,{
+                usuario: {
+                  nombre: "CapusottoOficial2",
+                  contrasenia: "123456789",
+                  tipoDeUsuarioId: 1,
+                },
+                ubicacion: {
+                  calle: 25,
+                  altura: 32,
+                  piso: 10,
+                  codigoPostal: 3030,
+                  idProvincia: 6,
+                  nombreProvincia: "BUENOS AIRES"
+                },
+                contacto: {
+                  numeroTelefono: ["1513213", "565465123"],
+                  mail: "uanchope@gmail.com",
+                },
+                nombreDeEmpresa: "Quackity", //Siglas
+                razonSocial: "Un nombre random", //Nombre completo
+                cuit: 253540,
+                tipoDeSocioId: 1,
+                urlSocio: "https://www.google.com/",
+                areaId: 1,
+                urlLogo: "imgref",
+            })})
+          ).subscribe(() => {
+            // Recargar la página si tuvo éxito la solicitud
+            location.reload();
+          });
+        }
+      })
+    }
 
   showModal(): void {
     document.getElementById('nuevo-socio-modal')?.classList.remove('hidden');
