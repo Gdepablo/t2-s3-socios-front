@@ -13,6 +13,7 @@ export class SocioService implements OnDestroy{
   tipoDeSociosArray: any[] = []
   tipoDeUsuariosArray:any[] = []
   areasArray: any[] = []
+  sociosYProvincias: any[] = []
   constructor(private http: HttpClient) {
    }
   ngOnDestroy(): void {
@@ -80,14 +81,17 @@ export class SocioService implements OnDestroy{
 }
 
   patchearFormulario(formData:any, usuarioAEditar:any) { //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
-    console.log(usuarioAEditar)
-    console.log(formData)
+    console.log(usuarioAEditar.ubicacion)
+    let provinciaSocio:any[] = [];
+    provinciaSocio.push({nombreProvincia: usuarioAEditar.ubicacion.nombreProvincia, idProvincia: usuarioAEditar.ubicacion.idProvincia})
+    console.log(provinciaSocio)
+
       formData.patchValue({
       id: usuarioAEditar.id,
       idProvincia: usuarioAEditar.ubicacion.idProvincia,
       nombreEmpresa: usuarioAEditar.nombreDeEmpresa,
       razonSocial: usuarioAEditar.razonSocial,
-      cuit: usuarioAEditar.cuit,
+      cuit: usuarioAEditar.cuit, //Tiene que ser un CUIT valido y real
       area: usuarioAEditar.area.area, //esto
       tipoDeSocio: usuarioAEditar.tipoDeSocio,
       tipoDeUsuario: usuarioAEditar.usuario.tipoDeUsuario.nombre, //Esto. Sospecho que como los enum inicializan en null no trae nada
@@ -96,7 +100,7 @@ export class SocioService implements OnDestroy{
       altura: usuarioAEditar.ubicacion.altura,
       piso: usuarioAEditar.ubicacion.piso,
       codigoPostal: usuarioAEditar.ubicacion.codigoPostal,
-      provincia: usuarioAEditar.ubicacion.nombreProvincia.value, //esto
+      provincia: provinciaSocio, //Seleccionar 1
       mail: usuarioAEditar.contacto.mail,
       telefono:usuarioAEditar.contacto.numeroTelefono,
       urlSocio: usuarioAEditar.urlSocio,

@@ -33,7 +33,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
     HttpClientModule,
     ReactiveFormsModule,
     RouterLink,
-    RouterOutlet
+    RouterOutlet,
   ],
   exports: [AdministracionComponent, FormsModule, DialogBodyComponent],
   providers: [

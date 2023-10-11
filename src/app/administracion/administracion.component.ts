@@ -105,7 +105,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
             },
             nombreDeEmpresa: "Quackity", //Siglas
             razonSocial: "Un nombre random", //Nombre completo
-            cuit: 253540,
+            cuit: 23941305679,
             tipoDeSocioId: 1,
             urlSocio: "https://www.google.com/",
             areaId: 1,
