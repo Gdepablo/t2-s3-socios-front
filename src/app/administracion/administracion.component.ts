@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 
 import { MatDialog, MatDialogConfig, MatDialogContainer } from '@angular/material/dialog';
 import { DialogConfirmDeleteComponent } from '../dialog-confirm-delete/dialog-confirm-delete.component';
+import { concatMap } from 'rxjs';
 
 
 @Component({
@@ -68,48 +69,45 @@ export class AdministracionComponent implements OnInit, OnDestroy {
       })
     }
 
-    insertarNecesario():void {
-         this.http.post<any>(`${environment.apiUrl}/area`,{ //Tipo de usuario no encontrado??? Por que?
-        "nombreArea": "RRII"
-    }).subscribe();
-      this.http.post<any>(`${environment.apiUrl}/tipoDeSocio`,{ 
-          "nombreTipoSocio": "GRANDE"
-      }).subscribe();
-      this.http.post<any>(`${environment.apiUrl}/tipoDeUsuario`,{
-        "nombreTipoDeUsuario": "ADMINISTRADOR"
-    }).subscribe();
-    }
-
     public insertarUsuarioDePrueba(): void {
+    
       const telefonos = "4542352"; // Obtener la cadena de entrada
       const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
-      this.insertarNecesario();
-      this.http.post<any>(`${environment.apiUrl}/socios`,{
-        usuario: {
-          nombre: "CapusottoO3",
-          contrasenia: "123456789",
-          tipoDeUsuarioId: 1,
-        },
-        ubicacion: {
-          calle: 25,
-          altura: 32,
-          piso: 10,
-          codigoPostal: 3030,
-          idProvincia: 6,
-          nombreProvincia: "BUENOS AIRES"
-        },
-        contacto: {
-          numeroTelefono: ["1513213", "565465123"],
-          mail: "uanchope@gmail.com",
-        },
-        nombreDeEmpresa: "Quackity", //Siglas
-        razonSocial: "Un nombre random", //Nombre completo
-        cuit: 253540,
-        tipoDeSocioId: 1,
-        urlSocio: "https://www.google.com/",
-        areaId: 1,
-        urlLogo: "imgref",
-      }).subscribe() }
+      this.http.post(`${environment.apiUrl}/area`, {
+        "nombreArea": "RRII"
+      }).pipe(
+        concatMap(() => this.http.post(`${environment.apiUrl}/tipoDeSocio`, {
+          "nombreTipoSocio": "GRANDE"
+        })),
+        concatMap(() => this.http.post(`${environment.apiUrl}/tipoDeUsuario`, {
+          "nombreTipoDeUsuario": "ADMINISTRADOR"
+        })), concatMap(() => this.http.post<any>(`${environment.apiUrl}/socios`,{
+          usuario: {
+            nombre: "CapusottoO3",
+            contrasenia: "123456789",
+            tipoDeUsuarioId: 1,
+          },
+          ubicacion: {
+            calle: 25,
+            altura: 32,
+            piso: 10,
+            codigoPostal: 3030,
+            idProvincia: 6,
+            nombreProvincia: "BUENOS AIRES"
+          },
+          contacto: {
+            numeroTelefono: ["1513213", "565465123"],
+            mail: "uanchope@gmail.com",
+          },
+          nombreDeEmpresa: "Quackity", //Siglas
+          razonSocial: "Un nombre random", //Nombre completo
+          cuit: 253540,
+          tipoDeSocioId: 1,
+          urlSocio: "https://www.google.com/",
+          areaId: 1,
+          urlLogo: "imgref",
+        }))
+      ).subscribe();}
 
   showModal(): void {
     document.getElementById('nuevo-socio-modal')?.classList.remove('hidden');
