@@ -86,7 +86,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     tipoDeUsuario: new FormControl(null,Validators.required),
     nombreEmpresa: new FormControl(null,[Validators.required, Validators.minLength(3), Validators.maxLength(50),Validators.pattern(/[a-zA-Z ]/g)]), //Siglas
     razonSocial: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(70),Validators.pattern(/[a-zA-Z \.]/g)]), //Nombre completo
-    telefono: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(30),Validators.pattern(/(\+?[\d]{1,4})?[\d]{1,4}(\d{4,10})/g)]),//DUDOSA EXPRESION
+    telefono: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(300),Validators.pattern(/^(011|11|15|015)\d{8}(?:,(011|11|15|015)\d{8})*$/g)]),//DUDOSA EXPRESION
     mail: new FormControl(null,[Validators.required, Validators.minLength(10), Validators.maxLength(90),Validators.email]),
     cuit: new FormControl(null,[Validators.required, Validators.minLength(1), Validators.maxLength(12),Validators.pattern(/(20|23|24|27|30|33|34)([0-9]{9}|-[0-9]{8}-[0-9]{1})$/g)]),
     tipoDeSocio: new FormControl(null,Validators.required),
@@ -138,8 +138,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     let provincia = this.formData.get('provincia').value;
     let urlLogo = this.formData.get('urlLogo').value;
     
-    // telefono: +54? (11)|11 1234-5678, +54? (11)|11 1234-?5679
-    // const telefonoRegex = /((([+][\d]{1,4})?[\d]{1,20})[,]?){1,3}/g;
+    // const telefonoRegex = /^(011|11|15|015)\d{8}(?:,(011|11|15|015)\d{8})*$/g;
     // Se eliminan todo menos los numeros, el + y la ,
     // luego se matchea con el regex y se vuelve a unir
     // telefono = telefono.trim().replace(/[^0-9,\+]/g, '').match(telefonoRegex)?.join('') || '';
@@ -164,7 +163,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       razonSocial === null || razonSocial === '' || razonSocial === undefined || razonSocial.length < 1 || razonSocial.length > 70 ||
       razonSocial.trim().match(/[^a-zA-Z \.]/g) || // pepsi co SRL
       // telefono
-      telefono === null || telefono === '' || telefono === undefined || telefono.length < 1 || telefono.length > 30 || // ~13
+      telefono === null || telefono === '' || telefono === undefined || telefono.length < 1 || telefono.length > 300 || // ~13
       // !telefono.trim().match(telefonoRegex)?.join('') ||
       // mail
       mail === null || mail === '' || mail === undefined || mail.length < 10 || mail.length > 90 ||

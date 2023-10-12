@@ -109,10 +109,10 @@
             <input
               matInput
               autocomplete="on"
+              pattern="^(011|11|15|015)\d{8}(?:,(011|11|15|015)\d{8})*$"
               required
               formControlName="telefono"
-              pattern="(/(\+?[\d]{1,4})?[\d]{1,4}(\d{4,10})/g)]"
-              maxlength="30"
+              maxlength="300"
               minlength="1"
               type="text"
             />
@@ -175,7 +175,7 @@
               pattern="^(https?:\/\/|www\.)[A-Za-z0-9-._~:/?#[\]@!$&'()*+,;=%]+\.([A-Za-z]{2,}|xn--[A-Za-z0-9]+)"
               autocomplete="on"
               formControlName="urlSocio"
-              maxlength="50"
+              maxlength="500"
               minlength="1"
             />
             <mat-icon matSuffix class="text-dark-blue">link</mat-icon>

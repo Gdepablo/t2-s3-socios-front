@@ -1,4 +1,4 @@
-import { HostListener, OnDestroy } from '@angular/core';
+import { HostListener, Input, OnDestroy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SocioService } from './../SocioService/socioService.service';
 import { Component,OnInit} from '@angular/core';
@@ -8,7 +8,6 @@ import { MatDialog} from '@angular/material/dialog';
 import { DialogConfirmDeleteComponent } from '../dialog-confirm-delete/dialog-confirm-delete.component';
 import { catchError, tap, of, forkJoin } from 'rxjs';
 import {concatMap} from 'rxjs/operators'
-import { PaginationInstance } from 'ngx-pagination';
 
 
 @Component({
@@ -23,7 +22,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   usuarioAEditar: any
   formData: any
   editMode: boolean
-  textoBuscado: string = ''
+  textoBuscado!:string
   constructor(private socioService: SocioService, private http: HttpClient,  private router: Router, private matDialog: MatDialog){
     this.editMode = false
   }
@@ -36,12 +35,16 @@ export class AdministracionComponent implements OnInit, OnDestroy {
       this.socios = socios.content
       this.socioService.findAll().subscribe((socios: any) => 
       { this.sociosTotales = socios.content.length}) //Socios totales de la DB.
+        this.socioService.searchTextChanged.subscribe((data: any) => {
+          this.textoBuscado = data
+        })
 
     })
 
     this.socioService.prueba.subscribe((data: any) => {
       this.formData = data
     })
+    
     
   }
 

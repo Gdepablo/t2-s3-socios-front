@@ -9,8 +9,10 @@ import {Observable} from 'rxjs';
 })
 export class SocioService implements OnDestroy{
   prueba: EventEmitter<any>= new EventEmitter();
+  searchTextChanged: EventEmitter<any>= new EventEmitter();
   provincias: any[] = []
   tipoDeSociosArray: any[] = []
+  
   tipoDeUsuariosArray:any[] = []
   areasArray: any[] = []
   sociosYProvincias: any[] = []
@@ -26,13 +28,6 @@ export class SocioService implements OnDestroy{
 
    public saveUser(formData: any): Observable<Object> {
     let formJSON = this.formatearJSON(formData)
-    /*const isUser = this.http.get<any>(`${environment.apiUrl}/socios/${formJSON.usuario.nombre}`);
-    if (isUser) {
-      return new Observable((observer) => {
-        observer.error('El usuario ya existe');
-      });
-    }*/
-
     return this.http.post<any>(`${environment.apiUrl}/socios`,formJSON)//Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
    }
    

@@ -1,6 +1,6 @@
 <div class="flex justify-center">
-    <input type="text" #searchInput (input) = "buscarSocioSegun()" placeholder="Buscar" id="buscar" class="font-Monserrat border-2 border-ligth-blue pl-2 contrast-more:border-ligth-blue focus:border-ligth-blue focus:outline-none">
-    <a class="flex justify-items-center">
+    <input type="text" #searchInput placeholder="Buscar" id="buscar" class="font-Monserrat border-2 border-ligth-blue pl-2 contrast-more:border-ligth-blue focus:border-ligth-blue focus:outline-none">
+    <button class="flex justify-items-center" (click) = "buscarSocioSegun()">
         <i class="fa-solid fa-magnifying-glass text-white  bg-ligth-blue px-3 py-3.5"></i>
-    </a>
+    </button>
 </div>
