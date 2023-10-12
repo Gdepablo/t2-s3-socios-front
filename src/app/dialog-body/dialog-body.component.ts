@@ -139,10 +139,10 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     let urlLogo = this.formData.get('urlLogo').value;
     
     // telefono: +54? (11)|11 1234-5678, +54? (11)|11 1234-?5679
-    const telefonoRegex = /(\+?[\d]{1,4})?[\d]{1,4}(\d{4,10})/g;
+    // const telefonoRegex = /((([+][\d]{1,4})?[\d]{1,20})[,]?){1,3}/g;
     // Se eliminan todo menos los numeros, el + y la ,
     // luego se matchea con el regex y se vuelve a unir
-    telefono = telefono.trim().replace(/[^0-9,\+]/g, '').match(telefonoRegex)?.join('') || '';
+    // telefono = telefono.trim().replace(/[^0-9,\+]/g, '').match(telefonoRegex)?.join('') || '';
 
     const mailRegex = /[a-zA-Z0-9][a-zA-Z0-9\.\+]*[@]{1}([a-zA-Z\-0-9]+[\.]){1,6}[\.][a-zA-Z]{1,5}/g;
     mail = mail.trim().match(mailRegex)?.join('') || '';
@@ -152,19 +152,20 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
 
     // Nota: faltan tildes, y la ñ
     return !(username === null || username === '' || username === undefined || username.length < 1 || username.length > 30 ||
-      username.match(/[^a-zA-Z0-9]/g) ||
+      username.trim().match(/[^a-zA-Z0-9]/g) ||
       // password
       password === null || password === '' || password === undefined || password.length < 8 || password.length > 30 ||
       // tipoDeUsuario
       tipoDeUsuario === null || tipoDeUsuario === '' || tipoDeUsuario === undefined || this.tipoDeUsuariosArray.includes(tipoDeUsuario) === false ||
       // nombreEmpresa
       nombreEmpresa === null || nombreEmpresa === '' || nombreEmpresa === undefined || nombreEmpresa.length < 3 || nombreEmpresa.length > 50 ||
-      nombreEmpresa.match(/[^a-zA-Z ]/g) || // pepsi
+      nombreEmpresa.trim().match(/[^a-zA-Z ]/g) || // pepsi
       // razonSocial
       razonSocial === null || razonSocial === '' || razonSocial === undefined || razonSocial.length < 1 || razonSocial.length > 70 ||
-      razonSocial.match(/[^a-zA-Z \.]/g) || // pepsi co SRL
+      razonSocial.trim().match(/[^a-zA-Z \.]/g) || // pepsi co SRL
       // telefono
       telefono === null || telefono === '' || telefono === undefined || telefono.length < 1 || telefono.length > 30 || // ~13
+      // !telefono.trim().match(telefonoRegex)?.join('') ||
       // mail
       mail === null || mail === '' || mail === undefined || mail.length < 10 || mail.length > 90 ||
       // cuit
@@ -176,7 +177,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       // area
       area === null || area === '' || area === undefined || this.areasArray.includes(area) === false ||
       // calle
-      calle === null || calle === '' || calle === undefined || calle.length < 1 || calle.length > 100 || calle.match(/[^a-zA-Z ]/g) ||
+      calle === null || calle === '' || calle === undefined || calle.length < 1 || calle.length > 100 || calle.trim().match(/[^a-zA-Z ]/g) ||
       // altura
       altura === null || altura === undefined || altura < 1 ||
       // piso
