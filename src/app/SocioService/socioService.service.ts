@@ -27,13 +27,6 @@ export class SocioService implements OnDestroy{
 
   public saveUser(formData: any): Observable<Object> {
     let formJSON = this.formatearJSON(formData);
-    /*const isUser = this.http.get<any>(`${environment.apiUrl}/socios/${formJSON.usuario.nombre}`);
-    if (isUser) {
-      return new Observable((observer) => {
-        observer.error('El usuario ya existe');
-      });
-    }*/
-
     return this.http.post<any>(`${environment.apiUrl}/socios`, formJSON); //Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
   }
 
@@ -55,36 +48,37 @@ export class SocioService implements OnDestroy{
   }
 
   public formatearJSON(formData: any) {
-    const telefonos = formData.get("telefono").value.toString(); // Obtener la cadena de entrada
-    const telefonoArray = telefonos.split(","); // Dividir la cadena en un arreglo
+    console.log(formData.get('telefono').value)
+    const telefonos = formData.get('telefono').value.toString(); // Obtener la cadena de entrada
+    const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
 
     // Eliminar espacios en blanco de cada valor y agregarlos a la lista de correos electrónicos
     let telefonoList: string[] = telefonoArray.map((email: string) =>
       email.trim(),
     );
     return {
-      nombreDeEmpresa: formData.get("nombreEmpresa").value,
-      razonSocial: formData.get("razonSocial").value,
-      cuit: formData.get("cuit").value.replace(/[^\d]/g, ""), // << llena aca
-      urlSocio: formData.get("urlSocio").value,
-      urlLogo: formData.get("urlLogo").value,
-      areaId: formData.get("area").value.id,
-      tipoDeSocioId: formData.get("tipoDeSocio").value.id,
+      nombreDeEmpresa: formData.get('nombreEmpresa').value,
+      razonSocial: formData.get('razonSocial').value,
+      cuit: formData.get('cuit').value.replace(/[^\d]/g, ''), // << llena aca
+      urlSocio: formData.get('urlSocio').value,
+      urlLogo: formData.get('urlLogo').value,
+      areaId: formData.get('area').value.id,
+      tipoDeSocioId: formData.get('tipoDeSocio').value.id,
       usuario: {
-        tipoDeUsuarioId: formData.get("tipoDeUsuario").value.id,
-        nombre: formData.get("username").value,
-        contrasenia: formData.get("password").value,
+        tipoDeUsuarioId: formData.get('tipoDeUsuario').value.id,
+        nombre: formData.get('username').value,
+        contrasenia: formData.get('password').value,
       },
       ubicacion: {
-        calle: formData.get("calle").value,
-        altura: formData.get("altura").value,
-        piso: formData.get("piso").value,
-        codigoPostal: formData.get("codigoPostal").value,
-        nombreProvincia: formData.get("provincia").value.nombre,
-        idProvincia: formData.get("provincia").value.id,
+        calle: formData.get('calle').value,
+        altura: formData.get('altura').value,
+        piso: formData.get('piso').value,
+        codigoPostal: formData.get('codigoPostal').value,
+        nombreProvincia: formData.get('provincia').value.nombre,
+        idProvincia: formData.get('provincia').value.id,
       },
       contacto: {
-        mail: formData.get("mail").value,
+        mail: formData.get('mail').value,
         numeroTelefono: telefonoList, //ingresar los valores de telefono separados por coma. Por ej 5555555, 666666
       },
     };
@@ -92,13 +86,12 @@ export class SocioService implements OnDestroy{
 
   patchearFormulario(formData: any, usuarioAEditar: any) {
     //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
-    console.log(usuarioAEditar.ubicacion);
+    console.log(formData.get('razonSocial').value)
     let provinciaSocio: any[] = [];
     provinciaSocio.push({
       nombreProvincia: usuarioAEditar.ubicacion.nombreProvincia,
       idProvincia: usuarioAEditar.ubicacion.idProvincia,
     });
-    console.log(provinciaSocio);
 
     formData.patchValue({
       id: usuarioAEditar.id,
@@ -148,8 +141,7 @@ export class SocioService implements OnDestroy{
       console.log(textoBusqueda + "hola")
       return this.buscarSegun(numeroPagina, cantSociosPorPagina,textoBusqueda, '');
     }
-    
-    //Funciona la pag 1 pero las demás no.
+
   }
 
   buscarSegun(

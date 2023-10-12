@@ -44,8 +44,6 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     this.socioService.prueba.subscribe((data: any) => {
       this.formData = data
     })
-    
-    
   }
 
   ngOnDestroy(): void {
@@ -215,10 +213,6 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     //location.reload() Esto hace que el pagination no me funcione
   }
 
-  buscarSocioSegun() {
-    this.searchText = 'fafafa'
-    this.ngOnInit()
-  };
   
 
   cambiarPagina(isNext: boolean) {

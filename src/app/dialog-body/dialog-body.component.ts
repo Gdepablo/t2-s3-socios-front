@@ -30,6 +30,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     this.obtenerProvincias();
 
     this.socioService.prueba.emit(this.formData);
+
   }
 
   private obtenerTipoDeUsuario() {
@@ -54,7 +55,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
           tipoDeSocio: tipoDeSocio.nombreTipoSocio,
           id: tipoDeSocio.id,
         }); //nombreTipoSocio viene del back, asi se llama en el JSON.
-      }); //Por algun motivo me los está trayendo duplicados, REVISAR. ES SOLO EN EL UPDATE. EN EL VER NO PASA.
+      }); //Por algun motivo me los está trayendo duplicados, REVISAR.
       this.tipoDeSociosArray = this.socioService.tipoDeSociosArray;
     });
   }
@@ -67,7 +68,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       this.areasArray = this.socioService.areasArray;
     });
   }
-  //TOdo ok, pero estoy con juan
+  
   private obtenerProvincias() {
     this.socioService.getProvincias().subscribe((provinciasJSON: any) => {
       provinciasJSON.provincias.forEach((provincia: any) => {
@@ -132,8 +133,8 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     ]),
     cuit: new FormControl(null, [
       Validators.required,
-      Validators.minLength(1),
-      Validators.maxLength(12),
+      Validators.minLength(11),
+      Validators.maxLength(13),
       Validators.pattern(
         /(20|23|24|27|30|33|34)([0-9]{9}|-[0-9]{8}-[0-9]{1})$/g,
       ),
@@ -226,9 +227,9 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       /[a-zA-Z0-9][a-zA-Z0-9\.\+]*[@]{1}([a-zA-Z\-0-9]+[\.]){1,6}[\.][a-zA-Z]{1,5}/g;
     mail = mail.trim().match(mailRegex)?.join("") || "";
 
-    const urlRegex =
-      /^(https?:\/\/|www\.)[A-Za-z0-9-._~:/?#[\]@!$&'()*+,;=%]+\.([A-Za-z]{2,}|xn--[A-Za-z0-9]+)/g;
-    urlSocio = urlSocio.trim().match(urlRegex)?.join("") || "";
+    //const urlRegex =
+      ///^(https?:\/\/|www\.)[A-Za-z0-9-._~:/?#[\]@!$&'()*+,;=%]+\.([A-Za-z]{2,}|xn--[A-Za-z0-9]+)$/g;
+   // urlSocio = urlSocio.trim().match(urlRegex)?.join("") || "";
 
     // Nota: faltan tildes, y la ñ
     return !(
@@ -280,8 +281,8 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       cuit === null ||
       cuit === "" ||
       cuit === undefined ||
-      cuit.length < 1 ||
-      cuit.length > 12 ||
+      cuit.length < 11 ||
+      cuit.length > 13 ||
       !this.isCuitValid(cuit) ||
       // tipoDeSocio
       tipoDeSocio === null ||
