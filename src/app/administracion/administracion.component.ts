@@ -17,7 +17,7 @@ import { PaginationInstance } from 'ngx-pagination';
 })
 export class AdministracionComponent implements OnInit, OnDestroy {
   cantElementosPorPagina: number = 1 //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
-  paginaActual: number = 1
+  paginaActual: number = 0
   sociosTotales:number= 0
   socios: any[] = []
   usuarioAEditar: any
@@ -34,7 +34,8 @@ export class AdministracionComponent implements OnInit, OnDestroy {
 
     this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
       this.socios = socios.content
-      this.socioService.findAll().subscribe((socios: any) => { this.sociosTotales = socios.content.length}) //Socios totales de la DB.
+      this.socioService.findAll().subscribe((socios: any) => 
+      { this.sociosTotales = socios.content.length}) //Socios totales de la DB.
 
     })
 
@@ -92,7 +93,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
           console.log('Los tipos de usuario, socio y área ya existen en la base de datos. Solo se insertará el socio');
           this.http.post(`${environment.apiUrl}/socios`, {
             usuario: {
-              nombre: "CapusottoOfici342al22343",
+              nombre: "CapusottoOfici33342al22343",
               contrasenia: "123456789",
               tipoDeUsuarioId: 1,
             },
@@ -108,7 +109,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
               numeroTelefono: ["1513213", "565465123"],
               mail: "uanchope@gmail.com",
             },
-            nombreDeEmpresa: "ElMessias", //Siglas
+            nombreDeEmpresa: "ElMessias2", //Siglas
             razonSocial: "Un nombre random", //Nombre completo
             cuit: 23941305679,
             tipoDeSocioId: 1,
@@ -135,7 +136,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
             concatMap(() => {
               return this.http.post(`${environment.apiUrl}/socios`, {
                 usuario: {
-                  nombre: "CapusottoOficial243252233",
+                  nombre: "CapusottoOficial2432522335353",
                   contrasenia: "123456789",
                   tipoDeUsuarioId: 1,
                 },
@@ -151,7 +152,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
                   numeroTelefono: ["1513213", "565465123"],
                   mail: "uanchope@gmail.com",
                 },
-                nombreDeEmpresa: "ElMessias", //Siglas
+                nombreDeEmpresa: "ElMessias3", //Siglas
                 razonSocial: "Un nombre random", //Nombre completo
                 cuit: 253540,
                 tipoDeSocioId: 1,
@@ -165,7 +166,6 @@ export class AdministracionComponent implements OnInit, OnDestroy {
               return of(null); // Continuar con otras acciones
             })
           ).subscribe(() => {
-            location.reload()
           });
         }
       });}
@@ -208,15 +208,15 @@ export class AdministracionComponent implements OnInit, OnDestroy {
         this.paginaActual = this.paginaActual + 1;
         this.ngOnInit();
       } else {
-        this.paginaActual = 1
+        this.paginaActual = 0
         location.reload()
       }
     } else {
-      if (this.paginaActual > 1) {
+      if (this.paginaActual >= 1) {
         this.paginaActual = this.paginaActual - 1;
         this.ngOnInit()
       } else {
-        this.paginaActual = 1
+        this.paginaActual = 0
         location.reload()
   
       }

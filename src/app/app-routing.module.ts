@@ -6,6 +6,7 @@ import { RouterModule,RouterOutlet, Routes } from '@angular/router';
 import { PageNotFoundComponent } from './page-not-found-component/page-not-found-component.component';
 import { AdministracionComponent } from './administracion/administracion.component';
 import { DialogBodyComponent } from './dialog-body/dialog-body.component';
+import { VerSocioComponent } from './ver-socio/ver-socio.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/gestion-de-socios', pathMatch: 'full' }, // Redirecciona a la ruta /gestion-de-socios
@@ -23,7 +24,7 @@ const routes: Routes = [
       },
       {
         path: 'ver-socio',
-        component: DialogBodyComponent,
+        component: VerSocioComponent,
       },
     ],
   }, // Gestión de socios

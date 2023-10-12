@@ -3,7 +3,7 @@
 
     <div>
         <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold
-        text-2xl pl-2 py-6">Gestion de Socios</h1>
+        text-2xl pl-2 py-6">Gestion de socios</h1>
     </div>
 
     <div class="rounded-none bg-white relative overflow-x-auto pt-6">
@@ -31,8 +31,7 @@
       </thead>
       <tbody class="bg-white">
        
-        <ng-container *ngFor="let socio of socios" class="bg-white">
-            <tr *ngIf="textoBuscado === '' || this.buscarSocioSegun(textoBuscado,'') || this.buscarSocioSegun(textoBuscado,'')">
+            <tr ng-container *ngFor="let socio of socios" class="bg-white">
             <td class="text-center py-2 w-1/5">
                 <img class="w-8" src= "assets/Icono_Activo.png" alt="Icono Empresa"> <!--{{socio.logoUrl}}-->
                 <!-- cambiar el url por {socio.logoUrl}-->
@@ -59,34 +58,7 @@
                 <img class=" px-1" src="assets/Icono_Eliminar.png" alt="Eliminar Socio">
             </button>
           </td>
-        <!-- </a> -->
         </tr>
-    </ng-container>
-        
-
-        <!-- Dejo uno hardcodeado para ver como se veria, despues elimina esto -->
-        <tr>
-            <td class="text-center py-2 w-1/5">
-             <img class="w-8" src="../../assets/figma.png" alt="Icono Empresa">
-         </td> 
-         <td class="text-center py-2 w-1/5" >Socio_1</td>
-            <td class="text-center py-2 w-1/5" >Camara</td>
-            <td class="text-center py-2 w-1/5" > 
-                MISIONES
-            </td>
-         <td class=" flex justify-center py-2" >
-            <a href="./" >
-                <img class=" px-1" src="assets/Icono_Ver.png" alt="Ver Socio">
-            </a>
-            <a href="./" >
-                <img class=" px-1" src="assets/Icono_Editar.png" alt="Editar Socio">
-            </a>
-            <a href="./" >
-                <img class=" px-1" src="assets/Icono_Eliminar.png" alt="Eliminar Socio">
-            </a>
-         </td>
-        </tr>
-
       </tbody>
   </table>
 </div>
