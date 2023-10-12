@@ -6,8 +6,8 @@ import { environment } from 'src/environments/environment.development';
 import { Router } from '@angular/router';
 import { MatDialog} from '@angular/material/dialog';
 import { DialogConfirmDeleteComponent } from '../dialog-confirm-delete/dialog-confirm-delete.component';
-import { catchError, tap, of, forkJoin } from 'rxjs';
-import {concatMap} from 'rxjs/operators'
+import { catchError, tap, of, forkJoin, pipe } from 'rxjs';
+import {concatMap, debounceTime, distinctUntilChanged} from 'rxjs/operators'
 
 
 @Component({
@@ -15,6 +15,7 @@ import {concatMap} from 'rxjs/operators'
   templateUrl: "./administracion.component.html",
 })
 export class AdministracionComponent implements OnInit, OnDestroy {
+  searchForm: any;
   cantElementosPorPagina: number = 1; //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
   paginaActual: number = 0;
   sociosTotales: number = 0;
@@ -22,13 +23,24 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   usuarioAEditar: any;
   formData: any;
   editMode: boolean;
-  textoBuscado: string = "";
   constructor(
     private socioService: SocioService,
     private http: HttpClient,
     private router: Router,
     private matDialog: MatDialog,
   ) {
+    this.socioService.searchTextChanged.subscribe((data: any) => {
+      this.searchForm = data
+    }), pipe (debounceTime(1000),
+    distinctUntilChanged(),
+    switchMap((v) => this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
+      this.socios = socios.content
+      this.socioService.findAll().subscribe((socios: any) => 
+      { this.sociosTotales = socios.content.length}) //Socios totales de la DB.
+        //WIP
+    })), pipe (this.searchForm.get('search')?.valueChanges.subscribe((data: any) => {
+      (value:any) => {
+        this.socios = value?.socios}}))
     this.editMode = false;
   }
 
@@ -38,10 +50,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
       this.socios = socios.content
       this.socioService.findAll().subscribe((socios: any) => 
       { this.sociosTotales = socios.content.length}) //Socios totales de la DB.
-        this.socioService.searchTextChanged.subscribe((data: any) => {
-          this.textoBuscado = data
-        })
-
+        
     })
 
     this.socioService.prueba.subscribe((data: any) => {
@@ -219,13 +228,16 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   }
 
   buscarSocioSegun(nombre: string, area: string) {
+    let resultado = false;
     this.socioService
       .buscarSegun(this.paginaActual, this.cantElementosPorPagina, nombre, area)
-      .subscribe((elem) => ((elem as Array<any>).length == 0 ? false : true));
-  }
-
-  busqueda(searchValue: string) {
-    this.textoBuscado = searchValue;
+      .subscribe((elem) => {
+        if ((elem as Array<any>).length > 0) {
+          resultado = true;
+        } else { resultado = false }
+      });
+    console.log(resultado);
+    return resultado;
   }
 
   cambiarPagina(isNext: boolean) {

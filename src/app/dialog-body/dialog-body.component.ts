@@ -122,7 +122,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       Validators.required,
       Validators.minLength(1),
       Validators.maxLength(300),
-      Validators.pattern(/(\+?[\d]{1,4})?[\d]{1,4}(\d{4,10})/g),
+      Validators.pattern(/^(011|11|15|015)\d{8}(?:,(011|11|15|015)\d{8})*$/g),
     ]), //DUDOSA EXPRESION
     mail: new FormControl(null, [
       Validators.required,
@@ -142,7 +142,8 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     urlSocio: new FormControl(null, [
       Validators.required,
       Validators.minLength(1),
-      Validators.maxLength(250),
+      Validators.maxLength(500),
+      Validators.pattern(/^(https?:\/\/|www\.)[A-Za-z0-9-._~:/?#[\]@!$&'()*+,;=%]+\.([A-Za-z]{2,}|xn--[A-Za-z0-9]+)/g)
     ]),
     area: new FormControl(null, Validators.required),
     calle: new FormControl(null, [
@@ -216,7 +217,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     let urlLogo = this.formData.get("urlLogo").value;
 
     // telefono: +54? (11)|11 1234-5678, +54? (11)|11 1234-?5679
-    // const telefonoRegex = /((([+][\d]{1,4})?[\d]{1,20})[,]?){1,3}/g;
+    // const telefonoRegex = /^(011|11|15|015)\d{8}(?:,(011|11|15|015)\d{8})*$/g;
     // Se eliminan todo menos los numeros, el + y la ,
     // luego se matchea con el regex y se vuelve a unir
     // telefono = telefono.trim().replace(/[^0-9,\+]/g, '').match(telefonoRegex)?.join('') || '';
@@ -267,7 +268,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       telefono === "" ||
       telefono === undefined ||
       telefono.length < 1 ||
-      telefono.length > 30 || // ~13
+      telefono.length > 300 || // ~13
       // !telefono.trim().match(telefonoRegex)?.join('') ||
       // mail
       mail === null ||
@@ -292,7 +293,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       urlSocio === "" ||
       urlSocio === undefined ||
       urlSocio.length < 1 ||
-      urlSocio.length > 250 ||
+      urlSocio.length > 500 ||
       // area
       area === null ||
       area === "" ||

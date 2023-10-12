@@ -148,8 +148,8 @@ export class SocioService implements OnDestroy{
   buscarSegun(
     numeroPagina: number,
     tamanioPagina: number,
-    @Optional() nombre: string,
-    @Optional() area: string,
+    nombre: string,
+    area: string,
   ) {
     if (area == "") {
       return this.http.get<any>(
