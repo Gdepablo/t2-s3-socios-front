@@ -17,29 +17,25 @@ import { PaginationInstance } from 'ngx-pagination';
 })
 export class AdministracionComponent implements OnInit, OnDestroy {
   cantElementosPorPagina: number = 1 //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
-  paginaActual: number = 1
+  paginaActual: number = 0
   sociosTotales:number= 0
   socios: any[] = []
   usuarioAEditar: any
   formData: any
-  editMode: boolean 
-
-  paginationInstance: PaginationInstance = {
-    id: 'socios-pagination', // ID para la instancia de paginación
-    currentPage: this.paginaActual,
-    itemsPerPage: this.cantElementosPorPagina
-  };
+  editMode: boolean
+  textoBuscado: string = ''
   constructor(private socioService: SocioService, private http: HttpClient,  private router: Router, private matDialog: MatDialog){
     this.editMode = false
-    disableSaveButton: true //Pasarselo al ts del dialog-body
   }
 
  
 
   ngOnInit() {
-    this.socioService.findAll().subscribe((socios: any) => {
-      this.socios = socios.content;
-      this.sociosTotales = this.socios.length; // Fixed the error by removing the parentheses after length
+
+    this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
+      this.socios = socios.content
+      this.socioService.findAll().subscribe((socios: any) => 
+      { this.sociosTotales = socios.content.length}) //Socios totales de la DB.
 
     })
 
@@ -97,7 +93,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
           console.log('Los tipos de usuario, socio y área ya existen en la base de datos. Solo se insertará el socio');
           this.http.post(`${environment.apiUrl}/socios`, {
             usuario: {
-              nombre: "CapusottoOfici342al22343",
+              nombre: "CapusottoOfici33342al22343",
               contrasenia: "123456789",
               tipoDeUsuarioId: 1,
             },
@@ -113,7 +109,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
               numeroTelefono: ["1513213", "565465123"],
               mail: "uanchope@gmail.com",
             },
-            nombreDeEmpresa: "ElMessias", //Siglas
+            nombreDeEmpresa: "ElMessias2", //Siglas
             razonSocial: "Un nombre random", //Nombre completo
             cuit: 23941305679,
             tipoDeSocioId: 1,
@@ -140,7 +136,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
             concatMap(() => {
               return this.http.post(`${environment.apiUrl}/socios`, {
                 usuario: {
-                  nombre: "CapusottoOficial243252233",
+                  nombre: "CapusottoOficial2432522335353",
                   contrasenia: "123456789",
                   tipoDeUsuarioId: 1,
                 },
@@ -156,7 +152,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
                   numeroTelefono: ["1513213", "565465123"],
                   mail: "uanchope@gmail.com",
                 },
-                nombreDeEmpresa: "ElMessias", //Siglas
+                nombreDeEmpresa: "ElMessias3", //Siglas
                 razonSocial: "Un nombre random", //Nombre completo
                 cuit: 253540,
                 tipoDeSocioId: 1,
@@ -170,7 +166,6 @@ export class AdministracionComponent implements OnInit, OnDestroy {
               return of(null); // Continuar con otras acciones
             })
           ).subscribe(() => {
-            location.reload()
           });
         }
       });}
@@ -196,11 +191,34 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     //location.reload() Esto hace que el pagination no me funcione
   }
 
-  buscarSocioSegunNombre(nombre: string) {
-    let sociosFiltrados:any = this.socios.filter((socio) => socio.nombre == nombre)
-    this.socios = []
-    this.socios = sociosFiltrados //testear esto.
-
+  buscarSocioSegun(nombre: string, area: string) {
+   this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,nombre,area).subscribe( (elem) => 
+      (elem as Array<any>).length == 0? false:true
+   )
   }
 
-}
+  busqueda(searchValue: string) {
+    this.textoBuscado = searchValue;
+  }
+
+  cambiarPagina(isNext: boolean) { //Funciona, NO SE TOCA. Si se pasa de página (tanto de menos como de mas) lo vuelvo a la pagina 1.
+    let cantPaginas = Math.ceil(this.sociosTotales / this.cantElementosPorPagina)
+    if (isNext) {
+      if (this.paginaActual < cantPaginas-1) {
+        this.paginaActual = this.paginaActual + 1;
+        this.ngOnInit();
+      } else {
+        this.paginaActual = 0
+        location.reload()
+      }
+    } else {
+      if (this.paginaActual >= 1) {
+        this.paginaActual = this.paginaActual - 1;
+        this.ngOnInit()
+      } else {
+        this.paginaActual = 0
+        location.reload()
+  
+      }
+    }
+}}

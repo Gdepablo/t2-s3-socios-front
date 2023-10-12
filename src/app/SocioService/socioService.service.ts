@@ -1,4 +1,4 @@
-import { OnDestroy } from '@angular/core';
+import { OnDestroy, Optional } from '@angular/core';
 import { EventEmitter, Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import { environment } from 'src/environments/environment.development';
@@ -96,7 +96,7 @@ export class SocioService implements OnDestroy{
       razonSocial: usuarioAEditar.razonSocial,
       cuit: usuarioAEditar.cuit, //Tiene que ser un CUIT valido y real
       area: usuarioAEditar.area.area, //esto
-      tipoDeSocio: usuarioAEditar.tipoDeSocio,
+      tipoDeSocio: usuarioAEditar.tipoDeSocio, //tipo.tipoDeSocio
       tipoDeUsuario: usuarioAEditar.usuario.tipoDeUsuario.nombre, //Esto. Sospecho que como los enum inicializan en null no trae nada
       username: usuarioAEditar.usuario.nombre, //La contraseña no se muestra
       calle: usuarioAEditar.ubicacion.calle,
@@ -132,4 +132,13 @@ export class SocioService implements OnDestroy{
     //Funciona la pag 1 pero las demás no.
   }
 
+  buscarSegun(numeroPagina: number, tamanioPagina: number, @Optional() nombre: string, @Optional() area: string) {
+    if(area == '') {
+    return this.http.get<any>(`${environment.apiUrl}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&nombre=${nombre}`);
+  }else if (nombre == '') {
+    return this.http.get<any>(`${environment.apiUrl}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&area=${area}`);
+  } else {
+    return this.http.get<any>(`${environment.apiUrl}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&nombre=${nombre}&area=${area}`);
+  }
+  }
 }
