@@ -94,6 +94,9 @@
               <mat-icon matSuffix class="text-dark-blue">business</mat-icon>
               <!-- borrar / cambiar por un icono-->
             </mat-form-field>
+            <mat-error *ngIf="this.formData.get('nombreEmpresa').hasError('required')">
+              Debe completar el campo nombre de empresa.
+            </mat-error>
           </div>
           <div class="form-field">
             <mat-form-field class="w-full">

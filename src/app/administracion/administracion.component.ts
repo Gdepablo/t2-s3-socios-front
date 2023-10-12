@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
 import { MatDialog} from '@angular/material/dialog';
 import { DialogConfirmDeleteComponent } from '../dialog-confirm-delete/dialog-confirm-delete.component';
 import { catchError, tap, of, forkJoin, pipe } from 'rxjs';
-import {concatMap, debounceTime, distinctUntilChanged} from 'rxjs/operators'
+import {concatMap, debounceTime, distinctUntilChanged, switchMap} from 'rxjs/operators'
 
 
 @Component({
@@ -31,18 +31,35 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   ) {
     this.socioService.searchTextChanged.subscribe((data: any) => {
       this.searchForm = data
-    }), pipe (debounceTime(1000),
-    distinctUntilChanged(),
-    switchMap((v) => this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
-      this.socios = socios.content
-      this.socioService.findAll().subscribe((socios: any) => 
-      { this.sociosTotales = socios.content.length}) //Socios totales de la DB.
-        //WIP
-    })), pipe (this.searchForm.get('search')?.valueChanges.subscribe((data: any) => {
-      (value:any) => {
-        this.socios = value?.socios}}))
+    });
+    
+     /*pipe (this.searchForm.get('search').valueChanges.subscribe((value:any) => {
+        this.socios = value?.socios}));
+
+   let v: any;
+    this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina, v, '').pipe(
+      debounceTime(1000),
+      distinctUntilChanged(),
+      switchMap((result: any) => result)
+    ).subscribe((data) => /*this.socios = data?. console.log(data)*/
+
+        
+    /*pipe (debounceTime(1000),
+        distinctUntilChanged(),
+        switchMap((v: any) => this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,v, '')).subscribe( (v) => this.socios = v?.socios)
+      )*/
     this.editMode = false;
   }
+
+  /*
+  pipe(
+  debounceTime(1000),
+  distinctUntilChanged(),
+  switchMap((v: any) => this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina, v, ''))
+).subscribe((v) => this.socios = v?.socios);
+
+Make sure to call subscribe on the result of the observable returned by the switchMap operator. This should resolve the error.
+  */
 
   ngOnInit() {
 

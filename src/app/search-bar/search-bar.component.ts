@@ -9,7 +9,7 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 })
 export class SearchBarComponent{
  
-  searchForm: FormGroup = new FormGroup({
+  /*searchForm: FormGroup = new FormGroup({
     search: new FormControl('')
 
   });
@@ -21,6 +21,6 @@ export class SearchBarComponent{
 
     buscarSocioSegun() { //Busca por socio o categoria//Ver el tema del string de area para pasarselo al back y eso, si recibe 2 parametros o que
     this.socioService.searchTextChanged.emit(this.searchForm) //Emito el string para que lo reciba el administracion component
-   }
+   }*/
 
 }
