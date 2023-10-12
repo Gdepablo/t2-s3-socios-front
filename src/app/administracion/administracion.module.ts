@@ -14,13 +14,13 @@ import { MatSelectModule } from "@angular/material/select";
 import { MatOptionModule } from "@angular/material/core";
 import { HttpClientModule } from "@angular/common/http";
 import { RouterLink, RouterOutlet } from "@angular/router";
-import { SearchBarComponent } from "../search-bar/search-bar.component";
+import { SearchPipe } from "../search.pipe";
 
 @NgModule({
   declarations: [
     AdministracionComponent,
     DialogBodyComponent,
-    SearchBarComponent,
+    SearchPipe
   ],
   imports: [
     CommonModule,
@@ -44,7 +44,6 @@ import { SearchBarComponent } from "../search-bar/search-bar.component";
     AdministracionComponent,
     FormsModule,
     DialogBodyComponent,
-    SearchBarComponent,
   ],
   providers: [
     // Agrega MAT_DIALOG_DATA como proveedor

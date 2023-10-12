@@ -15,7 +15,7 @@ import {concatMap, debounceTime, distinctUntilChanged, switchMap} from 'rxjs/ope
   templateUrl: "./administracion.component.html",
 })
 export class AdministracionComponent implements OnInit, OnDestroy {
-  searchForm: any;
+  searchText: string = '';
   cantElementosPorPagina: number = 1; //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
   paginaActual: number = 0;
   sociosTotales: number = 0;
@@ -29,37 +29,8 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     private router: Router,
     private matDialog: MatDialog,
   ) {
-    this.socioService.searchTextChanged.subscribe((data: any) => {
-      this.searchForm = data
-    });
-    
-     /*pipe (this.searchForm.get('search').valueChanges.subscribe((value:any) => {
-        this.socios = value?.socios}));
-
-   let v: any;
-    this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina, v, '').pipe(
-      debounceTime(1000),
-      distinctUntilChanged(),
-      switchMap((result: any) => result)
-    ).subscribe((data) => /*this.socios = data?. console.log(data)*/
-
-        
-    /*pipe (debounceTime(1000),
-        distinctUntilChanged(),
-        switchMap((v: any) => this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,v, '')).subscribe( (v) => this.socios = v?.socios)
-      )*/
     this.editMode = false;
   }
-
-  /*
-  pipe(
-  debounceTime(1000),
-  distinctUntilChanged(),
-  switchMap((v: any) => this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina, v, ''))
-).subscribe((v) => this.socios = v?.socios);
-
-Make sure to call subscribe on the result of the observable returned by the switchMap operator. This should resolve the error.
-  */
 
   ngOnInit() {
 
