@@ -10,6 +10,7 @@ import { PageNotFoundComponent } from './page-not-found-component/page-not-found
 import { RouterOutlet } from '@angular/router';
 import { dialogConfirmDeleteModuleModule } from './dialog-confirm-delete/dialog-confirm-delete.module';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { VerSocioComponent } from './ver-socio/ver-socio.component';
 
 // https://github.com/michaelbromley/ngx-pagination/issues/114#issuecomment-295685488
 
@@ -17,6 +18,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
   declarations: [
     AppComponent,
     PageNotFoundComponent,
+    VerSocioComponent,
   ],
   imports: [
     BrowserModule,

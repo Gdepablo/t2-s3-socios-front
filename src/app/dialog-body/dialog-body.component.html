@@ -1,15 +1,22 @@
+<div class="flex w-full max-w-[1126px] mx-auto bg-ligth-blue text-dark-blue font-Monserrat text-2xl pl-2 py-6">
+  <h1 class="font-medium">Gestion de socios</h1>
+  <h1 class="font-medium px-2">|</h1>
+  <h1 class=" font-extrabold">Agregar socio</h1>
+</div>
+
 <section class="w-full max-w-[1126px] mx-auto py-4 px-4 xl:px-0">
+
   <form
     (ngSubmit)="saveData()"
     [formGroup]="formData"
     class="flex flex-col gap-8"
   >
-    <span class="flex flex-row justify-between gap-4 lg:gap-8">
+    <span class="flex flex-row justify-between gap-4 lg:gap-8 font-Monserrat">
       <span class="grow">
-        <h2 class="text-2xl text-center bg-primary text-white py-2 px-2">
+        <h2 class="text-xl text-center font-bold bg-dark-blue text-white py-2 px-2">
           Datos de Usuario
         </h2>
-        <span class="flex flex-col gap-2 pt-2">
+        <span class="flex flex-col">
           <div class="form-field">
             <mat-form-field class="w-full">
               <mat-label>Nombre de usuario</mat-label>
@@ -22,7 +29,7 @@
                 maxlength="30"
                 minlength="1"
               />
-              <mat-icon matSuffix>account_circle</mat-icon>
+              <mat-icon matSuffix class="text-dark-blue">account_circle</mat-icon>
             </mat-form-field>
           </div>
           <div class="form-field">
@@ -37,7 +44,7 @@
                 maxlength="30"
                 minlength="8"
               />
-              <mat-icon matSuffix>password</mat-icon>
+              <mat-icon matSuffix class="text-dark-blue">password</mat-icon>
             </mat-form-field>
           </div>
           <div class="form-field">
@@ -59,10 +66,10 @@
         </span>
       </span>
       <div class="grow">
-        <h2 class="text-2xl text-center bg-primary text-white py-2 px-2">
+        <h2 class="text-xl text-center font-bold bg-dark-blue text-white py-2 px-2">
           Datos de Socio
         </h2>
-        <span class="flex flex-col gap-2 pt-2">
+        <span class="flex flex-col">
           <div class="form-field">
             <mat-form-field class="w-full">
               <mat-label>Nombre de la empresa</mat-label>
@@ -75,7 +82,7 @@
                 maxlength="10"
                 minlength="1"
               />
-              <mat-icon matSuffix>business</mat-icon>
+              <mat-icon matSuffix class="text-dark-blue">business</mat-icon>
               <!-- borrar / cambiar por un icono-->
             </mat-form-field>
           </div>
@@ -91,7 +98,7 @@
                 maxlength="70"
                 minlength="1"
               />
-              <mat-icon matSuffix>gavel</mat-icon>
+              <mat-icon matSuffix class="text-dark-blue">gavel</mat-icon>
               <!-- borrar / cambiar por un icono-->
             </mat-form-field>
           </div>
@@ -109,7 +116,7 @@
               minlength="1"
               type="text"
             />
-            <mat-icon matSuffix>phone</mat-icon>
+            <mat-icon matSuffix class="text-dark-blue">phone</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
@@ -125,7 +132,7 @@
               maxlength="12"
               minlength="1"
             />
-            <mat-icon matSuffix>grid_goldenratio</mat-icon>
+            <mat-icon matSuffix class="text-dark-blue">grid_goldenratio</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
@@ -141,7 +148,7 @@
               minlength="10"
               type="email"
             />
-            <mat-icon matSuffix>alternate_email</mat-icon>
+            <mat-icon matSuffix class="text-dark-blue">alternate_email</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
@@ -171,7 +178,7 @@
               maxlength="50"
               minlength="1"
             />
-            <mat-icon matSuffix>link</mat-icon>
+            <mat-icon matSuffix class="text-dark-blue">link</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
@@ -199,26 +206,12 @@
               minlength="1"
               type="text"
             />
-            <mat-icon matSuffix>sarasa</mat-icon>
+            <mat-icon matSuffix class="text-dark-blue">sarasa</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
         <!-- SHIFT + TAB BORRA TABULACIONES.-->
-        <div class="form-field">
-          <mat-form-field class="w-full">
-            <mat-label>Codigo Postal</mat-label>
-            <input
-              matInput
-              required
-              autocomplete="on"
-              formControlName="codigoPostal"
-              max="9999"
-              type="number"
-            />
-            <mat-icon matSuffix>sarasa</mat-icon>
-            <!-- al configurarlo como number, ignora el maxLength y minLength. -->
-          </mat-form-field>
-        </div>
+        
         <div class="form-field">
           <mat-form-field class="w-full">
             <mat-label>Altura</mat-label>
@@ -230,20 +223,36 @@
               max="9999"
               type="number"
             />
-            <mat-icon matSuffix>sarasa</mat-icon>
+            <mat-icon matSuffix class="text-dark-blue">sarasa</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
           <mat-form-field class="w-full">
-            <mat-label>Piso</mat-label>
+            <mat-label class="w-full">Piso</mat-label>
             <input
               matInput
               required
               autocomplete="on"
               formControlName="piso"
               type="number"
+              class="w-full"
             />
-            <mat-icon matSuffix>sarasa</mat-icon>
+            <mat-icon matSuffix class="text-dark-blue">sarasa</mat-icon>
             <!-- borrar / cambiar por un icono-->
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <mat-form-field class="w-full">
+            <mat-label>Codigo Postal</mat-label>
+            <input
+              matInput
+              required
+              autocomplete="on"
+              formControlName="codigoPostal"
+              max="9999"
+              type="number"
+            />
+            <mat-icon matSuffix class="text-dark-blue">sarasa</mat-icon>
+            <!-- al configurarlo como number, ignora el maxLength y minLength. -->
           </mat-form-field>
         </div>
         <div class="form-field">
@@ -270,19 +279,19 @@
               maxlength="90"
               minlength="1"
             />
-            <mat-icon matSuffix>link</mat-icon>
+            <mat-icon matSuffix class="text-dark-blue" >link</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
       </div>
     </span>
 
+    <!-- saque el mat-raised-button -->
     <button
-      mat-raised-button
       color="primary"
       type="button"
       (click)="saveData()" [disabled]="!formData.valid" *ngIf="!disableSaveButton"
-      class="ml-auto mt-4 bg-primary text-white py-4 px-8 cursor-pointer"
+      class="ml-auto mt-4 font-Monserrat bg-ligth-blue text-white py-4 px-8 cursor-pointer"
     >
       Guardar
     </button>
