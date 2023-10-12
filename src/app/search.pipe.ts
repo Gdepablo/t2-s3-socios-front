@@ -9,9 +9,9 @@ export class SearchPipe implements PipeTransform {
     if (!value) return null;
     if (!args) return value;
 
-    return value.filter((item:any) => {
-      console.log(value)
-      return JSON.stringify(item.nombreDeEmpresa).toLowerCase().includes(args)
+    return value.filter((item:any) => { //Args es el texto que se ingresa en el input de búsqueda.
+      console.log(args)
+      return item.nombreDeEmpresa.toLowerCase().includes(args)
     })
   }
 

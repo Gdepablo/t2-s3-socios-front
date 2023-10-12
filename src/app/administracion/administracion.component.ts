@@ -34,12 +34,12 @@ export class AdministracionComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
 
-    this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
+    this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina, this.searchText).subscribe((socios: any) => {
       this.socios = socios.content
-      this.socioService.findAll().subscribe((socios: any) => 
-      { this.sociosTotales = socios.content.length}) //Socios totales de la DB.
-        
     })
+
+    this.socioService.findAll().subscribe((socios: any) => 
+      { this.sociosTotales = socios.content.length}) //Socios totales de la DB.
 
     this.socioService.prueba.subscribe((data: any) => {
       this.formData = data
@@ -207,7 +207,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   buscarPagina(numeroPagina: number) {
     //Si queremos hacerlo por paginación, entonces hay que cambiar un poco el código porque hace el get en el onInit.
     this.socioService
-      .getSociosPorPagina(numeroPagina, this.cantElementosPorPagina)
+      .getSociosPorPagina(numeroPagina, this.cantElementosPorPagina, '')
       .subscribe((socios: any) => {
         this.socios = socios.content;
         this.paginaActual = numeroPagina;
@@ -215,21 +215,14 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     //location.reload() Esto hace que el pagination no me funcione
   }
 
-  buscarSocioSegun(nombre: string, area: string) {
-    let resultado = false;
-    this.socioService
-      .buscarSegun(this.paginaActual, this.cantElementosPorPagina, nombre, area)
-      .subscribe((elem) => {
-        if ((elem as Array<any>).length > 0) {
-          resultado = true;
-        } else { resultado = false }
-      });
-    console.log(resultado);
-    return resultado;
-  }
+  buscarSocioSegun() {
+    this.searchText = 'fafafa'
+    this.ngOnInit()
+  };
+  
 
   cambiarPagina(isNext: boolean) {
-    //Funciona, NO SE TOCA. Si se pasa de página (tanto de menos como de mas) lo vuelvo a la pagina 1.
+    //Funciona, NO SE TOCA. Si se pasa de página (tanto de menos como de mas) lo vuelvo a la pagina 0.
     let cantPaginas = Math.ceil(
       this.sociosTotales / this.cantElementosPorPagina,
     );
