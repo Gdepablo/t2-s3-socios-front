@@ -1,8 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PageNotFoundComponent } from './page-not-found-component.component';
+import { PageNotFoundComponent } from "./page-not-found-component.component";
 
-describe('PageNotFoundComponentComponent', () => {
+describe("PageNotFoundComponentComponent", () => {
   let component: PageNotFoundComponent;
   let fixture: ComponentFixture<PageNotFoundComponent>;
 
@@ -15,7 +15,7 @@ describe('PageNotFoundComponentComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

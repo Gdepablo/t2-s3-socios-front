@@ -11,25 +11,24 @@ services:
       MYSQL_USER: pepe
       MYSQL_PASSWORD: 1234
     healthcheck:
-        test: "/usr/bin/mysql --user=pepe --password=1234 --execute \"SHOW DATABASES;\""
-        interval: 2s
-        timeout: 20s
-        retries: 10
+      test: '/usr/bin/mysql --user=pepe --password=1234 --execute "SHOW DATABASES;"'
+      interval: 2s
+      timeout: 20s
+      retries: 10
 
   front:
-    build: . 
+    build: .
     ports:
       - 4200:80
     environment:
       - BACKEND_URL=http://localhost:8080
       - DB_USERNAME=pepe
       - DB_PASSWORD=1234
-  
 
   back:
     build:
       context: ../t2-s3-socios-back
-    ports: 
+    ports:
       - 8080:80
     environment:
       - FRONTEND_URL=http://localhost:4200

@@ -1,11 +1,12 @@
-<div class="flex w-full max-w-[1126px] mx-auto bg-ligth-blue text-dark-blue font-Monserrat text-2xl pl-2 py-6">
+<div
+  class="flex w-full max-w-[1126px] mx-auto bg-ligth-blue text-dark-blue font-Monserrat text-2xl pl-2 py-6"
+>
   <h1 class="font-medium">Gestion de socios</h1>
   <h1 class="font-medium px-2">|</h1>
-  <h1 class=" font-extrabold">Agregar socio</h1>
+  <h1 class="font-extrabold">Agregar socio</h1>
 </div>
 
 <section class="w-full max-w-[1126px] mx-auto py-4 px-4 xl:px-0">
-
   <form
     (ngSubmit)="saveData()"
     [formGroup]="formData"
@@ -13,7 +14,9 @@
   >
     <span class="flex flex-row justify-between gap-4 lg:gap-8 font-Monserrat">
       <span class="grow">
-        <h2 class="text-xl text-center font-bold bg-dark-blue text-white py-2 px-2">
+        <h2
+          class="text-xl text-center font-bold bg-dark-blue text-white py-2 px-2"
+        >
           Datos de Usuario
         </h2>
         <span class="flex flex-col">
@@ -22,14 +25,16 @@
               <mat-label>Nombre de usuario</mat-label>
               <input
                 matInput
-                type ="text"
+                type="text"
                 required
                 autocomplete="on"
                 formControlName="username"
                 maxlength="30"
                 minlength="1"
               />
-              <mat-icon matSuffix class="text-dark-blue">account_circle</mat-icon>
+              <mat-icon matSuffix class="text-dark-blue"
+                >account_circle</mat-icon
+              >
             </mat-form-field>
           </div>
           <div class="form-field">
@@ -57,16 +62,20 @@
                 <!-- el name entiendo que es innecesario a menos que cambies algo del mat select en otro lado-->
                 <!-- NO USAR ngModel si estas usando formControl PORQUE ROMPE-->
                 <!-- esto es la propiedad del array (el .nombre). Usar esas, no las del JSON-->
-                <mat-option *ngFor="let tipo of tipoDeUsuariosArray" [value]="tipo" >{{
-                  tipo.nombre 
-                }}</mat-option>
+                <mat-option
+                  *ngFor="let tipo of tipoDeUsuariosArray"
+                  [value]="tipo"
+                  >{{ tipo.nombre }}</mat-option
+                >
               </mat-select>
             </mat-form-field>
           </div>
         </span>
       </span>
       <div class="grow">
-        <h2 class="text-xl text-center font-bold bg-dark-blue text-white py-2 px-2">
+        <h2
+          class="text-xl text-center font-bold bg-dark-blue text-white py-2 px-2"
+        >
           Datos de Socio
         </h2>
         <span class="flex flex-col">
@@ -75,7 +84,7 @@
               <mat-label>Nombre de la empresa</mat-label>
               <input
                 matInput
-                type ="text"
+                type="text"
                 required
                 autocomplete="on"
                 formControlName="nombreEmpresa"
@@ -91,7 +100,7 @@
               <mat-label>Razon Social</mat-label>
               <input
                 matInput
-                type ="text"
+                type="text"
                 required
                 autocomplete="on"
                 formControlName="razonSocial"
@@ -125,14 +134,16 @@
             <mat-label>CUIT</mat-label>
             <input
               matInput
-              type ="text"
+              type="text"
               required
               autocomplete="on"
               formControlName="cuit"
               maxlength="12"
               minlength="1"
             />
-            <mat-icon matSuffix class="text-dark-blue">grid_goldenratio</mat-icon>
+            <mat-icon matSuffix class="text-dark-blue"
+              >grid_goldenratio</mat-icon
+            >
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
@@ -148,20 +159,21 @@
               minlength="10"
               type="email"
             />
-            <mat-icon matSuffix class="text-dark-blue">alternate_email</mat-icon>
+            <mat-icon matSuffix class="text-dark-blue"
+              >alternate_email</mat-icon
+            >
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
         <div class="form-field">
           <mat-form-field class="w-full">
             <mat-label>Tipo de Socio</mat-label>
-            <mat-select
-              name="tipoDeSocio"
-              formControlName="tipoDeSocio"
-            >
-              <mat-option *ngFor="let tipo of tipoDeSociosArray" [value]="tipo" >{{ 
-                tipo.tipoDeSocio
-              }}</mat-option>
+            <mat-select name="tipoDeSocio" formControlName="tipoDeSocio">
+              <mat-option
+                *ngFor="let tipo of tipoDeSociosArray"
+                [value]="tipo"
+                >{{ tipo.tipoDeSocio }}</mat-option
+              >
             </mat-select>
           </mat-form-field>
         </div>
@@ -185,9 +197,7 @@
         <div class="form-field">
           <mat-form-field class="w-full">
             <mat-label>Area de expertise</mat-label>
-            <mat-select
-              name="Area"
-              formControlName="area" >
+            <mat-select name="Area" formControlName="area">
               <mat-option *ngFor="let area of areasArray" [value]="area">{{
                 area.area
               }}</mat-option>
@@ -211,7 +221,7 @@
           </mat-form-field>
         </div>
         <!-- SHIFT + TAB BORRA TABULACIONES.-->
-        
+
         <div class="form-field">
           <mat-form-field class="w-full">
             <mat-label>Altura</mat-label>
@@ -258,7 +268,7 @@
         <div class="form-field">
           <mat-form-field class="w-full" name="provincia">
             <mat-label for="Provincia">Provincia</mat-label>
-            <mat-select 
+            <mat-select
               name="Provincia"
               formControlName="provincia"
               id="Provincia"
@@ -266,7 +276,8 @@
               <mat-option
                 *ngFor="let provincia of provinciasArray"
                 [value]="provincia"
-              >{{ provincia.nombreProvincia }}</mat-option>
+                >{{ provincia.nombreProvincia }}</mat-option
+              >
             </mat-select>
           </mat-form-field>
           <mat-form-field class="w-full">
@@ -279,7 +290,7 @@
               maxlength="90"
               minlength="1"
             />
-            <mat-icon matSuffix class="text-dark-blue" >link</mat-icon>
+            <mat-icon matSuffix class="text-dark-blue">link</mat-icon>
             <!-- borrar / cambiar por un icono-->
           </mat-form-field>
         </div>
@@ -290,7 +301,9 @@
     <button
       color="primary"
       type="button"
-      (click)="saveData()" [disabled]="!formData.valid" *ngIf="!disableSaveButton"
+      (click)="saveData()"
+      [disabled]="!formData.valid"
+      *ngIf="!disableSaveButton"
       class="ml-auto mt-4 font-Monserrat bg-ligth-blue text-white py-4 px-8 cursor-pointer"
     >
       Guardar
