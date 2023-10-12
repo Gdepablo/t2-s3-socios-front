@@ -1,16 +1,16 @@
 /* tslint:disable:no-unused-variable */
 
-import { TestBed, async, inject } from '@angular/core/testing';
-import { SocioService } from './socioService.service';
+import { TestBed, async, inject } from "@angular/core/testing";
+import { SocioService } from "./socioService.service";
 
-describe('Service: SocioService', () => {
+describe("Service: SocioService", () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [SocioService]
+      providers: [SocioService],
     });
   });
 
-  it('should ...', inject([SocioService], (service: SocioService) => {
+  it("should ...", inject([SocioService], (service: SocioService) => {
     expect(service).toBeTruthy();
   }));
 });

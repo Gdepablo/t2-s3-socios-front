@@ -1,21 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { DialogConfirmDeleteComponent } from './dialog-confirm-delete.component';
+import { DialogConfirmDeleteComponent } from "./dialog-confirm-delete.component";
 
-describe('DialogConfirmDeleteComponent', () => {
+describe("DialogConfirmDeleteComponent", () => {
   let component: DialogConfirmDeleteComponent;
   let fixture: ComponentFixture<DialogConfirmDeleteComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [DialogConfirmDeleteComponent]
+      declarations: [DialogConfirmDeleteComponent],
     });
     fixture = TestBed.createComponent(DialogConfirmDeleteComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });
