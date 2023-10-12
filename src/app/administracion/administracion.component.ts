@@ -22,24 +22,19 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   socios: any[] = []
   usuarioAEditar: any
   formData: any
-  editMode: boolean 
-
-  paginationInstance: PaginationInstance = {
-    id: 'socios-pagination', // ID para la instancia de paginación
-    currentPage: this.paginaActual,
-    itemsPerPage: this.cantElementosPorPagina
-  };
+  editMode: boolean
+  textoBuscado: string = ''
   constructor(private socioService: SocioService, private http: HttpClient,  private router: Router, private matDialog: MatDialog){
     this.editMode = false
-    disableSaveButton: true //Pasarselo al ts del dialog-body
   }
 
  
 
   ngOnInit() {
-    this.socioService.findAll().subscribe((socios: any) => {
-      this.socios = socios.content;
-      this.sociosTotales = this.socios.length; // Fixed the error by removing the parentheses after length
+
+    this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
+      this.socios = socios.content
+      this.socioService.findAll().subscribe((socios: any) => { this.sociosTotales = socios.content.length}) //Socios totales de la DB.
 
     })
 
@@ -196,11 +191,34 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     //location.reload() Esto hace que el pagination no me funcione
   }
 
-  buscarSocioSegunNombre(nombre: string) {
-    let sociosFiltrados:any = this.socios.filter((socio) => socio.nombre == nombre)
-    this.socios = []
-    this.socios = sociosFiltrados //testear esto.
-
+  buscarSocioSegun(nombre: string, area: string) {
+   this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,nombre,area).subscribe( (elem) => 
+      (elem as Array<any>).length == 0? false:true
+   )
   }
 
-}
+  busqueda(searchValue: string) {
+    this.textoBuscado = searchValue;
+  }
+
+  cambiarPagina(isNext: boolean) { //Funciona, NO SE TOCA. Si se pasa de página (tanto de menos como de mas) lo vuelvo a la pagina 1.
+    let cantPaginas = Math.ceil(this.sociosTotales / this.cantElementosPorPagina)
+    if (isNext) {
+      if (this.paginaActual < cantPaginas-1) {
+        this.paginaActual = this.paginaActual + 1;
+        this.ngOnInit();
+      } else {
+        this.paginaActual = 1
+        location.reload()
+      }
+    } else {
+      if (this.paginaActual > 1) {
+        this.paginaActual = this.paginaActual - 1;
+        this.ngOnInit()
+      } else {
+        this.paginaActual = 1
+        location.reload()
+  
+      }
+    }
+}}
