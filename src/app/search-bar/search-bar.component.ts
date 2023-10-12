@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-search-bar',
@@ -6,14 +6,13 @@ import { Component, EventEmitter, Output } from '@angular/core';
   styleUrls: ['./search-bar.component.css']
 })
 export class SearchBarComponent {
-  stringBusqueda: string = '';
+  @ViewChild('searchInput') searchInput!: ElementRef;
 
   @Output()
   searchTextChanged: EventEmitter<string> = new EventEmitter<string>();
 
   buscarSocioSegun() { //Busca por socio o categoria//Ver el tema del string de area para pasarselo al back y eso, si recibe 2 parametros o que
-    this.searchTextChanged.emit(this.stringBusqueda) //Emito el string para que lo reciba
- 
+    this.searchTextChanged.emit(this.searchInput.nativeElement?.value) //Emito el string para que lo reciba el administracion component
    }
 
 }
