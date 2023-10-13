@@ -24,7 +24,7 @@ const routes: Routes = [
       },
       {
         path: "ver-socio",
-        component: VerSocioComponent,
+        component: DialogBodyComponent, //Dejo esto y después cambialo por VerSocioComponent cuando esté hecho.
       },
     ],
   }, // Gestión de socios

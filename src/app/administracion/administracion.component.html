@@ -8,7 +8,7 @@
 <div class="relative overflow-x-auto max-w-[1126px] mx-auto">
   <div>
     <h1
-      class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6"
+      class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6 justify-center"
     >
       Gestion de socios
     </h1>
@@ -26,7 +26,7 @@
             <div class="flex justify-center">
               <input type="text" placeholder="Buscar" id="buscar" class="form-control font-Monserrat border-2 border-ligth-blue pl-2 contrast-more:border-ligth-blue 
               focus:border-ligth-blue focus:outline-none" [(ngModel)] = "searchText" >
-              <button class="flex justify-items-center">
+              <button class="flex justify-items-center" (click)="realizarBusqueda()">
                   <i class="fa-solid fa-magnifying-glass text-white  bg-ligth-blue px-3 py-3.5"></i>
               </button>
           </div>

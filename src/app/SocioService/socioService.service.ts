@@ -131,17 +131,11 @@ export class SocioService implements OnDestroy{
     return this.http.get<any>(`${environment.apiUrl}/tipoDeSocio`);
   }
 
-  getSociosPorPagina(numeroPagina: number, cantSociosPorPagina: number, textoBusqueda: string) {
-    if (textoBusqueda == '') {
-      console.log(textoBusqueda)
+  getSociosPorPagina(numeroPagina: number, cantSociosPorPagina: number) {
+
       return this.http.get<any>(
         `${environment.apiUrl}/socios?page=${numeroPagina}&size=${cantSociosPorPagina}`,
       );
-    } else {
-      console.log(textoBusqueda + "hola")
-      return this.buscarSegun(numeroPagina, cantSociosPorPagina,textoBusqueda, '');
-    }
-
   }
 
   buscarSegun(

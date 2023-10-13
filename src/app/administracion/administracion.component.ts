@@ -1,4 +1,4 @@
-import { HostListener, Input, OnDestroy } from '@angular/core';
+import { AfterViewInit, HostListener, Input, OnDestroy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SocioService } from './../SocioService/socioService.service';
 import { Component,OnInit} from '@angular/core';
@@ -14,7 +14,7 @@ import {concatMap, debounceTime, distinctUntilChanged, switchMap} from 'rxjs/ope
   selector: "app-administracion",
   templateUrl: "./administracion.component.html",
 })
-export class AdministracionComponent implements OnInit, OnDestroy {
+export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit {
   searchText: string = '';
   cantElementosPorPagina: number = 1; //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
   paginaActual: number = 0;
@@ -31,10 +31,14 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   ) {
     this.editMode = false;
   }
+  ngAfterViewInit(): void {
+    console.log("AfterViewInit")
+    console.log(this.socios)
+  }
 
   ngOnInit() {
 
-    this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina, this.searchText).subscribe((socios: any) => {
+    this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
       this.socios = socios.content
     })
 
@@ -100,7 +104,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
         this.http
           .post(`${environment.apiUrl}/socios`, {
             usuario: {
-              nombre: "CapusottoOfici33342al22343",
+              nombre: "CapusottoOficiAL2",
               contrasenia: "123456789",
               tipoDeUsuarioId: 1,
             },
@@ -154,7 +158,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
             concatMap(() => {
               return this.http.post(`${environment.apiUrl}/socios`, {
                 usuario: {
-                  nombre: "CapusottoOficial2432522335353",
+                  nombre: "CapusottoOficial2",
                   contrasenia: "123456789",
                   tipoDeUsuarioId: 1,
                 },
@@ -170,7 +174,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
                   numeroTelefono: ["1513213", "565465123"],
                   mail: "uanchope@gmail.com",
                 },
-                nombreDeEmpresa: "ElMessias3", //Siglas
+                nombreDeEmpresa: "ElMessias33", //Siglas
                 razonSocial: "Un nombre random", //Nombre completo
                 cuit: 253540,
                 tipoDeSocioId: 1,
@@ -202,17 +206,13 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     }
   }*/
 
-  buscarPagina(numeroPagina: number) {
-    //Si queremos hacerlo por paginación, entonces hay que cambiar un poco el código porque hace el get en el onInit.
-    this.socioService
-      .getSociosPorPagina(numeroPagina, this.cantElementosPorPagina, '')
-      .subscribe((socios: any) => {
-        this.socios = socios.content;
-        this.paginaActual = numeroPagina;
-      });
-    //location.reload() Esto hace que el pagination no me funcione
+  realizarBusqueda() {
+    return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,this.searchText, '').subscribe((socios) =>
+    {this.socios = socios.content
+    this.ngAfterViewInit()}
+    );
   }
-
+  
   
 
   cambiarPagina(isNext: boolean) {
