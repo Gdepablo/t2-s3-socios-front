@@ -23,10 +23,19 @@
             <button class = "text-white font-Monserrat bg-ligth-blue text-sm px-2 py-3 flex" (click)="insertarUsuarioDePrueba()" >
                 AGREGAR USUARIO DE PRUEBA 
             </button>
+            
+              <mat-label>FILTROS</mat-label>
+            <select #teams class = "text-white font-Monserrat bg-ligth-blue text-sm flex" (change)="buscarPorArea(teams.value)">
+              <option default> Seleccione un area</option>
+              <option *ngFor="let areas of areas" >{{areas.nombre}}</option>
+              <!-- <option> FALOPA1</option> AREA1, AREA2
+              <option> FALOPA2</option>
+              <option> FALOPA3</option> -->
+          </select>
             <div class="flex justify-center">
               <input type="text" placeholder="Buscar" id="buscar" class="form-control font-Monserrat border-2 border-ligth-blue pl-2 contrast-more:border-ligth-blue 
               focus:border-ligth-blue focus:outline-none" [(ngModel)] = "searchText" >
-              <button class="flex justify-items-center" (click)="realizarBusqueda()">
+              <button class="flex justify-items-center" (click)="buscarPorNombre()">
                   <i class="fa-solid fa-magnifying-glass text-white  bg-ligth-blue px-3 py-3.5"></i>
               </button>
           </div>
@@ -59,7 +68,7 @@
           </td>
 
           <td class="text-center py-2 w-1/5">
-            {{ socio.area.area }}
+            {{ socio.area.nombre }}
             <!-- lo de arriba X2, es un tema de nombres. Supongo tiene que ver con como lo trae el array de socios-->
           </td>
           <td class="text-center py-2 w-1/5">

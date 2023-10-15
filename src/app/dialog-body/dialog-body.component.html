@@ -7,6 +7,7 @@
 </div>
 
 <section class="w-full max-w-[1126px] mx-auto py-4 px-4 xl:px-0">
+
   <form
     (ngSubmit)="saveData()"
     [formGroup]="formData"
@@ -199,7 +200,7 @@
               <mat-option
                 *ngFor="let tipo of tipoDeSociosArray"
                 [value]="tipo"
-                >{{ tipo.tipoDeSocio }}</mat-option
+                >{{ tipo.nombre }}</mat-option
               >
             </mat-select>
             <mat-error *ngIf="formData.get('tipoDeSocio').touched && formData.get('tipoDeSocio').hasError('required')">
@@ -232,7 +233,7 @@
             <mat-label>Area de expertise</mat-label>
             <mat-select name="Area" formControlName="area">
               <mat-option *ngFor="let area of areasArray" [value]="area">{{
-                area.area
+                area.nombre
               }}</mat-option>
             </mat-select>
             <mat-error *ngIf="formData.get('area').touched && formData.get('area').hasError('required')">
@@ -316,21 +317,32 @@
         <div class="form-field">
           <mat-form-field class="w-full" name="provincia">
             <mat-label for="Provincia">Provincia</mat-label>
+            <!--ES POR ACÁ, ES CON EL [(VALUE)] PARA EL TWO WAY BINDING-->
             <mat-select
+            
               name="Provincia"
-              formControlName="provincia"
-              id="Provincia"
+              formControlName='provincia'
+              id='provincia'
             >
               <mat-option
                 *ngFor="let provincia of provinciasArray"
                 [value]="provincia"
-                >{{ provincia.nombreProvincia }}</mat-option
+                >{{ provincia.nombre }}</mat-option
               >
             </mat-select>
             <mat-error *ngIf="formData.get('provincia').touched && formData.get('provincia').hasError('required')">
               Debe completar el campo provincia.
             </mat-error>
           </mat-form-field>
+            <!--<input type="file" class="file-input hidden"
+            (change)="onFileSelected($event)" #fileUpload>  se llama fileUpload y se lo llama abajo
+            <div class="file-upload">
+            {{fileName || "Ingrese un logo"}}
+            <button type="button" mat-mini-fab color="primary" class="upload-btn"
+            (click)="fileUpload.click()"> simula como si el usuario lo hubiese clickeado
+            <mat-icon>attach_file</mat-icon>
+            </button>
+            </div> -->
           <mat-form-field class="w-full">
             <mat-label>Logo URL</mat-label>
             <input
@@ -342,16 +354,15 @@
               minlength="1"
             />
             <mat-icon matSuffix class="text-dark-blue">link</mat-icon>
-            <!-- borrar / cambiar por un icono-->
+           
             <mat-error *ngIf="formData.get('urlLogo').touched && formData.get('urlLogo').hasError('required')">
               Debe completar el campo logo.
             </mat-error>
-          </mat-form-field>
+          </mat-form-field> 
         </div>
       </div>
     </span>
 
-    <!-- saque el mat-raised-button -->
     <button
       color="primary"
       type="button"
