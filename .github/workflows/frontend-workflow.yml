@@ -29,7 +29,7 @@ jobs:
         uses: SpicyPizza/create-envfile@v2.0
         with:
           envkey_APIURL: http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar
-          file_name: .env-dev    
+          file_name: .env    
       - 
         name: Show files
         run: ls -la && cat .env && pwd
