@@ -31,7 +31,7 @@ jobs:
           envkey_APIURL: http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar    
       - 
         name: Show files
-        run: ls -la .env && cat .env && ls && pwd
+        run: ls -la && cat .env && pwd
       -
         name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3.0.0
@@ -43,6 +43,9 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - 
+        name: Show files 2
+        run: ls -la && cat .env && pwd
       -  
         name: Build Docker Image
         if: ${{ github.event_name == 'push' }}
