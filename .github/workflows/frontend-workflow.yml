@@ -5,10 +5,12 @@ on:
     branches: 
       - main
       - dev
-      - 'feature/**'
-      - 'fix/**'
+      - integration
   pull_request:
-    branches: [main, dev]
+    branches:
+      - main
+      - dev
+      - integration
 
 env:
   REGISTRY: ghcr.io
@@ -18,7 +20,6 @@ env:
 jobs:
 
   build-and-registry-ghcr: 
-    #if: github.ref_name == 'main' || github.ref_name == 'dev'
     runs-on: ubuntu-latest
     steps:
       - 
@@ -28,7 +29,8 @@ jobs:
         name: Make envfile
         uses: SpicyPizza/create-envfile@v2.0
         with:
-          envkey_apiUrl: "http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar"
+          envkey_APIURL: http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar
+          file_name: .env    
       -
         name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3.0.0
@@ -40,17 +42,17 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - 
+      -  
         name: Build Docker Image
         if: ${{ github.event_name == 'push' }}
         uses: docker/build-push-action@v5.0.0
         with:
+          context: .
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.REPO_AND_BRANCH }}:${{ env.VERSION }} 
 
   deploy-to-dokku:
     if: ${{ github.event_name == 'push' }}
-    #if: github.ref_name == 'main' || github.ref_name == 'dev'
     runs-on: ubuntu-latest
     needs: build-and-registry-ghcr
 
@@ -74,7 +76,7 @@ jobs:
           username: ${{ secrets.SSH_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
-          script: |
+          script: |            
             git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.REPO_AND_BRANCH }}:${{ env.VERSION }} 
 
 

@@ -41,10 +41,12 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
-.env
 
 # Node y Angular
 .node_modules
 node_modules
 .angular
 package-lock.json
+
+# .env
+.env
