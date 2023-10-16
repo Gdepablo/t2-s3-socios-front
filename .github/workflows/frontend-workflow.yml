@@ -40,7 +40,7 @@ jobs:
         name: Make envfile
         uses: SpicyPizza/create-envfile@v2.0
         with:
-          envkey_apiUrl: http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar    
+          envkey_APIURL: http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar    
       - 
         name: Show files
         run: cat .env 

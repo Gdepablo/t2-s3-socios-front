@@ -85,9 +85,9 @@ export class AdministracionComponent implements OnInit, OnDestroy {
 
 // Verificar si los tipos de usuario, socio y área ya existen en la base de datos
     const verificaciones = forkJoin([
-      this.http.get(`${environment.apiUrl}/area`),
-      this.http.get(`${environment.apiUrl}/tipoDeSocio`),
-      this.http.get(`${environment.apiUrl}/tipoDeUsuario`)
+      this.http.get(`${environment.APIURL}/area`),
+      this.http.get(`${environment.APIURL}/tipoDeSocio`),
+      this.http.get(`${environment.APIURL}/tipoDeUsuario`)
       ]);
 
       verificaciones.subscribe(([area, tipoSocio, tipoUsuario]) => {
@@ -95,7 +95,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
           //Los casteo a array porque se devuelve un array vacio si no hay datos
           // Los tipos de usuario, socio y área existen en la base de datos, no es necesario hacer las solicitudes POST
           console.log('Los tipos de usuario, socio y área ya existen en la base de datos. Solo se insertará el socio');
-          this.http.post(`${environment.apiUrl}/socios`, {
+          this.http.post(`${environment.APIURL}/socios`, {
             usuario: {
               nombre: "CapusottoOfici342al22343",
               contrasenia: "123456789",
@@ -133,12 +133,12 @@ export class AdministracionComponent implements OnInit, OnDestroy {
           // Al menos uno de los tipos de usuario, socio o área no existe en la base de datos, es necesario hacer las solicitudes POST
           console.log('Al menos uno de los tipos de usuario, socio o área no existe en la base de datos. Se insertarán los tres tipos y el socio');
           forkJoin([
-            this.http.post(`${environment.apiUrl}/tipoDeUsuario`, { nombreTipoDeUsuario: 'ADMINISTRADOR' }),
-            this.http.post(`${environment.apiUrl}/tipoDeSocio`, { nombreTipoSocio: 'PLENARIO' }),
-            this.http.post(`${environment.apiUrl}/area`, { nombreArea: 'EMPRESAS' }),
+            this.http.post(`${environment.APIURL}/tipoDeUsuario`, { nombreTipoDeUsuario: 'ADMINISTRADOR' }),
+            this.http.post(`${environment.APIURL}/tipoDeSocio`, { nombreTipoSocio: 'PLENARIO' }),
+            this.http.post(`${environment.APIURL}/area`, { nombreArea: 'EMPRESAS' }),
           ]).pipe(
             concatMap(() => {
-              return this.http.post(`${environment.apiUrl}/socios`, {
+              return this.http.post(`${environment.APIURL}/socios`, {
                 usuario: {
                   nombre: "CapusottoOficial243252233",
                   contrasenia: "123456789",
