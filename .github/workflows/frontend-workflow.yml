@@ -43,7 +43,7 @@ jobs:
           envkey_apiUrl: http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar    
       - 
         name: Show files
-        run: ls -la 
+        run: cat .env 
       -  
         name: Build Docker Image
         if: ${{ github.event_name == 'push' }}
