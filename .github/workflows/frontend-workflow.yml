@@ -52,6 +52,7 @@ jobs:
         if: ${{ github.event_name == 'push' }}
         uses: docker/build-push-action@v5.0.0
         with:
+          context: .
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.REPO_AND_BRANCH }}:${{ env.VERSION }} 
 
