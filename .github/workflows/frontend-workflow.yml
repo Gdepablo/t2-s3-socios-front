@@ -24,11 +24,7 @@ jobs:
       - 
         name: Checkout code
         uses: actions/checkout@v4
-      -
-        name: Make envfile
-        uses: SpicyPizza/create-envfile@v2.0
-        with:
-          envkey_apiUrl: http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar
+    
       -
         name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3.0.0
@@ -40,7 +36,15 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      -
+        name: Make envfile
+        uses: SpicyPizza/create-envfile@v2.0
+        with:
+          envkey_apiUrl: http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar    
       - 
+        name: Show files
+        run: ls -la 
+      -  
         name: Build Docker Image
         if: ${{ github.event_name == 'push' }}
         uses: docker/build-push-action@v5.0.0
