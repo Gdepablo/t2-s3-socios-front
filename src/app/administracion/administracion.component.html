@@ -18,16 +18,16 @@
 
         <div class = "flex mx-auto w-full py-3 justify-between">
             <button class = "text-white font-Monserrat bg-ligth-blue text-sm px-2 py-3 flex" (click)="agregarSocio()" >
-                AGREGAR NUEVO SOCIO 
+                Agregar socio
             </button>
 
             <button class = "text-white font-Monserrat bg-ligth-blue text-sm px-2 py-3 flex" (click)="insertarUsuarioDePrueba()" >
-                AGREGAR USUARIO DE PRUEBA
+                Agregar usuario de prueba
             </button>
 
 
-            <select #teams class = "text-white font-Monserrat bg-ligth-blue text-sm flex px-2" (change)="buscarPorArea(teams.value)">
-              <option selected class="text-white"> Area</option>
+            <select #teams class = "text-white font-Monserrat bg-ligth-blue text-sm flex px-10" (change)="buscarPorArea(teams.value)">
+              <option default class="text-white"> Area</option>
               <option class="text-white"
                       *ngFor="let areas of areas" >{{areas.area}}</option>
           </select>

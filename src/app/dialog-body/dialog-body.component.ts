@@ -183,13 +183,10 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     const id = this.formData.get("id").value;
 
     if (id == null) {
-      console.log("primerIf")
       this.socioService.saveUser(this.formData).subscribe();
-    } else if (this.socioService.editMode == true) {
-      console.log("editando");
+    } else if (this.socioService.editMode) {
       this.socioService.guardado.emit(id);
     } else {
-      console.log("En el edit mode" + this.socioService.editMode)
       this.socioService.editMode = true;
     }
     this.router.navigate([""]);
@@ -229,8 +226,8 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     // telefono = telefono.trim().replace(/[^0-9,\+]/g, '').match(telefonoRegex)?.join('') || '';
 
     const mailRegex =
-      /[a-zA-Z0-9][a-zA-Z0-9\.\+]*[@]{1}([a-zA-Z\-0-9]+[\.]){1,6}[\.][a-zA-Z]{1,5}/g;
-    mail = mail.trim().match(mailRegex)?.join("") || "";
+      /[a-zA-Z0-9][a-zA-Z0-9\.\+]*@([a-zA-Z\-0-9]+[\.]){1,6}[\.][a-zA-Z]{1,5}/g;
+    //mail = mail.trim().match(mailRegex)?.join("") || "";
 
     //const urlRegex =
       ///^(https?:\/\/|www\.)[A-Za-z0-9-._~:/?#[\]@!$&'()*+,;=%]+\.([A-Za-z]{2,}|xn--[A-Za-z0-9]+)$/g;
@@ -242,7 +239,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       username === "" ||
       username.length < 1 ||
       username.length > 30 ||
-      username.trim().match(/[^a-zA-Z0-9]/g) ||
+      //username.trim().match(/[^a-zA-Z0-9]/g) ||
       // password
         password === undefined ||
       password === null ||
@@ -253,21 +250,21 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       tipoDeUsuario === "" ||
       tipoDeUsuario === undefined ||
       //this.tipoDeUsuariosArray.includes(tipoDeUsuario) === false ||
-        this.tipoDeUsuariosArray.some(user => user.nombre === tipoDeUsuario.nombre && user.id === tipoDeUsuario.id) ||
+        //!this.tipoDeUsuariosArray.some(user => user.nombre === tipoDeUsuario.nombre && user.id === tipoDeUsuario.id) ||
       // nombreEmpresa
       nombreEmpresa === null ||
       nombreEmpresa === "" ||
       nombreEmpresa === undefined ||
       nombreEmpresa.length < 3 ||
       nombreEmpresa.length > 50 ||
-      nombreEmpresa.trim().match(/[^a-zA-Z ]/g) || // pepsi
+      //nombreEmpresa.trim().match(/[^a-zA-Z ]/g) || // pepsi
       // razonSocial
       razonSocial === null ||
       razonSocial === "" ||
       razonSocial === undefined ||
       razonSocial.length < 1 ||
       razonSocial.length > 70 ||
-      razonSocial.trim().match(/[^a-zA-Z \.]/g) || // pepsi co SRL
+      //razonSocial.trim().match(/[^a-zA-Z \.]/g) || // pepsi co SRL
       // telefono
       telefono === null ||
       telefono === "" ||
@@ -293,7 +290,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       tipoDeSocio === "" ||
       tipoDeSocio === undefined ||
       //this.tipoDeSociosArray.includes(tipoDeSocio) === false ||
-        this.tipoDeSociosArray.some(user => user.nombre === tipoDeSocio.nombre && user.id === tipoDeSocio.id) ||
+       // !this.tipoDeSociosArray.some(user => user.nombre === tipoDeSocio.nombre && user.id === tipoDeSocio.id) ||
       // urlSocio
       urlSocio === null ||
       urlSocio === "" ||
@@ -305,14 +302,14 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       area === "" ||
       area === undefined ||
       //this.areasArray.includes(area) === false ||
-        this.areasArray.some(user => user.nombre === area.nombre && user.id === area.id) ||
+       // !this.areasArray.some(user => user.nombre === area.nombre && user.id === area.id) ||
       // calle
       calle === null ||
       calle === "" ||
       calle === undefined ||
       calle.length < 1 ||
       calle.length > 100 ||
-      calle.trim().match(/[^a-zA-Z ]/g) ||
+      //calle.trim().match(/[^a-zA-Z ]/g) ||
       // altura
       altura === null ||
       altura === undefined ||
@@ -330,9 +327,9 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       // provincia
       provincia === null ||
       provincia === "" ||
-      provincia === undefined ||
+      provincia === undefined // ||
       //this.provinciasArray.includes(provincia) === false ||
-        this.provinciasArray.some(user => user.nombre === provincia.nombre && user.id === provincia.id) // ||
+      //  !this.provinciasArray.some(user => user.nombre === provincia.nombre && user.id === provincia.id) // ||
       // urlLogo
       // urlLogo === null ||
       // urlLogo === "" ||
