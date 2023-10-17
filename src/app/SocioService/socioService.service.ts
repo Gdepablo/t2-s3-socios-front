@@ -10,6 +10,7 @@ import { Observable } from "rxjs";
 export class SocioService implements OnInit,OnDestroy{
   prueba: EventEmitter<any>= new EventEmitter();
   guardado: EventEmitter<any>= new EventEmitter();
+  notificarVistaSocio: EventEmitter<any> = new EventEmitter();
   provincias: any[] = []
   tipoDeSociosArray: any[] = []
   editMode = false;
@@ -122,10 +123,6 @@ export class SocioService implements OnInit,OnDestroy{
     });
 
     return this.formatearJSON(formData); //Por el momento dejalo asi
-
-
-
-    //Buscar la forma de que al hacer click en el boton de guardar, haga el put a la BD
   }
 
   getProvincias(): Observable<Object> {

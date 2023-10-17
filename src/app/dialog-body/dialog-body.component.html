@@ -36,7 +36,8 @@
               <mat-icon matSuffix class="text-dark-blue"
                 >account_circle</mat-icon
               >
-              <mat-error *ngIf="formData.get('username').touched && formData.get('username').hasError('required')">
+              <mat-error class="text-xs"
+                      *ngIf="formData.get('username').touched && formData.get('username').hasError('required')">
                 Debe completar el campo username.
               </mat-error>
             </mat-form-field>
@@ -54,7 +55,8 @@
                 minlength="8"
               />
               <mat-icon matSuffix class="text-dark-blue">password</mat-icon>
-              <mat-error *ngIf="formData.get('password').touched && formData.get('password').hasError('required')">
+              <mat-error class="text-xs"
+                      *ngIf="formData.get('password').touched && formData.get('password').hasError('required')">
                 Debe completar el campo contraseña.
               </mat-error>
             </mat-form-field>
@@ -75,7 +77,8 @@
                   >{{ tipo.nombre }}</mat-option
                 >
               </mat-select>
-              <mat-error *ngIf="formData.get('tipoDeUsuario').touched && formData.get('tipoDeUsuario').hasError('required')">
+              <mat-error class="text-xs"
+                      *ngIf="formData.get('tipoDeUsuario').touched && formData.get('tipoDeUsuario').hasError('required')">
                 Debe completar el campo tipo de usuario.
               </mat-error>
             </mat-form-field>
@@ -103,7 +106,8 @@
               />
               <mat-icon matSuffix class="text-dark-blue">business</mat-icon>
               <!-- borrar / cambiar por un icono-->
-              <mat-error *ngIf="formData.get('nombreEmpresa').touched && formData.get('nombreEmpresa').hasError('required')">
+              <mat-error class="text-xs"
+                      *ngIf="formData.get('nombreEmpresa').touched && formData.get('nombreEmpresa').hasError('required')">
                 Debe completar el campo nombre de empresa.
               </mat-error>
             </mat-form-field>
@@ -122,7 +126,8 @@
               />
               <mat-icon matSuffix class="text-dark-blue">gavel</mat-icon>
               <!-- borrar / cambiar por un icono-->
-              <mat-error *ngIf="formData.get('razonSocial').touched && formData.get('razonSocial').hasError('required')">
+              <mat-error class="text-xs"
+                      *ngIf="formData.get('razonSocial').touched && formData.get('razonSocial').hasError('required')">
                 Debe completar el campo razon social.
               </mat-error>
             </mat-form-field>
@@ -144,7 +149,8 @@
             />
             <mat-icon matSuffix class="text-dark-blue">phone</mat-icon>
             <!-- borrar / cambiar por un icono-->
-            <mat-error *ngIf="formData.get('telefono').touched && formData.get('telefono').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('telefono').touched && formData.get('telefono').hasError('required')">
               Debe completar el campo telefono.
             </mat-error>
           </mat-form-field>
@@ -167,7 +173,8 @@
               >grid_goldenratio</mat-icon
             >
             <!-- borrar / cambiar por un icono-->
-            <mat-error *ngIf="formData.get('cuit').touched && formData.get('cuit').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('cuit').touched && formData.get('cuit').hasError('required')">
               Debe completar el campo cuit.
             </mat-error>
           </mat-form-field>
@@ -188,7 +195,8 @@
               >alternate_email</mat-icon
             >
             <!-- borrar / cambiar por un icono-->
-            <mat-error *ngIf="formData.get('mail').touched && formData.get('mail').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('mail').touched && formData.get('mail').hasError('required')">
               Debe completar el campo mail.
             </mat-error>
           </mat-form-field>
@@ -203,7 +211,8 @@
                 >{{ tipo.nombre }}</mat-option
               >
             </mat-select>
-            <mat-error *ngIf="formData.get('tipoDeSocio').touched && formData.get('tipoDeSocio').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('tipoDeSocio').touched && formData.get('tipoDeSocio').hasError('required')">
               Debe completar el campo tipo de socio.
             </mat-error>
           </mat-form-field>
@@ -223,7 +232,8 @@
             />
             <mat-icon matSuffix class="text-dark-blue">link</mat-icon>
             <!-- borrar / cambiar por un icono-->
-            <mat-error *ngIf="formData.get('urlSocio').touched && formData.get('urlSocio').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('urlSocio').touched && formData.get('urlSocio').hasError('required')">
               Debe completar el campo url de la empresa.
             </mat-error>
           </mat-form-field>
@@ -236,7 +246,8 @@
                 area.nombre
               }}</mat-option>
             </mat-select>
-            <mat-error *ngIf="formData.get('area').touched && formData.get('area').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('area').touched && formData.get('area').hasError('required')">
               Debe completar el campo area de expertise.
             </mat-error>
           </mat-form-field>
@@ -255,7 +266,8 @@
             />
             <mat-icon matSuffix class="text-dark-blue">sarasa</mat-icon>
             <!-- borrar / cambiar por un icono-->
-            <mat-error *ngIf="formData.get('calle').touched && formData.get('calle').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('calle').touched && formData.get('calle').hasError('required')">
               Debe completar el campo calle.
             </mat-error>
           </mat-form-field>
@@ -275,7 +287,8 @@
             />
             <mat-icon matSuffix class="text-dark-blue">sarasa</mat-icon>
             <!-- borrar / cambiar por un icono-->
-            <mat-error *ngIf="formData.get('altura').touched && formData.get('altura').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('altura').touched && formData.get('altura').hasError('required')">
               Debe completar el campo altura.
             </mat-error>
           </mat-form-field>
@@ -291,7 +304,8 @@
             />
             <mat-icon matSuffix class="text-dark-blue">sarasa</mat-icon>
             <!-- borrar / cambiar por un icono-->
-            <mat-error *ngIf="formData.get('piso').touched && formData.get('piso').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('piso').touched && formData.get('piso').hasError('required')">
               Debe completar el campo piso.
             </mat-error>
           </mat-form-field>
@@ -309,7 +323,8 @@
             />
             <mat-icon matSuffix class="text-dark-blue">sarasa</mat-icon>
             <!-- al configurarlo como number, ignora el maxLength y minLength. -->
-            <mat-error *ngIf="formData.get('codigoPostal').touched && formData.get('codigoPostal').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('codigoPostal').touched && formData.get('codigoPostal').hasError('required')">
               Debe completar el campo codigo postal.
             </mat-error>
           </mat-form-field>
@@ -330,7 +345,8 @@
                 >{{ provincia.nombre }}</mat-option
               >
             </mat-select>
-            <mat-error *ngIf="formData.get('provincia').touched && formData.get('provincia').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('provincia').touched && formData.get('provincia').hasError('required')">
               Debe completar el campo provincia.
             </mat-error>
           </mat-form-field>
@@ -355,7 +371,8 @@
             />
             <mat-icon matSuffix class="text-dark-blue">link</mat-icon>
            
-            <mat-error *ngIf="formData.get('urlLogo').touched && formData.get('urlLogo').hasError('required')">
+            <mat-error class="text-xs"
+                    *ngIf="formData.get('urlLogo').touched && formData.get('urlLogo').hasError('required')">
               Debe completar el campo logo.
             </mat-error>
           </mat-form-field> 
@@ -363,10 +380,10 @@
       </div>
     </span>
 
+    <!-- saque el mat-raised-button -->
     <button
       color="primary"
       type="button"
-      mat-raised-button
       *ngIf="!disableSaveButton"
       [disabled]="!formData.valid"
       (click)="saveData()"

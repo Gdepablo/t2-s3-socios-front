@@ -12,7 +12,7 @@ import { dialogConfirmDeleteModuleModule } from "./dialog-confirm-delete/dialog-
 import { VerSocioComponent } from "./ver-socio/ver-socio.component";
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent, VerSocioComponent],
+  declarations: [AppComponent, PageNotFoundComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,

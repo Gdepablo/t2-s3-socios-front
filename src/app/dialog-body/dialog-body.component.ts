@@ -181,6 +181,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
   saveData(): void {
     // Creating the variable of each form control
     const id = this.formData.get("id").value;
+
     if (id == null) {
       console.log("primerIf")
       this.socioService.saveUser(this.formData).subscribe();
@@ -199,24 +200,27 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     return regexCuit.test(cuit);
   }
 
+  // Si esto rompe, hacé un log y escribime el error que sale...
+  // console.log(this.formData.get("tipoDeUsuario").value);
+
   private isValid() { //No lo voy a usar, Kevin arreglalo
     let username: string = this.formData.get("username").value;
     let password = this.formData.get("password").value;
-    let tipoDeUsuario = this.formData.get("tipoDeUsuario").value;
+    let tipoDeUsuario = this.formData.get("tipoDeUsuario").value; // nombre, id
     let nombreEmpresa: string = this.formData.get("nombreEmpresa").value;
     let razonSocial = this.formData.get("razonSocial").value;
     let telefono: string = this.formData.get("telefono").value;
     let mail = this.formData.get("mail").value;
     let cuit: string = this.formData.get("cuit").value;
-    let tipoDeSocio = this.formData.get("tipoDeSocio").value;
+    let tipoDeSocio = this.formData.get("tipoDeSocio").value; // nombre, id
     let urlSocio = this.formData.get("urlSocio").value;
-    let area = this.formData.get("area").value;
+    let area = this.formData.get("area").value; // nombre, id
     let calle: string = this.formData.get("calle").value;
     let altura: number = this.formData.get("altura").value;
     let piso: number = this.formData.get("piso").value;
     let codigoPostal: number = this.formData.get("codigoPostal").value;
-    let provincia = this.formData.get("provincia").value.nombre;
-    let urlLogo = this.formData.get("urlLogo").value;
+    let provincia = this.formData.get("provincia").value; // nombre, id
+    // let urlLogo = this.formData.get("urlLogo").value;
 
     // telefono: +54? (11)|11 1234-5678, +54? (11)|11 1234-?5679
     // const telefonoRegex = /^(011|11|15|015)\d{8}(?:,(011|11|15|015)\d{8})*$/g;
@@ -233,23 +237,23 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
    // urlSocio = urlSocio.trim().match(urlRegex)?.join("") || "";
 
     // Nota: faltan tildes, y la ñ
-    return !(
+    return !(username === undefined ||
       username === null ||
       username === "" ||
-      username === undefined ||
       username.length < 1 ||
       username.length > 30 ||
       username.trim().match(/[^a-zA-Z0-9]/g) ||
       // password
+        password === undefined ||
       password === null ||
-      password === undefined ||
       password.length < 8 ||
       password.length > 30 ||
       // tipoDeUsuario
       tipoDeUsuario === null ||
       tipoDeUsuario === "" ||
       tipoDeUsuario === undefined ||
-      this.tipoDeUsuariosArray.includes(tipoDeUsuario) === false ||
+      //this.tipoDeUsuariosArray.includes(tipoDeUsuario) === false ||
+        this.tipoDeUsuariosArray.some(user => user.nombre === tipoDeUsuario.nombre && user.id === tipoDeUsuario.id) ||
       // nombreEmpresa
       nombreEmpresa === null ||
       nombreEmpresa === "" ||
@@ -288,7 +292,8 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       tipoDeSocio === null ||
       tipoDeSocio === "" ||
       tipoDeSocio === undefined ||
-      this.tipoDeSociosArray.includes(tipoDeSocio) === false ||
+      //this.tipoDeSociosArray.includes(tipoDeSocio) === false ||
+        this.tipoDeSociosArray.some(user => user.nombre === tipoDeSocio.nombre && user.id === tipoDeSocio.id) ||
       // urlSocio
       urlSocio === null ||
       urlSocio === "" ||
@@ -299,7 +304,8 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       area === null ||
       area === "" ||
       area === undefined ||
-      this.areasArray.includes(area) === false ||
+      //this.areasArray.includes(area) === false ||
+        this.areasArray.some(user => user.nombre === area.nombre && user.id === area.id) ||
       // calle
       calle === null ||
       calle === "" ||
@@ -325,13 +331,14 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       provincia === null ||
       provincia === "" ||
       provincia === undefined ||
-      this.provinciasArray.includes(provincia) === false ||
+      //this.provinciasArray.includes(provincia) === false ||
+        this.provinciasArray.some(user => user.nombre === provincia.nombre && user.id === provincia.id) // ||
       // urlLogo
-      urlLogo === null ||
-      urlLogo === "" ||
-      urlLogo === undefined ||
-      urlLogo.length < 1 ||
-      urlLogo.length > 90
+      // urlLogo === null ||
+      // urlLogo === "" ||
+      // urlLogo === undefined ||
+      // urlLogo.length < 1 ||
+      // urlLogo.length > 90
     );
   }
 

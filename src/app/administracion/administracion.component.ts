@@ -56,6 +56,18 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     this.obtenerAreas()
   }
 
+  isActiveArea: boolean = false;
+
+  toggleActiveArea(): void {
+    this.isActiveArea = !this.isActiveArea;
+  }
+
+  isActiveSocio: boolean = false;
+
+  toggleActiveSocio(): void {
+    this.isActiveSocio = !this.isActiveSocio;
+  }
+
   private obtenerAreas() {
     this.socioService.getAreas().subscribe((areasJSON: any) => {
       areasJSON.forEach((area: any) => {
@@ -93,6 +105,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     this.socioService.editMode = false
     this.socioService.getUserById(id).subscribe((item: any) => {
       this.usuarioAEditar = item; //Guardo el item que me devuelve el servicio en editdata
+      this.socioService.notificarVistaSocio.emit(this.usuarioAEditar)
       this.socioService.patchearFormulario(this.formData, this.usuarioAEditar);
     });
   }
