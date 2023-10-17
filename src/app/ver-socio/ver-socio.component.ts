@@ -1,0 +1,23 @@
+import {Component, OnInit} from "@angular/core";
+import {SocioService} from "../SocioService/socioService.service";
+
+@Component({
+  selector: "app-ver-socio",
+  templateUrl: "./ver-socio.component.html",
+  styleUrls: ["./ver-socio.component.css"],
+})
+export class VerSocioComponent implements OnInit{
+  formData: any;
+
+  constructor(private socioService: SocioService) {}
+
+  ngOnInit() {
+    this.socioService.notificarVistaSocio.subscribe((data: any) => {
+      this.formData = data;
+      console.log(data)
+      console.log(data.usuario.nombre)
+    })
+
+  }
+
+}
