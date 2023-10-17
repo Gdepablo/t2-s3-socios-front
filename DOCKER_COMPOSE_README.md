@@ -46,7 +46,7 @@ En este punto, al seleccionar "Login with a web browser" y presionar enter (y pr
 Aca nos va a pedir autorización para poder acceder a los proyectos de organizaciones a las que estamos vinculados, a la cual presionamos "Authorize github".
 ![git](https://github.com/disilab-frba-utn-edu-ar/t2-s3-socios-front/blob/integration/.images_readme/Screenshot%20from%202023-10-13%2023-39-11~2.png)
 
-## Clonar los repositorios y detalles sobre la rama feature/deployment
+## Clonar los repositorios y detalles sobre la rama integration
 
 Ahora que completamos el login, podemos proceder a clonar los repositorios que necesitamos. Pero antes vamos a crear una carpeta para el proyecto. En mi caso la voy a llamar "disilab" pero eso queda a criterio de ustedes. 
 
@@ -74,10 +74,10 @@ Deberíamos poder ver las dos carpetas que se clonaron del repositorio.
 
 Ahora vamos a ejecutar dos comandos que lo que hacen es básicamente ingresar a cada una de las carpetas y cambiar la rama a feature/deployment (ejecútelos tal cual en el orden que esta abajo).
 ```
-# cd t2-s3-socios-back/ && git switch feature/deployment
+# cd t2-s3-socios-back/ && git switch integration
 ```
 ```
-# cd ../t2-s3-socios-front/ && git switch feature/deployment
+# cd ../t2-s3-socios-front/ && git switch integration
 ```
 > *Nota: esto se hace ya que en el momento que se realiza este README, tanto en el back como en el front 'integration' es la única rama que garantiza compatibilidad al momento de ejecutar el entorno con docker. En el futuro es probable que no necesite hacer esto (o incluso que esta rama ya no exista), ante cualquier duda puede consultar a su DevOps de confianza*
 
