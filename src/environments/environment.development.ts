@@ -2,5 +2,5 @@
 
 export const environment = {
     production: true,
-    APIURL: processs.env['APIURL']
+    APIURL: process.env['APIURL']
 };
