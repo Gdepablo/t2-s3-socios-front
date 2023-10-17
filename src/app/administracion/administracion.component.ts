@@ -56,18 +56,6 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     this.obtenerAreas()
   }
 
-  isActiveArea: boolean = false;
-
-  toggleActiveArea(): void {
-    this.isActiveArea = !this.isActiveArea;
-  }
-
-  isActiveSocio: boolean = false;
-
-  toggleActiveSocio(): void {
-    this.isActiveSocio = !this.isActiveSocio;
-  }
-
   private obtenerAreas() {
     this.socioService.getAreas().subscribe((areasJSON: any) => {
       areasJSON.forEach((area: any) => {
@@ -221,16 +209,6 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     });
   }
 
-  showModal(): void {
-    document.getElementById("nuevo-socio-modal")?.classList.remove("hidden");
-  }
-
-  /*@HostListener('window:beforeunload', ['$event']) 
-  doSomething($event: any) {
-    $event.returnValue='Your data will be lost!'
-    console.log($event) //Nada
-  } o sea se ve que esto hace algo pero no es lo que busco*/
-
   buscarPorArea(seleccionado: string) {
     if (seleccionado != 'Seleccione un area') {
     return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,'', seleccionado).subscribe((socios) =>
@@ -258,6 +236,8 @@ export class AdministracionComponent implements OnInit, OnDestroy {
       this.sociosTotales / this.cantElementosPorPagina,
     );
     if (isNext) {
+      /** La paginación la maneja el back pero acá gestiono el tema del número de página nomás,
+       * y como en el onInit gestiono los socios, nomás me queda actualizar el n° pag */
       if (this.paginaActual < cantPaginas - 1) {
         this.paginaActual = this.paginaActual + 1;
         this.ngOnInit();
