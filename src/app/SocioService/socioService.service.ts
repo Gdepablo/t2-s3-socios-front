@@ -7,7 +7,8 @@ import { Observable } from "rxjs";
 @Injectable({
   providedIn: "root",
 })
-export class SocioService implements OnInit,OnDestroy{
+export class SocioService implements OnInit,OnDestroy{ /** Los EventEmitter son para pasar datos o que al emitir los que se suscriban hagan X cosa
+ guardado es para el botón de editar, notificarVistaSocio es para el verSocio, el prueba es para el administracionComponent */
   prueba: EventEmitter<any>= new EventEmitter();
   guardado: EventEmitter<any>= new EventEmitter();
   notificarVistaSocio: EventEmitter<any> = new EventEmitter();
@@ -35,7 +36,7 @@ export class SocioService implements OnInit,OnDestroy{
 
   public updateUser(id: String, formData: any,): Observable<Object> {
     let formJSON = this.formatearJSON(formData);
-    return this.http.put<any>(`${environment.APIURL}/socios/${id}`, formJSON);
+    return this.http.put<any>(`${environment.APIURL}/socios/${id}`, formJSON); /** Endpoint del back*/
   }
 
   public getUserById(id: String): Observable<Object> {
@@ -50,7 +51,7 @@ export class SocioService implements OnInit,OnDestroy{
     return this.http.delete<any>(`${environment.APIURL}/socios/${id}`);
   }
 
-  public formatearJSON(formData: any) {
+  public formatearJSON(formData: any) { /** ACÁ HAGO EL JSON A MANO QUE HAY QUE PASARLE AL BACK*/
     const nuevoFormData = new FormData()
     
     const telefonos = formData.get('telefono').value.toString(); // Obtener la cadena de entrada
@@ -59,7 +60,7 @@ export class SocioService implements OnInit,OnDestroy{
     // Eliminar espacios en blanco de cada valor y agregarlos a la lista de correos electrónicos
     let telefonoList: string[] = telefonoArray.map((email: string) =>
       email.trim(),
-    );
+    ); /** Resumido lo de acá arriba es para agarrar el formData y transformarlo en un ArrayList */
     return {
       nombreDeEmpresa: formData.get('nombreEmpresa').value,
       razonSocial: formData.get('razonSocial').value,
@@ -86,13 +87,10 @@ export class SocioService implements OnInit,OnDestroy{
         numeroTelefono: telefonoList, //ingresar los valores de telefono separados por coma. Por ej 5555555, 666666
       },
     };
-    /*const combinedFormData = new FormData();
-    combinedFormData.append('logo', imagenAEnviar); // Asegúrate de que 'thumbnail' sea el nombre correcto
-    combinedFormData.append('socios', JSON.stringify(jsonFormateado)); // Asegúrate de que 'socios' sea el nombre correcto
-    return combinedFormData*/
   }
 
-  patchearFormulario(formData: any, usuarioAEditar: any) {
+  patchearFormulario(formData: any, usuarioAEditar: any) { /** Esto es para mostrar los datos en el edicion o ver socio
+   después de ejecutar esto si se apretó el botón de guardar o algo lo maneja el eventEmitter del dialog-body*/
 
     formData.get('password').clearValidators();
 
@@ -148,7 +146,7 @@ export class SocioService implements OnInit,OnDestroy{
       );
   }
 
-  buscarSegun(
+  buscarSegun( /** Maneja la lógica de búsqueda según si recibe area, nombre, o las dos, aunque el de los dos no se usa.*/
     numeroPagina: number,
     tamanioPagina: number,
     nombre: string,
@@ -168,7 +166,9 @@ export class SocioService implements OnInit,OnDestroy{
       );
     }
   }
-  iterarArray(array: any, id: any) {
+  iterarArray(array: any, id: any) { /** FUNCION CUSTOM PARA MOSTRAR LOS MAT-SELECT, SINO NO MUESTRA NADA
+   Se fija si concuerda el ID con el id provisto y si lo hace devuelve el elemento (y lo seteo arriba) con setValue, que, importante los
+   select los seteás con setValue o no funcan*/
     for (let i = 0; i < array.length; i++) {
       if (array[i].id === id) {
         return array[i];

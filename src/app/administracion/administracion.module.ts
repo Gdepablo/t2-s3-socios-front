@@ -48,7 +48,7 @@ import {VerSocioComponent} from "../ver-socio/ver-socio.component";
     DialogBodyComponent,
   ],
   providers: [
-    // Agrega MAT_DIALOG_DATA como proveedor
+    // Agrega MAT_DIALOG_DATA como proveedor. Si no ponés esto te tira nullInjectorRef si no le das un valor, entonces así evitás este error
     { provide: MAT_DIALOG_DATA, useValue: {} }, // Puedes usar un valor predeterminado vacío o configurar los valores iniciales según tus necesidades
   ],
 })

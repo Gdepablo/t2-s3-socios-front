@@ -20,19 +20,17 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
   tipoDeSociosArray: any[] = [];
   tipoDeUsuariosArray: any[] = [];
   areasArray: any[] = [];
-  disableSaveButton: boolean = false;
   fileName = '';
   imagenAEnviar: any
 
-  ngOnInit() {
-    //Tengo la sensación de que el array NO se vacia.
+  ngOnInit() { //Al inicializar el componente, te trae los datos de los arrays del servicio.
     this.obtenerTipoDeUsuario();
     this.obtenerTipoDeSocio();
     this.obtenerAreas();
     this.obtenerProvincias();
 
 
-    this.socioService.prueba.emit(this.formData);
+    this.socioService.prueba.emit(this.formData); //Emite el formulario, o sea le pasa los datos, para que el suscriptor los tenga
 
   }
 
@@ -67,6 +65,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     this.socioService.getAreas().subscribe((areasJSON: any) => {
       areasJSON.forEach((area: any) => {
         this.socioService.areasArray.push({ nombre: area.area, id: area.id });
+        /** Acá revisar porque hay dato fantasma, no sabemos si es del back o del front el problema */
       });
       this.areasArray = this.socioService.areasArray;
     });
@@ -85,6 +84,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    /**  Al destruirse el component, te vacia los arrays. Idealmente, deberíamos desuscribirnos de los observer, pero como el update me rompía al desuscribirse entonces no me desuscribo*/
     this.allSocios = [];
     this.provinciasArray = [];
     this.tipoDeSociosArray = [];
@@ -94,7 +94,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
 
   //Los campos del array son NOMBRE y ID para polimorfismo.
 
-  formData: any = new FormGroup({
+  formData: any = new FormGroup({ //VALIDACIONES DE ANGULAR, DESPUÉS SE USAN EN EL HTML.
     id: new FormControl(null, null), //Ponemos el campo idTipoDeSocio y eso o no vale la pena? Saque el idProvincia
     username: new FormControl(null, [
       Validators.required,
@@ -125,7 +125,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       Validators.minLength(1),
       Validators.maxLength(300),
       Validators.pattern(/^(011|11|15|015)\d{8}(?:,(011|11|15|015)\d{8})*$/g),
-    ]), //DUDOSA EXPRESION
+    ]),
     mail: new FormControl(null, [
       Validators.required,
       Validators.minLength(10),
@@ -178,8 +178,8 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     ]),
   }); // Este form es el que esta vinculado al HTML.
 
-  saveData(): void {
-    // Creating the variable of each form control
+  saveData(): void { /** Si id es nulo, entonces es un post, si está en editMode es un put y sino es solo vista (aunque creo que lo último ya no es necesario porque
+   la vista de ver socio fue cambiada)*/
     const id = this.formData.get("id").value;
 
     if (id == null) {
@@ -197,10 +197,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     return regexCuit.test(cuit);
   }
 
-  // Si esto rompe, hacé un log y escribime el error que sale...
-  // console.log(this.formData.get("tipoDeUsuario").value);
-
-  private isValid() { //No lo voy a usar, Kevin arreglalo
+  private isValid() { /** No funciona, pero no sabemos por qué exactamente, los valores los obtiene bien igualmente*/
     let username: string = this.formData.get("username").value;
     let password = this.formData.get("password").value;
     let tipoDeUsuario = this.formData.get("tipoDeUsuario").value; // nombre, id
@@ -339,6 +336,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     );
   }
 
+  /** Se supone que esto tiene que ver con el cargar imagen, fijense si les ayuda y sino vuelenlo */
   /*onFileSelected(event: any) {
 
     const file:File = event.target.files[0];
