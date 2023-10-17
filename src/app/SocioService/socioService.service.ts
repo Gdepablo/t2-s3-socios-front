@@ -27,24 +27,24 @@ export class SocioService implements OnDestroy{
 
   public saveUser(formData: any): Observable<Object> {
     let formJSON = this.formatearJSON(formData);
-    return this.http.post<any>(`${environment.apiUrl}/socios`, formJSON); //Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
+    return this.http.post<any>(`${environment.APIURL}/socios`, formJSON); //Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
   }
 
   public updateUser(id: String, formData: any): Observable<Object> {
     let formJSON = this.formatearJSON(formData);
-    return this.http.put<any>(`${environment.apiUrl}/socios/${id}`, formJSON);
+    return this.http.put<any>(`${environment.APIURL}/socios/${id}`, formJSON);
   }
 
   public getUserById(id: String): Observable<Object> {
-    return this.http.get<any>(`${environment.apiUrl}/socios/${id}`);
+    return this.http.get<any>(`${environment.APIURL}/socios/${id}`);
   }
 
   public findAll(): Observable<Object> {
-    return this.http.get<any>(`${environment.apiUrl}/socios`);
+    return this.http.get<any>(`${environment.APIURL}/socios`);
   }
 
   public deleteSocio(id: String): Observable<Object> {
-    return this.http.delete<any>(`${environment.apiUrl}/socios/${id}`);
+    return this.http.delete<any>(`${environment.APIURL}/socios/${id}`);
   }
 
   public formatearJSON(formData: any) {
@@ -116,25 +116,25 @@ export class SocioService implements OnDestroy{
   }
 
   getProvincias(): Observable<Object> {
-    return this.http.get<any>(`${environment.apiUrl}/provincias`);
-  }
+    return this.http.get<any>(`${environment.APIURL}/provincias`);
+}
 
   getAreas(): Observable<Object> {
-    return this.http.get<any>(`${environment.apiUrl}/area`);
+    return this.http.get<any>(`${environment.APIURL}/area`);
   }
 
   getTipoDeUsuario(): Observable<Object> {
-    return this.http.get<any>(`${environment.apiUrl}/tipoDeUsuario`); //No usar si el back no lo pusheo, sino va a romper
+    return this.http.get<any>(`${environment.APIURL}/tipoDeUsuario`); //No usar si el back no lo pusheo, sino va a romper
   }
 
   getTipoDeSocio(): Observable<Object> {
-    return this.http.get<any>(`${environment.apiUrl}/tipoDeSocio`);
+    return this.http.get<any>(`${environment.APIURL}/tipoDeSocio`);
   }
 
   getSociosPorPagina(numeroPagina: number, cantSociosPorPagina: number) {
 
       return this.http.get<any>(
-        `${environment.apiUrl}/socios?page=${numeroPagina}&size=${cantSociosPorPagina}`,
+        `${environment.APIURL}/socios?page=${numeroPagina}&size=${cantSociosPorPagina}`,
       );
   }
 

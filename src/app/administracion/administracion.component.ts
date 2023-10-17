@@ -85,9 +85,9 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
 
     // Verificar si los tipos de usuario, socio y área ya existen en la base de datos
     const verificaciones = forkJoin([
-      this.http.get(`${environment.apiUrl}/area`),
-      this.http.get(`${environment.apiUrl}/tipoDeSocio`),
-      this.http.get(`${environment.apiUrl}/tipoDeUsuario`),
+      this.http.get(`${environment.APIURL}/area`),
+      this.http.get(`${environment.APIURL}/tipoDeSocio`),
+      this.http.get(`${environment.APIURL}/tipoDeUsuario`),
     ]);
 
     verificaciones.subscribe(([area, tipoSocio, tipoUsuario]) => {
@@ -102,7 +102,7 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
           "Los tipos de usuario, socio y área ya existen en la base de datos. Solo se insertará el socio",
         );
         this.http
-          .post(`${environment.apiUrl}/socios`, {
+          .post(`${environment.APIURL}/socios`, {
             usuario: {
               nombre: "CapusottoOficiAL2",
               contrasenia: "123456789",
@@ -127,14 +127,12 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
             urlSocio: "https://www.google.com/",
             areaId: 1,
             urlLogo: "imgref",
-          })
-          .pipe(
+          }).pipe(
             catchError((error) => {
               console.error("Error al insertar el socio:", error);
               return of(null); // Continuar con otras acciones
             }),
-          )
-          .subscribe(() => {
+          ).subscribe(() => {
             console.log("Socio insertado con éxito.");
             // Continuar con otras acciones
           });
@@ -144,19 +142,18 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
           "Al menos uno de los tipos de usuario, socio o área no existe en la base de datos. Se insertarán los tres tipos y el socio",
         );
         forkJoin([
-          this.http.post(`${environment.apiUrl}/tipoDeUsuario`, {
+          this.http.post(`${environment.APIURL}/tipoDeUsuario`, {
             nombreTipoDeUsuario: "ADMINISTRADOR",
           }),
-          this.http.post(`${environment.apiUrl}/tipoDeSocio`, {
+          this.http.post(`${environment.APIURL}/tipoDeSocio`, {
             nombreTipoSocio: "PLENARIO",
           }),
-          this.http.post(`${environment.apiUrl}/area`, {
+          this.http.post(`${environment.APIURL}/area`, {
             nombreArea: "EMPRESAS",
           }),
-        ])
-          .pipe(
+        ]).pipe(
             concatMap(() => {
-              return this.http.post(`${environment.apiUrl}/socios`, {
+              return this.http.post(`${environment.APIURL}/socios`, {
                 usuario: {
                   nombre: "CapusottoOficial2",
                   contrasenia: "123456789",
@@ -187,8 +184,7 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
               console.error("Error al insertar el socio:", error);
               return of(null); // Continuar con otras acciones
             }),
-          )
-          .subscribe(() => {});
+          ).subscribe(() => {});
       }
     });
   }

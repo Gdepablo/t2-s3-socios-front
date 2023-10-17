@@ -2,112 +2,59 @@ name: Frontend CI Workflow
 
 on:
   push:
-<<<<<<< HEAD
-    branches: [main, dev]
-=======
     branches: 
       - main
       - dev
-      - 'feature/**'
-      - 'fix/**'
->>>>>>> 17c6dc5fa365284b7ffe6db8c571cbf8e0d4a456
+      - integration
   pull_request:
-    branches: [main, dev]
+    branches:
+      - main
+      - dev
+      - integration
 
 env:
   REGISTRY: ghcr.io
-<<<<<<< HEAD
-  IMAGE_NAME: ${{ github.repository }}
-
-jobs:
-
-  build:
-=======
   REPO_AND_BRANCH: ${{ github.repository }}-${{ github.ref_name }}
   VERSION: ${{ github.sha }}
 
 jobs:
 
   build-and-registry-ghcr: 
-    #if: github.ref_name == 'main' || github.ref_name == 'dev'
->>>>>>> 17c6dc5fa365284b7ffe6db8c571cbf8e0d4a456
     runs-on: ubuntu-latest
     steps:
       - 
         name: Checkout code
         uses: actions/checkout@v4
       -
-        name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3.0.0
-      - 
-<<<<<<< HEAD
-        name: Build Docker Image
-        uses: docker/build-push-action@v5.0.0
+        name: Make envfile
+        uses: SpicyPizza/create-envfile@v2.0
         with:
-          context: "{{defaultContext}}:socios-front"
-          file: ./Dockerfile
-          tags: ${{ env.REGISTRY }}/${{env.IMAGE_NAME}}:${{ github.sha }}-dev
-          outputs: type=docker, dest=/tmp/angular-image.tar 
-      - 
-        name: Save Docker Image
-        uses: actions/upload-artifact@v3.1.3
-        with:
-          name: angular-image
-          path: /tmp/angular-image.tar
-
-  registry-and-push-ghcr:
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
+          envkey_APIURL: http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar
+          file_name: .env    
       -
         name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3.0.0
-      -
-        name: Download Docker Image  
-        uses: actions/download-artifact@v2.1.1
-        with:
-          name: angular-image
-          path: /tmp
-      -
-        name: Load and Check Docker Image
-        run: |
-          docker load --input /tmp/angular-image.tar
-          docker image ls -a
       - 
-        name: Docker Login Registry
-=======
         name: Docker Login Registry
         if: ${{ github.event_name == 'push' }}
->>>>>>> 17c6dc5fa365284b7ffe6db8c571cbf8e0d4a456
         uses: docker/login-action@v3.0.0
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - 
-<<<<<<< HEAD
-        name: Push to Github Container Registry
-        run: |
-          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-dev
-
-
-  deploy-to-dokku:
-    runs-on: ubuntu-latest
-    needs: registry-and-push-ghcr
-=======
+      -  
         name: Build Docker Image
         if: ${{ github.event_name == 'push' }}
         uses: docker/build-push-action@v5.0.0
         with:
+          context: .
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.REPO_AND_BRANCH }}:${{ env.VERSION }} 
 
   deploy-to-dokku:
     if: ${{ github.event_name == 'push' }}
-    #if: github.ref_name == 'main' || github.ref_name == 'dev'
     runs-on: ubuntu-latest
     needs: build-and-registry-ghcr
->>>>>>> 17c6dc5fa365284b7ffe6db8c571cbf8e0d4a456
 
     steps:
       -
@@ -129,15 +76,7 @@ jobs:
           username: ${{ secrets.SSH_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
-          script: |
-<<<<<<< HEAD
-            git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}-${{ github.refname }}
-  
-
-            
-            
-=======
+          script: |            
             git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.REPO_AND_BRANCH }}:${{ env.VERSION }} 
->>>>>>> 17c6dc5fa365284b7ffe6db8c571cbf8e0d4a456
 
 
