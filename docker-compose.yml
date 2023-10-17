@@ -8,10 +8,10 @@ services:
     environment:
       MARIADB_DATABASE: proyectoCopal
       MARIADB_ROOT_PASSWORD: 1234_()5678
-      MARIADB_USER: pepe
-      MARIADB_PASSWORD: HOLIwis300 
+      MARIADB_USER: bender
+      MARIADB_PASSWORD: laniakeaSuperCluster
     healthcheck:
-        test: "/usr/bin/mariadb --user=pepe --password=HOLIwis300 --execute \"SHOW DATABASES;\""
+        test: "/usr/bin/mariadb --user=bender --password=laniakeaSuperCluster --execute \"SHOW DATABASES;\""
         interval: 2s
         timeout: 20s
         retries: 10
@@ -35,8 +35,8 @@ services:
     environment:
       - FRONTEND_URL=http://localhost:4200
       - DB_URL=jdbc:mariadb://db:3306/proyectoCopal?allowPublicKeyRetrieval=true&useSSL=false
-      - DB_USERNAME=pepe
-      - DB_PASSWORD=HOLIwis300
+      - DB_USERNAME=bender
+      - DB_PASSWORD=laniakeaSuperCluster
       - SPRINGBOOT_HIBERNATE_DDL_AUTO=create
       - SPRINGBOOT_PORT=80
     depends_on:
