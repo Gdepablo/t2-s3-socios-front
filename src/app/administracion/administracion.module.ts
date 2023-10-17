@@ -15,12 +15,14 @@ import { MatOptionModule } from "@angular/material/core";
 import { HttpClientModule } from "@angular/common/http";
 import { RouterLink, RouterOutlet } from "@angular/router";
 import { SearchPipe } from "../search.pipe";
+import {VerSocioComponent} from "../ver-socio/ver-socio.component";
 
 @NgModule({
   declarations: [
     AdministracionComponent,
     DialogBodyComponent,
-    SearchPipe
+    SearchPipe,
+    VerSocioComponent
   ],
   imports: [
     CommonModule,

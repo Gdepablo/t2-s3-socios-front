@@ -1,5 +1,5 @@
 import { AfterViewInit, HostListener, Input, OnDestroy } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { SocioService } from './../SocioService/socioService.service';
 import { Component,OnInit} from '@angular/core';
 import { environment } from 'src/environments/environment.development';
@@ -14,7 +14,7 @@ import {concatMap, debounceTime, distinctUntilChanged, switchMap} from 'rxjs/ope
   selector: "app-administracion",
   templateUrl: "./administracion.component.html",
 })
-export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit {
+export class AdministracionComponent implements OnInit, OnDestroy {
   searchText: string = '';
   cantElementosPorPagina: number = 1; //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
   paginaActual: number = 0;
@@ -23,6 +23,7 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
   usuarioAEditar: any;
   formData: any;
   editMode: boolean;
+  areas: any[] = [];
   constructor(
     private socioService: SocioService,
     private http: HttpClient,
@@ -32,11 +33,10 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
     this.editMode = false;
   }
   ngAfterViewInit(): void {
-    console.log("AfterViewInit")
-    console.log(this.socios)
   }
 
   ngOnInit() {
+
 
     this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
       this.socios = socios.content
@@ -48,11 +48,39 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
     this.socioService.prueba.subscribe((data: any) => {
       this.formData = data
     })
+
+    this.socioService.guardado.subscribe( (id) => 
+    this.socioService.updateUser(id, this.formData).subscribe()
+    )
+
+    this.obtenerAreas()
+  }
+
+  isActiveArea: boolean = false;
+
+  toggleActiveArea(): void {
+    this.isActiveArea = !this.isActiveArea;
+  }
+
+  isActiveSocio: boolean = false;
+
+  toggleActiveSocio(): void {
+    this.isActiveSocio = !this.isActiveSocio;
+  }
+
+  private obtenerAreas() {
+    this.socioService.getAreas().subscribe((areasJSON: any) => {
+      areasJSON.forEach((area: any) => {
+        this.socioService.areasArray.push({ area: area.area, id: area.id });
+      });
+      this.areas = this.socioService.areasArray;
+    });
   }
 
   ngOnDestroy(): void {
     //this.socioService.prueba.unsubscribe(); No entiendo por qué rompe si me desuscribo.
     this.socios = [];
+    this.areas = [];
   }
 
   agregarSocio(): void {
@@ -60,8 +88,9 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
   }
 
   updateUser(id: String): void {
-    this.router.navigate(["/gestion-de-socios/editar-socio"]); //FUNCIONA! Falta editar la funcion patchearFormulario
+    this.router.navigate(["/gestion-de-socios/editar-socio"]);
     this.socioService.getUserById(id).subscribe((usuario: any) => {
+      this.socioService.editMode = true;
       this.usuarioAEditar = usuario;
       this.socioService.patchearFormulario(this.formData, this.usuarioAEditar);
     });
@@ -73,8 +102,10 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
 
   verSocio(id: String) {
     this.router.navigate(["/gestion-de-socios/ver-socio"]);
+    this.socioService.editMode = false
     this.socioService.getUserById(id).subscribe((item: any) => {
       this.usuarioAEditar = item; //Guardo el item que me devuelve el servicio en editdata
+      this.socioService.notificarVistaSocio.emit(this.usuarioAEditar)
       this.socioService.patchearFormulario(this.formData, this.usuarioAEditar);
     });
   }
@@ -91,10 +122,11 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
     ]);
 
     verificaciones.subscribe(([area, tipoSocio, tipoUsuario]) => {
+   
       if (
-        (area as Array<any>).length &&
-        (tipoSocio as Array<any>).length &&
-        (tipoUsuario as Array<any>).length
+        (area as Array<any>).length > 0 &&
+        (tipoSocio as Array<any>).length > 0 &&
+        (tipoUsuario as Array<any>).length > 0 
       ) {
         //Los casteo a array porque se devuelve un array vacio si no hay datos
         // Los tipos de usuario, socio y área existen en la base de datos, no es necesario hacer las solicitudes POST
@@ -109,7 +141,7 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
               tipoDeUsuarioId: 1,
             },
             ubicacion: {
-              calle: 25,
+              calle: "AV SIEMPREVIVA",
               altura: 32,
               piso: 10,
               codigoPostal: 3030,
@@ -117,7 +149,7 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
               nombreProvincia: "BUENOS AIRES",
             },
             contacto: {
-              numeroTelefono: ["1513213", "565465123"],
+              numeroTelefono: ["1132722718", "1566241007"],
               mail: "uanchope@gmail.com",
             },
             nombreDeEmpresa: "ElMessias2", //Siglas
@@ -160,15 +192,15 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
                   tipoDeUsuarioId: 1,
                 },
                 ubicacion: {
-                  calle: 25,
-                  altura: 32,
+                  calle: "AV SIEMPREVIVA",
+                  altura: 742,
                   piso: 10,
                   codigoPostal: 3030,
                   idProvincia: 6,
                   nombreProvincia: "BUENOS AIRES",
                 },
                 contacto: {
-                  numeroTelefono: ["1513213", "565465123"],
+                  numeroTelefono: ["1132722718", "1566241007"],
                   mail: "uanchope@gmail.com",
                 },
                 nombreDeEmpresa: "ElMessias33", //Siglas
@@ -193,19 +225,28 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
     document.getElementById("nuevo-socio-modal")?.classList.remove("hidden");
   }
 
-  /*@HostListener('window:popstate', ['$event'])
-  onPopState(event: Event): void {
-    // Verifica si se activó el botón de retroceso
-    if (event.type === 'popstate') { //WIP
-      // Recarga la página al hacer clic en el botón de retroceso
-      location.reload();
-    }
-  }*/
+  /*@HostListener('window:beforeunload', ['$event']) 
+  doSomething($event: any) {
+    $event.returnValue='Your data will be lost!'
+    console.log($event) //Nada
+  } o sea se ve que esto hace algo pero no es lo que busco*/
 
-  realizarBusqueda() {
+  buscarPorArea(seleccionado: string) {
+    if (seleccionado != 'Seleccione un area') {
+    return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,'', seleccionado).subscribe((socios) =>
+    {this.socios = socios.content
+    this.ngAfterViewInit()} //Llamo al afterView para skipear la asignacion de socios que hace en el onInit y quedarme con los que ya tengo
+    );} else {
+      return this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
+        this.socios = socios.content
+      })
+    }
+  }
+
+  buscarPorNombre() {
     return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,this.searchText, '').subscribe((socios) =>
     {this.socios = socios.content
-    this.ngAfterViewInit()}
+    this.ngAfterViewInit()} //Llamo al afterView para skipear la asignacion de socios que hace en el onInit y quedarme con los que ya tengo
     );
   }
   
@@ -234,4 +275,5 @@ export class AdministracionComponent implements OnInit, OnDestroy, AfterViewInit
       }
     }
   }
+
 }

@@ -2,5 +2,5 @@
 
 export const environment = {
     production: true,
-    APIURL: process.env['APIURL']
+    APIURL: "http://localhost:8080"
 };
