@@ -41,12 +41,10 @@ Para poder 'autenticarnos', gh nos va a dar una serie de opciones que vamos a ir
 
 En este punto, al seleccionar "Login with a web browser" y presionar enter (y presionar enter nuevamente). Se nos va a abrir el navagador para poder iniciar sesión en nuestra cuenta. Una vez hecho esto nos va a pedir un codigo de 8 digitos que como ven en esta captura se encuentra en la terminal, en mi caso fue E1D8 C3F1. 
 
-![auth](https://github.com/disilab-frba-utn-edu-ar/t2-s3-socios-front/blob/integration/.images_readme/Screenshot%20from%202023-10-13%2023-37-50.png)
-
-Aca nos va a pedir autorización para poder acceder a los proyectos de organizaciones a las que estamos vinculados, a la cual presionamos "Authorize github".
-
 ![browser](https://github.com/disilab-frba-utn-edu-ar/t2-s3-socios-front/blob/integration/.images_readme/Screenshot%20from%202023-10-13%2023-38-17.png)
 
+Aca nos va a pedir autorización para poder acceder a los proyectos de organizaciones a las que estamos vinculados, a la cual presionamos "Authorize github".
+![git](https://github.com/disilab-frba-utn-edu-ar/t2-s3-socios-front/blob/integration/.images_readme/Screenshot%20from%202023-10-13%2023-39-11~2.png)
 
 ## Clonar los repositorios y detalles sobre la rama feature/deployment
 
