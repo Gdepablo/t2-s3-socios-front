@@ -79,7 +79,7 @@ Ahora vamos a ejecutar dos comandos que lo que hacen es básicamente ingresar a 
 ```
 # cd ../t2-s3-socios-front/ && git switch feature/deployment
 ```
-> *Nota: esto se hace ya que en el momento que se realiza este README, tanto en el back como en el front feature/deployment es la única rama que garantiza compatibilidad al momento de ejecutar el entorno con docker. En el futuro es probable que no necesite hacer esto (o incluso que esta rama ya no exista), ante cualquier duda puede consultar a su DevOps de confianza*
+> *Nota: esto se hace ya que en el momento que se realiza este README, tanto en el back como en el front 'integration' es la única rama que garantiza compatibilidad al momento de ejecutar el entorno con docker. En el futuro es probable que no necesite hacer esto (o incluso que esta rama ya no exista), ante cualquier duda puede consultar a su DevOps de confianza*
 
 ![cd](https://github.com/disilab-frba-utn-edu-ar/t2-s3-socios-front/blob/integration/.images_readme/Screenshot%20from%202023-10-13%2023-45-06.png)
 
