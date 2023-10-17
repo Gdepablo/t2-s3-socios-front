@@ -1,4 +1,4 @@
-import { OnDestroy, Optional } from "@angular/core";
+import { OnDestroy, OnInit, Optional } from "@angular/core";
 import { EventEmitter, Injectable } from "@angular/core";
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { environment } from "src/environments/environment.development";
@@ -7,17 +7,20 @@ import { Observable } from "rxjs";
 @Injectable({
   providedIn: "root",
 })
-export class SocioService implements OnDestroy{
+export class SocioService implements OnInit,OnDestroy{
   prueba: EventEmitter<any>= new EventEmitter();
-  searchTextChanged: EventEmitter<any>= new EventEmitter();
+  guardado: EventEmitter<any>= new EventEmitter();
+  notificarVistaSocio: EventEmitter<any> = new EventEmitter();
   provincias: any[] = []
   tipoDeSociosArray: any[] = []
-  
+  editMode = false;
   tipoDeUsuariosArray:any[] = []
   areasArray: any[] = []
   sociosYProvincias: any[] = []
   constructor(private http: HttpClient) {
    }
+  ngOnInit(): void {
+  }
   ngOnDestroy(): void {
     this.provincias = [];
     this.tipoDeSociosArray = [];
@@ -30,7 +33,7 @@ export class SocioService implements OnDestroy{
     return this.http.post<any>(`${environment.APIURL}/socios`, formJSON); //Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
   }
 
-  public updateUser(id: String, formData: any): Observable<Object> {
+  public updateUser(id: String, formData: any,): Observable<Object> {
     let formJSON = this.formatearJSON(formData);
     return this.http.put<any>(`${environment.APIURL}/socios/${id}`, formJSON);
   }
@@ -48,7 +51,8 @@ export class SocioService implements OnDestroy{
   }
 
   public formatearJSON(formData: any) {
-    console.log(formData.get('telefono').value)
+    const nuevoFormData = new FormData()
+    
     const telefonos = formData.get('telefono').value.toString(); // Obtener la cadena de entrada
     const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
 
@@ -82,16 +86,24 @@ export class SocioService implements OnDestroy{
         numeroTelefono: telefonoList, //ingresar los valores de telefono separados por coma. Por ej 5555555, 666666
       },
     };
+    /*const combinedFormData = new FormData();
+    combinedFormData.append('logo', imagenAEnviar); // Asegúrate de que 'thumbnail' sea el nombre correcto
+    combinedFormData.append('socios', JSON.stringify(jsonFormateado)); // Asegúrate de que 'socios' sea el nombre correcto
+    return combinedFormData*/
   }
 
   patchearFormulario(formData: any, usuarioAEditar: any) {
-    //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
-    console.log(formData.get('razonSocial').value)
-    let provinciaSocio: any[] = [];
-    provinciaSocio.push({
-      nombreProvincia: usuarioAEditar.ubicacion.nombreProvincia,
-      idProvincia: usuarioAEditar.ubicacion.idProvincia,
-    });
+
+    formData.get('password').clearValidators();
+
+    formData.get('provincia').setValue(this.iterarArray(this.provincias, usuarioAEditar.ubicacion.idProvincia))
+    formData.get('tipoDeUsuario').setValue(this.iterarArray(this.tipoDeUsuariosArray, usuarioAEditar.usuario.tipoDeUsuario.id))
+    formData.get('area').setValue(this.iterarArray(this.areasArray, usuarioAEditar.area.id))
+    formData.get('tipoDeSocio').setValue(this.iterarArray(this.tipoDeSociosArray, usuarioAEditar.tipoDeSocio.id))
+    //Si NO es del desplegable nunca te va a mostrar nada.
+    //Hice una funcion custom porque sino no me mostraba el valor con el find.
+    //O sea que tenes que asignarle un valor del array de provincias SI O SI*/
+
 
     formData.patchValue({
       id: usuarioAEditar.id,
@@ -99,20 +111,18 @@ export class SocioService implements OnDestroy{
       nombreEmpresa: usuarioAEditar.nombreDeEmpresa,
       razonSocial: usuarioAEditar.razonSocial,
       cuit: usuarioAEditar.cuit, //Tiene que ser un CUIT valido y real
-      area: usuarioAEditar.area.area, //esto
-      tipoDeSocio: usuarioAEditar.tipoDeSocio, //tipo.tipoDeSocio
-      tipoDeUsuario: usuarioAEditar.usuario.tipoDeUsuario.nombre, //Esto. Sospecho que como los enum inicializan en null no trae nada
       username: usuarioAEditar.usuario.nombre, //La contraseña no se muestra
       calle: usuarioAEditar.ubicacion.calle,
       altura: usuarioAEditar.ubicacion.altura,
       piso: usuarioAEditar.ubicacion.piso,
       codigoPostal: usuarioAEditar.ubicacion.codigoPostal,
-      provincia: provinciaSocio, //Seleccionar 1
       mail: usuarioAEditar.contacto.mail,
       telefono: usuarioAEditar.contacto.numeroTelefono,
       urlSocio: usuarioAEditar.urlSocio,
       urlLogo: usuarioAEditar.urlLogo,
     });
+
+    return this.formatearJSON(formData); //Por el momento dejalo asi
   }
 
   getProvincias(): Observable<Object> {
@@ -158,4 +168,13 @@ export class SocioService implements OnDestroy{
       );
     }
   }
+  iterarArray(array: any, id: any) {
+    for (let i = 0; i < array.length; i++) {
+      if (array[i].id === id) {
+        return array[i];
+      }
+    }}
+
 }
+
+
