@@ -146,15 +146,15 @@ export class SocioService implements OnDestroy{
   ) {
     if (area == "") {
       return this.http.get<any>(
-        `${environment.apiUrl}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&nombre=${nombre}`,
+        `${environment.APIURL}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&nombre=${nombre}`,
       );
     } else if (nombre == "") {
       return this.http.get<any>(
-        `${environment.apiUrl}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&area=${area}`,
+        `${environment.APIURL}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&area=${area}`,
       );
     } else {
       return this.http.get<any>(
-        `${environment.apiUrl}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&nombre=${nombre}&area=${area}`,
+        `${environment.APIURL}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&nombre=${nombre}&area=${area}`,
       );
     }
   }
