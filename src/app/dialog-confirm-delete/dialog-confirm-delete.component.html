@@ -1,6 +1,8 @@
 <mat-dialog-content>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-    <!-- <div class="bg-slate-100 rounded-md shadow-md p-4">
+  <div
+    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+  ></div>
+  <!-- <div class="bg-slate-100 rounded-md shadow-md p-4">
         <div class="flex justify-center">
             <h1 class="text-dark-blue font-Monserrat font-bold text-xl">¿Está seguro que desea eliminar este socio?</h1>
         </div>
@@ -16,12 +18,14 @@
             </button>
         </div>
     </div> -->
-    <h1 mat-dialog-title>¿Está seguro que desea eliminar este socio?</h1>
-    <div mat-dialog-content>
-        <p>Este proceso es IRREVERSIBLE</p>
-    </div>
-    <div class="flex justify-between items-center">
-        <button mat-button [mat-dialog-close] = true>CANCELAR</button>
-        <button mat-button color="warn" (click)="onDeleteClick()">ELIMINAR SOCIO</button>
-    </div>
+  <h1 mat-dialog-title>¿Está seguro que desea eliminar este socio?</h1>
+  <div mat-dialog-content>
+    <p class="text-center">Este proceso es IRREVERSIBLE</p>
+  </div>
+  <div class="flex justify-between items-center">
+    <button mat-button [mat-dialog-close]="true">CANCELAR</button>
+    <button mat-button class="btn btn-danger text-rose-500 border-2 px-2 py-2" (click)="onDeleteClick()">
+      ELIMINAR SOCIO
+    </button>
+  </div>
 </mat-dialog-content>

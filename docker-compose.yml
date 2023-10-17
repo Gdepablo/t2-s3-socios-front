@@ -17,20 +17,14 @@ services:
         retries: 10
 
   front:
-    build:
-      context: .
-      args:
-        - apiUrl=http://localhost:8080
+    build: .
     ports:
       - 4200:80
-    environment:
-      - apiUrl=http://localhost:8080
-  
 
   back:
     build:
       context: ../t2-s3-socios-back
-    ports: 
+    ports:
       - 8080:80
     environment:
       - FRONTEND_URL=http://localhost:4200

@@ -1,60 +1,61 @@
-import { OnDestroy } from '@angular/core';
-import { EventEmitter, Injectable} from '@angular/core';
-import {HttpClient, HttpParams} from '@angular/common/http';
-import { environment } from 'src/environments/environment.development';
-import {Observable} from 'rxjs';
+import { OnDestroy, Optional } from "@angular/core";
+import { EventEmitter, Injectable } from "@angular/core";
+import { HttpClient, HttpParams } from "@angular/common/http";
+import { environment } from "src/environments/environment.development";
+import { Observable } from "rxjs";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class SocioService implements OnDestroy{
   prueba: EventEmitter<any>= new EventEmitter();
+  searchTextChanged: EventEmitter<any>= new EventEmitter();
   provincias: any[] = []
   tipoDeSociosArray: any[] = []
+  
   tipoDeUsuariosArray:any[] = []
   areasArray: any[] = []
   sociosYProvincias: any[] = []
   constructor(private http: HttpClient) {
    }
   ngOnDestroy(): void {
-      this.provincias = []
-      this.tipoDeSociosArray = []
-      this.tipoDeUsuariosArray = []
-      this.areasArray = []
+    this.provincias = [];
+    this.tipoDeSociosArray = [];
+    this.tipoDeUsuariosArray = [];
+    this.areasArray = [];
   }
-  
 
-   public saveUser(formData: any): Observable<Object> {
-    let formJSON = this.formatearJSON(formData)
-    return this.http.post<any>(`${environment.APIURL}/socios`,formJSON)//Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
-   }
-   
-   public updateUser(id: String, formData: any): Observable<Object> {
-    let formJSON = this.formatearJSON(formData)
-  return this.http.put<any>(`${environment.APIURL}/socios/${id}`,formJSON)
-}
+  public saveUser(formData: any): Observable<Object> {
+    let formJSON = this.formatearJSON(formData);
+    return this.http.post<any>(`${environment.APIURL}/socios`, formJSON); //Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
+  }
 
-   public getUserById(id: String): Observable<Object> {
-    return this.http.get<any>(`${environment.APIURL}/socios/${id}`)
-   }
+  public updateUser(id: String, formData: any): Observable<Object> {
+    let formJSON = this.formatearJSON(formData);
+    return this.http.put<any>(`${environment.APIURL}/socios/${id}`, formJSON);
+  }
 
-   public findAll(): Observable<Object> {
-    return this.http.get<any>(`${environment.APIURL}/socios`)
-   }
+  public getUserById(id: String): Observable<Object> {
+    return this.http.get<any>(`${environment.APIURL}/socios/${id}`);
+  }
 
-   public deleteSocio(id: String): Observable<Object> {
+  public findAll(): Observable<Object> {
+    return this.http.get<any>(`${environment.APIURL}/socios`);
+  }
+
+  public deleteSocio(id: String): Observable<Object> {
     return this.http.delete<any>(`${environment.APIURL}/socios/${id}`);
-   }
+  }
 
-   public formatearJSON(formData: any) {
+  public formatearJSON(formData: any) {
+    console.log(formData.get('telefono').value)
     const telefonos = formData.get('telefono').value.toString(); // Obtener la cadena de entrada
     const telefonoArray = telefonos.split(','); // Dividir la cadena en un arreglo
-    
-
-    
 
     // Eliminar espacios en blanco de cada valor y agregarlos a la lista de correos electrónicos
-    let telefonoList: string[] = telefonoArray.map((email: string) => email.trim());
+    let telefonoList: string[] = telefonoArray.map((email: string) =>
+      email.trim(),
+    );
     return {
       nombreDeEmpresa: formData.get('nombreEmpresa').value,
       razonSocial: formData.get('razonSocial').value,
@@ -74,29 +75,32 @@ export class SocioService implements OnDestroy{
         piso: formData.get('piso').value,
         codigoPostal: formData.get('codigoPostal').value,
         nombreProvincia: formData.get('provincia').value.nombre,
-        idProvincia: formData.get('provincia').value.id
+        idProvincia: formData.get('provincia').value.id,
       },
       contacto: {
         mail: formData.get('mail').value,
         numeroTelefono: telefonoList, //ingresar los valores de telefono separados por coma. Por ej 5555555, 666666
-      }
+      },
+    };
   }
-}
 
-  patchearFormulario(formData:any, usuarioAEditar:any) { //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
-    console.log(usuarioAEditar.ubicacion)
-    let provinciaSocio:any[] = [];
-    provinciaSocio.push({nombreProvincia: usuarioAEditar.ubicacion.nombreProvincia, idProvincia: usuarioAEditar.ubicacion.idProvincia})
-    console.log(provinciaSocio)
+  patchearFormulario(formData: any, usuarioAEditar: any) {
+    //tomo el formulario original (formData) y lo actualizo con los nuevos datos (editData)
+    console.log(formData.get('razonSocial').value)
+    let provinciaSocio: any[] = [];
+    provinciaSocio.push({
+      nombreProvincia: usuarioAEditar.ubicacion.nombreProvincia,
+      idProvincia: usuarioAEditar.ubicacion.idProvincia,
+    });
 
-      formData.patchValue({
+    formData.patchValue({
       id: usuarioAEditar.id,
       idProvincia: usuarioAEditar.ubicacion.idProvincia,
       nombreEmpresa: usuarioAEditar.nombreDeEmpresa,
       razonSocial: usuarioAEditar.razonSocial,
       cuit: usuarioAEditar.cuit, //Tiene que ser un CUIT valido y real
       area: usuarioAEditar.area.area, //esto
-      tipoDeSocio: usuarioAEditar.tipoDeSocio,
+      tipoDeSocio: usuarioAEditar.tipoDeSocio, //tipo.tipoDeSocio
       tipoDeUsuario: usuarioAEditar.usuario.tipoDeUsuario.nombre, //Esto. Sospecho que como los enum inicializan en null no trae nada
       username: usuarioAEditar.usuario.nombre, //La contraseña no se muestra
       calle: usuarioAEditar.ubicacion.calle,
@@ -105,10 +109,10 @@ export class SocioService implements OnDestroy{
       codigoPostal: usuarioAEditar.ubicacion.codigoPostal,
       provincia: provinciaSocio, //Seleccionar 1
       mail: usuarioAEditar.contacto.mail,
-      telefono:usuarioAEditar.contacto.numeroTelefono,
+      telefono: usuarioAEditar.contacto.numeroTelefono,
       urlSocio: usuarioAEditar.urlSocio,
-      urlLogo:usuarioAEditar.urlLogo 
-    })
+      urlLogo: usuarioAEditar.urlLogo,
+    });
   }
 
   getProvincias(): Observable<Object> {
@@ -128,8 +132,30 @@ export class SocioService implements OnDestroy{
   }
 
   getSociosPorPagina(numeroPagina: number, cantSociosPorPagina: number) {
-    return this.http.get<any>(`${environment.APIURL}/socios?page=${numeroPagina}&size=${cantSociosPorPagina}`);
-    //Funciona la pag 1 pero las demás no.
+
+      return this.http.get<any>(
+        `${environment.APIURL}/socios?page=${numeroPagina}&size=${cantSociosPorPagina}`,
+      );
   }
 
+  buscarSegun(
+    numeroPagina: number,
+    tamanioPagina: number,
+    nombre: string,
+    area: string,
+  ) {
+    if (area == "") {
+      return this.http.get<any>(
+        `${environment.apiUrl}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&nombre=${nombre}`,
+      );
+    } else if (nombre == "") {
+      return this.http.get<any>(
+        `${environment.apiUrl}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&area=${area}`,
+      );
+    } else {
+      return this.http.get<any>(
+        `${environment.apiUrl}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&nombre=${nombre}&area=${area}`,
+      );
+    }
+  }
 }
