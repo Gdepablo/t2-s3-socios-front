@@ -8,6 +8,7 @@ Hay comentarios por todo el código, administracion-component es la tabla, dialo
 Ver-socio es la vista de ver socio, en el ts nomás es recibir el formulario y ya. 
 app-routing es el router. 
 Dialog confirm delete es el modal que se popea cuando vas a borrar que te dice estás seguro que querés borrar etc...
+Ah y no estamos trabajando con la última versión del back (feature-logo) porque no llegamos a implementar lo de las imágenes, aunque algo codeado tenemos (y comentado)
 
 # SociosFront
 

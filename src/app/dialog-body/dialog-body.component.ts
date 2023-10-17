@@ -34,13 +34,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     this.obtenerAreas();
     this.obtenerProvincias();
 
-<<<<<<< HEAD
-
     this.socioService.prueba.emit(this.formData); //Emite el formulario, o sea le pasa los datos, para que el suscriptor los tenga
-
-=======
-    this.socioService.prueba.emit(this.formData);
->>>>>>> 652c39701efece04ace716ac399a79d6cd4f3200
   }
 
   private obtenerTipoDeUsuario() {
@@ -189,15 +183,10 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     ]),
   }); // Este form es el que esta vinculado al HTML.
 
-<<<<<<< HEAD
   saveData(): void { /** Si id es nulo, entonces es un post, si está en editMode es un put y sino es solo vista (aunque creo que lo último ya no es necesario porque
    la vista de ver socio fue cambiada)*/
     const id = this.formData.get("id").value;
-=======
-  saveData(): void {
-    // Creating the variable of each form control
-    const id = this.formData.get('id').value;
->>>>>>> 652c39701efece04ace716ac399a79d6cd4f3200
+
 
     if (id == null) {
       this.socioService.saveUser(this.formData).subscribe();
