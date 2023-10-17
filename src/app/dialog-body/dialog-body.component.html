@@ -36,6 +36,7 @@
               <mat-icon matSuffix class="text-dark-blue"
                 >account_circle</mat-icon
               >
+              <!-- Validaciones de angular, ngIf es el if y ngFor el for. el hasError es método de angular, básicamente si clickeás y no ponés nada te pone en rojo y te da el aviso-->
               <mat-error class="text-xs"
                       *ngIf="formData.get('username').touched && formData.get('username').hasError('required')">
                 Debe completar el campo username.
@@ -69,7 +70,7 @@
                 formControlName="tipoDeUsuario"
               >
                 <!-- el name entiendo que es innecesario a menos que cambies algo del mat select en otro lado-->
-                <!-- NO USAR ngModel si estas usando formControl PORQUE ROMPE-->
+                <!-- NO USAR ngModel si estas usando formControl PORQUE ROMPE (se puede usar [(ngModel)] pero está deprecado-->
                 <!-- esto es la propiedad del array (el .nombre). Usar esas, no las del JSON-->
                 <mat-option
                   *ngFor="let tipo of tipoDeUsuariosArray"
@@ -350,7 +351,8 @@
               Debe completar el campo provincia.
             </mat-error>
           </mat-form-field>
-            <!--<input type="file" class="file-input hidden"
+            <!--<input type="file" class="file-input hidden" esto es para UPLOAD de file, pero hay que mejorarlo / optimizarlo para que funcione, ojo
+            con el form control.
             (change)="onFileSelected($event)" #fileUpload>  se llama fileUpload y se lo llama abajo
             <div class="file-upload">
             {{fileName || "Ingrese un logo"}}
@@ -380,11 +382,9 @@
       </div>
     </span>
 
-    <!-- saque el mat-raised-button -->
     <button
       color="primary"
       type="button"
-      *ngIf="!disableSaveButton"
       [disabled]="!formData.valid"
       (click)="saveData()"
       class="ml-auto mt-4 font-Monserrat bg-ligth-blue text-white py-4 px-8 cursor-pointer"

@@ -109,7 +109,7 @@
     class="bg-white font-Monserrat text-sm flex mx-auto w-[90%] py-5 justify-between"
   >
     <button name="previous" (click)="cambiarPagina(false)">Previous</button>
-    <a> Estas en la página: {{ paginaActual }}</a>
+    <a> Estas en la página: {{ paginaActual+1}}</a> <!-- el +1 es para que no empiece en la pagina 0 -->
     <button name="next" (click)="cambiarPagina(true)">Next</button>
   </div>
 </div>
