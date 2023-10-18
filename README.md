@@ -41,3 +41,22 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+######################################################################################################################################################################################
+
+## Para clonar este repositorio y ejecutarlo
+1) Descarga el proyecto desde github con el siguiente comando:
+
+    ```bash
+    git clone https://github.com/disilab-frba-utn-edu-ar/t2-s3-socios-front.git
+    ```
+2) Instala las dependencias del proyecto
+    ```bash
+    npm install
+    ```
+    Nota: recomiendo usar la terminal de powershell.
+
+3) ejecuta el proyecto siguiente comando:
+    ```bash
+    npm start
+    ```
