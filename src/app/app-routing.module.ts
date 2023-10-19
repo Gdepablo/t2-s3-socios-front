@@ -2,32 +2,33 @@ import { NgModule } from "@angular/core";
 import { RouterModule, RouterOutlet, Routes } from "@angular/router";
 
 // Import routed components
-
 import { PageNotFoundComponent } from "./page-not-found-component/page-not-found-component.component";
 import { AdministracionComponent } from "./administracion/administracion.component";
 import { DialogBodyComponent } from "./dialog-body/dialog-body.component";
 import { VerSocioComponent } from "./ver-socio/ver-socio.component";
-
+//Departamentos
+import {DepartamentoComponent} from './departamento/departamento.component';
 const routes: Routes = [
   { path: "", redirectTo: "/gestion-de-socios", pathMatch: "full" }, // Redirecciona a la ruta /gestion-de-socios
   {
     path: "gestion-de-socios",
-    children: [
-      { path: "", component: AdministracionComponent }, // Redirecciona a la ruta /gestion-de-socios/agregar-socio
-      {
-        path: "agregar-socio",
-        component: DialogBodyComponent,
-      }, // Formulario para agregar un socio
-      {
-        path: "editar-socio",
-        component: DialogBodyComponent,
-      },
-      {
-        path: "ver-socio",
-        component: VerSocioComponent, //Dejo esto y después cambialo por VerSocioComponent cuando esté hecho.
-      },
-    ],
+      children: [
+        { path: "", component: AdministracionComponent }, // Redirecciona a la ruta /gestion-de-socios/agregar-socio
+        {
+          path: "agregar-socio",
+          component: DialogBodyComponent,
+        }, // Formulario para agregar un socio
+        {
+          path: "editar-socio",
+          component: DialogBodyComponent,
+        },
+        {
+          path: "ver-socio",
+          component: VerSocioComponent, //Dejo esto y después cambialo por VerSocioComponent cuando esté hecho.
+        },
+      ],
   }, // Gestión de socios
+  {path:"departamentos", component:DepartamentoComponent},
   { path: "**", component: PageNotFoundComponent }, // Not found
 ];
 
