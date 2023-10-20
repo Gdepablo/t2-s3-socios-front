@@ -8,27 +8,23 @@ import { DialogBodyComponent } from "./dialog-body/dialog-body.component";
 import { VerSocioComponent } from "./ver-socio/ver-socio.component";
 //Departamentos
 import {DepartamentoComponent} from './departamento/departamento.component';
+
 const routes: Routes = [
+  //Inicio gestion de Socios
   { path: "", redirectTo: "/gestion-de-socios", pathMatch: "full" }, // Redirecciona a la ruta /gestion-de-socios
   {
     path: "gestion-de-socios",
       children: [
         { path: "", component: AdministracionComponent }, // Redirecciona a la ruta /gestion-de-socios/agregar-socio
-        {
-          path: "agregar-socio",
-          component: DialogBodyComponent,
-        }, // Formulario para agregar un socio
-        {
-          path: "editar-socio",
-          component: DialogBodyComponent,
-        },
-        {
-          path: "ver-socio",
-          component: VerSocioComponent, //Dejo esto y después cambialo por VerSocioComponent cuando esté hecho.
-        },
+        { path: "agregar-socio", component: DialogBodyComponent}, // Formulario para agregar un socio
+        { path: "editar-socio", component: DialogBodyComponent},// Formulario para editar un socio
+        { path: "ver-socio", component: VerSocioComponent},//Dejo esto y después cambialo por VerSocioComponent cuando esté hecho.
       ],
-  }, // Gestión de socios
+  }, 
+  // Fin Gestión de socios
+  // Inicio gestion de socios
   {path:"departamentos", component:DepartamentoComponent},
+  // Fin gestion de socios
   { path: "**", component: PageNotFoundComponent }, // Not found
 ];
 
