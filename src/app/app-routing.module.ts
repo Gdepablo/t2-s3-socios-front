@@ -21,13 +21,13 @@ const routes: Routes = [
         { path: "ver-socio", component: VerSocioComponent},//Dejo esto y después cambialo por VerSocioComponent cuando esté hecho.
       ],
   }, 
-  // Fin Gestión de socios
-  // Inicio gestion de socios
+  // Fin de Gestión de socios
+  //Inicio de Departamentos
   {path:"departamentos", component:DepartamentoComponent},
   // Fin gestion de socios
   { path: "**", component: PageNotFoundComponent }, // Not found
 ];
-
+  //Fin de Departamentos
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule, RouterOutlet],
