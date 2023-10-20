@@ -9,6 +9,7 @@ import { VerSocioComponent } from "./ver-socio/ver-socio.component";
 //Departamentos
 import {DepartamentoComponent} from './departamento/departamento.component';
 const routes: Routes = [
+  //Inicio de Gestion de Socios
   { path: "", redirectTo: "/gestion-de-socios", pathMatch: "full" }, // Redirecciona a la ruta /gestion-de-socios
   {
     path: "gestion-de-socios",
@@ -27,11 +28,13 @@ const routes: Routes = [
           component: VerSocioComponent, //Dejo esto y después cambialo por VerSocioComponent cuando esté hecho.
         },
       ],
-  }, // Gestión de socios
+  }, 
+  // Fin de Gestión de socios
+  //Inicio de Departamentos
   {path:"departamentos", component:DepartamentoComponent},
   { path: "**", component: PageNotFoundComponent }, // Not found
 ];
-
+  //Fin de Departamentos
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule, RouterOutlet],
