@@ -13,10 +13,11 @@ import { dialogConfirmDeleteModuleModule } from "./dialog-confirm-delete/dialog-
 import { VerSocioComponent } from "./ver-socio/ver-socio.component";
 import { DepartamentoComponent } from "./departamento/departamento.component";
 import { CardDepartamentoInternoComponent } from './departamento/card-departamento-interno/card-departamento-interno.component';
+import { TablaDepartamentosComponent } from './departamento/tabla-departamentos/tabla-departamentos.component';
 
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent],
+  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,//Rutas del componente
