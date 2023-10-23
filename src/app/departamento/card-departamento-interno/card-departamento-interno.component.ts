@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { Data } from '../interfaces/data';
 
 @Component({
   selector: 'app-card-departamento-interno',
@@ -6,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./card-departamento-interno.component.css']
 })
 export class CardDepartamentoInternoComponent {
-
+  @Input() data: Data = {nombre:"",icono:"",description:""};
 }
