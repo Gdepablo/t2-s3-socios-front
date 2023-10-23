@@ -14,10 +14,12 @@ import { VerSocioComponent } from "./ver-socio/ver-socio.component";
 import { DepartamentoComponent } from "./departamento/departamento.component";
 import { CardDepartamentoInternoComponent } from './departamento/card-departamento-interno/card-departamento-interno.component';
 import { TablaDepartamentosComponent } from './departamento/tabla-departamentos/tabla-departamentos.component';
+import { FormularioGrupoDepartamentoComponent } from './departamento/formulario-grupo-departamento/formulario-grupo-departamento.component';
+import { FormularioDepartamentoComponent } from './departamento/formulario-departamento/formulario-departamento.component';
 
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent],
+  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioGrupoDepartamentoComponent, FormularioDepartamentoComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,//Rutas del componente

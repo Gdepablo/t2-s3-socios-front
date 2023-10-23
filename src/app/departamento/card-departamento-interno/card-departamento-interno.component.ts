@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { JsonDataService } from './servicio/json-data.service'; //Importamos el servicio
+import { Component, Input } from '@angular/core';
+import { Data } from '../interfaces/data';
 
 @Component({
   selector: 'app-card-departamento-interno',
@@ -15,4 +17,5 @@ export class CardDepartamentoInternoComponent {
     });
   }
   
+  @Input() data: Data = {nombre:"",icono:"",description:""};
 }
