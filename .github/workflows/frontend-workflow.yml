@@ -29,7 +29,7 @@ jobs:
         name: Make envfile
         uses: SpicyPizza/create-envfile@v2.0
         with:
-          envkey_APIURL: http://acc-squad-m1s3-back-dev.dds.disilab.cpci.org.ar
+          envkey_APIURL: http://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar
           file_name: .env    
       -
         name: Set up Docker Buildx
@@ -77,6 +77,6 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
           script: |
-            git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.REPO_AND_BRANCH }}:${{ env.VERSION }} 
+            git:from-image acc-squad-m1s2-front-dev ${{ env.REGISTRY }}/${{ env.REPO_AND_BRANCH }}:${{ env.VERSION }} 
 
 
