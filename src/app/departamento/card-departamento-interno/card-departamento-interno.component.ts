@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, Input} from '@angular/core';
+import { JsonDataService } from './servicio/json-data.service'; //Importamos el servicio
+import { Data } from '../interfaces/data';
 
 @Component({
   selector: 'app-card-departamento-interno',
@@ -6,5 +8,13 @@ import { Component } from '@angular/core';
   styleUrls: ['./card-departamento-interno.component.css']
 })
 export class CardDepartamentoInternoComponent {
-
+  constructor(private jsonDataService: JsonDataService) { }
+  ngOnInit(): void {
+    this.jsonDataService.getData().subscribe((data: any) => {
+      // Muestra los datos aquí por la consola
+      console.log(data);
+    });
+  }
+  
+  @Input() data: Data = {nombre:"",icono:"",description:""};
 }

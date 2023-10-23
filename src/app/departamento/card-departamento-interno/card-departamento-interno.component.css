@@ -1,0 +1,71 @@
+.card-container-dep{
+    margin-left: 2px;
+    margin-right: 2px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    height: 500px;
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: 20px;
+    border: 1px solid #283549;
+}
+/*CSS Body card*/
+.card-body-dep{
+    height: 330px;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+}
+.container-title-dep{
+    height: 60px;
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.title-body-dep{
+    text-align: center;
+    font-weight: bold;
+    color: #283549;
+}
+.container-text-dep{
+    height: 220px;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.text-body-dep{
+    color: #283549;
+    text-align: center;
+}
+.container-button-dep{
+    height: 50px;
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.button-body-dep{
+    background-color: #67b4c0;
+    color: white;
+}
+
+/*CSS Image Card*/
+.card-image-dep{
+    height: 100px;
+    width: 300px;
+    display: flex;
+    justify-content: center;
+}
+
+.image-logo-dep{
+    height: 100px;
+    width: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+}
