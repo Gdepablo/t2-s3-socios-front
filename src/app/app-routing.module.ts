@@ -8,6 +8,7 @@ import { DialogBodyComponent } from "./dialog-body/dialog-body.component";
 import { VerSocioComponent } from "./ver-socio/ver-socio.component";
 //Departamentos
 import {DepartamentoComponent} from './departamento/departamento.component';
+import { FormularioDepartamentoComponent } from "./departamento/formulario-departamento/formulario-departamento.component";
 
 const routes: Routes = [
   //Inicio gestion de Socios
@@ -23,7 +24,12 @@ const routes: Routes = [
   }, 
   // Fin de Gestión de socios
   //Inicio de Departamentos
-  {path:"departamentos", component:DepartamentoComponent},
+  {path:"departamentos", children:[
+    //Subrutas internas en departamentos
+      {path:"", component:DepartamentoComponent, pathMatch:"full"},
+      {path:"nuevo-departamento", component: FormularioDepartamentoComponent, pathMatch:"full"}
+    ]
+  },
   // Fin gestion de socios
   { path: "**", component: PageNotFoundComponent }, // Not found
 ];
