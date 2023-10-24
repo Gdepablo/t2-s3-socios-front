@@ -94,7 +94,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
           script: |
-            git:from-image acc-squad-m1s3-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ github.ref_name }}:${{ github.sha }}
+            git:from-image acc-squad-m1s2-front-dev ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ github.ref_name }}:${{ github.sha }}
 
 
             
