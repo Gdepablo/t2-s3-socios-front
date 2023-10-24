@@ -25,12 +25,11 @@ const routes: Routes = [
   }, 
   // Fin de Gestión de socios
   //Inicio de Departamentos
-  {path:"departamentos", component:DepartamentoComponent},
   
   {path:"departamentos", children:[
     //Subrutas internas en departamentos
       {path:"", component:DepartamentoComponent, pathMatch:"full"},
-      {path:"nuevo-departamento", component:FormularioDepartamentoComponent, pathMatch:"full"},
+      {path:"agregar-departamento", component:FormularioDepartamentoComponent, pathMatch:"full"},
       {path:"agregar-grupo",component:FormularioGrupoDepartamentoComponent}
     ]
   },
