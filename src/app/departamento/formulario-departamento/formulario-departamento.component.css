@@ -1,7 +1,10 @@
 :root {
     --color-fondo: #283549; /* Define la variable --color-fondo y asigna un valor de color */
   }
-  
+.input-custom{
+    border-color: #67b4c0;
+    border-width: 2px;
+}
 .container-form{
     width: 100%;
     height: auto;
