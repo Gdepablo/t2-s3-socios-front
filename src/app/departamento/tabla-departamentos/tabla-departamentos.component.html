@@ -1,0 +1,126 @@
+<div class="container-table">
+    <table class="table">
+      <thead>
+        <tr class="custom-table-header">
+          <th>Departamento</th>
+          <th>Descripción</th>
+          <th>Autoridades</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Departamento 1</td>
+          <td>Descripción 1</td>
+          <td>Autoridades 1</td>
+          <td>
+            <a class="btn btn-primary" (click)="cambiarEstado()">Ver</a>
+            <a href="#" class="btn btn-warning">Editar</a>
+            <a href="#" class="btn btn-danger">Eliminar</a>
+          </td>
+        </tr>
+        <tr *ngIf="mostrar">
+          <td colspan="4">
+            <div class="container-deps">
+                <!--
+                    <div *ngFor="let item of items; let i = index" [ngClass]="{'clase-especial': i === 0}">
+                    {{ item }}
+                    </div>
+
+                -->
+                <!-- COMIENZA CARRUSEL   -->
+                <div id="carouselExampleIndicators" class="carousel slide w-100">
+                    <div class="carousel-indicators">
+                      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    </div>
+                    <div class="carousel-inner">
+                      <div *ngFor="let sublista of divideEnSublistas(); let i = index"  [ngClass]="i === 0 ? 'carousel-item active' : 'carousel-item'">
+                        <div class="row w-100">
+                          <div class="col-md-6 position-end">
+                            <!-- Angular Component 1 -->
+                            <app-card-departamento-interno  [data]="sublista[0]"></app-card-departamento-interno> 
+                          </div>
+                          <div class="col-md-6 position-start">
+                            <!-- Angular Component 2 -->
+                            <app-card-departamento-interno  [data]="sublista[1]"></app-card-departamento-interno> 
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                      <span class="carousel-control-prev-icon custom-slide-button" aria-hidden="true"></span>
+                      <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                      <span class="carousel-control-next-icon custom-slide-button" aria-hidden="true"></span>
+                      <span class="visually-hidden">Next</span>
+                    </button>
+                    
+                  </div>
+                  
+
+                <!-- FINALIZA CARRUSEL   -->
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>Departamento 2</td>
+          <td>Descripción 2</td>
+          <td>Autoridades 2</td>
+          <td>
+            <a class="btn btn-primary">Ver</a>
+            <a href="#" class="btn btn-warning">Editar</a>
+            <a href="#" class="btn btn-danger">Eliminar</a>
+          </td>
+        </tr>
+        <tr >
+            <td colspan="4">
+                <div id="carouselExampleIndicators" class="carousel slide">
+                    <div class="carousel-indicators">
+                      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    </div>
+                    <div class="carousel-inner">
+                      <div class="carousel-item active">
+                        <div class="row">
+                          <div class="col-md-6">
+                            <!-- Angular Component 1 -->
+                            <p>Componente 1</p>
+                          </div>
+                          <div class="col-md-6">
+                            <!-- Angular Component 2 -->
+                            <p>Componente 2</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="row">
+                          <div class="col-md-6">
+                            <!-- Angular Component 3 -->
+                            <p>Componente 3</p>
+                          </div>
+                          <div class="col-md-6">
+                            <!-- Angular Component 4 -->
+                            <p>Componente 4</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                      <span class="carousel-control-prev-icon" aria-hidden="true"> >> </span>
+                      <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                      <span class="carousel-control-next-icon" aria-hidden="true"> << </span>
+                      <span class="visually-hidden">Next</span>
+                    </button>
+                  </div>
+                  
+                  
+            </td>
+          </tr>
+        <!-- Puedes agregar más filas según tus necesidades -->
+      </tbody>
+    </table>
+  </div>

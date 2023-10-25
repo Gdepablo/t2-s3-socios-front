@@ -1,0 +1,38 @@
+.container-deps{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.custom-table-header{
+    color: white;
+    background-color: #283549;
+
+}
+
+.container-table{
+    width: 100%;
+}
+.custom-slide-button{
+background-color: #67b4c0;
+border-radius: 50%;
+}
+
+/* Personaliza el color de las flechas del carrusel */
+.carousel-control-prev {
+    color:#67b4c0; /* Color de la flecha izquierda (anterior) */
+  }
+  
+  .carousel-control-next {
+    color: #67b4c0; /* Color de la flecha derecha (siguiente) */
+  }
+  
+.position-end{
+    display: flex;
+    justify-content: flex-end;
+}
+.position-start{
+    display: flex;
+    justify-content: flex-start;
+}

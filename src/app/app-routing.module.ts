@@ -2,35 +2,41 @@ import { NgModule } from "@angular/core";
 import { RouterModule, RouterOutlet, Routes } from "@angular/router";
 
 // Import routed components
-
 import { PageNotFoundComponent } from "./page-not-found-component/page-not-found-component.component";
 import { AdministracionComponent } from "./administracion/administracion.component";
 import { DialogBodyComponent } from "./dialog-body/dialog-body.component";
 import { VerSocioComponent } from "./ver-socio/ver-socio.component";
+//Departamentos
+import {DepartamentoComponent} from './departamento/departamento.component';
+import { FormularioGrupoDepartamentoComponent } from "./departamento/formulario-grupo-departamento/formulario-grupo-departamento.component";
+import { FormularioDepartamentoComponent } from "./departamento/formulario-departamento/formulario-departamento.component";
 
 const routes: Routes = [
+  //Inicio gestion de Socios
   { path: "", redirectTo: "/gestion-de-socios", pathMatch: "full" }, // Redirecciona a la ruta /gestion-de-socios
   {
     path: "gestion-de-socios",
-    children: [
-      { path: "", component: AdministracionComponent }, // Redirecciona a la ruta /gestion-de-socios/agregar-socio
-      {
-        path: "agregar-socio",
-        component: DialogBodyComponent,
-      }, // Formulario para agregar un socio
-      {
-        path: "editar-socio",
-        component: DialogBodyComponent,
-      },
-      {
-        path: "ver-socio",
-        component: VerSocioComponent, //Dejo esto y después cambialo por VerSocioComponent cuando esté hecho.
-      },
-    ],
-  }, // Gestión de socios
+      children: [
+        { path: "", component: AdministracionComponent }, // Redirecciona a la ruta /gestion-de-socios/agregar-socio
+        { path: "agregar-socio", component: DialogBodyComponent}, // Formulario para agregar un socio
+        { path: "editar-socio", component: DialogBodyComponent},// Formulario para editar un socio
+        { path: "ver-socio", component: VerSocioComponent},//Dejo esto y después cambialo por VerSocioComponent cuando esté hecho.
+      ],
+  }, 
+  // Fin de Gestión de socios
+  //Inicio de Departamentos
+  
+  {path:"departamentos", children:[
+    //Subrutas internas en departamentos
+      {path:"", component:DepartamentoComponent, pathMatch:"full"},
+      {path:"agregar-departamento", component:FormularioDepartamentoComponent, pathMatch:"full"},
+      {path:"agregar-grupo",component:FormularioGrupoDepartamentoComponent}
+    ]
+  },
+  // Fin gestion de socios
   { path: "**", component: PageNotFoundComponent }, // Not found
 ];
-
+  //Fin de Departamentos
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule, RouterOutlet],
