@@ -80,3 +80,4 @@ jobs:
             git:from-image acc-squad-m1s2-front-dev ${{ env.REGISTRY }}/${{ env.REPO_AND_BRANCH }}:${{ env.VERSION }} 
 
 
+
