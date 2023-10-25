@@ -9,3 +9,14 @@
     padding: 0px;
     padding-left: 0;
 }
+
+.btn-copal{
+    background-color:  #67b4c0;
+    color: white;
+    margin-right: 10px;
+}
+.btn-copal:hover{
+    background-color: white;
+    color: #67b4c0;
+    border: 1px solid  #67b4c0;
+}
