@@ -1,12 +1,14 @@
 <div class="relative overflow-x-auto max-w-[1126px] mx-auto">
     <div>
         <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6 justify-center">
-          Gestion de Departamentos | Crear Departamento
+          <a href="/departamentos">Gestion de Departamentos |  </a> Crear Departamento 
         </h1>
     </div>
     <br>
     <div class="container-button-back">
-        <button class="btn btn-back"> Regresar</button>
+        <a href="departamentos">
+            <button class="btn btn-back"> Regresar</button>
+        </a>
     </div>
     <div class="font-Monserrat max-w-[1126px]">
         <div class="container-form">
@@ -20,21 +22,18 @@
                 <div class="container-inputs">
                     <div class="select-row">
                         <label for="group-dep" class="select-group-dep">Grupo: </label>
-                        <select class="w3-select input-custom" name="group-dep">
-                            <option value="" disabled selected>Seleccione el Departamento</option>
-                            <option value="1">Departamento Tecnico</option>
-                            <option value="2">Departamento Logistica</option>
-                            <option value="3">Departamento Front-End</option>
+                        <select class="w3-select input-custom" name="group-dep" [(ngModel)]="inputGrupo">
+                            <option *ngFor="let grupo of opcionesGrupoDepartamento; let i=index" [disabled]="i === 0" [ngValue]="grupo">{{grupo.name}}</option>
                         </select> 
                        
                     </div>
                     <div class="input-row">
                         <label for="name-dep" class="input-name-dep">Nombre Departamento: </label>
-                        <input type="text" name="name-dep" class="w3-input input-custom" value="" placeholder="Ingrese el nombre">
+                        <input type="text" name="name-dep" class="w3-input input-custom" [(ngModel)]="inputDepartamentoNombre" [value]="inputDepartamentoNombre" placeholder="Ingrese el nombre">
                     </div>
                     <div class="input-row">
                         <label for="description-dep" class="input-desc-dep">Descripcion: </label>
-                        <input type="text" name="description-dep" class="w3-input input-custom" value="" placeholder="Ingrese la descripcion">
+                        <input type="text" name="description-dep" class="w3-input input-custom" [(ngModel)]="inputDepartamentoDescripcion" [value]="inputDepartamentoDescripcion" placeholder="Ingrese la descripcion">
                     </div>
                 </div>
             </div>
@@ -48,11 +47,11 @@
                 <br>
                 <div class="users-add-dep">
                     <ul>
-                        <li>
+                        <li *ngFor="let usuario of listarUsuarios()">
                             <div class="row-li-users">
-                                <span><strong>Usuario:</strong>  Fulano Tal</span>
-                                <span><strong>Rol Asignado:</strong>  Senior React</span>
-                                <span class="material-icons" type="button">cancel</span>
+                                <span><strong>Usuario: </strong>{{usuario.name}}</span>
+                                <span><strong>Rol Asignado: </strong>{{usuario.rol.rol}}</span>
+                                <span class="material-icons" type="button" (click)="eliminarUsuarioCargado(usuario.name)">cancel</span>
                             </div>
                         </li>
                     </ul>
@@ -63,25 +62,18 @@
                 <div class="container-inputs">
                     <div class="input-row">
                         <label for="name-user" class="input-name-user">Nombre Usuario: </label>
-                        <input type="text" name="name-user" class="w3-input input-custom" value="" placeholder="Ingrese el nombre">
-                    </div>
-                    <div class="input-row">
-                        <label for="responsability-user" class="input-resp-user">Responsabilidades: </label>
-                        <input type="text" name="responsability-user" class="w3-input input-custom" value="" placeholder="Ingrese las responsabilidades">
-                    </div>                    
+                        <input type="text" name="name-user" class="w3-input input-custom" [(ngModel)]="inputUsuarioNombre" [value]="inputUsuarioNombre" placeholder="Ingrese el nombre">
+                    </div>                   
                     <div class="select-row">
                         <label for="rol-user" class="select-rol-user">Tipo Rol: </label>
-                        <select class="w3-select input-custom" name="rol-user">
-                            <option value="" disabled selected>Seleccione el Rol</option>
-                            <option value="1">Senior Front-End</option>
-                            <option value="2">Senior Back-End</option>
-                            <option value="3">Senior Full-Stack</option>
+                        <select class="w3-select input-custom" name="rol-user" [(ngModel)]="inputUsuarioRol">
+                            <option *ngFor="let rol of opcionesRol; let i=index" [disabled]="i === 0" [ngValue]="rol">{{rol.rol}}</option>
                         </select> 
                     </div>
                 </div> 
                 <br>
                 <div class="add-user">
-                    <button class="btn btn-add-user"><i class="material-icons align-in-button">add_circle_outline</i>
+                    <button class="btn btn-add-user" (click)="agregarUsuario()"><i class="material-icons align-in-button">add_circle_outline</i>
                         Agregar Nuevo Usuario</button>
                 </div>               
             </div>
@@ -94,8 +86,20 @@
         </div>    
     </div>
 </div>
+<!--
 
 
+<div>
+    <p>Grupo: {{inputGrupo.name}}</p>
+    <p>Departamento: {{inputDepartamentoNombre}}</p>
+    <p>Descripcion: {{inputDepartamentoDescripcion}}</p>
+    <p>Nombre Usuario: {{inputUsuarioNombre}}</p>
+    <p>Rol Usuario: {{inputUsuarioRol.rol}}</p>
+
+
+</div>
+<hr>
+-->
 <!--
 
  <select class="w3-select" name="option">
