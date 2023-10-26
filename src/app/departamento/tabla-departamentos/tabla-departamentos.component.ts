@@ -7,23 +7,17 @@ import { obtenerDepartamentos } from './servicioPrueba';
   styleUrls: ['./tabla-departamentos.component.css']
 })
 export class TablaDepartamentosComponent {
-  mostrar:boolean = false;
-  datos:any; 
+  gruposDepartamentos:any; 
 
   constructor(){
-    this.datos = obtenerDepartamentos();
+    this.gruposDepartamentos = obtenerDepartamentos();
+
   }
-  cambiarEstado(){
-    this.mostrar = !this.mostrar;
-    console.log("Se muestra la tabla");
+  mostrarFila(row:number){
+    console.log("fila: ", row);
+    let estado = this.gruposDepartamentos[row].mostrar;
+    this.gruposDepartamentos[row].mostrar = !estado;
   }
 
-  tamañoListas:number = 2;
-  divideEnSublistas() {
-    var sublistas = [];
-    for (var i = 0; i < this.datos.length; i += this.tamañoListas) {
-      sublistas.push(this.datos.slice(i, i + this.tamañoListas));
-    }
-    return sublistas;
-  }
+
 }

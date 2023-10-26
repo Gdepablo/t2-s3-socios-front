@@ -1,38 +1,143 @@
-.container-deps{
+/*TABLAS*/
+.container-table{
     width: 100%;
     height: auto;
-    display: flex;
-    flex-wrap: wrap;
 }
-
+.table{
+    width: 100%;
+    height: auto;
+}
+.row-container-line, .row-container{
+    width: 100%;
+    height: auto;
+}
 .custom-table-header{
     color: white;
     background-color: #283549;
-
+    font-size: 1.2rem;
 }
 
-.container-table{
+/*ESTILOS A LA TABLA INTERNA*/
+.row-container{
     width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-.custom-slide-button{
-background-color: #67b4c0;
-border-radius: 50%;
+.row-data{
+    width: 250px;
+    text-align: center;
+    height: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.row-middle{
+    flex: 1;
+    height: 2.5rem;
 }
 
-/* Personaliza el color de las flechas del carrusel */
-.carousel-control-prev {
-    color:#67b4c0; /* Color de la flecha izquierda (anterior) */
-  }
-  
-  .carousel-control-next {
-    color: #67b4c0; /* Color de la flecha derecha (siguiente) */
-  }
-  
-.position-end{
+
+/*BUTTONS*/
+.container-buttons-actions{
+    width: 100%;
+    height: auto;
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
+    align-items: center;
 }
-.position-start{
+.container-buttons{
+    width: 200px;
+    height: auto;
     display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.container-buttons > img{
+    width: 2rem;
+    height: 2rem;
+    background-color: #67b4c0;
+    border-radius: 50%;
+    object-fit:scale-down;
+}
+
+
+.group-info-container {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    height: auto;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.container-group-description {
+    flex: 1;
+}
+
+.container-group-description > p {
+    width: 100%;
+    height: auto;
+    padding-left: 15px;
+    padding-right: 55px;
+    text-align: center;
+}
+
+.container-group-authorities {
+    width: 400px;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
     justify-content: flex-start;
+    align-items: flex-start;
+}
+.container-authorities{
+    width: 100%;
+    height: auto;
+}
+
+.authorities-line{
+    width: auto;
+    height: auto;
+    margin-left: 20px;
+}
+.authorities-title{
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-left: 10px;
+}
+.authorities-rol{
+    font-size: 1rem;
+    font-weight: bold;
+    color: #df7d7c;
+}
+.authorities-name{
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+/*ESTILOS PARA LA ZONA DE CARDS*/
+.row-container-toggle{
+    width: 100%;
+    height: auto;
+}
+.container-cards{
+    padding-left: 15px;
+    padding-right: 15px;
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+}
+.container-adaptive-cards{
+    width: auto;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.text-bold{
+    font-weight: bold;
 }
