@@ -10,6 +10,7 @@ import { VerSocioComponent } from "./ver-socio/ver-socio.component";
 import {DepartamentoComponent} from './departamento/departamento.component';
 import { FormularioGrupoDepartamentoComponent } from "./departamento/formulario-grupo-departamento/formulario-grupo-departamento.component";
 import { FormularioDepartamentoComponent } from "./departamento/formulario-departamento/formulario-departamento.component";
+import { EditarFormularioGrupoDepartamentoComponent } from "./departamento/editar-formulario-grupo-departamento/editar-formulario-grupo-departamento.component";
 
 const routes: Routes = [
   //Inicio gestion de Socios
@@ -30,7 +31,8 @@ const routes: Routes = [
     //Subrutas internas en departamentos
       {path:"", component:DepartamentoComponent, pathMatch:"full"},
       {path:"agregar-departamento", component:FormularioDepartamentoComponent, pathMatch:"full"},
-      {path:"agregar-grupo",component:FormularioGrupoDepartamentoComponent}
+      {path:"agregar-grupo",component:FormularioGrupoDepartamentoComponent},
+      {path:"editar-grupo",component:EditarFormularioGrupoDepartamentoComponent}
     ]
   },
   // Fin gestion de socios
