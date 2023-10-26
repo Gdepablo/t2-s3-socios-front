@@ -31,9 +31,6 @@ jobs:
         with:
           envkey_APIURL: http://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar
           file_name: .env    
-      -
-        name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3.0.0
       - 
         name: Docker Login Registry
         if: ${{ github.event_name == 'push' }}
