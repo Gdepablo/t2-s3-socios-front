@@ -27,7 +27,13 @@ const departamentos = [
 
 export function obtenerDepartamentos(){
     let departamentosProcesados = departamentos.map(
-        function(objeto){ return { ...objeto, mostrar: false };}
+        function(objeto){ 
+          return { 
+            ...objeto, //propiedades anteriores
+            mostrar: false, //nueva propiedad
+            cambiarEstado:function(){this.mostrar = !this.mostrar;} //nuevo metodo
+          };
+        }
       );
     
     return departamentosProcesados;//finjamos que lo pide del back
