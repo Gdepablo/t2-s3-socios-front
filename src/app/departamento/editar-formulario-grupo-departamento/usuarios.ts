@@ -21,6 +21,4 @@ export const grupo: atributosGrupo = {
         { id: 2, rol: "Vicepresidente" },
         { id: 3, rol:"Tesorero"}
     ]
-}
-;
-export default grupo;
+};

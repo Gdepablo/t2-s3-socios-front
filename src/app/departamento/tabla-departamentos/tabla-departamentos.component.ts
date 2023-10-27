@@ -18,6 +18,7 @@ export class TablaDepartamentosComponent {
     let estado = this.gruposDepartamentos[row].mostrar;
     this.gruposDepartamentos[row].mostrar = !estado;
   }
-
-
+  redirrecionar(url:string){
+    window.location.href = url;
+  }
 }
