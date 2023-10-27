@@ -70,3 +70,18 @@
     object-fit: cover;
     border-radius: 50%;
 }
+
+.container-actions{
+    width: 150px;
+    height: 2rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.container-actions > img{
+    width: 2rem;
+    height: 2rem;
+    background-color: #67b4c0;
+    border-radius: 50%;
+    object-fit:scale-down;
+}
