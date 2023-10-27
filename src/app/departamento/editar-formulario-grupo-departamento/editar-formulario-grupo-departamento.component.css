@@ -58,7 +58,7 @@
 .box2 h3{
     font-size: 18px;
     padding-right: 10px;
-    width: 10%;
+    width: 12%;
     font-weight: bold;
 }
 .box2-hijo{
@@ -95,7 +95,36 @@
 .row-li-users > span{
     width: 300px;
 }
-
+.box3  .caja-input{
+    width: 60%;
+    border: none;
+    border-bottom: 2px solid #67B4C0; 
+    
+}
+.box3  .caja-input:hover{
+    background-color: none;
+    border-bottom: 2px solid #67B4C0; 
+}
+.box3  .caja-input:focus{
+    outline: none;
+}
+.box3 h3{
+    font-size: 18px;
+    padding-right: 10px;
+    width: 15%;
+    font-weight: bold;
+}
+.box3-hijo{
+    display: flex;
+    flex-direction: row;
+}
+/* Estilo para las opciones del menú desplegable */
+.caja-input option{
+ color:#67B4C0;
+}
+.caja-input option:hover{
+    background-color: #c0e1e6fd;
+}
 /*Estilos para el Box 4 */
 .box4{
     height:50px;

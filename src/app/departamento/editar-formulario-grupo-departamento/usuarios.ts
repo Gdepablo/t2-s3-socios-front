@@ -1,6 +1,7 @@
 export interface atributosUsuario{
     id:number;
     rol:string;
+    nombre:string;
 }
 
 
@@ -13,12 +14,12 @@ export interface atributosGrupo {
 
   
 export const grupo: atributosGrupo = {
-    id: 1,
+    id: 0,
     name: "Departamento Tecnico",
     description:"descripcion del departamento tecnico",
     usuarios: [
-        { id: 1, rol: "Presidente" },
-        { id: 2, rol: "Vicepresidente" },
-        { id: 3, rol:"Tesorero"}
+        { id: 1, rol: "Presidente" ,nombre:"asdsad"},
+        { id: 2, rol: "Vicepresidente",nombre:"alexander" },
+        { id: 3, rol:"Tesorero",nombre:"flores"}
     ]
 };

@@ -18,12 +18,12 @@
         <br>
         <div class="box2-hijo">
             <h3 class="font-Monserrat" >Nombre</h3>
-            <input class="caja-input" />
+            <input class="caja-input" [(ngModel)]="inputGrupoNombre" />
         </div>    
         <br>
         <div class="box2-hijo">
             <h3 class="font-Monserrat">Descripción</h3>
-            <input class="caja-input" />
+            <input class="caja-input" [(ngModel)]="inputGrupoDescripcion" />
         </div>
     </div>
      <!--Caja 3 --> 
@@ -32,8 +32,30 @@
         <br>
         <br>
         <div class="users-add-dep">
+            <ul>
+                <li *ngFor="let usuario of listarUsuarios()">
+                    <div class="row-li-users">
+                        <span><strong>Usuario: </strong>{{usuario.nombre}}</span>
+                        <span><strong>Rol Asignado: </strong>{{usuario.rol}}</span>
+                        <span class="material-icons" type="button"  (click)=eliminarUsuarioCargado(usuario.nombre)>cancel</span>
+                        <span class="material-icons" type="button"  >edit</span>
+                    </div>
+                </li>
+            </ul>
         </div>
         <br>
+        <div class="box3-hijo">
+            <h3 class="font-Monserrat">*Nombre de usuario</h3>
+            <input class="caja-input" [(ngModel)]="inputUsuarioNombre" [value]="inputUsuarioNombre" />
+        </div>
+        <br>
+        <br>
+        <div class="box3-hijo">
+            <h3 class="font-Monserrat">Tipo de rol</h3>
+            <select class="caja-input" [(ngModel)]="selectedRol"  >
+                <option *ngFor="let rol of roles" [value]="rol.rol">{{ rol.rol }}</option>
+            </select>
+        </div>
     </div>
     <!--Caja 4-->
     <div class="font-monserrat box4">
