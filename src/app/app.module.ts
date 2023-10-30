@@ -3,6 +3,7 @@ import { BrowserModule } from "@angular/platform-browser";
 //Rutas
 import { RouterOutlet } from "@angular/router";
 import { AppRoutingModule } from "./app-routing.module";
+import { HttpClientModule } from '@angular/common/http';
 //Componentes para utilizarse
 import { AppComponent } from "./app.component";
 import { NavbarModule } from "./navbar/navbar.module";
@@ -17,10 +18,11 @@ import { TablaDepartamentosComponent } from './departamento/tabla-departamentos/
 import { FormularioGrupoDepartamentoComponent } from './departamento/formulario-grupo-departamento/formulario-grupo-departamento.component';
 import { FormularioDepartamentoComponent } from './departamento/formulario-departamento/formulario-departamento.component';
 import { EditarFormularioGrupoDepartamentoComponent } from './departamento/editar-formulario-grupo-departamento/editar-formulario-grupo-departamento.component';
+import { CardAgregarComponent } from './departamento/card-agregar/card-agregar.component';
 
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioGrupoDepartamentoComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent],
+  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioGrupoDepartamentoComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,//Rutas del componente
@@ -29,6 +31,7 @@ import { EditarFormularioGrupoDepartamentoComponent } from './departamento/edita
     SidebarModule,
     RouterOutlet,
     dialogConfirmDeleteModuleModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent],

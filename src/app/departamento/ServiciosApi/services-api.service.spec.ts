@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { JsonDataService } from './json-data.service';
+import { ServicesApiService } from './services-api.service';
 
-describe('JsonDataService', () => {
-  let service: JsonDataService;
+describe('ServicesApiService', () => {
+  let service: ServicesApiService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(JsonDataService);
+    service = TestBed.inject(ServicesApiService);
   });
 
   it('should be created', () => {

@@ -43,6 +43,7 @@
             <!--ZONA DE DESPLIEGUE DE CARDS-->
             <div class="container-cards">
               <div class="container-adaptive-cards">
+                <app-card-agregar></app-card-agregar>
                 <app-card-departamento-interno *ngFor="let subDep of group.subDepartamentos" [data]="subDep"></app-card-departamento-interno>               
               </div>
             </div>
