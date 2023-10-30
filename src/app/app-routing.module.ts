@@ -11,6 +11,7 @@ import {DepartamentoComponent} from './departamento/departamento.component';
 import { FormularioGrupoDepartamentoComponent } from "./departamento/formulario-grupo-departamento/formulario-grupo-departamento.component";
 import { FormularioDepartamentoComponent } from "./departamento/formulario-departamento/formulario-departamento.component";
 import { EditarFormularioGrupoDepartamentoComponent } from "./departamento/editar-formulario-grupo-departamento/editar-formulario-grupo-departamento.component";
+import { FormularioDepartamentoEditarComponent } from "./departamento/formulario-departamento-editar/formulario-departamento-editar.component";
 
 const routes: Routes = [
   //Inicio gestion de Socios
@@ -32,7 +33,8 @@ const routes: Routes = [
       {path:"", component:DepartamentoComponent, pathMatch:"full"},
       {path:"agregar-departamento", component:FormularioDepartamentoComponent, pathMatch:"full"},
       {path:"agregar-grupo",component:FormularioGrupoDepartamentoComponent},
-      {path:"editar-grupo",component:EditarFormularioGrupoDepartamentoComponent}
+      {path:"editar-grupo",component:EditarFormularioGrupoDepartamentoComponent},
+      {path:"editar-departamento/:id", component:FormularioDepartamentoEditarComponent}
     ]
   },
   // Fin gestion de socios
