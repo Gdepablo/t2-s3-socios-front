@@ -1,6 +1,8 @@
   import { Component } from '@angular/core';
   import { grupo, atributosGrupo, atributosUsuario } from './usuarios'; 
   import { Rol, roles } from '../../departamento/formulario-grupo-departamento/roles';
+  import { NgModule } from '@angular/core';
+  import { FormsModule } from '@angular/forms';
 
   @Component({
     selector: 'app-editar-formulario-grupo-departamento',
@@ -21,22 +23,35 @@
       this.inputGrupoDescripcion=grupo.description;
       this.listarGrupoUsuarios=grupo.usuarios;
       this.inputUsuarioNombre="";
-      this.selectedRol=" ";
+      this.selectedRol=this.roles[0].rol;
     }
-    listarUsuarios(){
-      return this.listarGrupoUsuarios;
+    agregarUsuario(){
+      const nuevoUsuario = {
+        nombre: this.inputUsuarioNombre,
+        rol: this.selectedRol,
+      };
+      this.listarGrupoUsuarios.push(nuevoUsuario);
+      this.resetearInputUsuario();
     }
+    
     resetearInputUsuario(){
       this.inputUsuarioNombre = " ";
-      this.selectedRol = this.listarGrupoUsuarios[0].rol;
+      this.selectedRol = this.roles[0].rol;
     }
     eliminarUsuarioCargado(id:string){
       this.listarGrupoUsuarios = this.listarGrupoUsuarios.filter( usuario => usuario.nombre !== id);
       console.log("Se elimino el usuario: ", id);
     }
-    agregarUsuario(){
-      this.listarGrupoUsuarios.push({name:this.listarGrupoUsuarios, roles:this.selectedRol});
-      this.resetearInputUsuario();
+    
+    editarUsuario(usuario: any) {
+      usuario.editando = !usuario.editando;
+      if (!usuario.editando) {
+        // Aquí debes realizar la actualización de los datos del usuario
+        // Puedes llamar a un servicio o realizar una petición HTTP para guardar los cambios en el servidor.
+      }
+    }
+    listarUsuarios(){
+      return this.listarGrupoUsuarios;
     }
   }
   console.log("Id del grupo: ",grupo.id);

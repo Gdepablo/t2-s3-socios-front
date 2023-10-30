@@ -35,10 +35,22 @@
             <ul>
                 <li *ngFor="let usuario of listarUsuarios()">
                     <div class="row-li-users">
-                        <span><strong>Usuario: </strong>{{usuario.nombre}}</span>
-                        <span><strong>Rol Asignado: </strong>{{usuario.rol}}</span>
-                        <span class="material-icons" type="button"  (click)=eliminarUsuarioCargado(usuario.nombre)>cancel</span>
-                        <span class="material-icons" type="button"  >edit</span>
+                        <span><strong>Usuario: </strong>
+                            <span *ngIf="!usuario.editando">{{usuario.nombre}}</span>
+                            <input class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.nombre" />
+                          </span>
+                          <span><strong>Rol Asignado: </strong>
+                            <span *ngIf="!usuario.editando">{{usuario.rol}}</span>
+                            <select class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.rol">
+                              <option *ngFor="let rol of roles" [value]="rol.rol">{{ rol.rol }}</option>
+                            </select>
+                          </span>
+                        <!--<span><strong>Usuario: </strong>{{usuario.nombre}}</span>
+                            <span><strong>Rol Asignado: </strong>{{usuario.rol}}</span>-->
+                        <div class="boton">
+                            <span class="material-icons" type="button"  (click)=eliminarUsuarioCargado(usuario.nombre)>cancel</span>
+                            <span class="material-icons" type="button" (click)="editarUsuario(usuario)" >{{usuario.editando ? 'save' : 'edit'}}</span>
+                        </div>
                     </div>
                 </li>
             </ul>
@@ -61,7 +73,7 @@
     <div class="font-monserrat box4">
         <div class="btn box4-hijo">
             <img src="../../../assets/logos/icono-nuevo.png" class="icono"/>
-            <button type="button" class="btn-nuevo" >Agregar nuevo usuario</button>
+            <button type="button" class="btn-nuevo"  (click)="agregarUsuario()">Agregar nuevo usuario</button>
         </div>
     </div>
     <!--Caja 5-->
@@ -69,14 +81,28 @@
         <button type="button" class="btnAgregar">GUARDAR GRUPO</button>
         <button type="button" class="btnCancelar">CANCELAR</button>
     </div>
-    <!--
+    
     <div>
         <p>Datos de Grupo</p>
         <p>Nombre Grupo: {{inputGrupoNombre}}</p>
         <p>Descripcion Grupo: {{inputGrupoDescripcion}} </p>
         <p>Datos Usuario</p>
-        <p>Rol seleccionado: {{ selectedRol }}</p>
-        <p>Nombre Usuario: {{inputUsuarioNombre}}</p>
+        <ul>
+            <li *ngFor="let usuario of listarUsuarios()">
+                <div class="row-li-users">
+                    <span><strong>Usuario: </strong>
+                        <span *ngIf="!usuario.editando">{{usuario.nombre}}</span>
+                        <input class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.nombre" />
+                    </span>
+                    <span><strong>Rol Asignado: </strong>
+                        <span *ngIf="!usuario.editando">{{usuario.rol}}</span>
+                        <select class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.rol">
+                        <option *ngFor="let rol of roles" [value]="rol.rol">{{ rol.rol }}</option>
+                        </select>
+                    </span>
+                </div>
+            </li>
+        </ul>
     </div> 
-    -->
+    
 </div>

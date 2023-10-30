@@ -48,5 +48,6 @@ export class FormularioGrupoDepartamentoComponent {
     this.usuariosDepartamento = this.usuariosDepartamento.filter(usuario => usuario.name !== id);
     console.log("Se elimino el usuario: ", id);
   }
+  
 }
 
