@@ -19,21 +19,35 @@
                     </h1>
                 </div>
                 <br>
-                <div class="container-inputs">
-                    <div class="select-row">
-                        <label for="group-dep" class="select-group-dep">Grupo: </label>
-                        <select class="w3-select input-custom" name="group-dep" [(ngModel)]="inputGrupo">
-                            <option *ngFor="let grupo of opcionesGrupoDepartamento; let i=index" [disabled]="i === 0" [ngValue]="grupo">{{grupo.name}}</option>
-                        </select> 
-                       
+                <div class="dep-zone">
+                    <div class="image-dep">
+                        <div class="image-upload-container">
+                            <label for="image-input" class="image-upload-label">
+                              <img *ngIf="formulario.selectedImage" [src]="getSelectedImageURL()" class="uploaded-image">
+                              <div class="camera-icon">
+                                <i class="material-icons">photo_camera</i> <!-- Puedes usar un icono de cámara FontAwesome o similar -->
+                              </div>
+                            </label>
+                            <input type="file" id="image-input" (change)="onFileSelected($event)" accept="image/*">
+                          </div>
                     </div>
-                    <div class="input-row">
-                        <label for="name-dep" class="input-name-dep">Nombre Departamento: </label>
-                        <input type="text" name="name-dep" class="w3-input input-custom" [(ngModel)]="inputDepartamentoNombre" [value]="inputDepartamentoNombre" placeholder="Ingrese el nombre">
-                    </div>
-                    <div class="input-row">
-                        <label for="description-dep" class="input-desc-dep">Descripcion: </label>
-                        <input type="text" name="description-dep" class="w3-input input-custom" [(ngModel)]="inputDepartamentoDescripcion" [value]="inputDepartamentoDescripcion" placeholder="Ingrese la descripcion">
+                
+                    <div class="container-inputs">
+                        <div class="select-row">
+                            <label for="group-dep" class="select-group-dep">Grupo: </label>
+                            <select class="w3-select input-custom" name="group-dep" [(ngModel)]="formulario.grupo">
+                                <option *ngFor="let grupo of opcionesGrupoDepartamento; let i=index" [disabled]="i === 0" [ngValue]="grupo">{{grupo.nombre}}</option>
+                            </select> 
+                        
+                        </div>
+                        <div class="input-row">
+                            <label for="name-dep" class="input-name-dep">Nombre Departamento: </label>
+                            <input type="text" name="name-dep" class="w3-input input-custom" [(ngModel)]="formulario.nombre" [value]="formulario.nombre" placeholder="Ingrese el nombre">
+                        </div>
+                        <div class="input-row">
+                            <label for="description-dep" class="input-desc-dep">Descripcion: </label>
+                            <input type="text" name="description-dep" class="w3-input input-custom" [(ngModel)]="formulario.descripcion" [value]="formulario.descripcion" placeholder="Ingrese la descripcion">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -87,25 +101,3 @@
     </div>
 </div>
 
-<!--
-
-<div>
-    <p>Grupo: {{inputGrupo.name}}</p>
-    <p>Departamento: {{inputDepartamentoNombre}}</p>
-    <p>Descripcion: {{inputDepartamentoDescripcion}}</p>
-    <p>Nombre Usuario: {{inputUsuarioNombre}}</p>
-    <p>Rol Usuario: {{inputUsuarioRol.rol}}</p>
-
-
-</div>
-<hr>
--->
-<!--
-
- <select class="w3-select" name="option">
-    <option value="" disabled selected>Choose your option</option>
-    <option value="1">Option 1</option>
-    <option value="2">Option 2</option>
-    <option value="3">Option 3</option>
-  </select>   
--->
