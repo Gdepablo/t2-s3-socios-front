@@ -1,0 +1,251 @@
+:root {
+    --color-fondo: #283549; /* Define la variable --color-fondo y asigna un valor de color */
+  }
+.input-custom{
+    border-color: #67b4c0;
+    border-width: 2px;
+}
+.container-form{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.container-inputs{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+/*DEPARTAMENTOS*/
+.container-dep{
+    width: 100%;
+    height: auto;
+}
+.container-dep-title, .container-user-title{
+    height: 35px;
+    width: 100%;
+    background-color: #283549;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container-dep-title, .container-user-title > h1{
+    text-align: center;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+/*INPUTS ESTILOS*/
+.input-row{
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+}
+.input-row > label{
+    display: inline-block;
+    font-size: 18px;
+    font-weight: bold;
+}
+.input-row > input{
+    display: inline-block;
+    font-size: 18px;
+}
+
+.input-name-dep{
+    width: 300px;
+}
+.input-desc-dep{
+    width: 140px;
+}
+/*SELECTS ESTILOS*/
+.select-row{
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+}
+.select-row > label{
+    display: inline-block;
+    font-size: 18px;
+    font-weight: bold;   
+}
+.select-row > select{
+    display: inline-block;
+    font-size: 18px;
+}
+.select-group-dep{
+    width: 80px;
+}
+
+/*USUARIOS*/
+.container-user{
+    width: 100%;
+    height: auto;
+}
+.input-name-user{
+    width: 200px;
+}
+.input-resp-user{
+    width: 230px;
+}
+.select-rol-user{
+    width: 100px;
+}
+/*BUTTONS*/
+.add-user{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+.btn-add-user{
+    background-color: white;
+    color: #67b4c0;
+    border: 1px solid #67b4c0;
+}
+.btn-add-user:hover{
+    background-color: #67b4c0;
+    color: white;
+}
+.align-in-button{
+    vertical-align: middle;
+}
+
+
+/*ADD USERS GROUP*/
+.users-add-dep{
+    width: 100%;
+    height: auto;
+}
+.row-li-users{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.row-li-users > span{
+    width: 300px;
+}
+/*BUTTONS FORM*/
+.container-buttons-form{
+    margin-top: 20px;
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container-buttons{
+    width: 350px;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.btn-add-group{
+    background-color: #67b4c0;
+    color: white;
+}
+.btn-add-group:hover{
+    background-color: white;
+    color: #67b4c0;
+    border: 1px solid #67b4c0;
+}
+.btn-cancel{
+    background-color: white;
+    color: #67b4c0;
+    border: 1px solid #67b4c0;
+}
+.btn-cancel:hover{
+    color: white;
+    background-color: #67b4c0;
+}
+
+.container-button-back{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.btn-back{
+    color: #67b4c0;
+    border: 1px solid #67b4c0;
+}
+.btn-back:hover{
+    color: white;
+    background-color: #67b4c0;
+}
+/*ZONA DE DEPARTAMENTOS FORMULARIO*/
+.dep-zone{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+}
+
+.image-dep{
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/*###################################################*/
+/*CSS para la entrada de la imagen*/
+.image-upload-container {
+    position: relative;
+    width: 150px; /* Ajusta el tamaño según tus necesidades */
+    height: 150px; /* Ajusta el tamaño según tus necesidades */
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .image-upload-label {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .uploaded-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .camera-icon {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    bottom: 20px;
+    right: 20px;
+    background-color: ghostwhite;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .camera-icon i{
+    font-size: 20px;
+    color: #67b4c0;
+  }
+  
+  #image-input {
+    display: none;
+  }

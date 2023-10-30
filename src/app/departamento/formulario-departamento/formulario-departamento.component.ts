@@ -1,11 +1,20 @@
 import { OnInit } from '@angular/core';
 import { Component } from '@angular/core';
-import { ServicesApiService } from '../ServiciosApi/services-api.service';
+import { APIService } from '../ServiciosApi/services-api.service';
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 
-interface Rol{ id:number; rol:string; }
-interface Grupo{ id:number; name:string; }
+export interface Rol{ id:number; rol:string; }
+export interface Grupo{ id:number; nombre:string; }
+export interface Formulario{
+  //Zona departamentos
+  grupo:Grupo;
+  nombre:string;
+  descripcion:string;
+  selectedImage: File | null;
+  //Zona usuarios
+
+}
 
 @Component({
   selector: 'app-formulario-departamento',
@@ -15,82 +24,99 @@ interface Grupo{ id:number; name:string; }
 export class FormularioDepartamentoComponent implements OnInit{
     opcionesRol:Array<Rol>;
     opcionesGrupoDepartamento:Array<Grupo>;
-    //inputs
-    inputGrupo:Grupo;
-    inputDepartamentoNombre:string;
-    inputDepartamentoDescripcion:string;
+
+    grupoDefecto:Grupo = {id:0, nombre:"Seleccione el Grupo"};
+    rolDefecto:Rol = {id:0, rol:"Seleccione el Rol"};
+    formulario:Formulario= {
+      grupo:this.grupoDefecto,
+      nombre:"",
+      descripcion:"",
+      selectedImage:null
+    }
+
+
     inputUsuarioRol:Rol;
     inputUsuarioNombre:string;
 
     usuariosdepartamento:Array<any>;
     responseRoles: any[] = [];
-    constructor(private apiService:ServicesApiService){
-      this.llenarRoles();
-      this.opcionesRol = [{id:0, rol:"Seleccione el Rol"}].concat(this.obtenerRolesDelBack());
-      
-      this.opcionesGrupoDepartamento = [{id:0, name:"Seleccione el Grupo"}].concat(this.obtenerGruposDelBack());
 
-      this.inputGrupo = this.opcionesGrupoDepartamento[0];
+    selectedImage: File | null = null;
+
+    constructor(private apiService:APIService){
+      this.opcionesRol = [this.rolDefecto];
+      this.opcionesGrupoDepartamento = [this.grupoDefecto];
+
       this.inputUsuarioRol = this.opcionesRol[0];
-      this.inputDepartamentoDescripcion = "";
-      this.inputDepartamentoNombre = "";
       this.inputUsuarioNombre = "";
       this.usuariosdepartamento = [];
     }
   
     ngOnInit(): void {
-      this.llenarRoles();
-      this.opcionesRol = this.opcionesRol.concat(this.responseRoles);
-      console.log(this.opcionesRol);
+      this.ObtenerRolesApi();
+      this.ObtenerGruposApi();
     }
-    llenarRoles(){
-      /*
-      this.apiService.obtenerRolesDelBack().subscribe(
-        data => {
-          this.responseRoles = data;
-          console.log(this.responseRoles);
+    private ObtenerRolesApi(){
+      // Llamar a la función getRoles del servicio y obtener los datos
+      this.apiService.getRoles().subscribe(
+        (data:any) => {
+          // Aquí asumes que data es un array de objetos con propiedades 'value' y 'label'
+          this.opcionesRol = this.opcionesRol.concat(data);
+        },
+        (error:any) => {
+          console.error('Error al obtener opciones:', error);
         }
-      );*/
-      this.apiService.obtenerRolesDelBack().pipe(
-        catchError(error => {
-          // Manejar errores generales aquí
-          //return of(error); // Opcional: puedes retornar un valor predeterminado u otra acción en lugar del error
-          console.log(error);
-          return of(error);
-          this.responseRoles = [];
-        })
-      ).subscribe(data => {
-        // Manejar los datos de la respuesta aquí
-        this.responseRoles = data;
-        console.log(this.responseRoles);
-      });
+      );
     }
-    listarUsuarios(){
+    private ObtenerGruposApi(){
+      // Llamar a la función getRoles del servicio y obtener los datos
+      this.apiService.getGrupos().subscribe(
+        (data:any) => {
+          // Aquí asumes que data es un array de objetos con propiedades 'value' y 'label'
+          this.opcionesGrupoDepartamento = this.opcionesGrupoDepartamento.concat(data);
+        },
+        (error:any) => {
+          console.error('Error al obtener opciones:', error);
+        }
+      );
+    }
+    public inicializarFormulario(){
+      this.formulario = {
+        grupo:this.opcionesGrupoDepartamento[0],
+        nombre:"",
+        descripcion:"",
+        selectedImage:null
+      }
+    }
+
+    public listarUsuarios(){
       return this.usuariosdepartamento;
     }
 
-    resetearInputUsuario(){
+    //Metodos para cargar los usuarios
+    public resetearInputUsuario(){
       this.inputUsuarioNombre = "";
       this.inputUsuarioRol = this.opcionesRol[0];
     }
-    agregarUsuario(){
+    public agregarUsuario(){
       this.usuariosdepartamento.push({name:this.inputUsuarioNombre, rol:this.inputUsuarioRol});
       this.resetearInputUsuario();
     }
-    eliminarUsuarioCargado(id:string){
+    public eliminarUsuarioCargado(id:string){
       this.usuariosdepartamento = this.usuariosdepartamento.filter(usuario => usuario.name !== id);
       console.log("Se elimino el usuario: ", id);
     }
-    obtenerGruposDelBack(){
-      return  [{id:1, name:"Departamento Tecnico"},{id:2, name:"Departamento Diseño"},{id:3, name:"Departamento Logica"}];
+
+    //Metodos para la imagen formulario
+    public onFileSelected(event: any) {
+      const file = event.target.files[0];
+      this.formulario.selectedImage = file;
     }
-    obtenerRolesDelBack(){
-      return  [
-        {"id": 1, "rol": "Presidente"},
-        {"id": 2, "rol": "Vicepresidente"},
-        {"id": 3, "rol": "Tesorero"},
-        {"id": 4, "rol": "Secretario"},
-        //Agrega más roles según sea necesario
-    ];
+  
+    public getSelectedImageURL() {
+      if (this.formulario.selectedImage) {
+        return URL.createObjectURL(this.formulario.selectedImage);
+      }
+      return null;
     }
 }

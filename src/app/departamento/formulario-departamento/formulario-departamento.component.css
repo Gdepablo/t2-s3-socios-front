@@ -14,7 +14,7 @@
     align-items: center;
 }
 .container-inputs{
-    width: 90%;
+    width: 100%;
     height: auto;
     display: flex;
     flex-direction: column;
@@ -183,3 +183,69 @@
     color: white;
     background-color: #67b4c0;
 }
+/*ZONA DE DEPARTAMENTOS FORMULARIO*/
+.dep-zone{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+}
+
+.image-dep{
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/*###################################################*/
+/*CSS para la entrada de la imagen*/
+.image-upload-container {
+    position: relative;
+    width: 150px; /* Ajusta el tamaño según tus necesidades */
+    height: 150px; /* Ajusta el tamaño según tus necesidades */
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .image-upload-label {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .uploaded-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .camera-icon {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    bottom: 20px;
+    right: 20px;
+    background-color: ghostwhite;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .camera-icon i{
+    font-size: 20px;
+    color: #67b4c0;
+  }
+  
+  #image-input {
+    display: none;
+  }
