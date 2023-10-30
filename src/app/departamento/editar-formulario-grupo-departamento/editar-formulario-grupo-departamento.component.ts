@@ -16,8 +16,6 @@
     listarGrupoUsuarios: Array<any>;
     inputUsuarioNombre:string;
     selectedRol: string;
-    atributosUsuarios: atributosUsuario[]=grupo.usuarios;
-    
     
     constructor(){
       this.inputGrupoNombre=grupo.name;
@@ -25,7 +23,7 @@
       this.listarGrupoUsuarios=grupo.usuarios;
       this.inputUsuarioNombre="";
       this.selectedRol=this.roles[0].rol;
-      this.atributosUsuarios=[];
+  
     }
     agregarUsuario(){
         const nuevoUsuario  = {
