@@ -1,6 +1,8 @@
+
 import { Component } from '@angular/core';
 import { Data } from '../interfaces/data';
 import { obtenerDepartamentos } from './servicioPrueba';
+
 @Component({
   selector: 'app-tabla-departamentos',
   templateUrl: './tabla-departamentos.component.html',
@@ -21,4 +23,6 @@ export class TablaDepartamentosComponent {
   redirrecionar(url:string){
     window.location.href = url;
   }
+  
+
 }
