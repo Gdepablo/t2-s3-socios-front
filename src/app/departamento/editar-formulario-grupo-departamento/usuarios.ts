@@ -20,6 +20,7 @@ export const grupo: atributosGrupo = {
     usuarios: [
         { id: 1, rol: "Presidente" ,nombre:"asdsad"},
         { id: 2, rol: "Vicepresidente",nombre:"alexander" },
-        { id: 3, rol:"Tesorero",nombre:"flores"}
+        { id: 3, rol:"Tesorero",nombre:"flores"},
+        { id: 4, rol:"Tesorero", nombre:"Rodrigo"}
     ]
 };

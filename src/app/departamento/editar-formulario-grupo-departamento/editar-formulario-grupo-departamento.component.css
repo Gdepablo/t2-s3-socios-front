@@ -182,3 +182,10 @@
     border: solid 1px #67B4C0;
 }
 
+.boton{
+    display: flex;
+    width: 30%px;
+}
+.editarUsuario{
+    background-color: #94dbe6;
+}
