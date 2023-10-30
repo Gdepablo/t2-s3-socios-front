@@ -1,18 +1,18 @@
+import { OnInit } from '@angular/core';
 import { Component } from '@angular/core';
-interface Rol{
-  id:number;
-  rol:string;
-}
-interface Grupo{
-  id:number;
-  name:string;
-}
+import { ServicesApiService } from '../ServiciosApi/services-api.service';
+import { catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
+
+interface Rol{ id:number; rol:string; }
+interface Grupo{ id:number; name:string; }
+
 @Component({
   selector: 'app-formulario-departamento',
   templateUrl: './formulario-departamento.component.html',
   styleUrls: ['./formulario-departamento.component.css']
 })
-export class FormularioDepartamentoComponent {
+export class FormularioDepartamentoComponent implements OnInit{
     opcionesRol:Array<Rol>;
     opcionesGrupoDepartamento:Array<Grupo>;
     //inputs
@@ -23,8 +23,9 @@ export class FormularioDepartamentoComponent {
     inputUsuarioNombre:string;
 
     usuariosdepartamento:Array<any>;
-
-    constructor(){
+    responseRoles: any[] = [];
+    constructor(private apiService:ServicesApiService){
+      this.llenarRoles();
       this.opcionesRol = [{id:0, rol:"Seleccione el Rol"}].concat(this.obtenerRolesDelBack());
       
       this.opcionesGrupoDepartamento = [{id:0, name:"Seleccione el Grupo"}].concat(this.obtenerGruposDelBack());
@@ -35,6 +36,34 @@ export class FormularioDepartamentoComponent {
       this.inputDepartamentoNombre = "";
       this.inputUsuarioNombre = "";
       this.usuariosdepartamento = [];
+    }
+  
+    ngOnInit(): void {
+      this.llenarRoles();
+      this.opcionesRol = this.opcionesRol.concat(this.responseRoles);
+      console.log(this.opcionesRol);
+    }
+    llenarRoles(){
+      /*
+      this.apiService.obtenerRolesDelBack().subscribe(
+        data => {
+          this.responseRoles = data;
+          console.log(this.responseRoles);
+        }
+      );*/
+      this.apiService.obtenerRolesDelBack().pipe(
+        catchError(error => {
+          // Manejar errores generales aquí
+          //return of(error); // Opcional: puedes retornar un valor predeterminado u otra acción en lugar del error
+          console.log(error);
+          return of(error);
+          this.responseRoles = [];
+        })
+      ).subscribe(data => {
+        // Manejar los datos de la respuesta aquí
+        this.responseRoles = data;
+        console.log(this.responseRoles);
+      });
     }
     listarUsuarios(){
       return this.usuariosdepartamento;
@@ -56,6 +85,12 @@ export class FormularioDepartamentoComponent {
       return  [{id:1, name:"Departamento Tecnico"},{id:2, name:"Departamento Diseño"},{id:3, name:"Departamento Logica"}];
     }
     obtenerRolesDelBack(){
-      return  [{id:1, rol:"Presidente"},{id:2, rol:"VicePresidente"},{id:3, rol:"Tesorero"}];
+      return  [
+        {"id": 1, "rol": "Presidente"},
+        {"id": 2, "rol": "Vicepresidente"},
+        {"id": 3, "rol": "Tesorero"},
+        {"id": 4, "rol": "Secretario"},
+        //Agrega más roles según sea necesario
+    ];
     }
 }
