@@ -16,6 +16,7 @@
     listarGrupoUsuarios: Array<any>;
     inputUsuarioNombre:string;
     selectedRol: string;
+    usuarioSeleccionado:number|null=null;
     
     constructor(){
       this.inputGrupoNombre=grupo.name;
@@ -23,17 +24,21 @@
       this.listarGrupoUsuarios=grupo.usuarios;
       this.inputUsuarioNombre="";
       this.selectedRol=this.roles[0].rol;
-  
+      this.usuarioSeleccionado=null;
     }
     agregarUsuario(){
-        const nuevoUsuario  = {
+      const nuevoUsuario  = {
         id: this.listarGrupoUsuarios.length+1,
         rol: this.selectedRol,
         nombre: this.inputUsuarioNombre
       };
       this.listarGrupoUsuarios.push(nuevoUsuario);
       this.resetearInputUsuario();
-      console.log(this.listarGrupoUsuarios);
+      console.log("Id del grupo: ");
+      console.log("Nombre del grupo: ",this.inputGrupoNombre);
+      console.log("Descripcion del grupo: ",this.inputGrupoDescripcion);
+      console.log("Usuarios: ",this.listarGrupoUsuarios);
+      
     }
     
     resetearInputUsuario(){
@@ -45,14 +50,11 @@
       console.log("Se elimino el usuario: ", id);
     }
     
-    editarUsuario(usuario: any) {
-      usuario.editando = !usuario.editando;
-      if (!usuario.editando) {
-        // Aquí debes realizar la actualización de los datos del usuario
-        // Puedes llamar a un servicio o realizar una petición HTTP para guardar los cambios en el servidor.
-      }
+    editarUsuario(id: any) {
+      this.usuarioSeleccionado=id;
     }
     listarUsuarios(){
+      this.listarGrupoUsuarios=this.listarGrupoUsuarios.map(usuario => ({ ...usuario, editar: false,resetear:function(nuevo:boolean){this.editar=nuevo; console.log("Soy usuario con id: ",this.id,"Estado : ",this.editar);} }));
       return this.listarGrupoUsuarios;
     }
     
