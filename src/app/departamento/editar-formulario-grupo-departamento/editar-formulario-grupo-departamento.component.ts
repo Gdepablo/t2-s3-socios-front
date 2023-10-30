@@ -16,7 +16,8 @@
     listarGrupoUsuarios: Array<any>;
     inputUsuarioNombre:string;
     selectedRol: string;
-
+    atributosUsuarios: atributosUsuario[]=grupo.usuarios;
+    
     
     constructor(){
       this.inputGrupoNombre=grupo.name;
@@ -24,14 +25,17 @@
       this.listarGrupoUsuarios=grupo.usuarios;
       this.inputUsuarioNombre="";
       this.selectedRol=this.roles[0].rol;
+      this.atributosUsuarios=[];
     }
     agregarUsuario(){
-      const nuevoUsuario = {
-        nombre: this.inputUsuarioNombre,
+        const nuevoUsuario  = {
+        id: this.listarGrupoUsuarios.length+1,
         rol: this.selectedRol,
+        nombre: this.inputUsuarioNombre
       };
       this.listarGrupoUsuarios.push(nuevoUsuario);
       this.resetearInputUsuario();
+      console.log(this.listarGrupoUsuarios);
     }
     
     resetearInputUsuario(){
@@ -53,8 +57,10 @@
     listarUsuarios(){
       return this.listarGrupoUsuarios;
     }
+    
   }
   console.log("Id del grupo: ",grupo.id);
   console.log("Nombre del grupo: ",grupo.name);
   console.log("Descripcion del grupo: ",grupo.description);
   console.log("Usuarios: ",grupo.usuarios);
+  
