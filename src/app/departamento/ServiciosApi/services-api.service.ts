@@ -1,21 +1,33 @@
+import { Grupo, Rol } from './../formulario-departamento/formulario-departamento.component';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+
 
 @Injectable({
   providedIn: 'root'
 })
-export class ServicesApiService {
-  private baseApi = "http://localhost:5000/"
-  private urlRoles = "departamentos/roles";
+export class APIService {
+  private base = 'http://localhost:5000';
+  private apiUrlRoles = this.base + '/departamentos/roles'; // Reemplaza con tu URL real
+  private apiUrlGrupos = this.base + '/departamentos?formato=basico';
+  constructor(private http: HttpClient) {}
 
-  constructor(private http: HttpClient) { }
-
-
-  public obtenerRolesDelBack():Observable<any>{
-    // Realiza una solicitud HTTP GET para obtener la lista de roles desde tu API
-    return this.http.get<any>(this.baseApi + this.urlRoles);
+  getRoles(): Observable<Rol[]> {
+    return this.http.get<Rol[]>(this.apiUrlRoles).pipe(
+      catchError((error:any) => {
+        console.error('Error en la solicitud:', error);
+        return of([]); // En caso de error, emite una lista vacía
+      })
+    );
+  }
+  getGrupos(): Observable<Grupo[]> {
+    return this.http.get<Grupo[]>(this.apiUrlGrupos).pipe(
+      catchError((error:any) => {
+        console.error('Error en la solicitud:', error);
+        return of([]); // En caso de error, emite una lista vacía
+      })
+    );
   }
 }
-
-
