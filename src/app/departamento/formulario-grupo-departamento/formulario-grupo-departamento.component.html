@@ -28,15 +28,15 @@
     </div>
      <!--Caja 3 --> 
     <div class="font-Monserrat box3">
-        <h2>Datos de usuario</h2>
+        <h2>Autoridades del Grupo</h2>
         <br>
         <br>
-        <div class="users-add-dep">
-            <ul>
+        <div class="users-add-dep" *ngIf="usuariosDepartamento.length!==0">
+            <ul >
                 <li *ngFor="let usuario of listarUsuarios()">
                     <div class="row-li-users">
                         <span><strong>Usuario: </strong>{{usuario.name}}</span>
-                        <span><strong>Rol Asignado: </strong>{{usuario.roles}}</span>
+                        <span><strong>Rol Asignado: </strong>{{usuario.rol}}</span>
                         <span class="material-icons" type="button" (click)="eliminarUsuarioCargado(usuario.name)">cancel</span>
                     </div>
                 </li>
@@ -44,15 +44,15 @@
         </div>
         <br>
         <div class="box3-hijo">
-            <h3 class="font-Monserrat">*Nombre de usuario</h3>
+            <h3 class="font-Monserrat">Usuario</h3>
             <input class="caja-input" [(ngModel)]="inputUsuarioNombre" [value]="inputUsuarioNombre" />
         </div>
         <br>
         <br>
         <div class="box3-hijo">
-            <h3 class="font-Monserrat">Tipo de rol</h3>
-            <select class="caja-input" [(ngModel)]="selectedRol"  >
-                <option *ngFor="let rol of roles" [value]="rol.rol">{{ rol.rol }}</option>
+            <h3 class="font-Monserrat">Rol del usuario</h3>
+            <select class="caja-input" [(ngModel)]="inputUsuarioRol"  >
+                <option *ngFor="let rol of opcionesRol; let i=index" [value]="rol.rol">{{ rol.rol }}</option>
             </select>
         </div>   
     </div>
@@ -65,9 +65,12 @@
     </div>
     <!--Caja 5-->
     <div class="font-monserrat box5">
-        <button type="button" class="btnAgregar">AGREGAR GRUPO</button>
+        <button type="button" class="btnAgregar" (click)="enviarGrupo()">AGREGAR GRUPO</button>
         <button type="button" class="btnCancelar">CANCELAR</button>
     </div>
+
+
+
     <!--
     <div>
         <p>Datos de Grupo</p>

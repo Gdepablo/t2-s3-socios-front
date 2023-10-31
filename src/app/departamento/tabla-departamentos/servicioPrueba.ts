@@ -1,5 +1,5 @@
 const departamentos = [
-  { nombre:"Deparatemento Tecnico",
+  { nombre:"Departamento Tecnico",
     subDepartamentos:[{
       id:1,
       nombre:"Asuntos Institucionales y Comunicación",
