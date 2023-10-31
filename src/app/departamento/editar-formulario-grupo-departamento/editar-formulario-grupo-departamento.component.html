@@ -36,19 +36,20 @@
                 <li *ngFor="let usuario of listarUsuarios()">
                     <div class="row-li-users">
                         <span><strong>Usuario: </strong>
-                            <span *ngIf="!usuario.editar">{{usuario.nombre}}</span>
-                            <input class="editarUsuario" *ngIf="usuario.editar" [(ngModel)]="usuario.nombre" />
+                            <span *ngIf="!usuario.editando">{{usuario.nombre}}</span>
+                            <input class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.nombre" />
                           </span>
                           <span><strong>Rol Asignado: </strong>
-                            <span *ngIf="!usuario.editar">{{usuario.rol}}</span>
-                            <select class="editarUsuario" *ngIf="usuario.editar" [(ngModel)]="usuario.rol">
+                            <span *ngIf="!usuario.editando">{{usuario.rol}}</span>
+                            <select class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.rol">
                               <option *ngFor="let rol of roles" [value]="rol.rol">{{ rol.rol }}</option>
                             </select>
                           </span>
+                        <!--<span><strong>Usuario: </strong>{{usuario.nombre}}</span>
+                            <span><strong>Rol Asignado: </strong>{{usuario.rol}}</span>-->
                         <div class="boton">
                             <span class="material-icons" type="button"  (click)=eliminarUsuarioCargado(usuario.nombre)>cancel</span>
-                            <span *ngIf="usuario.editar" class="material-icons" type="button" (click)="usuario.resetear(!usuario.editar)" >save</span>
-                            <span *ngIf="!usuario.editar" class="material-icons" type="button" (click)="usuario.resetear(!usuario.editar)" >edit</span>
+                            <span class="material-icons" type="button" (click)="editarUsuario(usuario)" >{{usuario.editando ? 'save' : 'edit'}}</span>
                         </div>
                     </div>
                 </li>
@@ -87,20 +88,20 @@
         <p>Descripcion Grupo: {{inputGrupoDescripcion}} </p>
         <p>Datos Usuario</p>
         <ul>
-            <li *ngFor="let usuario of listarUsuarios()">
-                <div class="row-li-users">
-                    <span><strong>Usuario: </strong>
-                        <span *ngIf="!usuario.editando">{{usuario.nombre}}</span>
-                        <input class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.nombre" />
-                    </span>
-                    <span><strong>Rol Asignado: </strong>
-                        <span *ngIf="!usuario.editando">{{usuario.rol}}</span>
-                        <select class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.rol">
-                        <option *ngFor="let rol of roles" [value]="rol.rol">{{ rol.rol }}</option>
-                        </select>
-                    </span>
-                </div>
-            </li>
+        <li *ngFor="let usuario of listarUsuarios()">
+            <div class="row-li-users">
+                <span><strong>Usuario: </strong>
+                    <span *ngIf="!usuario.editando">{{usuario.nombre}}</span>
+                    <input class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.nombre" />
+                  </span>
+                  <span><strong>Rol Asignado: </strong>
+                    <span *ngIf="!usuario.editando">{{usuario.rol}}</span>
+                    <select class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.rol">
+                      <option *ngFor="let rol of roles" [value]="rol.rol">{{ rol.rol }}</option>
+                    </select>
+                </span>
+            </div>
+        </li>
         </ul>
     </div> 
     

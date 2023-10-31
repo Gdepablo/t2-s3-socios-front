@@ -13,10 +13,9 @@
     roles: Rol[] = roles;
     inputGrupoNombre:string;
     inputGrupoDescripcion:string;
-    listarGrupoUsuarios: Array<any>;
+    listarGrupoUsuarios: atributosUsuario[] = [];
     inputUsuarioNombre:string;
     selectedRol: string;
-    usuarioSeleccionado:number|null=null;
     
     constructor(){
       this.inputGrupoNombre=grupo.name;
@@ -24,13 +23,14 @@
       this.listarGrupoUsuarios=grupo.usuarios;
       this.inputUsuarioNombre="";
       this.selectedRol=this.roles[0].rol;
-      this.usuarioSeleccionado=null;
+  
     }
     agregarUsuario(){
       const nuevoUsuario  = {
         id: this.listarGrupoUsuarios.length+1,
         rol: this.selectedRol,
-        nombre: this.inputUsuarioNombre
+        nombre: this.inputUsuarioNombre,
+        editando: false
       };
       this.listarGrupoUsuarios.push(nuevoUsuario);
       this.resetearInputUsuario();
@@ -48,13 +48,19 @@
     eliminarUsuarioCargado(id:string){
       this.listarGrupoUsuarios = this.listarGrupoUsuarios.filter( usuario => usuario.nombre !== id);
       console.log("Se elimino el usuario: ", id);
+      console.log("Id del grupo: ");
+      console.log("Nombre del grupo: ",this.inputGrupoNombre);
+      console.log("Descripcion del grupo: ",this.inputGrupoDescripcion);
+      console.log("Usuarios: ",this.listarGrupoUsuarios);
     }
-    
-    editarUsuario(id: any) {
-      this.usuarioSeleccionado=id;
+    editarUsuario(usuario: atributosUsuario) {
+      console.log("Id del grupo: ");
+      console.log("Nombre del grupo: ",this.inputGrupoNombre);
+      console.log("Descripcion del grupo: ",this.inputGrupoDescripcion);
+      console.log("Usuarios: ",this.listarGrupoUsuarios);
+      usuario.editando=!usuario.editando;
     }
     listarUsuarios(){
-      this.listarGrupoUsuarios=this.listarGrupoUsuarios.map(usuario => ({ ...usuario, editar: false,resetear:function(nuevo:boolean){this.editar=nuevo; console.log("Soy usuario con id: ",this.id,"Estado : ",this.editar);} }));
       return this.listarGrupoUsuarios;
     }
     
