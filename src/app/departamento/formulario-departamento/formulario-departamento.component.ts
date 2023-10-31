@@ -109,6 +109,7 @@ export class FormularioDepartamentoComponent implements OnInit{
         selectedImage:null
       }
     }
+    
 
     public listarUsuarios(){
       return this.usuariosdepartamento;

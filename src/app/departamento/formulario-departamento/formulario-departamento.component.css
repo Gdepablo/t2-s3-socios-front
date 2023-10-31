@@ -5,6 +5,9 @@
     border-color: #67b4c0;
     border-width: 2px;
 }
+.custom-option{
+    
+}
 .container-form{
     width: 100%;
     height: auto;
@@ -95,6 +98,9 @@
     width: 230px;
 }
 .select-rol-user{
+    width: 200px;
+}
+.select-user{
     width: 100px;
 }
 /*BUTTONS*/

@@ -75,13 +75,15 @@
                 <br>
                 <div class="container-inputs">
                     <div class="input-row">
-                        <label for="name-user" class="input-name-user">Nombre Usuario: </label>
-                        <input type="text" name="name-user" class="w3-input input-custom" [(ngModel)]="inputUsuarioNombre" [value]="inputUsuarioNombre" placeholder="Ingrese el nombre">
+                        <label for="user" class="select-user">Usuario: </label>
+                        <select class="w3-select input-custom" name="user" [(ngModel)]="inputUsuario">
+                            <option *ngFor="let usuario of opcionesUsuarios; let i=index" [ngValue]="usuario" class="custom-option">{{usuario.nombre}}</option>
+                        </select>
                     </div>                   
                     <div class="select-row">
-                        <label for="rol-user" class="select-rol-user">Tipo Rol: </label>
+                        <label for="rol-user" class="select-rol-user">Rol del Usuario: </label>
                         <select class="w3-select input-custom" name="rol-user" [(ngModel)]="inputUsuarioRol">
-                            <option *ngFor="let rol of opcionesRol; let i=index" [disabled]="i === 0" [ngValue]="rol">{{rol.rol}}</option>
+                            <option *ngFor="let rol of opcionesRol; let i=index" [ngValue]="rol" class="custom-option">{{rol.rol}}</option>
                         </select> 
                     </div>
                 </div> 
