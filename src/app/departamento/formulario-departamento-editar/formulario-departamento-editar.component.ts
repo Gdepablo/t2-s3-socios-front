@@ -60,6 +60,8 @@ export class FormularioDepartamentoEditarComponent {
   private obtenerId(){
     this.route.paramMap.subscribe(params => {
       this.parametro = params.get('id'); // 'id' es el nombre del parámetro definido en la ruta
+      console.log("Parametro: ", this.parametro);
+      
     });
   }
 
