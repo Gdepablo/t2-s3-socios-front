@@ -1,4 +1,4 @@
-<h1>{{parametro}}</h1>
+
 <div class="relative overflow-x-auto max-w-[1126px] mx-auto">
     <div>
         <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6 justify-center">
@@ -65,8 +65,13 @@
                         <li *ngFor="let usuario of listarUsuarios()">
                             <div class="row-li-users">
                                 <span><strong>Usuario: </strong>{{usuario.name}}</span>
+                                
                                 <span><strong>Rol Asignado: </strong>{{usuario.rol.rol}}</span>
-                                <span class="material-icons" type="button" (click)="eliminarUsuarioCargado(usuario.name)">cancel</span>
+                                <div>
+                                    <span class="material-icons" type="button" (click)="eliminarUsuarioCargado(usuario.name)">cancel</span>
+                                    <span class="material-icons" type="button">edit</span>   
+                                </div>
+                                
                             </div>
                         </li>
                     </ul>
