@@ -32,7 +32,7 @@ const routes: Routes = [
   {path:"departamentos", children:[
     //Subrutas internas en departamentos
       {path:"", component:DepartamentoComponent, pathMatch:"full"},
-      {path:"agregar-departamento", component:FormularioDepartamentoComponent, pathMatch:"full"},
+      {path:"agregar-departamento/:id", component:FormularioDepartamentoComponent, pathMatch:"full"},
       {path:"agregar-grupo",component:FormularioGrupoDepartamentoComponent},
       {path:"editar-grupo",component:EditarFormularioGrupoDepartamentoComponent},
       {path:"editar-departamento/:id", component:FormularioDepartamentoEditarComponent},

@@ -35,14 +35,12 @@
                     <div class="container-inputs">
                         <div class="select-row">
                             <label for="group-dep" class="select-group-dep">Grupo: </label>
-                            <select class="w3-select input-custom" name="group-dep" [(ngModel)]="formulario.grupo">
-                                <option *ngFor="let grupo of opcionesGrupoDepartamento; let i=index" [disabled]="i === 0" [ngValue]="grupo">{{grupo.nombre}}</option>
-                            </select> 
+                            <input type="text" name="group-dep" class="w3-input input-custom"  [(ngModel)]="formulario.grupo.nombre" [value]="formulario.grupo.nombre" disabled >
                         
                         </div>
                         <div class="input-row">
                             <label for="name-dep" class="input-name-dep">Nombre Departamento: </label>
-                            <input type="text" name="name-dep" class="w3-input input-custom" [(ngModel)]="formulario.nombre" [value]="formulario.nombre" placeholder="Ingrese el nombre">
+                            <input type="text" name="name-dep" class="w3-input input-custom" [(ngModel)]="formulario.nombreDeDepartamento" [value]="formulario.nombreDeDepartamento" placeholder="Ingrese el nombre">
                         </div>
                         <div class="input-row">
                             <label for="description-dep" class="input-desc-dep">Descripcion: </label>
@@ -55,7 +53,7 @@
             <div class="container-user">
                 <div class="container-user-title">
                     <h1 class="font-Monserrat">
-                    Datos del Usuario
+                    Autoridades del Departamento
                     </h1>
                 </div>
                 <br>
@@ -63,9 +61,9 @@
                     <ul>
                         <li *ngFor="let usuario of listarUsuarios()">
                             <div class="row-li-users">
-                                <span><strong>Usuario: </strong>{{usuario.name}}</span>
+                                <span><strong>Usuario: </strong>{{usuario.usuario.nombre}}</span>
                                 <span><strong>Rol Asignado: </strong>{{usuario.rol.rol}}</span>
-                                <span class="material-icons" type="button" (click)="eliminarUsuarioCargado(usuario.name)">cancel</span>
+                                <span class="material-icons" type="button" (click)="eliminarUsuarioCargado(usuario.usuario.id)">cancel</span>
                             </div>
                         </li>
                     </ul>
@@ -75,14 +73,14 @@
                 <br>
                 <div class="container-inputs">
                     <div class="input-row">
-                        <label for="user" class="select-user">Usuario: </label>
-                        <select class="w3-select input-custom" name="user" [(ngModel)]="inputUsuario">
+                        <label for="user" class="select-user custom-option">Usuario: </label>
+                        <select class="w3-select input-custom custom-option" name="user" [(ngModel)]="inputUsuario">
                             <option *ngFor="let usuario of opcionesUsuarios; let i=index" [ngValue]="usuario" class="custom-option">{{usuario.nombre}}</option>
                         </select>
                     </div>                   
                     <div class="select-row">
                         <label for="rol-user" class="select-rol-user">Rol del Usuario: </label>
-                        <select class="w3-select input-custom" name="rol-user" [(ngModel)]="inputUsuarioRol">
+                        <select class="w3-select input-custom custom-option" name="rol-user" [(ngModel)]="inputUsuarioRol">
                             <option *ngFor="let rol of opcionesRol; let i=index" [ngValue]="rol" class="custom-option">{{rol.rol}}</option>
                         </select> 
                     </div>
@@ -95,8 +93,8 @@
             </div>
             <div class="container-buttons-form">
                 <div class="container-buttons">
-                    <button class="btn btn-add-group">Agregar Departamento</button>
-                    <button class="btn btn-cancel">Cancelar</button>
+                    <button class="btn btn-add-group" (click)="enviarFormulario()">Agregar Departamento</button>
+                    <button class="btn btn-cancel" (click)="redirecionar('/departamentos')">Cancelar</button>
                 </div>
             </div>
         </div>    

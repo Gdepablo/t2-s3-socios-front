@@ -1,21 +1,22 @@
 import { OnInit } from '@angular/core';
 import { Component } from '@angular/core';
 import { APIService } from '../ServiciosApi/services-api.service';
-import { catchError } from 'rxjs/operators';
-import { of } from 'rxjs';
+import { ApiService } from '../ServiciosApi/api.service';
+import { ActivatedRoute } from '@angular/router';
 
 export interface Rol{ id:number; rol:string; }
 export interface Grupo{ id:number; nombre:string; }
 export interface Usuario { id: number; nombre: string; }
-
+export interface Autoridad {rolId:number; usuarioId:number;}
 export interface Formulario{
   //Zona departamentos
+  icono:string;
   grupo:Grupo;
-  nombre:string;
+  nombreDeDepartamento:string;
   descripcion:string;
   selectedImage: File | null;
   //Zona usuarios
-
+  autoridades:Autoridad[];
 }
 
 @Component({
@@ -27,20 +28,23 @@ export class FormularioDepartamentoComponent implements OnInit{
     opcionesRol:Array<Rol>;
     opcionesGrupoDepartamento:Array<Grupo>;
     opcionesUsuarios:Array<Usuario>;//usuarios
+    idGrupo: number = 0;
 
-    grupoDefecto:Grupo = {id:0, nombre:"Seleccione el Grupo"};
-    rolDefecto:Rol = {id:0, rol:"Seleccione el Rol"};
+    grupoDefecto:Grupo = {id:0, nombre:"NINGUNO"};
+    rolDefecto:Rol = {id:0, rol:"NINGUNO"};
     usuarioDefecto:Usuario = {id:0, nombre:"NINGUNO"};//usuarios
+
     formulario:Formulario= {
+      icono:"",
       grupo:this.grupoDefecto,
-      nombre:"",
+      nombreDeDepartamento:"",
       descripcion:"",
-      selectedImage:null
+      selectedImage:null,
+      autoridades:[]
     }
 
 
     inputUsuarioRol:Rol;
-    inputUsuarioNombre:string;
     inputUsuario:Usuario;
 
     usuariosdepartamento:Array<any>;
@@ -48,21 +52,39 @@ export class FormularioDepartamentoComponent implements OnInit{
 
     selectedImage: File | null = null;
 
-    constructor(private apiService:APIService){//usuarios
+    constructor(private apiService:APIService, private route: ActivatedRoute, private api: ApiService){//usuarios
       this.opcionesRol = [this.rolDefecto];
       this.opcionesGrupoDepartamento = [this.grupoDefecto];
       this.opcionesUsuarios = [this.usuarioDefecto];
 
       this.inputUsuarioRol = this.opcionesRol[0];
       this.inputUsuario = this.opcionesUsuarios[0];
-      this.inputUsuarioNombre = "";
       this.usuariosdepartamento = [];
     }
   
     ngOnInit(): void {
+      this.obtenerId();
       this.ObtenerRolesApi();
       this.ObtenerGruposApi();
       this.ObtenerUsuariosApi();//usuarios
+    }
+    asignarGrupo(){
+      this.formulario.grupo = this.buscarPosicionPorId(this.idGrupo);
+    }
+    buscarPosicionPorId(idBuscado:number) {
+      for (let i = 0; i < this.opcionesGrupoDepartamento.length; i++) {
+        if (this.opcionesGrupoDepartamento[i].id === idBuscado) {
+          return this.opcionesGrupoDepartamento[i]; // Se encontró el objeto con el ID, se devuelve su posición
+        }
+      }
+      return this.opcionesGrupoDepartamento[0]; // No se encontró el objeto con el ID, se devuelve 0
+    }
+    private obtenerId(){
+      this.route.paramMap.subscribe(params => {
+        let id = params.get('id'); 
+        this.idGrupo = id === null? 0 : parseInt(id);
+        console.log("Parametro: ", this.idGrupo);
+      });
     }
     private ObtenerRolesApi(){
       // Llamar a la función getRoles del servicio y obtener los datos
@@ -82,11 +104,14 @@ export class FormularioDepartamentoComponent implements OnInit{
         (data:any) => {
           // Aquí asumes que data es un array de objetos con propiedades 'value' y 'label'
           this.opcionesGrupoDepartamento = this.opcionesGrupoDepartamento.concat(data);
+          //console.log(this.opcionesGrupoDepartamento);
+          this.asignarGrupo();
         },
         (error:any) => {
           console.error('Error al obtener opciones:', error);
         }
       );
+      this.asignarGrupo();
     }
     //usuarios
     private ObtenerUsuariosApi(){
@@ -103,10 +128,12 @@ export class FormularioDepartamentoComponent implements OnInit{
     }
     public inicializarFormulario(){
       this.formulario = {
+        icono:"",
         grupo:this.opcionesGrupoDepartamento[0],
-        nombre:"",
+        nombreDeDepartamento:"",
         descripcion:"",
-        selectedImage:null
+        selectedImage:null,
+        autoridades:[]
       }
     }
     
@@ -117,14 +144,21 @@ export class FormularioDepartamentoComponent implements OnInit{
 
     //Metodos para cargar los usuarios
     public resetearInputUsuario(){
-      
+      this.inputUsuarioRol = this.opcionesRol[0];
+      this.inputUsuario = this.opcionesUsuarios[0];
     }
     public agregarUsuario(){
-      this.usuariosdepartamento.push({name:this.inputUsuario, rol:this.inputUsuarioRol});
-      this.resetearInputUsuario();
+      if(this.inputUsuario.id !== 0 ){
+        this.usuariosdepartamento.push({usuario:this.inputUsuario, rol:this.inputUsuarioRol});
+        this.resetearInputUsuario();        
+      }
+      else{
+        alert("Usuario a agregar Invalido");
+      }
+
     }
-    public eliminarUsuarioCargado(id:string){
-      this.usuariosdepartamento = this.usuariosdepartamento.filter(usuario => usuario.name !== id);
+    public eliminarUsuarioCargado(id:number){
+      this.usuariosdepartamento = this.usuariosdepartamento.filter(usuario => usuario.usuario.id !== id);
       console.log("Se elimino el usuario: ", id);
     }
 
@@ -140,4 +174,45 @@ export class FormularioDepartamentoComponent implements OnInit{
       }
       return null;
     }
+    redirecionar(url:string){
+      window.location.href = url;
+    }
+    enviarFormulario(){
+      this.formulario.autoridades = this.usuariosdepartamento;
+      if(this.formulario.nombreDeDepartamento === "" || this.formulario.descripcion===""){
+        alert("Se deben completar los campos: Nombre, Descripcion");
+      }
+      else{
+        this.formulario.autoridades = this.usuariosdepartamento.map((autoridad)=>({usuarioId:autoridad.usuario.id, rolId: autoridad.rol.id}));
+        const {icono, nombreDeDepartamento, descripcion, autoridades} = this.formulario;
+        let enviar = {icono, nombreDeDepartamento, descripcion, autoridades};
+        console.log(enviar);
+        this.api.crearDepartamento(
+          this.idGrupo,
+          enviar,
+          (response) => { console.log('Departamento creado exitosamente', response); },// Puedes realizar acciones adicionales en caso de éxito
+          (error) => { console.error('Error al crear el departamento', error); }// Puedes manejar el error de la manera que desees
+          );
+      }
+      
+    }
+
 }
+/*
+{
+    "icono": "icono",
+    "nombreDeDepartamento": "Ambiente",
+    "descripcion": "Descripcion de subdepartamento",
+    "autoridades": [
+        {
+            "rolId": 1,
+            "usuarioId": 1
+        },
+        {
+            "rolId": 3,
+            "usuarioId": 2
+        }
+    ]
+}
+
+*/
