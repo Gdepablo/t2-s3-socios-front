@@ -8,7 +8,7 @@ import { DialogBodyComponent } from "./dialog-body/dialog-body.component";
 import { VerSocioComponent } from "./ver-socio/ver-socio.component";
 //Departamentos
 import {DepartamentoComponent} from './departamento/departamento.component';
-import { FormularioGrupoDepartamentoComponent } from "./departamento/formulario-grupo-departamento/formulario-grupo-departamento.component";
+//import { FormularioGrupoDepartamentoComponent } from "./departamento/formulario-grupo-departamento/formulario-grupo-departamento.component";
 import { FormularioDepartamentoComponent } from "./departamento/formulario-departamento/formulario-departamento.component";
 import { EditarFormularioGrupoDepartamentoComponent } from "./departamento/editar-formulario-grupo-departamento/editar-formulario-grupo-departamento.component";
 import { FormularioDepartamentoEditarComponent } from "./departamento/formulario-departamento-editar/formulario-departamento-editar.component";
@@ -33,7 +33,7 @@ const routes: Routes = [
     //Subrutas internas en departamentos
       {path:"", component:DepartamentoComponent, pathMatch:"full"},
       {path:"agregar-departamento/:id", component:FormularioDepartamentoComponent, pathMatch:"full"},
-      {path:"agregar-grupo",component:FormularioGrupoDepartamentoComponent},
+      //{path:"agregar-grupo",component:FormularioGrupoDepartamentoComponent},
       {path:"editar-grupo",component:EditarFormularioGrupoDepartamentoComponent},
       {path:"editar-departamento/:id", component:FormularioDepartamentoEditarComponent},
       {path:"ver-departamento/:id", component:VerDepartamentoComponent}

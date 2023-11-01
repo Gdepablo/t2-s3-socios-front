@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+/*import { Component } from '@angular/core';
 //import { Rol, roles } from './roles';
 import { OnInit } from '@angular/core';
 import { APIService } from '../ServiciosApi/services-api.service';
@@ -96,7 +96,7 @@ export class FormularioGrupoDepartamentoComponent implements OnInit {
 
     this.inputUsuarioNombre ="";
     this.inputUsuarioRol = this.opcionesRol[0];
-    this.inputUsuario = this.opcionesUsuarios[0];
+   // this.inputUsuario = this.opcionesUsuarios[0];
    
     this.usuariosDepartamento = [];
   }
@@ -158,3 +158,4 @@ export class FormularioGrupoDepartamentoComponent implements OnInit {
   
 }
 
+*/

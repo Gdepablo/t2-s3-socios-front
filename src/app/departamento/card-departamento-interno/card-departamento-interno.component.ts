@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
   templateUrl: './card-departamento-interno.component.html',
   styleUrls: ['./card-departamento-interno.component.css']
 })
-export class CardDepartamentoInternoComponent {
+export class CardDepartamentoInternoComponent implements OnInit{
 
   constructor(private router: Router) { 
   }

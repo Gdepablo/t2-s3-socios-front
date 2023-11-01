@@ -15,7 +15,7 @@ import { VerSocioComponent } from "./ver-socio/ver-socio.component";
 import { DepartamentoComponent } from "./departamento/departamento.component";
 import { CardDepartamentoInternoComponent } from './departamento/card-departamento-interno/card-departamento-interno.component';
 import { TablaDepartamentosComponent } from './departamento/tabla-departamentos/tabla-departamentos.component';
-import { FormularioGrupoDepartamentoComponent } from './departamento/formulario-grupo-departamento/formulario-grupo-departamento.component';
+//import { FormularioGrupoDepartamentoComponent } from './departamento/formulario-grupo-departamento/formulario-grupo-departamento.component';
 import { FormularioDepartamentoComponent } from './departamento/formulario-departamento/formulario-departamento.component';
 import { EditarFormularioGrupoDepartamentoComponent } from './departamento/editar-formulario-grupo-departamento/editar-formulario-grupo-departamento.component';
 import { CardAgregarComponent } from './departamento/card-agregar/card-agregar.component';
@@ -24,7 +24,7 @@ import { VerDepartamentoComponent } from './departamento/ver-departamento/ver-de
 
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioGrupoDepartamentoComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent],
+  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,//Rutas del componente
