@@ -21,10 +21,11 @@ import { EditarFormularioGrupoDepartamentoComponent } from './departamento/edita
 import { CardAgregarComponent } from './departamento/card-agregar/card-agregar.component';
 import { FormularioDepartamentoEditarComponent } from './departamento/formulario-departamento-editar/formulario-departamento-editar.component';
 import { VerDepartamentoComponent } from './departamento/ver-departamento/ver-departamento.component';
+import { FormularioSuperDepartamentoDepartamentoComponent } from './departamento/formulario-super-departamento-departamento/formulario-super-departamento-departamento.component';
 
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent],
+  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,//Rutas del componente
