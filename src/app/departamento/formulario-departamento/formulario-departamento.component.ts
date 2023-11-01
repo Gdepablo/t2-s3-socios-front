@@ -187,6 +187,7 @@ export class FormularioDepartamentoComponent implements OnInit{
         const {icono, nombreDeDepartamento, descripcion, autoridades} = this.formulario;
         let enviar = {icono, nombreDeDepartamento, descripcion, autoridades};
         console.log(enviar);
+        
         this.api.crearDepartamento(
           this.idGrupo,
           enviar,
