@@ -1,3 +1,4 @@
+<div *ngIf="gruposDep.length !== 0">
 <div class="container-table">
     <table class="table">
       <thead class="row-container-line">
@@ -8,15 +9,15 @@
         </tr>
       </thead>
       <tbody class="row-container-line">
-        <div class="" *ngFor="let group of gruposDepartamentos; let i = index">
+        <div class="" *ngFor="let group of gruposDep; let i = index">
         <tr class="row-container">
-          <td class="row-data text-bold">{{group.nombre}}</td>
+          <td class="row-data text-bold">{{group.nombreDeDepartamento}}</td>
           <td class="row-middle"></td>
           <td class="row-data">
             <div class="container-buttons-actions">
               <div class="container-buttons">
                 <img src="assets/logos/view.png"  alt="icono-ver" (click)="group.cambiarEstado()">
-                <img src="assets/logos/edit.png"  alt="icono-edit" (click)="redirrecionar('departamentos/editar-grupo')">
+                <img src="assets/logos/edit.png"  alt="icono-edit" (click)="redirrecionar('departamentos/editar-grupo/' + group.id)">
                 <img src="assets/logos/trash.png" alt="icono-delete">
               </div>
             </div>
@@ -43,8 +44,8 @@
             <!--ZONA DE DESPLIEGUE DE CARDS-->
             <div class="container-cards">
               <div class="container-adaptive-cards">
-                <app-card-agregar></app-card-agregar>
-                <app-card-departamento-interno *ngFor="let subDep of group.subDepartamentos" [data]="subDep"></app-card-departamento-interno>               
+                <app-card-agregar [idGrupo]="group.id"></app-card-agregar>
+                <app-card-departamento-interno *ngFor="let subDep of group.subdepartamentos" [data]="subDep" [idPadre]></app-card-departamento-interno>               
               </div>
             </div>
 
@@ -52,35 +53,7 @@
         </tr>
       </div>
       </tbody>
-      <!--
-      <tbody>
-        <tr class="row-container">
-          <td class="row-data">Departamento 1</td>
-          <td class="row-middle"></td>
-          <td class="row-data">
-            <a class="btn btn-primary" (click)="cambiarEstado()">Ver</a>
-            <a href="#" class="btn btn-warning">Editar</a>
-            <a href="#" class="btn btn-danger">Eliminar</a>
-          </td>
-        </tr>
-
-        <tr>
-          <td class="row-data">Departamento 2</td>
-          <td class="row-middle"></td>
-          <td class="row-data">
-            <a class="btn btn-primary">Ver</a>
-            <a href="#" class="btn btn-warning">Editar</a>
-            <a href="#" class="btn btn-danger">Eliminar</a>
-          </td>
-        </tr>
-        <tr >
-           
-                  
-                  
-            
-        </tr>
- 
-      </tbody>
-      -->
     </table>
   </div>
+
+</div>
