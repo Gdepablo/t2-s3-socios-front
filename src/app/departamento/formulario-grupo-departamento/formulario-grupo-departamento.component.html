@@ -45,14 +45,16 @@
         <br>
         <div class="box3-hijo">
             <h3 class="font-Monserrat">Usuario</h3>
-            <input class="caja-input" [(ngModel)]="inputUsuarioNombre" [value]="inputUsuarioNombre" />
+            <select class="w3-select input-custom caja-input" name="user" [(ngModel)]="inputUsuario">
+                <option *ngFor="let usuario of opcionesUsuarios; let i=index" [ngValue]="usuario" class="custom-option">{{usuario.nombre}}</option>
+            </select>
         </div>
         <br>
         <br>
         <div class="box3-hijo">
             <h3 class="font-Monserrat">Rol del usuario</h3>
-            <select class="caja-input" [(ngModel)]="inputUsuarioRol"  >
-                <option *ngFor="let rol of opcionesRol; let i=index" [value]="rol.rol">{{ rol.rol }}</option>
+            <select class="caja-input" [(ngModel)]="inputUsuarioRol">
+                <option *ngFor="let rol of opcionesRol; let i=index" [value]="rol.rol">{{rol.rol}}</option>
             </select>
         </div>   
     </div>
