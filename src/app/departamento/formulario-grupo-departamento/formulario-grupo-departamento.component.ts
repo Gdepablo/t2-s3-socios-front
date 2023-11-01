@@ -124,12 +124,11 @@ export class FormularioGrupoDepartamentoComponent implements OnInit {
     console.log("Se elimino el usuario: ", id);
   }
 
-
   enviarGrupo(){
     console.log("DATOS PARA ENVIAR ");
     this.formularioEnviar.nombreDeDepartamento=this.inputGrupoNombre;
     this.formularioEnviar.descripcion=this.inputGrupoDescripcion;
-    console.log(this.formularioEnviar)
+    console.log(this.formularioEnviar);
   }
   
 }
