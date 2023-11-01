@@ -117,8 +117,7 @@ export class FormularioDepartamentoComponent implements OnInit{
 
     //Metodos para cargar los usuarios
     public resetearInputUsuario(){
-      this.inputUsuarioNombre = "";
-      this.inputUsuarioRol = this.opcionesRol[0];
+      
     }
     public agregarUsuario(){
       this.usuariosdepartamento.push({name:this.inputUsuario, rol:this.inputUsuarioRol});
