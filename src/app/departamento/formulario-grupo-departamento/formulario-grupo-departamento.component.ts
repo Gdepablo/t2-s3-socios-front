@@ -5,6 +5,7 @@ import { APIService } from '../ServiciosApi/services-api.service';
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 
+<<<<<<< HEAD
 export interface Rol{ id:number; rol:string; }
 export interface Grupo{ id:number; nombre:string;descripcion:string; }
 export interface Formulario{
@@ -19,6 +20,17 @@ export interface Formulario{
 
 // Accede a los datos del arreglo roles
 console.log("Arreglo");
+=======
+export interface Rol{ id:number; rol:string;} 
+export interface Usuario { id: number; nombre: string; }
+export interface Autoridades {rolId:number; usuarioId:number}
+
+export interface FormularioEnviar{
+  nombreDeDepartamento:string;
+  descripcion:string;
+  autoridades:Array<Autoridades>;
+}
+>>>>>>> 56fb9dc794dc905fc2530997c6b0175089816e87
 
 
 @Component({
@@ -26,27 +38,49 @@ console.log("Arreglo");
   templateUrl: './formulario-grupo-departamento.component.html',
   styleUrls: ['./formulario-grupo-departamento.component.css']
 })
+<<<<<<< HEAD
 export class FormularioGrupoDepartamentoComponent {
 
   
+=======
+export class FormularioGrupoDepartamentoComponent implements OnInit {
+>>>>>>> 56fb9dc794dc905fc2530997c6b0175089816e87
   opcionesRol:Array<Rol>;
-  rolDefecto:Rol = {id:0, rol:"Seleccione el Rol"};
+  opcionesUsuarios:Array<Usuario>;//usuarios
+
+  inputGrupoNombre:string;
+  inputGrupoDescripcion:string;
+
   inputUsuarioNombre:string;
   inputUsuarioRol:Rol;
 
   usuariosDepartamento:Array<any>;
 
-  inputGrupoNombre:string;
-  inputGrupoDescripcion:string;
+  usuarioDefecto:Usuario = {id:0, nombre:"NINGUNO"};//usuarios 
+  rolDefecto:Rol = {id:0, rol:"Seleccione el Rol"};
 
+<<<<<<< HEAD
   grupoDefecto:Grupo = {id:0, nombre:"Seleccione el Grupo",descripcion:"Descrip"};
   formulario:Formulario= {
     grupo:this.grupoDefecto,
     selectedImage:null,
     usuariosGrupo:[]
+=======
+  formularioEnviarDefecto:FormularioEnviar={
+    nombreDeDepartamento:"nombre",
+    descripcion:"",
+    autoridades:[]
+  }
+
+  formularioEnviar:FormularioEnviar={
+    nombreDeDepartamento:this.formularioEnviarDefecto.nombreDeDepartamento,
+    descripcion: this.formularioEnviarDefecto.descripcion,
+    autoridades:[]
+>>>>>>> 56fb9dc794dc905fc2530997c6b0175089816e87
   }
 
   constructor(private apiService:APIService) {
+    
     this.opcionesRol = [this.rolDefecto];
     this.inputUsuarioNombre = " ";
     this.usuariosDepartamento = [];
@@ -54,6 +88,17 @@ export class FormularioGrupoDepartamentoComponent {
     this.inputGrupoNombre=" ";
     this.inputUsuarioRol = this.opcionesRol[0];
 
+    this.opcionesUsuarios = [this.usuarioDefecto];
+   
+
+    this.inputGrupoNombre=" ";
+    this.inputGrupoDescripcion=" ";
+
+    this.inputUsuarioNombre ="";
+    this.inputUsuarioRol = this.opcionesRol[0];
+    this.inputUsuario = this.opcionesUsuarios[0];
+   
+    this.usuariosDepartamento = [];
   }
   ngOnInit(): void {
     this.ObtenerRolesApi();
@@ -76,12 +121,24 @@ export class FormularioGrupoDepartamentoComponent {
   }
 
   resetearInputUsuario(){
-    this.inputUsuarioNombre = "";
-    this.inputUsuarioRol = this.opcionesRol[0];
+    this.inputUsuario = this.usuarioDefecto;
+    this.inputUsuarioRol=this.rolDefecto;
   }
 
   agregarUsuario(){
+<<<<<<< HEAD
     this.usuariosDepartamento.push({name:this.inputUsuarioNombre, rol:this.inputUsuarioRol});
+=======
+    this.usuariosDepartamento.push({name:this.inputUsuario.nombre, rol:this.inputUsuarioRol});
+    console.log(this.inputUsuarioRol.rol);
+    console.log("Opciones rol: ",this.opcionesRol);
+    console.log("Opciones rol - id : ",this.inputUsuarioRol.id);
+    console.log("lISTA:",this.inputUsuarioRol);
+    console.log(this.usuariosDepartamento);
+    
+    this.formularioEnviar.autoridades.push({rolId:this.inputUsuarioRol.id, usuarioId:this.inputUsuario.id});
+    console.log(this.formularioEnviar.autoridades);
+>>>>>>> 56fb9dc794dc905fc2530997c6b0175089816e87
     this.resetearInputUsuario();
   }
 
