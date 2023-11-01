@@ -8,14 +8,19 @@ import { Router } from '@angular/router';
   styleUrls: ['./card-departamento-interno.component.css']
 })
 export class CardDepartamentoInternoComponent {
-  constructor(private router: Router) { }
+
+  constructor(private router: Router) { 
+  }
   ngOnInit(): void {
 
   }
   
-  @Input() data: Data = {id: 0,nombre:"",icono:"",description:""};
-
+  @Input() data: any= {id: 0,nombreDeDepartamento:"",icono:"",descripcion:""};
+  @Input() idPadre: any = 0;
   editarDepartamento(id:number) {
     this.router.navigate(['departamentos/editar-departamento', id]);
+  }
+  redirrecionar(url:string){
+    window.location.href = url;
   }
 }
