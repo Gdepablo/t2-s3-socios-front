@@ -109,11 +109,10 @@ export class FormularioGrupoDepartamentoComponent implements OnInit {
 
   agregarUsuario(){
     this.usuariosDepartamento.push({name:this.inputUsuario.nombre, rol:this.inputUsuarioRol});
-    console.log(this.inputUsuarioRol.rol);
     console.log("Opciones rol: ",this.opcionesRol);
     console.log("Opciones rol - id : ",this.inputUsuarioRol.id);
-    console.log("lISTA:",this.inputUsuarioRol);
-    console.log(this.usuariosDepartamento);
+    console.log("lISTA:",this.inputUsuarioRol.rol);
+    console.log("Usuarios Departamentos: ",this.usuariosDepartamento);
     
     this.formularioEnviar.autoridades.push({rolId:this.inputUsuarioRol.id, usuarioId:this.inputUsuario.id});
     console.log(this.formularioEnviar.autoridades);
