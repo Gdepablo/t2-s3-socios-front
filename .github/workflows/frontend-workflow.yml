@@ -20,7 +20,7 @@ env:
 jobs:
 
   build-and-registry-ghcr: 
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     permissions:
       contents: read
       packages: write
@@ -56,7 +56,7 @@ jobs:
 
   deploy-to-dokku:
     if: ${{ github.event_name == 'push' }}
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: build-and-registry-ghcr
 
     steps:
