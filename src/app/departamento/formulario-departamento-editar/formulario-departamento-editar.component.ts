@@ -1,9 +1,8 @@
 import { OnInit } from '@angular/core';
 import { Component } from '@angular/core';
 import { APIService } from '../ServiciosApi/services-api.service';
-import { catchError } from 'rxjs/operators';
-import { of } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
+import { ApiService } from '../ServiciosApi/api.service';
 
 export interface Rol{ id:number; rol:string; }
 export interface Grupo{ id:number; nombre:string; }
@@ -22,12 +21,14 @@ export interface Formulario{
   templateUrl: './formulario-departamento-editar.component.html',
   styleUrls: ['./formulario-departamento-editar.component.css']
 })
-export class FormularioDepartamentoEditarComponent {
+export class FormularioDepartamentoEditarComponent implements OnInit{
   opcionesRol:Array<Rol>;
   opcionesGrupoDepartamento:Array<Grupo>;
-
   grupoDefecto:Grupo = {id:0, nombre:"Seleccione el Grupo"};
   rolDefecto:Rol = {id:0, rol:"Seleccione el Rol"};
+  subDepartamento: any | null = null;
+  parametro: string = "";
+  /*##############3#### */
   formulario:Formulario= {
     grupo:this.grupoDefecto,
     nombre:"",
@@ -42,8 +43,8 @@ export class FormularioDepartamentoEditarComponent {
   usuariosdepartamento:Array<any>;
   responseRoles: any[] = [];
 
-  parametro: string | null = "";
-  constructor(private apiService:APIService, private route: ActivatedRoute){
+  
+  constructor(private apiService:APIService, private route: ActivatedRoute, private api: ApiService){
     this.opcionesRol = [this.rolDefecto];
     this.opcionesGrupoDepartamento = [this.grupoDefecto];
 
@@ -59,10 +60,11 @@ export class FormularioDepartamentoEditarComponent {
   }
   private obtenerId(){
     this.route.paramMap.subscribe(params => {
-      this.parametro = params.get('id'); // 'id' es el nombre del parámetro definido en la ruta
+      let id = params.get('id');
+      this.parametro = id? id: "" ; // 'id' es el nombre del parámetro definido en la ruta
       console.log("Parametro: ", this.parametro);
-      
     });
+    this.ObtenerSubDepartamento(parseInt(this.parametro));
   }
 
   private ObtenerRolesApi(){
@@ -128,4 +130,15 @@ export class FormularioDepartamentoEditarComponent {
     }
     return null;
   }
+
+  private ObtenerSubDepartamento(idHijo: number){
+    // Llamar a la función getRoles del servicio y obtener los datos
+      this.api.getMicroDepartamentos(
+        idHijo,
+        (data) => { this.subDepartamento = data; console.log(data);},// Maneja los datos exitosos
+        (error) => { console.error(error); }// Maneja el error (opcional)
+      );
+    
+    }
+
 }

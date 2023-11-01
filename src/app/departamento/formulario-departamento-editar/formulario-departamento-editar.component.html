@@ -11,98 +11,107 @@
             <button class="btn btn-back"> Regresar</button>
         </a>
     </div>
-    <div class="font-Monserrat max-w-[1126px]">
-        <div class="container-form">
-            <div class="container-dep">
-                <div class="container-dep-title">
-                    <h1 class="font-Monserrat">
-                    Datos del Departamento
-                    </h1>
-                </div>
-                <br>
-                <div class="dep-zone">
-                    <div class="image-dep">
-                        <div class="image-upload-container">
-                            <label for="image-input" class="image-upload-label">
-                              <img *ngIf="formulario.selectedImage" [src]="getSelectedImageURL()" class="uploaded-image">
-                              <div class="camera-icon">
-                                <i class="material-icons">photo_camera</i> <!-- Puedes usar un icono de cámara FontAwesome o similar -->
-                              </div>
-                            </label>
-                            <input type="file" id="image-input" (change)="onFileSelected($event)" accept="image/*">
-                          </div>
+    <div *ngIf="subDepartamento">
+        <div class="font-Monserrat max-w-[1126px]">
+            <div class="container-form">
+                <div class="container-dep">
+                    <div class="container-dep-title">
+                        <h1 class="font-Monserrat">
+                        Datos del Departamento
+                        </h1>
                     </div>
-                
-                    <div class="container-inputs">
-                        <div class="select-row">
-                            <label for="group-dep" class="select-group-dep">Grupo: </label>
-                            <select class="w3-select input-custom" name="group-dep" [(ngModel)]="formulario.grupo">
-                                <option *ngFor="let grupo of opcionesGrupoDepartamento; let i=index" [disabled]="i === 0" [ngValue]="grupo">{{grupo.nombre}}</option>
-                            </select> 
-                        
-                        </div>
-                        <div class="input-row">
-                            <label for="name-dep" class="input-name-dep">Nombre Departamento: </label>
-                            <input type="text" name="name-dep" class="w3-input input-custom" [(ngModel)]="formulario.nombre" [value]="formulario.nombre" placeholder="Ingrese el nombre">
-                        </div>
-                        <div class="input-row">
-                            <label for="description-dep" class="input-desc-dep">Descripcion: </label>
-                            <input type="text" name="description-dep" class="w3-input input-custom" [(ngModel)]="formulario.descripcion" [value]="formulario.descripcion" placeholder="Ingrese la descripcion">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <br>
-            <div class="container-user">
-                <div class="container-user-title">
-                    <h1 class="font-Monserrat">
-                    Datos del Usuario
-                    </h1>
-                </div>
-                <br>
-                <div class="users-add-dep">
-                    <ul>
-                        <li *ngFor="let usuario of listarUsuarios()">
-                            <div class="row-li-users">
-                                <span><strong>Usuario: </strong>{{usuario.name}}</span>
-                                
-                                <span><strong>Rol Asignado: </strong>{{usuario.rol.rol}}</span>
-                                <div>
-                                    <span class="material-icons" type="button" (click)="eliminarUsuarioCargado(usuario.name)">cancel</span>
-                                    <span class="material-icons" type="button">edit</span>   
+                    <br>
+                    <div class="dep-zone">
+                        <div class="image-dep">
+                            <div class="image-upload-container">
+                                <label for="image-input" class="image-upload-label">
+                                <img *ngIf="formulario.selectedImage" [src]="getSelectedImageURL()" class="uploaded-image">
+                                <div class="camera-icon">
+                                    <i class="material-icons">photo_camera</i> <!-- Puedes usar un icono de cámara FontAwesome o similar -->
                                 </div>
-                                
+                                </label>
+                                <input type="file" id="image-input" (change)="onFileSelected($event)" accept="image/*">
                             </div>
-                        </li>
-                    </ul>
-                </div>
-                <br>
-                <hr>
-                <br>
-                <div class="container-inputs">
-                    <div class="input-row">
-                        <label for="name-user" class="input-name-user">Nombre Usuario: </label>
-                        <input type="text" name="name-user" class="w3-input input-custom" [(ngModel)]="inputUsuarioNombre" [value]="inputUsuarioNombre" placeholder="Ingrese el nombre">
-                    </div>                   
-                    <div class="select-row">
-                        <label for="rol-user" class="select-rol-user">Tipo Rol: </label>
-                        <select class="w3-select input-custom" name="rol-user" [(ngModel)]="inputUsuarioRol">
-                            <option *ngFor="let rol of opcionesRol; let i=index" [disabled]="i === 0" [ngValue]="rol">{{rol.rol}}</option>
-                        </select> 
+                        </div>
+                    
+                        <div class="container-inputs">
+                            <div class="select-row">
+                                <label for="group-dep" class="select-group-dep">Grupo: </label>
+                                <select class="w3-select input-custom" name="group-dep" [(ngModel)]="formulario.grupo">
+                                    <option *ngFor="let grupo of opcionesGrupoDepartamento; let i=index" [disabled]="i === 0" [ngValue]="grupo">{{grupo.nombre}}</option>
+                                </select> 
+                            
+                            </div>
+                            <div class="input-row">
+                                <label for="name-dep" class="input-name-dep">Nombre Departamento: </label>
+                                <input type="text" name="name-dep" class="w3-input input-custom" [(ngModel)]="formulario.nombre" [value]="formulario.nombre" placeholder="Ingrese el nombre">
+                            </div>
+                            <div class="input-row">
+                                <label for="description-dep" class="input-desc-dep">Descripcion: </label>
+                                <input type="text" name="description-dep" class="w3-input input-custom" [(ngModel)]="formulario.descripcion" [value]="formulario.descripcion" placeholder="Ingrese la descripcion">
+                            </div>
+                        </div>
                     </div>
-                </div> 
-                <br>
-                <div class="add-user">
-                    <button class="btn btn-add-user" (click)="agregarUsuario()"><i class="material-icons align-in-button">add_circle_outline</i>
-                        Agregar Nuevo Usuario</button>
-                </div>               
-            </div>
-            <div class="container-buttons-form">
-                <div class="container-buttons">
-                    <button class="btn btn-add-group">Agregar Departamento</button>
-                    <button class="btn btn-cancel">Cancelar</button>
                 </div>
-            </div>
-        </div>    
+                <br>
+                <div class="container-user">
+                    <div class="container-user-title">
+                        <h1 class="font-Monserrat">
+                        Datos del Usuario
+                        </h1>
+                    </div>
+                    <br>
+                    <div class="users-add-dep">
+                        <ul>
+                            <li *ngFor="let usuario of listarUsuarios()">
+                                <div class="row-li-users">
+                                    <span><strong>Usuario: </strong>{{usuario.name}}</span>
+                                    
+                                    <span><strong>Rol Asignado: </strong>{{usuario.rol.rol}}</span>
+                                    <div>
+                                        <span class="material-icons" type="button" (click)="eliminarUsuarioCargado(usuario.name)">cancel</span>
+                                        <span class="material-icons" type="button">edit</span>   
+                                    </div>
+                                    
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <br>
+                    <hr>
+                    <br>
+                    <div class="container-inputs">
+                        <div class="input-row">
+                            <label for="name-user" class="input-name-user">Nombre Usuario: </label>
+                            <input type="text" name="name-user" class="w3-input input-custom" [(ngModel)]="inputUsuarioNombre" [value]="inputUsuarioNombre" placeholder="Ingrese el nombre">
+                        </div>                   
+                        <div class="select-row">
+                            <label for="rol-user" class="select-rol-user">Tipo Rol: </label>
+                            <select class="w3-select input-custom" name="rol-user" [(ngModel)]="inputUsuarioRol">
+                                <option *ngFor="let rol of opcionesRol; let i=index" [disabled]="i === 0" [ngValue]="rol">{{rol.rol}}</option>
+                            </select> 
+                        </div>
+                    </div> 
+                    <br>
+                    <div class="add-user">
+                        <button class="btn btn-add-user" (click)="agregarUsuario()"><i class="material-icons align-in-button">add_circle_outline</i>
+                            Agregar Nuevo Usuario</button>
+                    </div>               
+                </div>
+                <div class="container-buttons-form">
+                    <div class="container-buttons">
+                        <button class="btn btn-add-group">Agregar Departamento</button>
+                        <button class="btn btn-cancel">Cancelar</button>
+                    </div>
+                </div>
+            </div>    
+        </div>
     </div>
+</div>
+
+
+<h1>Mi id es: {{parametro}}</h1>
+<div *ngIf="subDepartamento">
+    <p>Existe</p>
+    <p>{{subDepartamento.nombreDeDepartamento}}</p>
 </div>
