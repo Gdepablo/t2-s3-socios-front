@@ -1,3 +1,4 @@
+import { Usuario } from './../formulario-departamento/formulario-departamento.component';
 import { OnInit } from '@angular/core';
 import { Component } from '@angular/core';
 import { APIService } from '../ServiciosApi/services-api.service';
@@ -22,41 +23,40 @@ export interface Formulario{
   styleUrls: ['./formulario-departamento-editar.component.css']
 })
 export class FormularioDepartamentoEditarComponent implements OnInit{
+  usuarioDefecto = {id:0, nombre: "NINGUNO"};
   opcionesRol:Array<Rol>;
-  opcionesGrupoDepartamento:Array<Grupo>;
+  opcionesUsuarios:any;
   grupoDefecto:Grupo = {id:0, nombre:"Seleccione el Grupo"};
   rolDefecto:Rol = {id:0, rol:"Seleccione el Rol"};
   subDepartamento: any | null = null;
   parametro: string = "";
   /*##############3#### */
-  formulario:Formulario= {
-    grupo:this.grupoDefecto,
-    nombre:"",
-    descripcion:"",
-    selectedImage:null
-  }
-
-
-  inputUsuarioRol:Rol;
-  inputUsuarioNombre:string;
-
-  usuariosdepartamento:Array<any>;
+  selectedImage: File | null;
   responseRoles: any[] = [];
-
+  usuariosAsociados:any[];
+  autoridades:any[];
   
+  editar: boolean;
+  selectedUser: any;
+  selectedAutoridadUser: any;
+  selectedAutoridadRol: any;
+
   constructor(private apiService:APIService, private route: ActivatedRoute, private api: ApiService){
     this.opcionesRol = [this.rolDefecto];
-    this.opcionesGrupoDepartamento = [this.grupoDefecto];
-
-    this.inputUsuarioRol = this.opcionesRol[0];
-    this.inputUsuarioNombre = "";
-    this.usuariosdepartamento = [];
+    this.autoridades = [];
+    this.usuariosAsociados = [];
+    this.selectedImage = null;
+    this.selectedUser = this.usuarioDefecto;
+    this.opcionesUsuarios = [this.usuarioDefecto];
+    this.selectedAutoridadUser = this.usuarioDefecto;
+    this.selectedAutoridadRol = this.rolDefecto;
+    this.editar = false;
   }
 
   ngOnInit(): void {
     this.obtenerId();
+    this.ObtenerUsuarios();
     this.ObtenerRolesApi();
-    this.ObtenerGruposApi();
   }
   private obtenerId(){
     this.route.paramMap.subscribe(params => {
@@ -66,7 +66,14 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
     });
     this.ObtenerSubDepartamento(parseInt(this.parametro));
   }
-
+    //usuarios
+    private ObtenerUsuarios(){
+      this.api.getUsuarios(
+        (data) => { this.opcionesUsuarios = this.opcionesUsuarios.concat(data);},// Maneja los datos exitosos
+        (error) => { console.error(error); }// Maneja el error (opcional)
+      );
+    
+    }
   private ObtenerRolesApi(){
     // Llamar a la función getRoles del servicio y obtener los datos
     this.apiService.getRoles().subscribe(
@@ -79,66 +86,94 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
       }
     );
   }
-  private ObtenerGruposApi(){
-    // Llamar a la función getRoles del servicio y obtener los datos
-    this.apiService.getGrupos().subscribe(
-      (data:any) => {
-        // Aquí asumes que data es un array de objetos con propiedades 'value' y 'label'
-        this.opcionesGrupoDepartamento = this.opcionesGrupoDepartamento.concat(data);
-      },
-      (error:any) => {
-        console.error('Error al obtener opciones:', error);
-      }
-    );
+  public editarAutoridad(){
+    this.editar = !this.editar;
   }
-  public inicializarFormulario(){
-    this.formulario = {
-      grupo:this.opcionesGrupoDepartamento[0],
-      nombre:"",
-      descripcion:"",
-      selectedImage:null
+  public agregarUsuario(){
+    if(this.selectedUser.id !== 0){
+      this.usuariosAsociados.push(this.selectedUser);
+      this.selectedUser = this.usuarioDefecto;
     }
   }
 
-  public listarUsuarios(){
-    return this.usuariosdepartamento;
+  public filtrarUsuario(id: number){
+    this.usuariosAsociados = this.usuariosAsociados.filter( user => user.id !== id);
   }
 
-  //Metodos para cargar los usuarios
-  public resetearInputUsuario(){
-    this.inputUsuarioNombre = "";
-    this.inputUsuarioRol = this.opcionesRol[0];
+  public agregarAutoridad(){
+    if(this.selectedAutoridadRol.id !== 0 && this.selectedAutoridadUser.id !== 0){
+      this.autoridades.push({usuario: this.selectedAutoridadUser, rol: this.selectedAutoridadRol});
+      this.selectedAutoridadRol = this.rolDefecto;
+      this.selectedAutoridadUser = this.usuarioDefecto;
+    }
   }
-  public agregarUsuario(){
-    this.usuariosdepartamento.push({name:this.inputUsuarioNombre, rol:this.inputUsuarioRol});
-    this.resetearInputUsuario();
+  filtrarAutoridad(id:number){
+    this.autoridades = this.autoridades.filter( autoridad => autoridad.usuario.id !== id);
   }
-  public eliminarUsuarioCargado(id:string){
-    this.usuariosdepartamento = this.usuariosdepartamento.filter(usuario => usuario.name !== id);
-    console.log("Se elimino el usuario: ", id);
-  }
+
 
   //Metodos para la imagen formulario
   public onFileSelected(event: any) {
     const file = event.target.files[0];
-    this.formulario.selectedImage = file;
+    this.selectedImage = file;
   }
 
   public getSelectedImageURL() {
-    if (this.formulario.selectedImage) {
-      return URL.createObjectURL(this.formulario.selectedImage);
+    if (this.selectedImage) {
+      return URL.createObjectURL(this.selectedImage);
     }
     return null;
   }
 
+  private setearAutoridades(){
+    let dep_auto = this.subDepartamento.autoridades;
+    this. autoridades = dep_auto.map((autoridad: any) => (
+      {rol: {id: autoridad.rol.id, rol:autoridad.rol.rol}, usuario: {id: autoridad.usuario.id, nombre: autoridad.usuario.nombre}}
+      )
+    );
+  }
   private ObtenerSubDepartamento(idHijo: number){
     // Llamar a la función getRoles del servicio y obtener los datos
       this.api.getMicroDepartamentos(
         idHijo,
-        (data) => { this.subDepartamento = data; console.log(data);},// Maneja los datos exitosos
+        (data) => { this.subDepartamento = data; console.log(data); this.setearAutoridades(); this.setearUsuarioAsignados();},// Maneja los datos exitosos
         (error) => { console.error(error); }// Maneja el error (opcional)
       );
     
     }
+  private setearUsuarioAsignados(){
+    let usuarios = this.subDepartamento.usuariosAsignados;
+    this.usuariosAsociados = usuarios.map((user: any) => ({
+      id: user.id, nombre: user.nombre
+    }));
+  }
 
+  public editarDepartamento(){
+    const formulario = {
+      icono: this.subDepartamento.icono,
+      nombreDeDepartamento: this.subDepartamento.nombreDeDepartamento,
+      descripcion: this.subDepartamento.descripcion,
+      autoridades: this.autoridades.map(autoridad => ({rolId: autoridad.rol.id, usuarioId: autoridad.usuario.id})),
+      usuariosAsociados: this.usuariosAsociados.map(user => user.id)
+    }
+    console.log(formulario);
+  }
+
+  public regresarDepartamentos(){
+    window.location.href = "/departamentos";
+  }
 }
+/*
+{
+    "icono": "icono",
+    "nombreDeDepartamento": "SubDepartamento tecnico CAMBIADO",
+    "descripcion": "SubDepartamento tecnico CAMBIADO",
+    "autoridades": [
+        {
+            "rolId" : 2,
+            "usuarioId" : 2
+        }
+    ],
+    "usuariosAsociados": [4,1]
+}
+ */
