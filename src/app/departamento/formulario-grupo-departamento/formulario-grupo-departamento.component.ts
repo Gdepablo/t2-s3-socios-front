@@ -2,8 +2,11 @@
 //import { Rol, roles } from './roles';
 import { OnInit } from '@angular/core';
 import { APIService } from '../ServiciosApi/services-api.service';
-import { catchError } from 'rxjs/operators';
-import { of } from 'rxjs';
+import { FormsModule } from '@angular/forms';
+import { NgModule } from '@angular/core';
+
+
+
 
 export interface Rol{ id:number; rol:string;} 
 export interface Usuario { id: number; nombre: string; }
@@ -38,7 +41,7 @@ export class FormularioGrupoDepartamentoComponent implements OnInit {
   rolDefecto:Rol = {id:0, rol:"Seleccione el Rol"};
 
   formularioEnviarDefecto:FormularioEnviar={
-    nombreDeDepartamento:"nombre",
+    nombreDeDepartamento:"",
     descripcion:"",
     autoridades:[]
   }
@@ -55,12 +58,12 @@ export class FormularioGrupoDepartamentoComponent implements OnInit {
     this.opcionesUsuarios = [this.usuarioDefecto];
    
 
-    this.inputGrupoNombre=" ";
-    this.inputGrupoDescripcion=" ";
+    this.inputGrupoNombre="";
+    this.inputGrupoDescripcion="";
 
     this.inputUsuarioNombre ="";
     this.inputUsuarioRol = this.opcionesRol[0];
-   // this.inputUsuario = this.opcionesUsuarios[0];
+    this.inputUsuario = this.opcionesUsuarios[0];
    
     this.usuariosDepartamento = [];
   }
