@@ -23,7 +23,10 @@
       this.listarGrupoUsuarios=grupo.usuarios;
       this.inputUsuarioNombre="";
       this.selectedRol=this.roles[0].rol;
-  
+      console.log("Id del grupo: ",grupo.id);
+      console.log("Nombre del grupo: ",grupo.name);
+      console.log("Descripcion del grupo: ",grupo.description);
+      console.log("Usuarios: ",grupo.usuarios);
     }
     agregarUsuario(){
       const nuevoUsuario  = {
@@ -65,8 +68,5 @@
     }
     
   }
-  console.log("Id del grupo: ",grupo.id);
-  console.log("Nombre del grupo: ",grupo.name);
-  console.log("Descripcion del grupo: ",grupo.description);
-  console.log("Usuarios: ",grupo.usuarios);
+ 
   
