@@ -93,7 +93,6 @@ export class ApiService {
         },
         error => {
           console.log(error);
-          
           if (errorCallback) { errorCallback(error); }
           return;
         }
