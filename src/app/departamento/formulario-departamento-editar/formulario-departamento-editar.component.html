@@ -25,7 +25,7 @@
                         <div class="image-dep">
                             <div class="image-upload-container">
                                 <label for="image-input" class="image-upload-label">
-                                <img *ngIf="formulario.selectedImage" [src]="getSelectedImageURL()" class="uploaded-image">
+                                <img *ngIf="selectedImage" [src]="getSelectedImageURL()" class="uploaded-image">
                                 <div class="camera-icon">
                                     <i class="material-icons">photo_camera</i> <!-- Puedes usar un icono de cámara FontAwesome o similar -->
                                 </div>
@@ -35,73 +35,106 @@
                         </div>
                     
                         <div class="container-inputs">
+                            <!--
                             <div class="select-row">
                                 <label for="group-dep" class="select-group-dep">Grupo: </label>
-                                <select class="w3-select input-custom" name="group-dep" [(ngModel)]="formulario.grupo">
-                                    <option *ngFor="let grupo of opcionesGrupoDepartamento; let i=index" [disabled]="i === 0" [ngValue]="grupo">{{grupo.nombre}}</option>
-                                </select> 
-                            
+                                <input type="text" name="group-dep" class="w3-input input-custom" [value]="subDepartamento.nombreDeDepartamento" disabled>
                             </div>
+                            -->
                             <div class="input-row">
                                 <label for="name-dep" class="input-name-dep">Nombre Departamento: </label>
-                                <input type="text" name="name-dep" class="w3-input input-custom" [(ngModel)]="formulario.nombre" [value]="formulario.nombre" placeholder="Ingrese el nombre">
+                                <input type="text" name="name-dep" class="w3-input input-custom" [(ngModel)]="subDepartamento.nombreDeDepartamento" [value]="subDepartamento.nombreDeDepartamento" placeholder="Ingrese el nombre">
                             </div>
                             <div class="input-row">
                                 <label for="description-dep" class="input-desc-dep">Descripcion: </label>
-                                <input type="text" name="description-dep" class="w3-input input-custom" [(ngModel)]="formulario.descripcion" [value]="formulario.descripcion" placeholder="Ingrese la descripcion">
+                                <input type="text" name="description-dep" class="w3-input input-custom" [(ngModel)]="subDepartamento.descripcion" placeholder="Ingrese la descripcion">
                             </div>
                         </div>
                     </div>
                 </div>
                 <br>
+                
                 <div class="container-user">
                     <div class="container-user-title">
                         <h1 class="font-Monserrat">
-                        Datos del Usuario
+                        Autoridades
                         </h1>
                     </div>
                     <br>
-                    <div class="users-add-dep">
+                    <div *ngIf="autoridades.length !== 0" class="users-add-dep">
                         <ul>
-                            <li *ngFor="let usuario of listarUsuarios()">
-                                <div class="row-li-users">
-                                    <span><strong>Usuario: </strong>{{usuario.name}}</span>
+                            <li *ngFor="let autoridad of autoridades; let i = index">
+                                <div *ngIf="!editar" class="row-li-users">
+                                    <span><strong>Nombre: </strong>{{autoridad.usuario.nombre}} </span>
                                     
-                                    <span><strong>Rol Asignado: </strong>{{usuario.rol.rol}}</span>
+                                    <span><strong>Rol Asignado: </strong>{{autoridad.rol.rol}} </span>
                                     <div>
-                                        <span class="material-icons" type="button" (click)="eliminarUsuarioCargado(usuario.name)">cancel</span>
-                                        <span class="material-icons" type="button">edit</span>   
+                                        <span class="material-icons" type="button" (click)="filtrarAutoridad(autoridad.usuario.id)" >cancel</span>  
                                     </div>
-                                    
                                 </div>
                             </li>
                         </ul>
                     </div>
-                    <br>
                     <hr>
                     <br>
-                    <div class="container-inputs">
+                    <div *ngIf="!editar" class="container-inputs">
                         <div class="input-row">
                             <label for="name-user" class="input-name-user">Nombre Usuario: </label>
-                            <input type="text" name="name-user" class="w3-input input-custom" [(ngModel)]="inputUsuarioNombre" [value]="inputUsuarioNombre" placeholder="Ingrese el nombre">
+                            <select class="w3-select input-custom" name="name-user" [(ngModel)]="selectedAutoridadUser">
+                                <option *ngFor="let usuario of opcionesUsuarios; let i=index" [ngValue]="usuario">{{usuario.nombre}}</option>
+                            </select>
                         </div>                   
                         <div class="select-row">
-                            <label for="rol-user" class="select-rol-user">Tipo Rol: </label>
-                            <select class="w3-select input-custom" name="rol-user" [(ngModel)]="inputUsuarioRol">
-                                <option *ngFor="let rol of opcionesRol; let i=index" [disabled]="i === 0" [ngValue]="rol">{{rol.rol}}</option>
+                            <label for="rol-user" class="select-rol-user" >Tipo Rol: </label>
+                            <select class="w3-select input-custom" name="rol-user" [(ngModel)]="selectedAutoridadRol">
+                                <option *ngFor="let rol of opcionesRol; let i=index"  [ngValue]="rol">{{rol.rol}}</option>
                             </select> 
                         </div>
                     </div> 
                     <br>
                     <div class="add-user">
-                        <button class="btn btn-add-user" (click)="agregarUsuario()"><i class="material-icons align-in-button">add_circle_outline</i>
-                            Agregar Nuevo Usuario</button>
+                        <button class="btn btn-adding-user" (click)="agregarAutoridad()"><i class="material-icons align-in-button">add_circle_outline</i> Agregar Nueva Autoridad</button>
+                        <!--<button [ngClass]="{'btn btn-adding-user': true, 'btn mode-edit': editar}" (click)="editarAutoridad()" ><i class="material-icons align-in-button">edit</i> Editar Autoridades</button>-->
+                    </div> 
+                    <br>
+                    <div class="container-user-title" >
+                        <h1 class="font-Monserrat">
+                        Usuarios
+                        </h1>
+                    </div>
+                    <br>
+                    <div class="users-add-dep">
+                        <ul>
+                            <li *ngFor="let usuario of usuariosAsociados">
+                                <div class="row-li-users">
+                                    <span><strong>Usuario: </strong>{{usuario.nombre}}</span>
+                                    <!--<span><strong>Rol Asignado: </strong></span>-->
+                                    <div>
+                                        <span class="material-icons" type="button" (click)="filtrarUsuario(usuario.id)">cancel</span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <hr>
+                    <br>
+                    <div class="container-inputs">
+                        <div class="input-row">
+                            <label for="name-user" class="input-User">Usuario: </label>
+                            <select class="w3-select input-custom" name="rol-user" [(ngModel)]="selectedUser" >
+                                <option *ngFor="let usuario of opcionesUsuarios; let i=index"  [ngValue]="usuario">{{usuario.nombre}}</option>
+                            </select>
+                        </div>                   
+                    </div> 
+                    <br>
+                    <div class="add-user">
+                        <button class="btn btn-add-user" (click)="agregarUsuario()" ><i class="material-icons align-in-button">add_circle_outline</i>Agregar Nuevo Usuario</button>
                     </div>               
                 </div>
                 <div class="container-buttons-form">
                     <div class="container-buttons">
-                        <button class="btn btn-add-group">Agregar Departamento</button>
-                        <button class="btn btn-cancel">Cancelar</button>
+                        <button class="btn btn-add-group" (click)="editarDepartamento()">Editar Departamento</button>
+                        <button class="btn btn-cancel" (click)="regresarDepartamentos()">Cancelar</button>
                     </div>
                 </div>
             </div>    
@@ -109,9 +142,15 @@
     </div>
 </div>
 
-
+<!--
 <h1>Mi id es: {{parametro}}</h1>
+<p *ngIf="opcionesUsuarios">Usarios para asingar {{opcionesUsuarios.length}}</p>
 <div *ngIf="subDepartamento">
     <p>Existe</p>
     <p>{{subDepartamento.nombreDeDepartamento}}</p>
+    <p>{{subDepartamento.descripcion }}</p>
+    <p>Usuario seleccionado: {{selectedUser.id}} , {{selectedUser.nombre}}</p>
+    <p>Autoridad: rol = {{selectedAutoridadRol.rol}}</p>
+    <p>usuario = {{selectedAutoridadUser.nombre}}</p>
 </div>
+-->

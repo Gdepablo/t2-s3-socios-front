@@ -91,6 +91,9 @@
 .input-name-user{
     width: 200px;
 }
+.input-User{
+    width: 100px;
+}
 .input-resp-user{
     width: 230px;
 }
@@ -104,14 +107,20 @@
     display: flex;
     justify-content: flex-start;
     align-items: center;
+    gap: 20px;
 }
-.btn-add-user{
+.btn-adding-user{
     background-color: white;
     color: #67b4c0;
     border: 1px solid #67b4c0;
 }
-.btn-add-user:hover{
+.btn-adding-user:hover{
     background-color: #67b4c0;
+    color: white;
+}
+
+.mode-edit{
+    background-color: #ffbf42;
     color: white;
 }
 .align-in-button{
