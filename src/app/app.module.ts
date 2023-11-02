@@ -24,10 +24,15 @@ import { VerDepartamentoComponent } from './departamento/ver-departamento/ver-de
 import { FormularioSuperDepartamentoDepartamentoComponent } from './departamento/formulario-super-departamento-departamento/formulario-super-departamento-departamento.component';
 import { ModalInfoComponent } from './departamento/modal-info/modal-info.component';
 
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations'; // Importa BrowserAnimationsModule
+import { ToastrModule } from 'ngx-toastr'; // Importa ToastrModule
+
 
 @NgModule({
   declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent],
   imports: [
+    BrowserAnimationsModule,
+    ToastrModule.forRoot(),
     BrowserModule,
     AppRoutingModule,//Rutas del componente
     NavbarModule,
