@@ -144,3 +144,10 @@
 .text-bold{
     font-weight: bold;
 }
+
+.padd-left{
+    padding-left: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    
+}
