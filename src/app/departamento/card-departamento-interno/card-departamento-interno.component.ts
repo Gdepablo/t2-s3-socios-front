@@ -9,13 +9,13 @@ import { ApiService } from '../ServiciosApi/api.service';
 })
 export class CardDepartamentoInternoComponent implements OnInit{
   static contador = 0;
-  eliminar:boolean;
+  departamentoEliminado:boolean;
   @Input() data: any= {id: 0,nombreDeDepartamento:"",icono:"",descripcion:""};
   @Input() idPadre: any = 0;
   respuesta:any | null;
   identificador:string;
   constructor(private router: Router, private api:ApiService) { 
-    this.eliminar = false;
+    this.departamentoEliminado = false;
     this.respuesta = null;
     CardDepartamentoInternoComponent.contador++;
     this.identificador = `Identificador-${CardDepartamentoInternoComponent.contador}`;
@@ -40,18 +40,27 @@ export class CardDepartamentoInternoComponent implements OnInit{
       (response) => {
         // Éxito: Realiza acciones necesarias cuando la solicitud se completa correctamente
         console.log(response);
-        this.respuesta = {message:"Departamento eliminado exitosamente", logo:"/assets/logos/exito.png"};
+        this.respuesta = {message:"Se elimino exitosamente el Departamento: ", logo:"/assets/logos/exito.png"};
+        this.departamentoEliminado = true;
         // Puedes realizar otras acciones aquí si es necesario
       },
       (error) => {
         // Error: Realiza acciones necesarias cuando ocurre un error
         console.log(error);
-        this.respuesta = {message:"Error al eliminar departamento", logo:"/assets/logos/alert-triangle.png"};
+        this.respuesta = {message:"Error al eliminar departamento: ", logo:"/assets/logos/alert-triangle.png"};
         // Puedes realizar otras acciones aquí si es necesario
       }
     );
   }
   mostrarMensaje(){
     return this.data.nombreDeDepartamento;
+  }
+  modalCerrar(){
+    if(this.departamentoEliminado){
+      this.redirrecionar("departamentos");
+    }
+    else{
+      this.respuesta = null;
+    }
   }
 }
