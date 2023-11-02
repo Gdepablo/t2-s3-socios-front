@@ -144,7 +144,6 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
       console.error('Error al crear el grupo:', error);
       // Aquí puedes manejar el error de acuerdo a tus necesidades.
     });
-    
   }
   
   mostrarVentanaExitoYRedirigir() {
