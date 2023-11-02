@@ -1,6 +1,13 @@
 import { Component } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { APIService } from '../ServiciosApi/services-api.service';
+import { ModalInfoComponent } from '../modal-info/modal-info.component'; 
+import { NgModule } from '@angular/core';
+import { ApiService } from '../ServiciosApi/api.service';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+
+
 export interface Rol{ id:number; rol:string;} 
 export interface Usuario { id: number; nombre: string; }
 
@@ -45,7 +52,7 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
     autoridades:[]
   }
 
-  constructor(private apiService:APIService) {
+  constructor(private apiService:APIService,private api: ApiService, private router: Router,private toastr: ToastrService) {
     
     this.opcionesRol = [this.rolDefecto];
     this.opcionesUsuarios = [this.usuarioDefecto];
@@ -125,6 +132,40 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
     this.formularioEnviar.nombreDeDepartamento=this.inputGrupoNombre;
     this.formularioEnviar.descripcion=this.inputGrupoDescripcion;
     console.log(this.formularioEnviar);
+    this.mostrarVentanaExitoYRedirigir();
+    const grupoData =this.formularioEnviar; 
+    // Llama a la función crearGrupo del servicio
+    this.api.crearGrupo(grupoData, response => {
+      // Esta función se ejecutará cuando la solicitud sea exitosa
+      console.log('Grupo creado/enviado con éxito:', response);
+      // Aquí puedes realizar cualquier acción adicional después de la creación del grupo.
+    }, error => {
+      // Esta función se ejecutará si ocurre un error en la solicitud
+      console.error('Error al crear el grupo:', error);
+      // Aquí puedes manejar el error de acuerdo a tus necesidades.
+    });
+    
   }
+  
+  mostrarVentanaExitoYRedirigir() {
+    // Muestra una notificación de éxito
+    this.toastr.success('Operación exitosa', 'Éxito');
+  
+    // Redirección a la ruta después de un breve retraso (ajusta el tiempo según tus necesidades)
+    setTimeout(() => {
+      this.router.navigate(['/departamentos']); // Reemplaza 'ruta-de-destino' con la ruta a la que deseas redirigir
+    }, 2000); // Redirección después de 3 segundos (ajusta el tiempo según tus necesidades)
+  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
 }
