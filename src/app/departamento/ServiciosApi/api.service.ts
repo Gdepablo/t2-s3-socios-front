@@ -13,8 +13,8 @@ export class ApiService {
   private apiUrlSubDepartamento = this.base + '/subDepartamento';
 
   constructor(private http: HttpClient) { }
-
-  // Método para realizar una solicitud GET y manejar errores
+  /************************************USO GENERAL*************************************/
+  //OBTENER ROLES
   getRoles(setter: (data: any) => void, errorHandler: (error: any) => void): void {
     this.http.get(this.apiUrlRoles).subscribe(
       (data) => {
@@ -32,7 +32,7 @@ export class ApiService {
   }
 
 
-  // Método para realizar una solicitud GET y manejar errores
+  // OBTENER TODOS LOS USUARIOS
   getUsuarios(setter: (data: any) => void, errorHandler: (error: any) => void): void {
     this.http.get(this.apiUrlUsuarios).subscribe(
       (data) => {
@@ -49,7 +49,7 @@ export class ApiService {
     );
   }
 
-  // Método para realizar una solicitud GET y manejar errores
+  // OBTNER TODOS LOS GRUPOS
   getGrupos(setter: (data: any) => void, errorHandler: (error: any) => void): void {
     this.http.get(this.apiUrlGrupos).subscribe(
       (data) => {
@@ -65,7 +65,7 @@ export class ApiService {
       }
     );
   }
-  // Método para realizar una solicitud GET y manejar errores Obtien los grupos
+  // OBTENER TODOS LOS DEPARTAMENTOS
   getDepartamentos(setter: (data: any) => void, errorHandler: (error: any) => void): void {
     this.http.get(this.apiUrlDepartamentos).subscribe(
       (data) => {
@@ -82,6 +82,79 @@ export class ApiService {
     );
   }
 
+    /************************************USO ESPECIFICO SUBDEPARTAMENTO*************************************/
+
+  // GET SUBDEPARTAMENTO POR ID
+  //departamentos/{idPadre}/subDepartamento/{id}
+  getMicroDepartamento(idHijo:number,setter: (data: any) => void, errorHandler: (error: any) => void): void {
+    const ruta = this.apiUrlSubDepartamento + `/${idHijo}`;
+    this.http.get(ruta).subscribe(
+      (data) => {
+        setter(data);// Llama a la función "setter" para guardar los datos
+      },
+      (error) => {
+        // En caso de error, Llama a la función "errorHandler" si se proporciona
+        if (errorHandler) {
+          errorHandler(error);
+        }
+        // Establece una lista vacía como respuesta
+        setter([]);
+      }
+    );
+  }
+
+  //EDITAR SUBDEPARTAMENTO
+  editarDepartamento(id : number, data: any, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
+    const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
+    const ruta = this.apiUrlSubDepartamento + `/${id}`
+    this.http.put(ruta, data).subscribe(
+        response => {
+          if (successCallback) { successCallback(response); }
+          return;
+        },
+        error => {
+          console.log(error);
+          if (errorCallback) { errorCallback(error); }
+          return;
+        }
+      );
+  }
+
+  //ELIMINAR DEPARTAMENTO
+  eliminarDepartamento(id : number, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
+    const ruta = this.apiUrlSubDepartamento + `/${id}`
+    this.http.delete(ruta).subscribe(
+        response => {
+          if (successCallback) { successCallback(response); }
+          return;
+        },
+        error => {
+          console.log(error);
+          if (errorCallback) { errorCallback(error); }
+          return;
+        }
+      );
+  }
+
+  agregarLogo(id : number, logo : FormData, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
+    //const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
+    this.http.post(this.apiUrlDepartamentos + `/${id}/logo` , logo).subscribe(
+        response => {
+          if (successCallback) { successCallback(response); 
+            
+           }
+           console.log(response);
+          return;
+        },
+        error => {
+          console.log(error);
+          if (errorCallback) { errorCallback(error); }
+          return;
+        }
+      );
+  }
+
+    // POST CREAR SUBDEPARTAMENTO EN GROUPO ID
   //Post crear microDepartamento
   crearDepartamento(id: number, data: any, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
     const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
@@ -98,23 +171,59 @@ export class ApiService {
         }
       );
   }
-
-
-  //departamentos/{idPadre}/subDepartamento/{id}
-  getMicroDepartamentos(idHijo:number,setter: (data: any) => void, errorHandler: (error: any) => void): void {
-    const ruta = this.apiUrlSubDepartamento + `/${idHijo}`;
-    this.http.get(ruta).subscribe(
-      (data) => {
-        setter(data);// Llama a la función "setter" para guardar los datos
-      },
-      (error) => {
-        // En caso de error, Llama a la función "errorHandler" si se proporciona
-        if (errorHandler) {
-          errorHandler(error);
+    /************************************USO ESPECIFICO PARA GRUPOS*************************************/
+  // POST GRUPO
+  //Post crear GRUPO
+  crearGrupo(data: any, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
+    const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
+    this.http.post(this.apiUrlDepartamentos, data).subscribe(
+        response => {
+          if (successCallback) { successCallback(response); 
+            
+           }
+           console.log(response);
+          return;
+        },
+        error => {
+          console.log(error);
+          if (errorCallback) { errorCallback(error); }
+          return;
         }
-        // Establece una lista vacía como respuesta
-        setter([]);
-      }
-    );
+      );
   }
+
+  //EDITAR GRUPO
+  editarGrupo(id : number, data: any, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
+    const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
+    const ruta = this.apiUrlDepartamentos + `/${id}`
+    this.http.put(ruta, data).subscribe(
+        response => {
+          if (successCallback) { successCallback(response); }
+          return;
+        },
+        error => {
+          console.log(error);
+          if (errorCallback) { errorCallback(error); }
+          return;
+        }
+      );
+  }
+
+  //ELIMINAR GRUPO
+  eliminarGrupo(id : number, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
+    const ruta = this.apiUrlDepartamentos + `/${id}`
+    this.http.delete(ruta).subscribe(
+        response => {
+          if (successCallback) { successCallback(response); }
+          return;
+        },
+        error => {
+          console.log(error);
+          if (errorCallback) { errorCallback(error); }
+          return;
+        }
+      );
+  }
+
+
 }

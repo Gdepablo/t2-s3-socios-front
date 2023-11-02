@@ -134,7 +134,7 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
   }
   private ObtenerSubDepartamento(idHijo: number){
     // Llamar a la función getRoles del servicio y obtener los datos
-      this.api.getMicroDepartamentos(
+      this.api.getMicroDepartamento(
         idHijo,
         (data) => { this.subDepartamento = data; console.log(data); this.setearAutoridades(); this.setearUsuarioAsignados();},// Maneja los datos exitosos
         (error) => { console.error(error); }// Maneja el error (opcional)
