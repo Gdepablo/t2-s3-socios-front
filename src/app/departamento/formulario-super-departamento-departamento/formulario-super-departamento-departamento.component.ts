@@ -3,8 +3,8 @@ import { OnInit } from '@angular/core';
 import { APIService } from '../ServiciosApi/services-api.service';
 export interface Rol{ id:number; rol:string;} 
 export interface Usuario { id: number; nombre: string; }
-export interface Autoridades {rolId:number; usuarioId:number}
 
+export interface Autoridades {rolId:number; usuarioId:number}
 export interface FormularioEnviar{
   nombreDeDepartamento:string;
   descripcion:string;
@@ -79,7 +79,7 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
   }
 
    //usuarios
-   private ObtenerUsuariosApi(){
+  private ObtenerUsuariosApi(){
     // Llamar a la función getRoles del servicio y obtener los datos
     this.apiService.getUsuarios().subscribe(
       (data:any) => {
@@ -104,11 +104,9 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
   agregarUsuario(){
     if(this.inputUsuario.id !== 0 ){
       this.usuariosDepartamento.push({usuario:this.inputUsuario, rol:this.inputUsuarioRol});
-      console.log("Opciones rol: ",this.opcionesRol);
       console.log("lISTA:",this.inputUsuarioRol);
       console.log("Usuarios Departamentos: ",this.usuariosDepartamento);
       this.formularioEnviar.autoridades.push({rolId:this.inputUsuarioRol.id, usuarioId:this.inputUsuario.id});
-      console.log(this.formularioEnviar.autoridades);
       this.resetearInputUsuario();        
     }
     else{

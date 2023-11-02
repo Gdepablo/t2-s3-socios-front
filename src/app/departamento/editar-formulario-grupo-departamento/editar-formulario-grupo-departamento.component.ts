@@ -1,52 +1,142 @@
   import { Component } from '@angular/core';
   import { grupo, atributosGrupo, atributosUsuario } from './usuarios'; 
-  import { Rol, roles } from '../../departamento/formulario-grupo-departamento/roles';
   import { NgModule } from '@angular/core';
   import { FormsModule } from '@angular/forms';
+  import { OnInit } from '@angular/core';
+  import { APIService } from '../ServiciosApi/services-api.service';
+
+  export interface Rol{ id:number; rol:string;} 
+  export interface Usuario { id: number; nombre: string; }
+
+  export interface Autoridades {rolId:number; usuarioId:number}
+  export interface FormularioEnviar{
+    nombreDeDepartamento:string;
+    descripcion:string;
+    autoridades:Array<Autoridades>;
+  }
+ 
 
   @Component({
     selector: 'app-editar-formulario-grupo-departamento',
     templateUrl: './editar-formulario-grupo-departamento.component.html',
     styleUrls: ['./editar-formulario-grupo-departamento.component.css']
   })
-  export class EditarFormularioGrupoDepartamentoComponent {
-    roles: Rol[] = roles;
+  export class EditarFormularioGrupoDepartamentoComponent  implements OnInit{
+    inputUsuarioRol:Rol;
+    opcionesRol:Array<Rol>;//rol
+    rolDefecto:Rol = {id:0, rol:"Seleccione el Rol"};
+
+
+    opcionesUsuarios:Array<Usuario>;//usuarios
+    inputUsuario:Usuario;
+    usuarioDefecto:Usuario = {id:0, nombre:"NINGUNO"};//usuarios 
+
     inputGrupoNombre:string;
     inputGrupoDescripcion:string;
-    listarGrupoUsuarios: atributosUsuario[] = [];
+    listarGrupoUsuarios: Array<any>;
     inputUsuarioNombre:string;
-    selectedRol: string;
     
-    constructor(){
+    formularioEnviarDefecto:FormularioEnviar={
+      nombreDeDepartamento:"",
+      descripcion:"",
+      autoridades:[]
+    }
+  
+    formularioEnviar:FormularioEnviar={
+      nombreDeDepartamento:this.formularioEnviarDefecto.nombreDeDepartamento,
+      descripcion: this.formularioEnviarDefecto.descripcion,
+      autoridades:[]
+    }
+    
+    constructor(private apiService: APIService){
+      this.opcionesRol = [this.rolDefecto];
+      this.inputUsuarioRol = this.opcionesRol[0];
+
+      this.opcionesUsuarios = [this.usuarioDefecto];
+      this.inputUsuario = this.opcionesUsuarios[0];
+
       this.inputGrupoNombre=grupo.name;
       this.inputGrupoDescripcion=grupo.description;
       this.listarGrupoUsuarios=grupo.usuarios;
+      
       this.inputUsuarioNombre="";
-      this.selectedRol=this.roles[0].rol;
-      console.log("Id del grupo: ",grupo.id);
-      console.log("Nombre del grupo: ",grupo.name);
-      console.log("Descripcion del grupo: ",grupo.description);
-      console.log("Usuarios: ",grupo.usuarios);
+      console.log("Listar Usuario: ",this.listarGrupoUsuarios);
     }
+
+
+    //Llamado a las Apis
+    ngOnInit(): void {
+      this.ObtenerRolesApi();
+      this.ObtenerUsuariosApi();
+      const cantidadElementos = this.listarGrupoUsuarios.length;
+    }
+    private ObtenerRolesApi(){
+      // Llamar a la función getRoles del servicio y obtener los datos
+      this.apiService.getRoles().subscribe(
+        (data:any) => {
+          // Aquí asumes que data es un array de objetos con propiedades 'value' y 'label'
+          this.opcionesRol = this.opcionesRol.concat(data);
+          console.log("ObtenerRolesApi: ",this.opcionesRol);
+        },
+        (error:any) => {
+          console.error('Error al obtener opciones:', error);
+        }
+      );
+    }
+      //usuarios
+    private ObtenerUsuariosApi(){
+      // Llamar a la función getRoles del servicio y obtener los datos
+      this.apiService.getUsuarios().subscribe(
+        (data:any) => {
+          // Aquí asumes que data es un array de objetos con propiedades 'value' y 'label'
+          this.opcionesUsuarios = this.opcionesUsuarios.concat(data);
+        
+        },
+        (error:any) => {
+        console.error('Error al obtener opciones:', error);
+        } 
+      );
+    }
+
+    //Funcion me permite  agregar los usuarios de grupo.autoridades a formularioEnviar.autoridades 
+    //siguiendo los parametros de rolId y usuarioID
+    asignarRolesYUsuarios() {
+      this.formularioEnviar.autoridades = this.listarGrupoUsuarios.map(listarGrupoUsuarios => {
+        const rol = this.opcionesRol.find(opcion => opcion.rol === listarGrupoUsuarios .rol);
+  
+        if (rol) {
+          return {
+            rolId: rol.id,
+            usuarioId: listarGrupoUsuarios .id
+          };
+        } else {
+          return {
+            usuarioId: listarGrupoUsuarios .id,
+            rolId: 0
+          };
+        }
+      });
+    }
+    
+
     agregarUsuario(){
-      const nuevoUsuario  = {
-        id: this.listarGrupoUsuarios.length+1,
-        rol: this.selectedRol,
-        nombre: this.inputUsuarioNombre,
-        editando: false
-      };
-      this.listarGrupoUsuarios.push(nuevoUsuario);
-      this.resetearInputUsuario();
-      console.log("Id del grupo: ");
-      console.log("Nombre del grupo: ",this.inputGrupoNombre);
-      console.log("Descripcion del grupo: ",this.inputGrupoDescripcion);
-      console.log("Usuarios: ",this.listarGrupoUsuarios);
+      if(this.inputUsuario.id !== 0 ){
+        this.listarGrupoUsuarios.push({id:this.listarGrupoUsuarios.length+1 ,rol:this.inputUsuarioRol.rol,nombre:this.inputUsuario.nombre});
+        console.log("lISTA ROL :",this.inputUsuarioRol);
+        console.log("Usuarios Departamentos: ",this.listarGrupoUsuarios);
+        this.formularioEnviar.autoridades.push({rolId:this.inputUsuarioRol.id, usuarioId:this.inputUsuario.id});        
+        console.log("Autoridades a Enviar: ",this.formularioEnviar.autoridades);
+        this.resetearInputUsuario();
+      }
+      else{
+        alert("Usuario a agregar Invalido");
+      }
       
     }
     
     resetearInputUsuario(){
-      this.inputUsuarioNombre = " ";
-      this.selectedRol = this.roles[0].rol;
+      this.inputUsuario = this.usuarioDefecto;
+      this.inputUsuarioRol=this.rolDefecto;
     }
     eliminarUsuarioCargado(id:string){
       this.listarGrupoUsuarios = this.listarGrupoUsuarios.filter( usuario => usuario.nombre !== id);
@@ -61,12 +151,18 @@
       console.log("Nombre del grupo: ",this.inputGrupoNombre);
       console.log("Descripcion del grupo: ",this.inputGrupoDescripcion);
       console.log("Usuarios: ",this.listarGrupoUsuarios);
-      usuario.editando=!usuario.editando;
     }
+
     listarUsuarios(){
+      this.asignarRolesYUsuarios()
       return this.listarGrupoUsuarios;
     }
-    
+    enviarGrupo(){
+      console.log("DATOS PARA ENVIAR ");
+      this.formularioEnviar.nombreDeDepartamento=this.inputGrupoNombre;
+      this.formularioEnviar.descripcion=this.inputGrupoDescripcion;
+      console.log(this.formularioEnviar);
+    }
   }
  
   
