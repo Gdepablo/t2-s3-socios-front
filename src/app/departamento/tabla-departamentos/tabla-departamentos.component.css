@@ -151,3 +151,35 @@
     font-weight: bold;
     
 }
+
+.btn-delete{
+    background-color: red;
+    color: white;
+}
+.btn-delete:hover{
+    background-color: white;
+    border: 1px solid red;
+    color: red;
+}
+.btn-cerrar{
+    background-color: #67b4c0;
+    color: white;
+}
+.btn-cerrar:hover{
+    background-color: white;
+    border: 1px solid #67b4c0;
+    color: #67b4c0;
+}
+.contenedor-response{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.img-response{
+    width: 80px;
+    height: 80px;
+}
