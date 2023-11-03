@@ -59,9 +59,14 @@
 .row-info-role{
     font-size: 18px;
     color: #D55453;
+    padding-left: 10Px;
 }
 .row-info-user{
     font-weight: bold;
+    padding-left: 10Px;
+}
+.row-userasig{
+    padding-left: 10Px;
 }
 
 
@@ -80,4 +85,12 @@
 .btn-back:hover{
     color: white;
     background-color: #67b4c0;
+}
+
+.container-img-dep{
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #62a7b5;
 }

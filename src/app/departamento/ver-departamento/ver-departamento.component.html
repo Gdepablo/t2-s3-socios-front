@@ -13,6 +13,7 @@
     </div>
     <br>
     <div *ngIf="info && !noExiste" class="container-view-dep">
+        <img [src]="info.icono" alt="Imagen_log" class="container-img-dep">
         <div class="container-view-info">
             <div class="dep-nombre-title">
                 <h1 class="row-dep-info text-center title-text">{{info.nombreDeDepartamento}}</h1>
@@ -27,6 +28,10 @@
             <div *ngFor="let autoridad of info.autoridades" class="row-info">
                 <p class="row-info-role">{{autoridad.rol.rol}}</p>
                 <p class="row-info-user">{{autoridad.usuario.nombre + " " + autoridad.usuario.apellido}}</p>
+            </div>
+            <h1 class="row-dep-info title-text">Usuarios</h1>
+            <div *ngFor="let usuario of info.usuariosAsignados" class="row-info">
+                <p class="row-userasig">{{usuario.nombre + " " + usuario.apellido}}</p>
             </div>
         </div>
     </div>
