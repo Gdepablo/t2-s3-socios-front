@@ -35,7 +35,7 @@ const routes: Routes = [
       {path:"", component:DepartamentoComponent, pathMatch:"full"},
       {path:"agregar-departamento/:id", component:FormularioDepartamentoComponent, pathMatch:"full"},
       //{path:"agregar-grupo",component:FormularioGrupoDepartamentoComponent},
-      {path:"editar-grupo",component:EditarFormularioGrupoDepartamentoComponent},
+      {path:"editar-grupo/:id",component:EditarFormularioGrupoDepartamentoComponent},
       {path:"editar-departamento/:id", component:FormularioDepartamentoEditarComponent},
       {path:"ver-departamento/:id", component:VerDepartamentoComponent},
       {path:"agregar-grupo", component:FormularioSuperDepartamentoDepartamentoComponent}

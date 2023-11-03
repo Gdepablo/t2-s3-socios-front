@@ -10,11 +10,10 @@ export interface Usuario { id: number; nombre: string; }
 export interface Autoridad {rolId:number; usuarioId:number;}
 export interface Formulario{
   //Zona departamentos
-  icono:string;
+  urlIcono:string;
   grupo:Grupo;
   nombreDeDepartamento:string;
   descripcion:string;
-  selectedImage: File | null;
   //Zona usuarios
   autoridades:Autoridad[];
 }
@@ -25,6 +24,8 @@ export interface Formulario{
   styleUrls: ['./formulario-departamento.component.css']
 })
 export class FormularioDepartamentoComponent implements OnInit{
+    icono : any;
+    urlBase : string;
     opcionesRol:Array<Rol>;
     opcionesGrupoDepartamento:Array<Grupo>;
     opcionesUsuarios:Array<Usuario>;//usuarios
@@ -35,11 +36,10 @@ export class FormularioDepartamentoComponent implements OnInit{
     usuarioDefecto:Usuario = {id:0, nombre:"NINGUNO"};//usuarios
 
     formulario:Formulario= {
-      icono:"",
+      urlIcono:"",
       grupo:this.grupoDefecto,
       nombreDeDepartamento:"",
       descripcion:"",
-      selectedImage:null,
       autoridades:[]
     }
 
@@ -60,6 +60,8 @@ export class FormularioDepartamentoComponent implements OnInit{
       this.inputUsuarioRol = this.opcionesRol[0];
       this.inputUsuario = this.opcionesUsuarios[0];
       this.usuariosdepartamento = [];
+
+      this.urlBase = 'http://localhost:8080';
     }
   
     ngOnInit(): void {
@@ -97,6 +99,7 @@ export class FormularioDepartamentoComponent implements OnInit{
           console.error('Error al obtener opciones:', error);
         }
       );
+      
     }
     private ObtenerGruposApi(){
       // Llamar a la función getRoles del servicio y obtener los datos
@@ -106,9 +109,6 @@ export class FormularioDepartamentoComponent implements OnInit{
           this.opcionesGrupoDepartamento = this.opcionesGrupoDepartamento.concat(data);
           //console.log(this.opcionesGrupoDepartamento);
           this.asignarGrupo();
-        },
-        (error:any) => {
-          console.error('Error al obtener opciones:', error);
         }
       );
       this.asignarGrupo();
@@ -128,11 +128,10 @@ export class FormularioDepartamentoComponent implements OnInit{
     }
     public inicializarFormulario(){
       this.formulario = {
-        icono:"",
+        urlIcono:"",
         grupo:this.opcionesGrupoDepartamento[0],
         nombreDeDepartamento:"",
         descripcion:"",
-        selectedImage:null,
         autoridades:[]
       }
     }
@@ -164,13 +163,12 @@ export class FormularioDepartamentoComponent implements OnInit{
 
     //Metodos para la imagen formulario
     public onFileSelected(event: any) {
-      const file = event.target.files[0];
-      this.formulario.selectedImage = file;
+      this.icono = event.target.files[0];
     }
   
     public getSelectedImageURL() {
-      if (this.formulario.selectedImage) {
-        return URL.createObjectURL(this.formulario.selectedImage);
+      if (this.icono) {
+        return URL.createObjectURL(this.icono);
       }
       return null;
     }
@@ -184,19 +182,29 @@ export class FormularioDepartamentoComponent implements OnInit{
       }
       else{
         this.formulario.autoridades = this.usuariosdepartamento.map((autoridad)=>({usuarioId:autoridad.usuario.id, rolId: autoridad.rol.id}));
-        const {icono, nombreDeDepartamento, descripcion, autoridades} = this.formulario;
-        let enviar = {icono, nombreDeDepartamento, descripcion, autoridades};
+        const {urlIcono, nombreDeDepartamento, descripcion, autoridades} = this.formulario;
+        let enviar = {urlIcono, nombreDeDepartamento, descripcion, autoridades};
         console.log(enviar);
         
         this.api.crearDepartamento(
           this.idGrupo,
           enviar,
-          (response) => { console.log('Departamento creado exitosamente', response); },// Puedes realizar acciones adicionales en caso de éxito
+          (response) => { 
+            let id = response.id;
+            let iconoAEnviar = {icono : this.icono};
+            const formData = new FormData();
+            formData.append('icono', this.icono);
+            this.api.agregarIcono(id, formData );
+            console.log('Departamento creado exitosamente', response); 
+            this.redirecionar("/departamentos/ver-departamento/" + id);
+          },// Puedes realizar acciones adicionales en caso de éxito
           (error) => { console.error('Error al crear el departamento', error); }// Puedes manejar el error de la manera que desees
-          );
+        );
       }
       
     }
+
+    
 
 }
 /*

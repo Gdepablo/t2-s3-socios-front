@@ -8,6 +8,8 @@ import { ApiService } from '../ServiciosApi/api.service';
   styleUrls: ['./card-departamento-interno.component.css']
 })
 export class CardDepartamentoInternoComponent implements OnInit{
+
+  urlBase = 'http://localhost:8080';
   static contador = 0;
   departamentoEliminado:boolean;
   @Input() data: any= {id: 0,nombreDeDepartamento:"",icono:"",descripcion:""};

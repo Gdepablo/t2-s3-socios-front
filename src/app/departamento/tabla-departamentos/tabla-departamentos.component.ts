@@ -47,11 +47,14 @@ export class TablaDepartamentosComponent implements OnInit{
   }
   
  modificarDepartamentos(){
+  let seMostrara = (Object.keys(this.gruposDep).length === 1);
+
   this.gruposDep = this.gruposDep.map(
+    
     function(objeto:any){ 
       return { 
         ...objeto, //propiedades anteriores
-        mostrar: false, //nueva propiedad
+        mostrar: seMostrara, //nueva propiedad
         cambiarEstado:function(){this.mostrar = !this.mostrar;} //nuevo metodo
       };
     }

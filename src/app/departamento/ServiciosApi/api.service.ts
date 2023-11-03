@@ -5,7 +5,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
   providedIn: 'root'
 })
 export class ApiService {
-  private base = 'http://localhost:5000';
+  private base = 'http://localhost:8080';
   private apiUrlRoles = this.base + '/departamentos/roles';
   private apiUrlGrupos = this.base + '/departamentos?formato=basico';
   private apiUrlUsuarios = this.base + '/usuarios?formato=basico';
@@ -136,9 +136,9 @@ export class ApiService {
       );
   }
 
-  agregarLogo(id : number, logo : FormData, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
+  agregarIcono(id : number, data : FormData, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
     //const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
-    this.http.post(this.apiUrlDepartamentos + `/${id}/logo` , logo).subscribe(
+    this.http.post(this.apiUrlSubDepartamento + `/${id}/icono` , data).subscribe(
         response => {
           if (successCallback) { successCallback(response); 
             

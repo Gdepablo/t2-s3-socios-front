@@ -23,6 +23,7 @@ export interface Formulario{
   styleUrls: ['./formulario-departamento-editar.component.css']
 })
 export class FormularioDepartamentoEditarComponent implements OnInit{
+  urlBase = 'http://localhost:8080';
   usuarioDefecto = {id:0, nombre: "NINGUNO"};
   opcionesRol:Array<Rol>;
   opcionesUsuarios:any;
@@ -31,7 +32,7 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
   subDepartamento: any | null = null;
   parametro: string = "";
   /*##############3#### */
-  selectedImage: File | null;
+  selectedImage: any;
   responseRoles: any[] = [];
   usuariosAsociados:any[];
   autoridades:any[];
@@ -122,7 +123,9 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
     if (this.selectedImage) {
       return URL.createObjectURL(this.selectedImage);
     }
-    return null;
+    else{
+      return this.urlBase + this.subDepartamento.icono;
+    }
   }
 
   private setearAutoridades(){
@@ -136,7 +139,7 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
     // Llamar a la función getRoles del servicio y obtener los datos
       this.api.getMicroDepartamento(
         idHijo,
-        (data) => { this.subDepartamento = data; console.log(data); this.setearAutoridades(); this.setearUsuarioAsignados();},// Maneja los datos exitosos
+        (data) => { this.subDepartamento = data;  console.log(data); this.setearAutoridades(); this.setearUsuarioAsignados();},// Maneja los datos exitosos
         (error) => { console.error(error); }// Maneja el error (opcional)
       );
     
@@ -149,6 +152,7 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
   }
 
   public editarDepartamento(){
+    
     const formulario = {
       icono: this.subDepartamento.icono,
       nombreDeDepartamento: this.subDepartamento.nombreDeDepartamento,
@@ -157,6 +161,22 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
       usuariosAsociados: this.usuariosAsociados.map(user => user.id)
     }
     console.log(formulario);
+    this.api.editarDepartamento(parseInt(this.parametro), formulario,
+    (data) => { 
+      let id = data.id;
+      
+      const formData = new FormData();
+      formData.append('icono', this.selectedImage);
+      this.api.agregarIcono(id, formData );
+      console.log(data); 
+      this.redirecionar("/departamentos/ver-departamento/" + this.parametro)},
+    (error) => { console.error(error); }
+    );
+
+  }
+
+  redirecionar(url:string){
+    window.location.href = url;
   }
 
   public regresarDepartamentos(){
