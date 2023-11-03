@@ -77,6 +77,8 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
       (data:any) => {
         // Aquí asumes que data es un array de objetos con propiedades 'value' y 'label'
         this.opcionesRol = this.opcionesRol.concat(data);
+        
+        console.log("Exito en obtener roles");
         console.log(this.opcionesRol);
       },
       (error:any) => {
@@ -92,10 +94,12 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
       (data:any) => {
         // Aquí asumes que data es un array de objetos con propiedades 'value' y 'label'
         this.opcionesUsuarios = this.opcionesUsuarios.concat(data);
-        
+        console.log("Exito en obtener usuarios");
+        console.log(this.opcionesUsuarios);
       },
       (error:any) => {
         console.error('Error al obtener opciones:', error);
+        
       }
     );
   }
