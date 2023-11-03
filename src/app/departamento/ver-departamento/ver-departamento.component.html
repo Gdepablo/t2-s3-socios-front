@@ -13,7 +13,7 @@
     </div>
     <br>
     <div *ngIf="info && !noExiste" class="container-view-dep">
-        <img [src]="info.icono" alt="Imagen_log" class="container-img-dep">
+        <img [src]="getImagen()" alt="Imagen_log" class="container-img-dep">
         <div class="container-view-info">
             <div class="dep-nombre-title">
                 <h1 class="row-dep-info text-center title-text">{{info.nombreDeDepartamento}}</h1>

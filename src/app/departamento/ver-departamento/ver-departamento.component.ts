@@ -7,7 +7,7 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./ver-departamento.component.css']
 })
 export class VerDepartamentoComponent implements OnInit {
-
+  private urlApi: string = "https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar"
   info: any | null;
   parametro: string = "";
   noExiste: boolean;
@@ -32,5 +32,8 @@ export class VerDepartamentoComponent implements OnInit {
       console.log("Parametro: ", this.parametro);
     });
     this.traerInfo(parseInt(this.parametro));
+  }
+  getImagen(){
+    return this.urlApi + this.info.icono;
   }
 }
