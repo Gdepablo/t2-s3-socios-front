@@ -54,8 +54,8 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
 
   constructor(private apiService:APIService,private api: ApiService, private router: Router,private toastr: ToastrService) {
     
-    this.opcionesRol = [this.rolDefecto];
-    this.opcionesUsuarios = [this.usuarioDefecto];
+    this.opcionesRol = [];
+    this.opcionesUsuarios = [];
    
 
     this.inputGrupoNombre="";
@@ -113,7 +113,7 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
   }
 
   agregarUsuario(){
-    if(this.inputUsuario.id !== 0 ){
+    if(this.inputUsuario && this.inputUsuario.id !== 0 ){
       this.usuariosDepartamento.push({usuario:this.inputUsuario, rol:this.inputUsuarioRol});
       console.log("lISTA:",this.inputUsuarioRol);
       console.log("Usuarios Departamentos: ",this.usuariosDepartamento);
