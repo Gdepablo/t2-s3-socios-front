@@ -73,27 +73,4 @@
         <button type="button" class="btnCancelar">CANCELAR</button>
     </div>
     
-    <div>
-        <p>Datos de Grupo</p>
-        <p>Nombre Grupo: {{inputGrupoNombre}}</p>
-        <p>Descripcion Grupo: {{inputGrupoDescripcion}} </p>
-        <p>Datos Usuario</p>
-        <ul>
-        <li *ngFor="let usuario of listarUsuarios()">
-            <div class="row-li-users">
-                <span><strong>Usuario: </strong>
-                    <span *ngIf="!usuario.editando">{{usuario.nombre}}</span>
-                    <input class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.nombre" />
-                  </span>
-                  <span><strong>Rol Asignado: </strong>
-                    <span *ngIf="!usuario.editando">{{usuario.rol}}</span>
-                    <select class="editarUsuario" *ngIf="usuario.editando" [(ngModel)]="usuario.rol">
-                      <option *ngFor="let rol of opcionesRol" [value]="rol.rol">{{ rol.rol }}</option>
-                    </select>
-                </span>
-            </div>
-        </li>
-        </ul>
-    </div> 
-    
 </div>
