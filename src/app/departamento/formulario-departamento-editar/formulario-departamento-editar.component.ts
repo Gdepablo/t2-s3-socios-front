@@ -23,7 +23,7 @@ export interface Formulario{
   styleUrls: ['./formulario-departamento-editar.component.css']
 })
 export class FormularioDepartamentoEditarComponent implements OnInit{
-  urlBase = 'http://localhost:8080';
+  urlBase = 'https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar';
   usuarioDefecto = {id:0, nombre: "NINGUNO"};
   opcionesRol:Array<Rol>;
   opcionesUsuarios:any;
@@ -43,12 +43,12 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
   selectedAutoridadRol: any;
 
   constructor(private apiService:APIService, private route: ActivatedRoute, private api: ApiService){
-    this.opcionesRol = [this.rolDefecto];
+    this.opcionesRol = [];
     this.autoridades = [];
     this.usuariosAsociados = [];
     this.selectedImage = null;
     this.selectedUser = this.usuarioDefecto;
-    this.opcionesUsuarios = [this.usuarioDefecto];
+    this.opcionesUsuarios = [];
     this.selectedAutoridadUser = this.usuarioDefecto;
     this.selectedAutoridadRol = this.rolDefecto;
     this.editar = false;
