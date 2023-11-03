@@ -172,6 +172,22 @@ export class ApiService {
       );
   }
     /************************************USO ESPECIFICO PARA GRUPOS*************************************/
+  //GET GRUPO
+  getGrupo(id : number, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
+      //const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
+      const ruta = this.apiUrlDepartamentos + `/${id}`
+      this.http.get(ruta).subscribe(
+          response => {
+            if (successCallback) { successCallback(response); }
+            return;
+          },
+          error => {
+            console.log(error);
+            if (errorCallback) { errorCallback(error); }
+            return;
+          }
+        );
+    }  
   // POST GRUPO
   //Post crear GRUPO
   crearGrupo(data: any, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
