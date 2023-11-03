@@ -7,7 +7,7 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./ver-departamento.component.css']
 })
 export class VerDepartamentoComponent implements OnInit {
-  private urlApi: string = "https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar"
+  private urlApi: string = "http://localhost:8080"
   info: any | null;
   parametro: string = "";
   noExiste: boolean;
