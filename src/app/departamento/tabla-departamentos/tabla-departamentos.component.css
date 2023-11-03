@@ -26,7 +26,7 @@
     align-items: center;
 }
 .row-data{
-    width: 250px;
+    width: 350px;
     text-align: start;
     height: 2.5rem;
     display: flex;
@@ -70,14 +70,14 @@
     padding-top: 15px;
     padding-bottom: 15px;
     height: auto;
-    width: 100%;
+    width: 1126px;
     display: flex;
     justify-content: space-around;
     align-items: center;
 }
 
 .container-group-description {
-    flex: 1;
+    width: 70%;
 }
 
 .container-group-description > p {
@@ -89,7 +89,7 @@
 }
 
 .container-group-authorities {
-    width: 400px;
+    width: 30%;
     align-self: stretch;
     display: flex;
     flex-direction: column;
