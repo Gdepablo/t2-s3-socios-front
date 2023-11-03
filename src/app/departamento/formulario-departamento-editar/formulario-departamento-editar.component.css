@@ -258,3 +258,13 @@
   #image-input {
     display: none;
   }
+
+.btn-agregar-user{
+    background-color: white;
+    border: 1px solid #67b4c0;
+    color: #67b4c0;
+}
+.btn-agregar-user:hover{
+    background-color: #67b4c0;
+    color: white;
+}
