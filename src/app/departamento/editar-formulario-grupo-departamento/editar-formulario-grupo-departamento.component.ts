@@ -5,6 +5,8 @@
   import { OnInit } from '@angular/core';
   import { APIService } from '../ServiciosApi/services-api.service';
   import { ApiService } from '../ServiciosApi/api.service';
+import { getgroups } from 'process';
+import { ActivatedRoute } from '@angular/router';
 
   export interface Rol{ id:number; rol:string;} 
   export interface Usuario { id: number; nombre: string; }
@@ -26,7 +28,7 @@
     inputUsuarioRol:Rol;
     opcionesRol:Array<Rol>;//rol
     rolDefecto:Rol = {id:0, rol:"Seleccione el Rol"};
-
+    parametro: string = "";
 
     opcionesUsuarios:Array<Usuario>;//usuarios
     inputUsuario:Usuario;
@@ -49,17 +51,20 @@
       autoridades:[]
     }
     
-    constructor(private apiService: APIService, private ApiService:ApiService ){
-      this.opcionesRol = [this.rolDefecto];
+    grupoInformacion: any
+
+    constructor(private apiService: APIService, private ApiService:ApiService, private route: ActivatedRoute ){
+      this.opcionesRol = [];
       this.inputUsuarioRol = this.opcionesRol[0];
 
-      this.opcionesUsuarios = [this.usuarioDefecto];
+      this.opcionesUsuarios = [];
       this.inputUsuario = this.opcionesUsuarios[0];
+
+      this.grupoInformacion = null;
 
       this.inputGrupoNombre=grupo.name;
       this.inputGrupoDescripcion=grupo.description;
       this.listarGrupoUsuarios=grupo.usuarios;
-      
       this.inputUsuarioNombre="";
       console.log("Listar Usuario: ",this.listarGrupoUsuarios);
     }
@@ -69,7 +74,27 @@
     ngOnInit(): void {
       this.ObtenerRolesApi();
       this.ObtenerUsuariosApi();
+      this.obtenerId();
       const cantidadElementos = this.listarGrupoUsuarios.length;
+    }
+
+    private obtenerId(){
+      this.route.paramMap.subscribe(params => {
+        let id = params.get('id');
+        this.parametro = id? id: "" ; // 'id' es el nombre del parámetro definido en la ruta
+        console.log("mi grupo id: ", this.parametro);
+      });
+      this.ObtenerGrupo(parseInt(this.parametro));
+
+    }
+    private ObtenerGrupo(idHijo: number){
+      // Llamar a la función getRoles del servicio y obtener los datos
+        this.ApiService.getGrupo(
+          idHijo,
+          (data) => { this.grupoInformacion = data; console.log("Grupo: ",data); },// Maneja los datos exitosos
+          (error) => { console.error(error); }// Maneja el error (opcional)
+        );
+      
     }
     private ObtenerRolesApi(){
       // Llamar a la función getRoles del servicio y obtener los datos

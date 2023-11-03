@@ -13,17 +13,17 @@
     </div>
     <br>
     <!--Caja 2 --> 
-    <div class="font-Monserrat box2">
+    <div *ngIf="grupoInformacion" class="font-Monserrat box2">
         <h2>Datos de grupo</h2>
         <br>
         <div class="box2-hijo">
             <h3 class="font-Monserrat" >Nombre</h3>
-            <input class="caja-input" [(ngModel)]="inputGrupoNombre" />
+            <input class="caja-input" [(ngModel)]="grupoInformacion.nombreDeDepartamento" />
         </div>    
         <br>
         <div class="box2-hijo">
             <h3 class="font-Monserrat">Descripción</h3>
-            <input class="caja-input" [(ngModel)]="inputGrupoDescripcion" />
+            <input class="caja-input" [(ngModel)]="grupoInformacion.descripcion" />
         </div>
     </div>
      <!--Caja 3 --> 
