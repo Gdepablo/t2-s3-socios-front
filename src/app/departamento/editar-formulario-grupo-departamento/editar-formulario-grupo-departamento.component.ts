@@ -4,6 +4,7 @@
   import { FormsModule } from '@angular/forms';
   import { OnInit } from '@angular/core';
   import { APIService } from '../ServiciosApi/services-api.service';
+  import { ApiService } from '../ServiciosApi/api.service';
 
   export interface Rol{ id:number; rol:string;} 
   export interface Usuario { id: number; nombre: string; }
@@ -48,7 +49,7 @@
       autoridades:[]
     }
     
-    constructor(private apiService: APIService){
+    constructor(private apiService: APIService, private ApiService:ApiService ){
       this.opcionesRol = [this.rolDefecto];
       this.inputUsuarioRol = this.opcionesRol[0];
 
@@ -162,6 +163,18 @@
       this.formularioEnviar.nombreDeDepartamento=this.inputGrupoNombre;
       this.formularioEnviar.descripcion=this.inputGrupoDescripcion;
       console.log(this.formularioEnviar);
+    }
+
+    editarGrupo(id: number, data: any) {
+      this.ApiService.editarGrupo(id, data, this.successCallback, this.errorCallback);
+    }
+  
+    successCallback(response: any) {
+      // Maneja la respuesta exitosa aquí
+    }
+  
+    errorCallback(error: any) {
+      // Maneja los errores aquí
     }
   }
  
