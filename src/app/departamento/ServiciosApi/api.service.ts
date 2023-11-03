@@ -5,7 +5,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
   providedIn: 'root'
 })
 export class ApiService {
-  private base = 'https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar';
+  private base = 'http://localhost:8080';
   private apiUrlRoles = this.base + '/departamentos/roles';
   private apiUrlGrupos = this.base + '/departamentos?formato=basico';
   private apiUrlUsuarios = this.base + '/usuarios?formato=basico';

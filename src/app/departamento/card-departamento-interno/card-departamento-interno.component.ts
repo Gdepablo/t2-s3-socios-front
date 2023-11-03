@@ -9,7 +9,7 @@ import { ApiService } from '../ServiciosApi/api.service';
 })
 export class CardDepartamentoInternoComponent implements OnInit{
 
-  urlBase = 'https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar';
+  urlBase = 'http://localhost:8080';
   static contador = 0;
   departamentoEliminado:boolean;
   @Input() data: any= {id: 0,nombreDeDepartamento:"",icono:"",descripcion:""};

@@ -23,7 +23,7 @@ export interface Formulario{
   styleUrls: ['./formulario-departamento-editar.component.css']
 })
 export class FormularioDepartamentoEditarComponent implements OnInit{
-  urlBase = 'https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar';
+  urlBase = 'http://localhost:8080';
   usuarioDefecto = {id:0, nombre: "NINGUNO"};
   opcionesRol:Array<Rol>;
   opcionesUsuarios:any;
