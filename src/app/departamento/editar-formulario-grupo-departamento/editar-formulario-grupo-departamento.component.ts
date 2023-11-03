@@ -163,6 +163,7 @@
       this.formularioEnviar.nombreDeDepartamento=this.inputGrupoNombre;
       this.formularioEnviar.descripcion=this.inputGrupoDescripcion;
       console.log(this.formularioEnviar);
+      this.editarGrupo(1,this.formularioEnviar)
     }
 
     editarGrupo(id: number, data: any) {
@@ -170,11 +171,11 @@
     }
   
     successCallback(response: any) {
-      // Maneja la respuesta exitosa aquí
+      console.log("Se hizo un put exitosamente");
     }
   
     errorCallback(error: any) {
-      // Maneja los errores aquí
+      console.log("No se pudo hacer el put:ERROR");
     }
   }
  

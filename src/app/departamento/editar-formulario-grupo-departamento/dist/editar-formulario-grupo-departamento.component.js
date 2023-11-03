@@ -123,15 +123,16 @@ var EditarFormularioGrupoDepartamentoComponent = /** @class */ (function () {
         this.formularioEnviar.nombreDeDepartamento = this.inputGrupoNombre;
         this.formularioEnviar.descripcion = this.inputGrupoDescripcion;
         console.log(this.formularioEnviar);
+        this.editarGrupo(1, this.formularioEnviar);
     };
     EditarFormularioGrupoDepartamentoComponent.prototype.editarGrupo = function (id, data) {
         this.ApiService.editarGrupo(id, data, this.successCallback, this.errorCallback);
     };
     EditarFormularioGrupoDepartamentoComponent.prototype.successCallback = function (response) {
-        // Maneja la respuesta exitosa aquí
+        console.log("Se hizo un put exitosamente");
     };
     EditarFormularioGrupoDepartamentoComponent.prototype.errorCallback = function (error) {
-        // Maneja los errores aquí
+        console.log("No se pudo hacer el put:ERROR");
     };
     EditarFormularioGrupoDepartamentoComponent = __decorate([
         core_1.Component({
