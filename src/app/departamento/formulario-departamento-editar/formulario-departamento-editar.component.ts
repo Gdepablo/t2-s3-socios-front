@@ -41,6 +41,7 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
   selectedUser: any;
   selectedAutoridadUser: any;
   selectedAutoridadRol: any;
+  imagenCargada:boolean;
 
   constructor(private apiService:APIService, private route: ActivatedRoute, private api: ApiService){
     this.opcionesRol = [];
@@ -52,6 +53,7 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
     this.selectedAutoridadUser = this.usuarioDefecto;
     this.selectedAutoridadRol = this.rolDefecto;
     this.editar = false;
+    this.imagenCargada = false;
   }
 
   ngOnInit(): void {
@@ -121,13 +123,15 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
 
   public getSelectedImageURL() {
     if (this.selectedImage) {
-      return URL.createObjectURL(this.selectedImage);
+      let url = URL.createObjectURL(this.selectedImage);
+      console.log("se cargo la imagen");
+      return url;
     }
     else{
       return this.urlBase + this.subDepartamento.icono;
     }
   }
-
+  
   private setearAutoridades(){
     let dep_auto = this.subDepartamento.autoridades;
     this. autoridades = dep_auto.map((autoridad: any) => (
