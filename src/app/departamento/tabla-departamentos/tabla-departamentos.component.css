@@ -27,7 +27,7 @@
 }
 .row-data{
     width: 250px;
-    text-align: center;
+    text-align: start;
     height: 2.5rem;
     display: flex;
     justify-content: center;
