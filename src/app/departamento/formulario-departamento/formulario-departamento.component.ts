@@ -61,7 +61,7 @@ export class FormularioDepartamentoComponent implements OnInit{
       this.inputUsuario = this.opcionesUsuarios[0];
       this.usuariosdepartamento = [];
 
-      this.urlBase = 'http://localhost:8080';
+      this.urlBase = 'https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar';
     }
   
     ngOnInit(): void {
