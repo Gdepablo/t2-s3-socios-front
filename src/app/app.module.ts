@@ -25,11 +25,16 @@ import { FormularioSuperDepartamentoDepartamentoComponent } from './departamento
 import { ModalInfoComponent } from './departamento/modal-info/modal-info.component';
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'; // Importa BrowserAnimationsModule
-import { ToastrModule } from 'ngx-toastr'; // Importa ToastrModule
+import { ToastrModule } from 'ngx-toastr';
+import { EventosComponent } from './eventos/eventos.component';
+import { CrearEventoComponent } from './eventos/vistas/crear-evento/crear-evento.component';
+import { VerEventoComponent } from './eventos/vistas/ver-evento/ver-evento.component';
+import { LoadingComponent } from './eventos/componentes/loading/loading.component';
+
 
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent],
+  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent, EventosComponent, CrearEventoComponent, VerEventoComponent, LoadingComponent],
   imports: [
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
