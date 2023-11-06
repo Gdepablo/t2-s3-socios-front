@@ -1,0 +1,9 @@
+.btn-copal{
+    background-color: white;
+    color: #67b4c0;
+    border: 1px solid #67b4c0;
+}
+.btn-copal:hover{
+    background-color: #67b4c0;
+    color: white;
+}
