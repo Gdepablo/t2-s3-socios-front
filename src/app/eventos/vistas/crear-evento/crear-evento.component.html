@@ -1,1 +1,177 @@
-<p>crear-evento works!</p>
+<div class="relative overflow-x-auto max-w-[1126px] mx-auto">
+    <div>
+        <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6 justify-center">
+          Gestion de Eventos
+        </h1>
+    </div>
+</div>
+<br>
+<!--Zona del formulario-->
+<div class="relative overflow-x-auto max-w-[1126px] mx-auto">
+    <div class="back-container mb-3">
+        <a href="/eventos" class="btn btn-copal"> Regresar</a>    
+    </div>
+
+    <div class="container-title">
+        <h1 class="flex w-full mx-auto font-Monserrat  justify-center title-form">
+          Agregar Evento
+        </h1>
+    </div>
+    <!--FORMULARIO DE CREAR EVENTO-->
+    <div class="container-formulario">
+        <br>
+        <div class="detalles-evento">
+            <!--primera linea NOMBRES-->
+            <div class="row-input">
+                <div class="row-middle">
+                    <label  class="text-nowrap size-text-23 font-Monserrat">Nombre del Evento:</label>
+                    <input type="text" class=" size-text-23 space-total copal-custom font-Monserrat">
+                </div>
+                <div class="row-middle">
+                    <label class="text-nowrap size-text-23 font-Monserrat">Organizador:</label>
+                    <select class=" size-text-23 space-total copal-custom font-Monserrat">
+                        <option value="1" class="option-select size-text-23 font-Monserrat" >uno</option>
+                        <option value="2" class="option-select size-text-23">dos</option>
+                        <option value="3" class="option-select size-text-23">tres</option>
+                    </select>
+                </div>
+            </div>
+            <!--segunda linea FECHAS-->
+            <div class="row-input">
+                <div class="row-middle">
+                    <label  class="text-nowrap size-text-23 font-Monserrat">Fecha de inicio:</label>
+                    <input type="date" class=" size-text-23 space-total copal-custom font-Monserrat">
+                </div>
+                <div class="row-middle">
+                    <label  class="text-nowrap size-text-23 font-Monserrat">Fecha finalización:</label>
+                    <input type="date"  class=" size-text-23 space-total copal-custom font-Monserrat">
+                </div>
+            </div>
+            <!--tercera linea HORARIOS-->
+            <div class="row-input">
+                <div class="row-middle">
+                    <label  class="text-nowrap size-text-23 font-Monserrat">Hora Inicio:</label>
+                    <input type="time" class=" size-text-23 space-total copal-custom font-Monserrat" step="1800">
+                </div>
+                <div class="row-middle">
+                    <label  class="text-nowrap size-text-23 font-Monserrat">Hora finalización:</label>
+                    <input type="time"  class=" size-text-23 space-total copal-custom font-Monserrat" step="1800">
+                </div>
+            </div>
+            <!--CARGA DE LA IMAGEN-->
+            <div class="container-imagen">
+                <button class="btn btn-copal"> CARGAR IMAGEN DEL EVENTO </button>
+            </div>
+            <!--Carga de la descripcion-->
+            <div class="container-descripcion">
+                <label class="text-nowrap size-text-23 font-Monserrat">Descripcion:</label>
+                <textarea rows="3" class="size-text-23 font-Monserrat descripcion-copal" placeholder="Escribe algo aquí..."></textarea>
+            </div>
+        </div>
+    </div>
+    <br>
+    <!--DONDE SE REALIZARA EL EVENTO-->
+    <div class="container-title">
+        <h1 class="flex w-full mx-auto font-Monserrat  justify-center title-form">
+          Lugar del Evento
+        </h1>
+    </div>
+    <br>
+    <!--Modalidad del evento-->
+    <div class="container-ubicacion">
+        <div class="row-input">
+            <div class="row-middle">
+                <label class="text-nowrap size-text-23 font-Monserrat">Modalidad:</label>
+                <select class=" size-text-23 space-total copal-custom font-Monserrat">
+                    <option value="1" class="option-select size-text-23 font-Monserrat" >uno</option>
+                    <option value="2" class="option-select size-text-23">dos</option>
+                    <option value="3" class="option-select size-text-23">tres</option>
+                </select>
+            </div>
+        </div>
+        <!--link reunion-->
+        <div class="row-input">
+            <div class="row-middle">
+                <label  class="text-nowrap size-text-23 font-Monserrat">Link Reunion:</label>
+                <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat">
+            </div>
+        </div>
+        <!--direccion del evento-->
+        <div class="container-direccion">
+            <div class="row-input">
+                <div class="row-middle">
+                    <label  class="text-nowrap size-text-23 font-Monserrat">Provincia:</label>
+                    <select class=" size-text-23 space-total copal-custom font-Monserrat">
+                        <option value="1" class="option-select size-text-23 font-Monserrat" >uno</option>
+                        <option value="2" class="option-select size-text-23">dos</option>
+                        <option value="3" class="option-select size-text-23">tres</option>
+                    </select>
+                </div>
+                <div class="row-middle">
+                    <label class="text-nowrap size-text-23 font-Monserrat">Localidad:</label>
+                    <select class=" size-text-23 space-total copal-custom font-Monserrat">
+                        <option value="1" class="option-select size-text-23 font-Monserrat" >uno</option>
+                        <option value="2" class="option-select size-text-23">dos</option>
+                        <option value="3" class="option-select size-text-23">tres</option>
+                    </select>
+                </div>
+            </div>   
+        </div>
+
+        <div class="row-input">
+            <div class="row-middle">
+                <label  class="text-nowrap size-text-23 font-Monserrat">Calle:</label>
+                <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat">
+            </div>
+            <div class="row-middle">
+                <label  class="text-nowrap size-text-23 font-Monserrat">Altura:</label>
+                <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat">
+            </div>
+        </div>
+
+        <div class="row-input">
+            <div class="row-middle">
+                <label  class="text-nowrap size-text-23 font-Monserrat">Departamento:</label>
+                <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat">
+            </div>
+            <div class="row-middle">
+                <label  class="text-nowrap size-text-23 font-Monserrat">Nro. Piso:</label>
+                <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat">
+            </div>
+        </div>
+    </div>
+    <br>
+    <br>
+    <div class="container-send">
+        <div class="container-actions">
+            <button class="btn btn-copal-2 custom-send">CREAR EVENTO</button>
+            <button class="btn btn-copal custom-send">CANCELAR</button>
+        </div>
+    </div>
+</div>
+<br>
+<br>
+<!-- SECCION DEL MODAL -->
+<!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        Launch demo modal
+    </button>
+    
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            ...
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+        </div>
+    </div>

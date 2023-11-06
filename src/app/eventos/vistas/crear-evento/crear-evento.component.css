@@ -1,0 +1,140 @@
+.title-form{
+    background-color: #283549;
+    color: white;
+    height: 25px;
+    font-size: 23px;
+    font-weight: bold;
+}
+.container-title{
+    background-color: #283549;
+    height: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/*formulario*/
+.container-formulario{
+    height: auto;
+    width: 100%;
+}
+.detalles-evento{
+    height: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 25px;
+}
+.row-input{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.row-middle{
+    width: 550px;
+    height: auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.container-imagen{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.container-descripcion{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;    
+}
+.descripcion-copal{
+    height: auto;
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #67b4c0;
+}
+
+.container-ubicacion{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 25px;
+}
+.container-direccion{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container-send{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container-actions{
+    width: 600px;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.custom-send{
+    width: 250px;
+}
+/* customizaciones propias*/
+.text-nowrap{
+    text-wrap: nowrap;
+}
+.size-auto{
+    width: auto;
+}
+.space-total{
+    width: 100%;
+}
+.size-text-23{
+    font-size: 20px;
+}
+.option-select{
+    width: inherit;
+}
+.copal-custom{
+    border: none;
+    border-bottom: 2px solid #67b4c0;
+}
+.btn-copal{
+    background-color: white;
+    color: #67b4c0;
+    border: 1px solid #67b4c0;
+}
+.btn-copal:hover{
+    background-color: #67b4c0;
+    color: white;
+}
+.btn-copal-2{
+    background-color: #67b4c0;
+    color: white;
+}
+.btn-copal-2:hover{
+    background-color: white;
+    color: #67b4c0;
+    border: 1px solid #67b4c0;
+}
