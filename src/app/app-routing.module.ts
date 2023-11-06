@@ -14,6 +14,9 @@ import { EditarFormularioGrupoDepartamentoComponent } from "./departamento/edita
 import { FormularioDepartamentoEditarComponent } from "./departamento/formulario-departamento-editar/formulario-departamento-editar.component";
 import { VerDepartamentoComponent } from "./departamento/ver-departamento/ver-departamento.component";
 import { FormularioSuperDepartamentoDepartamentoComponent } from "./departamento/formulario-super-departamento-departamento/formulario-super-departamento-departamento.component";
+import { EventosComponent } from "./eventos/eventos.component";
+import { CrearEventoComponent } from "./eventos/vistas/crear-evento/crear-evento.component";
+import { VerEventoComponent } from "./eventos/vistas/ver-evento/ver-evento.component";
 
 const routes: Routes = [
   //Inicio gestion de Socios
@@ -41,6 +44,11 @@ const routes: Routes = [
       {path:"agregar-grupo", component:FormularioSuperDepartamentoDepartamentoComponent}
     ]
   },
+  {path:"eventos", children:[
+    {path: "", component: EventosComponent},
+    {path:"crear-evento", component: CrearEventoComponent},
+    {path:"ver-evento/:id", component: VerEventoComponent}
+  ]},
   // Fin gestion de socios
   { path: "**", component: PageNotFoundComponent }, // Not found
 ];
