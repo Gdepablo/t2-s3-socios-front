@@ -79,8 +79,10 @@
     width: 100%;
     height: auto;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 25px;
 }
 
 .container-send{
@@ -99,6 +101,23 @@
 }
 .custom-send{
     width: 250px;
+}
+
+.center-info{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.center-body{
+    width: 85%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
 }
 /* customizaciones propias*/
 .text-nowrap{
@@ -137,4 +156,47 @@
     background-color: white;
     color: #67b4c0;
     border: 1px solid #67b4c0;
+}
+
+.visibleModal{
+    display: block;
+    background-color: rgba(0, 0, 0, 0.5); /* Color de fondo con transparencia */
+}
+.text-bold{
+    font-weight: bold;
+}
+.btn-close-copal{
+    background-color: #67b4c0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: white;
+}
+.row-input-copy{
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+.adaptarse{
+    flex: 1;
+}
+.custom-icon{
+    font-size: 23;
+}
+.text-center{
+    text-align: center;
+}
+.centered-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+.text-danger{
+    color: red;
+}
+.text-link{
+    color: blue;
 }

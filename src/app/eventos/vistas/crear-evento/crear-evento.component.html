@@ -17,6 +17,7 @@
           Agregar Evento
         </h1>
     </div>
+
     <!--FORMULARIO DE CREAR EVENTO-->
     <div class="container-formulario">
         <br>
@@ -25,38 +26,54 @@
             <div class="row-input">
                 <div class="row-middle">
                     <label  class="text-nowrap size-text-23 font-Monserrat">Nombre del Evento:</label>
-                    <input type="text" class=" size-text-23 space-total copal-custom font-Monserrat">
+                    <input type="text" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="nombre" required>
                 </div>
                 <div class="row-middle">
                     <label class="text-nowrap size-text-23 font-Monserrat">Organizador:</label>
-                    <select class=" size-text-23 space-total copal-custom font-Monserrat">
+                    <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="departamento">
                         <option value="1" class="option-select size-text-23 font-Monserrat" >uno</option>
                         <option value="2" class="option-select size-text-23">dos</option>
                         <option value="3" class="option-select size-text-23">tres</option>
                     </select>
                 </div>
             </div>
+            <div *ngIf="errores.nombre !== '' || errores.departamento!==''" class="row-input">
+                <p class="row-middle text-danger">{{errores.nombre}}</p>
+                <p class="row-middle text-danger">{{errores.departamento}}</p>
+            </div>
             <!--segunda linea FECHAS-->
             <div class="row-input">
                 <div class="row-middle">
                     <label  class="text-nowrap size-text-23 font-Monserrat">Fecha de inicio:</label>
-                    <input type="date" class=" size-text-23 space-total copal-custom font-Monserrat">
+                    <input type="date" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="fechaInicio">
                 </div>
                 <div class="row-middle">
                     <label  class="text-nowrap size-text-23 font-Monserrat">Fecha finalización:</label>
-                    <input type="date"  class=" size-text-23 space-total copal-custom font-Monserrat">
+                    <input type="date"  class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="fechaFin">
                 </div>
+            </div>
+            <div *ngIf="errores.fechaInicio!== '' || errores.fechaFin!==''" class="row-input">
+                <p class="row-middle text-danger">{{errores.fechaInicio}}</p>
+                <p class="row-middle text-danger">{{errores.fechaFin}}</p>
             </div>
             <!--tercera linea HORARIOS-->
             <div class="row-input">
                 <div class="row-middle">
                     <label  class="text-nowrap size-text-23 font-Monserrat">Hora Inicio:</label>
-                    <input type="time" class=" size-text-23 space-total copal-custom font-Monserrat" step="1800">
+                    <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="horaInicio">
+                        <option *ngFor="let tiempo of generarTiempos(); let i = index" [value]="tiempo">{{ i === 0 ? tiempo : tiempo.substring(0,5) }}</option>
+                    </select>
                 </div>
                 <div class="row-middle">
                     <label  class="text-nowrap size-text-23 font-Monserrat">Hora finalización:</label>
-                    <input type="time"  class=" size-text-23 space-total copal-custom font-Monserrat" step="1800">
+                    <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="horaFin">
+                        <option *ngFor="let tiempo of generarTiempos(); let i = index" [value]="tiempo">{{ i === 0 ? tiempo : tiempo.substring(0,5) }}</option>
+                    </select>
                 </div>
+            </div>
+            <div *ngIf="errores.horaInicio!== '' || errores.horaFin!==''" class="row-input">
+                <p class="row-middle text-danger">{{errores.horaInicio}}</p>
+                <p class="row-middle text-danger">{{errores.horaFin}}</p>
             </div>
             <!--CARGA DE LA IMAGEN-->
             <div class="container-imagen">
@@ -65,7 +82,11 @@
             <!--Carga de la descripcion-->
             <div class="container-descripcion">
                 <label class="text-nowrap size-text-23 font-Monserrat">Descripcion:</label>
-                <textarea rows="3" class="size-text-23 font-Monserrat descripcion-copal" placeholder="Escribe algo aquí..."></textarea>
+                <textarea rows="3" class="size-text-23 font-Monserrat descripcion-copal" placeholder="Escribe algo aquí..." [(ngModel)]="descripcion">
+                </textarea>
+            </div>
+            <div *ngIf="errores.descripcion!== ''" class="row-input">
+                <p class="row-middle text-danger">{{errores.descripcion}}</p>
             </div>
         </div>
     </div>
@@ -82,26 +103,30 @@
         <div class="row-input">
             <div class="row-middle">
                 <label class="text-nowrap size-text-23 font-Monserrat">Modalidad:</label>
-                <select class=" size-text-23 space-total copal-custom font-Monserrat">
-                    <option value="1" class="option-select size-text-23 font-Monserrat" >uno</option>
-                    <option value="2" class="option-select size-text-23">dos</option>
-                    <option value="3" class="option-select size-text-23">tres</option>
+                <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="tipoDeEvento" (ngModelChange)="valorCambiadoTipoEvento()">
+                    <option *ngFor="let tipo of opcionesTipoEvento" [value]="tipo" class="option-select size-text-23 font-Monserrat" >{{tipo}}</option>
                 </select>
             </div>
         </div>
+        <div *ngIf="errores.tipoEvento" class="row-input">
+            <p class="row-middle text-danger">{{errores.tipoEvento}}</p>
+        </div>
         <!--link reunion-->
-        <div class="row-input">
+        <div *ngIf="urlEncuentro!==null" class="row-input">
             <div class="row-middle">
                 <label  class="text-nowrap size-text-23 font-Monserrat">Link Reunion:</label>
-                <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat">
+                <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="urlEncuentro">
             </div>
         </div>
+        <div *ngIf="errores.urlEncuentro !== ''" class="row-input">
+            <p class="row-middle text-danger">{{errores.urlEncuentro}}</p>
+        </div>
         <!--direccion del evento-->
-        <div class="container-direccion">
+        <div *ngIf="ubicacion" class="container-direccion">
             <div class="row-input">
                 <div class="row-middle">
                     <label  class="text-nowrap size-text-23 font-Monserrat">Provincia:</label>
-                    <select class=" size-text-23 space-total copal-custom font-Monserrat">
+                    <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.provincia">
                         <option value="1" class="option-select size-text-23 font-Monserrat" >uno</option>
                         <option value="2" class="option-select size-text-23">dos</option>
                         <option value="3" class="option-select size-text-23">tres</option>
@@ -109,69 +134,89 @@
                 </div>
                 <div class="row-middle">
                     <label class="text-nowrap size-text-23 font-Monserrat">Localidad:</label>
-                    <select class=" size-text-23 space-total copal-custom font-Monserrat">
+                    <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.localidad">
                         <option value="1" class="option-select size-text-23 font-Monserrat" >uno</option>
                         <option value="2" class="option-select size-text-23">dos</option>
                         <option value="3" class="option-select size-text-23">tres</option>
                     </select>
                 </div>
-            </div>   
+            </div> 
+            <div *ngIf="errores.ubicacionProvincia!== '' || errores.ubicacionLocalidad!==''" class="row-input">
+                <p class="row-middle text-danger">{{errores.ubicacionProvincia}}</p>
+                <p class="row-middle text-danger">{{errores.ubicacionLocalidad}}</p>
+            </div>
+
+            <div class="row-input">
+                <div class="row-middle">
+                    <label  class="text-nowrap size-text-23 font-Monserrat">Calle:</label>
+                    <input type="text" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.calle">
+                </div>
+                <div class="row-middle">
+                    <label  class="text-nowrap size-text-23 font-Monserrat">Altura:</label>
+                    <input type="number" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.altura">
+                </div>
+            </div>  
+            <div *ngIf="errores.ubicacionCalle!== '' || errores.ubicacionAltura!==''" class="row-input">
+                <p class="row-middle text-danger">{{errores.ubicacionCalle}}</p>
+                <p class="row-middle text-danger">{{errores.ubicacionAltura}}</p>
+            </div>
+            <div class="row-input">
+                <div class="row-middle">
+                    <label  class="text-nowrap size-text-23 font-Monserrat">Nro. Piso:</label>
+                    <input type="number" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.piso">
+                </div>
+                <div class="row-middle">
+                    <label  class="text-nowrap size-text-23 font-Monserrat">Codigo Postal:</label>
+                    <input type="number" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.codigoPostal">
+                </div>
+            </div>
         </div>
 
-        <div class="row-input">
-            <div class="row-middle">
-                <label  class="text-nowrap size-text-23 font-Monserrat">Calle:</label>
-                <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat">
-            </div>
-            <div class="row-middle">
-                <label  class="text-nowrap size-text-23 font-Monserrat">Altura:</label>
-                <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat">
-            </div>
-        </div>
 
-        <div class="row-input">
-            <div class="row-middle">
-                <label  class="text-nowrap size-text-23 font-Monserrat">Departamento:</label>
-                <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat">
-            </div>
-            <div class="row-middle">
-                <label  class="text-nowrap size-text-23 font-Monserrat">Nro. Piso:</label>
-                <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat">
-            </div>
-        </div>
+
+        
     </div>
     <br>
     <br>
     <div class="container-send">
         <div class="container-actions">
-            <button class="btn btn-copal-2 custom-send">CREAR EVENTO</button>
+            <button class="btn btn-copal-2 custom-send" type="submit" (click)="enviarFormulario()">CREAR EVENTO</button>
             <button class="btn btn-copal custom-send">CANCELAR</button>
         </div>
     </div>
 </div>
+
 <br>
 <br>
 <!-- SECCION DEL MODAL -->
-<!-- Button trigger modal -->
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-        Launch demo modal
-    </button>
-    
-    <!-- Modal -->
-    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
+<!-- Button trigger modal--> 
+
+   <button (click)="mostrarModal()" class="btn" type="button">Abrir Modal</button>
+
+    <div *ngIf="showModal" class="modal fade centered-modal" tabindex="-1" aria-labelledby="exampleModalLabel" [ngClass]="{ 'show visibleModal': showModal }">
+      <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header">
-            <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="modal-header">
+            <h1 class="modal-title fs-5 text-bold size-text-23 font-Monserrat" id="exampleModalLabel">El evento está listo</h1>
+            <button type="button" class="btn-close-copal" (click)="ocultarModal()" aria-label="Close">X</button>
+          </div>
+          <div class="modal-body center-info">
+            <div class="center-body">
+                <p class="size-text-23 font-Monserrat text-center">Comparte este vinculo con otras personas que quieres que participen en ella.</p>
+                
+                <div class="input-group row-input-copy">
+                    <input type="text" [value]="urlInvitacion" class="adaptarse size-text-23 font-Monserrat text-link">
+                    <span class="material-icons" type="button" (click)="copiarPortapapeles()">content_copy</span>
+                </div>
+                <p *ngIf="textoCopiado!==''">{{textoCopiado}}</p>
+                
+                <p class="size-text-23 font-Monserrat text-center">Las personas que usen este vínculo de reunión deben obtener tu permiso para unirse a ella.</p>                
             </div>
-            <div class="modal-body">
-            ...
-            </div>
-            <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            <button type="button" class="btn btn-primary">Save changes</button>
-            </div>
+
+          </div>
+          <div class="modal-footer">
+          </div>
         </div>
-        </div>
+      </div>
     </div>
+   
