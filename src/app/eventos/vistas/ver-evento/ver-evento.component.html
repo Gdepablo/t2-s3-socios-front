@@ -1,1 +1,110 @@
-<p>ver-evento works!</p>
+<div class="relative overflow-x-auto max-w-[1126px] mx-auto h-[1100px] container-global">
+    <div class="box">
+        <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2x1 pl-4 py-7 justify-start">
+          Gestion de Eventos
+        </h1>
+    </div>
+    <div class="box1">
+        <a href="/eventos">Regresar</a>
+    </div>
+    <div class="box2">  
+        <img class="img-box2" src="../../../../assets/imagen.png"/>
+    </div>
+    <div class="box3">
+        <div class="box3-children">
+            <div  class="label">el evento esta proximo a comenzar</div>
+        </div>
+        <div class="box3-children1">
+            <div class="fila">
+                <div class="fila-1">
+                    <h3>Nombre del evento</h3>
+                    <label>{{evento.nombre}}</label>
+                </div>
+                <div class="fila-1">
+                    <h3>Fecha inicio</h3>
+                  
+                    <label>10/11/2023</label>
+                </div>
+            </div>
+            <div class="fila">
+                <div class="fila-1">
+                    <h3>Organizador</h3>
+                    
+                    <label>Economia, Desarollo Regional y PyME</label>
+                </div>
+                <div class="fila-1">
+                    <h3>Fecha finalización</h3>
+                 
+                    <label>10/11/2023</label>
+                </div>
+            </div>
+            <div class="fila">
+                <div class="fila-1">
+                    <h3>Modalidad</h3>
+                   
+                    <label>Virtual</label>
+                    
+                </div>
+                <div class="fila-1">
+                    <h3>Hora</h3>
+                    
+                    <label>16:00 - 18:00 hs</label>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="box4">
+        <h3>Descripcion de evento: </h3>
+        <p>En la Feria de Alimentos Saludables, encontrarás una amplia variedad de opciones deliciosas y nutritivas, desde productos orgánicos 
+            hasta platos preparados con ingredientes frescos y naturales. Nuestro evento reúne a productores locales, chefs talentosos y amantes de la comida consciente en un ambiente festivo que celebra la sostenibilidad y el cuidado de la salud.
+        </p>
+        <br>
+        <br>
+        <h1>Participantes</h1>
+    </div>
+    <div class="box5">
+        <div class="fila">
+            <div class="fila-1">
+                Nombre Participante
+            </div>
+            <div class="fila-1">
+                Empresa Participante
+            </div>
+            <div class="fila-1">
+                Email
+            </div>
+            <div class="fila-1">
+                Estado
+            </div>
+        </div>
+        <div class="users-add-dep" *ngIf="opcionesParticipantes.length!==0">
+            <ul >
+                <li *ngFor="let participante of listarParticipante()">
+                    <div class="row-li-users">
+                        <div class="fila">
+                            <div class="fila-2">
+                                {{participante.nombre}}
+                            </div>
+                            <div class="fila-2">
+                                {{participante.empresa}}
+                            </div>
+                            <div class="fila-2">
+                                {{participante.email}}
+                            </div>
+                            <div class="fila-3">
+                                <div class="fila-3-1" [ngClass]="getClasePorEstado(participante.estado)">{{participante.estado}}</div>
+                            </div>
+                            <!-- <div class="fila-3">
+                                <span class="material-icons" type="button" >visibility</span>
+                                <span class="material-icons" type="button" (click)="eliminarParticipante(usuario.nombre)">cancel</span>
+                            </div> -->
+                        </div>
+
+                        
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

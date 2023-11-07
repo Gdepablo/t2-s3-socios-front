@@ -1,0 +1,126 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+exports.__esModule = true;
+exports.ApiServicioService = void 0;
+var core_1 = require("@angular/core");
+var ApiServicioService = /** @class */ (function () {
+    function ApiServicioService(http) {
+        this.http = http;
+        this.base = 'http://localhost:8080';
+        this.urlEventos = this.base + '/eventos';
+        this.urlCrearEvento = this.urlEventos + '/crear-evento';
+        this.urlProvincias = this.base + '/provincias';
+        this.urlLocalidades = this.base + '/localidades';
+    }
+    /* funciones generales */
+    ApiServicioService.prototype.getProvincias = function (setter, errorHandler) {
+        this.http.get(this.urlProvincias).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+        function (error) {
+            // En caso de error, Llama a la función "errorHandler" si se proporciona
+            if (errorHandler) {
+                errorHandler(error);
+            }
+            setter([]); // Establece una lista vacía como respuesta
+        });
+    };
+    ApiServicioService.prototype.getLocalidades = function (idProvincia, setter, errorHandler) {
+        var url = this.urlLocalidades + ("/" + idProvincia);
+        this.http.get(url).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+        function (error) {
+            // En caso de error, Llama a la función "errorHandler" si se proporciona
+            if (errorHandler) {
+                errorHandler(error);
+            }
+            setter([]); // Establece una lista vacía como respuesta
+        });
+    };
+    /* ########################################################################################################################## */
+    /* LLAMADAS PROPIAS DE CREAR EVENTOS */
+    /* obtengo la info para el formulario crear evento */
+    ApiServicioService.prototype.requisitosEventos = function (setter, errorHandler) {
+        this.http.get(this.urlEventos).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+        function (error) {
+            // En caso de error, Llama a la función "errorHandler" si se proporciona
+            if (errorHandler) {
+                errorHandler(error);
+            }
+            setter([]); // Establece una lista vacía como respuesta
+        });
+    };
+    /* Get para obtener el evento por su id */
+    ApiServicioService.prototype.getEvento = function (id, successCallback, errorCallback) {
+        var ruta = this.urlEventos + ("/" + id);
+        this.http.get(ruta).subscribe(function (response) {
+            if (successCallback) {
+                successCallback(response);
+            }
+            return;
+        }, function (error) {
+            console.log(error);
+            if (errorCallback) {
+                errorCallback(error);
+            }
+            return;
+        });
+    };
+    /* POST para crear el evento */
+    ApiServicioService.prototype.postEvento = function (data, successCallback, errorCallback) {
+        this.http.post(this.urlCrearEvento, data).subscribe(function (response) {
+            if (successCallback) {
+                successCallback(response);
+            }
+            console.log(response);
+            return;
+        }, function (error) {
+            console.log(error);
+            if (errorCallback) {
+                errorCallback(error);
+            }
+            return;
+        });
+    };
+    /* Put para editar un evento por su id */
+    ApiServicioService.prototype.putEvento = function (id, data, successCallback, errorCallback) {
+        var ruta = this.urlEventos + ("/" + id);
+        this.http.put(ruta, data).subscribe(function (response) {
+            if (successCallback) {
+                successCallback(response);
+            }
+            return;
+        }, function (error) {
+            console.log(error);
+            if (errorCallback) {
+                errorCallback(error);
+            }
+            return;
+        });
+    };
+    /* Delete para borrar un evento por su id */
+    ApiServicioService.prototype.deleteEvento = function (id, successCallback, errorCallback) {
+        var ruta = this.urlEventos + ("/" + id);
+        this.http["delete"](ruta).subscribe(function (response) {
+            if (successCallback) {
+                successCallback(response);
+            }
+            return;
+        }, function (error) {
+            console.log(error);
+            if (errorCallback) {
+                errorCallback(error);
+            }
+            return;
+        });
+    };
+    ApiServicioService = __decorate([
+        core_1.Injectable({
+            providedIn: 'root'
+        })
+    ], ApiServicioService);
+    return ApiServicioService;
+}());
+exports.ApiServicioService = ApiServicioService;
