@@ -8,13 +8,4 @@
     color: white;
 }
 
-.estado-aceptado{
-    background-color: green;
-}
-.estado-pendiente{
-    background-color: yellow;
-}
 
-.estado-rechazado{
-    background-color: red;
-}
