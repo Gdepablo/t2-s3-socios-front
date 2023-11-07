@@ -4,7 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
   providedIn: 'root'
 })
 export class ApiServicioService {
-  private base = 'http://localhost:8080';
+  private base = 'http://localhost:5000';
   private urlEventos = this.base + '/eventos';
   private urlCrearEvento = this.urlEventos + '/crear-evento'
   private urlProvincias = this.base + '/provincias'
@@ -68,8 +68,7 @@ export class ApiServicioService {
 
   /* POST para crear el evento */
   postEvento(data: any, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
-
-    this.http.post(this.urlCrearEvento, data).subscribe(
+    this.http.post(this.urlEventos, data).subscribe(
         response => { 
           if (successCallback) { successCallback(response); }
           console.log(response);
