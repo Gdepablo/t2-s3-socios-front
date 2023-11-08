@@ -14,15 +14,88 @@ var VerEventoComponent = /** @class */ (function () {
         this.api = api;
         this.opcionesParticipantes = [{ nombre: "sdsad", empresa: "dadsas", email: "alex@gmail.com", estado: "aceptado" }, { nombre: "alex", empresa: "dota", email: "alexdota@gmail.com", estado: "rechazado" }, { nombre: "alex", empresa: "dota", email: "alexdota@gmail.com", estado: "pendiente" }];
         this.parametro = "";
+        // Inicialización del objeto evento
         this.evento = {
-            nombre: 'prueba',
-            fechaInicio: '',
-            organizador: '',
-            fechaFinalizacion: '',
-            modalidad: '',
-            hora: '',
-            descripcion: '',
-            participantes: []
+            id: 1,
+            fechaCreacion: '2023-11-07T13:36:27.0376928',
+            fechaBaja: null,
+            flyer: 'url imagen',
+            nombre: 'Encuentro Anual de emprendedores',
+            descripcion: 'Descripcion de evento',
+            fecha: {
+                inicio: '2023-11-11T15:00:00',
+                fin: '2023-03-12T17:00:00'
+            },
+            tipo: 'HIBRIDO',
+            urlInvitacion: 'link',
+            urlEncuentro: 'meet.google.com/abc-def-ghi',
+            participantes: [{ nombre: "alex",
+                    empresa: "dota",
+                    email: "alexdota@gmail.com",
+                    estado: "aceptado" }, { nombre: "alex",
+                    empresa: "dota",
+                    email: "alexdota@gmail.com",
+                    estado: "aceptado" }, { nombre: "alex",
+                    empresa: "cavana",
+                    email: "alexcavana@gmail.com",
+                    estado: "rechazado" }, { nombre: "alex",
+                    empresa: "romero",
+                    email: "alexromero@gmail.com",
+                    estado: "pendiente" }],
+            depto: {
+                id: 2,
+                fechaCreacion: '2023-11-07T13:36:21.276279',
+                fechaBaja: null,
+                icono: 'icono',
+                nombreDeDepartamento: 'Departamento micro prueba',
+                descripcion: 'Un departamento micro',
+                autoridades: [
+                    {
+                        id: 2,
+                        fechaCreacion: '2023-11-07T13:36:21.260544',
+                        fechaBaja: null,
+                        rol: {
+                            id: 2,
+                            fechaCreacion: '2023-11-07T13:36:21.073052',
+                            fechaBaja: null,
+                            rol: 'Presidente'
+                        },
+                        usuario: {
+                            id: 2,
+                            fechaCreacion: '2023-11-07T13:36:20.948048',
+                            fechaBaja: null,
+                            nickName: 'usuario2',
+                            nombre: 'Alejandro',
+                            apellido: 'Bestani',
+                            tipoDeUsuario: {
+                                id: 3,
+                                fechaCreacion: '2023-11-07T13:36:20.885544',
+                                fechaBaja: null,
+                                nombreTipoUsuario: 'PLENARIO'
+                            },
+                            nombreCompleto: 'Alejandro Bestani'
+                        }
+                    },
+                ],
+                usuariosAsociados: []
+            },
+            estado: {
+                id: 1,
+                fechaCreacion: '2023-11-07T13:36:27.0236851',
+                fechaBaja: null,
+                nombre: 'SIN COMENZAR'
+            },
+            ubicacion: {
+                id: 1,
+                fechaCreacion: '2023-11-07T13:36:27.0236851',
+                fechaBaja: null,
+                calle: 'Una calle',
+                altura: 123,
+                codigoPostal: 157,
+                piso: 1,
+                provincia: 'Buenos Aires',
+                localidad: 'Mar del Plata'
+            }
         };
     }
     VerEventoComponent.prototype.ngOnInit = function () {
