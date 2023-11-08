@@ -23,7 +23,7 @@
                 <div class="fila-1">
                     <h3>Fecha inicio</h3>
                   
-                    <label>{{evento.fecha.inicio}}</label>
+                    <label>{{fechaInicio}}</label>
                 </div>
             </div>
             <div class="fila">
@@ -35,7 +35,7 @@
                 <div class="fila-1">
                     <h3>Fecha finalización</h3>
                  
-                    <label>{{evento.fecha.fin}}</label>
+                    <label>{{fechaFin}}</label>
                 </div>
             </div>
             <div class="fila">
@@ -48,7 +48,7 @@
                 <div class="fila-1">
                     <h3>Hora</h3>
                     
-                    <label>16:00 - 18:00 hs</label>
+                    <label>{{horaInicio}} hs - {{horaFin}} hs</label>
                    
                 </div>
             </div>
@@ -78,7 +78,7 @@
                 Estado
             </div> -->
         </div>
-        <div class="users-add-dep" *ngIf="opcionesParticipantes.length!==0">
+        <div class="users-add-dep" *ngIf="evento.participantes.length!==0">
             <ul >
                 <li *ngFor="let participante of listarParticipante()">
                     <div class="row-li-users">
