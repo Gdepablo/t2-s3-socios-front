@@ -102,6 +102,7 @@ export class VerEventoComponent implements OnInit {
   horaFin:string;
   fechaInicio:string;
   fechaFin:string;
+  
   constructor(private route: ActivatedRoute, private api:ApiServicioService) {
     //para capturar el id de la ruta donde estamos y pedir con un get el evento segun id
     this.parametro="";
@@ -197,6 +198,7 @@ export class VerEventoComponent implements OnInit {
     this.fechaInicio=this.obtenerfecha(this.evento.fecha.inicio);
     this.fechaFin=this.obtenerfecha(this.evento.fecha.fin);
   }
+
   ngOnInit(): void {
     this.obtenerId();
   }
