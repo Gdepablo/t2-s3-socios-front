@@ -25,15 +25,14 @@
             <!--primera linea NOMBRES-->
             <div class="row-input">
                 <div class="row-middle">
-                    <label  class="text-nowrap size-text-23 font-Monserrat">Nombre del Evento:</label>
+                    <label  class="text-nowrap size-text-23 font-Monserrat">* Nombre del Evento:</label>
                     <input type="text" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="nombre" required>
                 </div>
                 <div class="row-middle">
-                    <label class="text-nowrap size-text-23 font-Monserrat">Organizador:</label>
+                    <label class="text-nowrap size-text-23 font-Monserrat">* Organizador:</label>
                     <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="departamento">
-                        <option value="1" class="option-select size-text-23 font-Monserrat" >uno</option>
-                        <option value="2" class="option-select size-text-23">dos</option>
-                        <option value="3" class="option-select size-text-23">tres</option>
+                        <option *ngFor="let dep of opcionesDepartamentos; let i = index" [value]="dep.id" class="option-select size-text-23 font-Monserrat" [selected]="i===0">{{dep.nombre}}</option>
+                        
                     </select>
                 </div>
             </div>
@@ -44,11 +43,11 @@
             <!--segunda linea FECHAS-->
             <div class="row-input">
                 <div class="row-middle">
-                    <label  class="text-nowrap size-text-23 font-Monserrat">Fecha de inicio:</label>
+                    <label  class="text-nowrap size-text-23 font-Monserrat">* Fecha de inicio:</label>
                     <input type="date" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="fechaInicio">
                 </div>
                 <div class="row-middle">
-                    <label  class="text-nowrap size-text-23 font-Monserrat">Fecha finalización:</label>
+                    <label  class="text-nowrap size-text-23 font-Monserrat">* Fecha finalización:</label>
                     <input type="date"  class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="fechaFin">
                 </div>
             </div>
@@ -59,13 +58,13 @@
             <!--tercera linea HORARIOS-->
             <div class="row-input">
                 <div class="row-middle">
-                    <label  class="text-nowrap size-text-23 font-Monserrat">Hora Inicio:</label>
+                    <label  class="text-nowrap size-text-23 font-Monserrat">* Hora Inicio:</label>
                     <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="horaInicio">
                         <option *ngFor="let tiempo of generarTiempos(); let i = index" [value]="tiempo">{{ i === 0 ? tiempo : tiempo.substring(0,5) }}</option>
                     </select>
                 </div>
                 <div class="row-middle">
-                    <label  class="text-nowrap size-text-23 font-Monserrat">Hora finalización:</label>
+                    <label  class="text-nowrap size-text-23 font-Monserrat">* Hora finalización:</label>
                     <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="horaFin">
                         <option *ngFor="let tiempo of generarTiempos(); let i = index" [value]="tiempo">{{ i === 0 ? tiempo : tiempo.substring(0,5) }}</option>
                     </select>
@@ -81,7 +80,7 @@
             </div>
             <!--Carga de la descripcion-->
             <div class="container-descripcion">
-                <label class="text-nowrap size-text-23 font-Monserrat">Descripcion:</label>
+                <label class="text-nowrap size-text-23 font-Monserrat">* Descripcion:</label>
                 <textarea rows="3" class="size-text-23 font-Monserrat descripcion-copal" placeholder="Escribe algo aquí..." [(ngModel)]="descripcion">
                 </textarea>
             </div>
@@ -102,7 +101,7 @@
     <div class="container-ubicacion">
         <div class="row-input">
             <div class="row-middle">
-                <label class="text-nowrap size-text-23 font-Monserrat">Modalidad:</label>
+                <label class="text-nowrap size-text-23 font-Monserrat">* Modalidad:</label>
                 <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="tipoDeEvento" (ngModelChange)="valorCambiadoTipoEvento()">
                     <option *ngFor="let tipo of opcionesTipoEvento" [value]="tipo" class="option-select size-text-23 font-Monserrat" >{{tipo}}</option>
                 </select>
@@ -114,7 +113,7 @@
         <!--link reunion-->
         <div *ngIf="urlEncuentro!==null" class="row-input">
             <div class="row-middle">
-                <label  class="text-nowrap size-text-23 font-Monserrat">Link Reunion:</label>
+                <label  class="text-nowrap size-text-23 font-Monserrat">* Link Reunion:</label>
                 <input type="url" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="urlEncuentro">
             </div>
         </div>
@@ -125,19 +124,15 @@
         <div *ngIf="ubicacion" class="container-direccion">
             <div class="row-input">
                 <div class="row-middle">
-                    <label  class="text-nowrap size-text-23 font-Monserrat">Provincia:</label>
-                    <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.provincia">
-                        <option value="1" class="option-select size-text-23 font-Monserrat" >uno</option>
-                        <option value="2" class="option-select size-text-23">dos</option>
-                        <option value="3" class="option-select size-text-23">tres</option>
+                    <label  class="text-nowrap size-text-23 font-Monserrat">* Provincia:</label>
+                    <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.provincia" (ngModelChange)="provinciaCambiada(ubicacion.provincia)">
+                        <option *ngFor="let prov of opcionesProvincias; let i = index" [value]="prov.id" class="option-select size-text-23 font-Monserrat">{{prov.nombre}}</option>
                     </select>
                 </div>
                 <div class="row-middle">
-                    <label class="text-nowrap size-text-23 font-Monserrat">Localidad:</label>
-                    <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.localidad">
-                        <option value="1" class="option-select size-text-23 font-Monserrat" >uno</option>
-                        <option value="2" class="option-select size-text-23">dos</option>
-                        <option value="3" class="option-select size-text-23">tres</option>
+                    <label class="text-nowrap size-text-23 font-Monserrat">* Localidad:</label>
+                    <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.localidad" [disabled]="localidadesDesabilitadas">
+                        <option *ngFor="let loc of opcionesLocalidades" [value]="loc.id" class="option-select size-text-23 font-Monserrat">{{loc.nombre}}</option>
                     </select>
                 </div>
             </div> 
@@ -148,11 +143,11 @@
 
             <div class="row-input">
                 <div class="row-middle">
-                    <label  class="text-nowrap size-text-23 font-Monserrat">Calle:</label>
+                    <label  class="text-nowrap size-text-23 font-Monserrat">* Calle:</label>
                     <input type="text" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.calle">
                 </div>
                 <div class="row-middle">
-                    <label  class="text-nowrap size-text-23 font-Monserrat">Altura:</label>
+                    <label  class="text-nowrap size-text-23 font-Monserrat">* Altura:</label>
                     <input type="number" class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.altura">
                 </div>
             </div>  
@@ -181,7 +176,7 @@
     <div class="container-send">
         <div class="container-actions">
             <button class="btn btn-copal-2 custom-send" type="submit" (click)="enviarFormulario()">CREAR EVENTO</button>
-            <button class="btn btn-copal custom-send">CANCELAR</button>
+            <button class="btn btn-copal custom-send" (click)="redireccionar('/eventos')" >CANCELAR</button>
         </div>
     </div>
 </div>
@@ -211,6 +206,7 @@
                 <p *ngIf="textoCopiado!==''">{{textoCopiado}}</p>
                 
                 <p class="size-text-23 font-Monserrat text-center">Las personas que usen este vínculo de reunión deben obtener tu permiso para unirse a ella.</p>                
+                <button class="btn btn-copal">Ver Evento</button>
             </div>
 
           </div>
@@ -219,4 +215,29 @@
         </div>
       </div>
     </div>
-   
+
+<div *ngIf="showError" class="modal fade centered-modal" tabindex="-1" aria-labelledby="exampleModalLabel" [ngClass]="{ 'show visibleModal': showError }">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5 text-bold size-text-23 font-Monserrat" id="exampleModalLabel">El evento está listo</h1>
+                <button type="button" class="btn-close-copal" (click)="ocultarModal()" aria-label="Close">X</button>
+            </div>
+            <div class="modal-body center-info">
+                <div class="center-body">
+                    <p class="size-text-23 font-Monserrat text-center">Comparte este vinculo con otras personas que quieres que participen en ella.</p>
+                    
+                    <div class="input-group row-input-copy">
+                        <input type="text" [value]="urlInvitacion" class="adaptarse size-text-23 font-Monserrat text-link">
+                        <span class="material-icons" type="button" (click)="copiarPortapapeles()">content_copy</span>
+                    </div>
+                    <p *ngIf="textoCopiado!==''">{{textoCopiado}}</p>
+                    
+                    <p class="size-text-23 font-Monserrat text-center">Las personas que usen este vínculo de reunión deben obtener tu permiso para unirse a ella.</p>                
+                </div>
+    
+            </div>
+            <div class="modal-footer"></div>
+        </div>
+    </div>
+</div>    

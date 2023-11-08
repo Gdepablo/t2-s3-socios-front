@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
+import { Formulario } from 'src/app/departamento/formulario-departamento/formulario-departamento.component';
+import { Component, OnInit } from '@angular/core';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { ApiServicioService } from '../../servicios/api-servicio.service';
 import { baseErrors, tieneErrores, validarFormulario, modificarFormulario} from './validaciones';
+import { encontrarNombrePorId } from './funciones';
 @Component({
   selector: 'app-crear-evento',
   templateUrl: './crear-evento.component.html',
   styleUrls: ['./crear-evento.component.css']
 })
-export class CrearEventoComponent {
+export class CrearEventoComponent implements OnInit{
   /* Variables de formulario */
   flyer: string = ''; // URL de la imagen del flyer
   nombre: string = '';
@@ -18,16 +20,21 @@ export class CrearEventoComponent {
   horaFin: string = '';// Formato hh:mm:ss
   urlInvitacion: string = 'https://meet.google.com/vzo-sxtq-nkc'; // URL para invitación
   departamento: number = 0; // ID del departamento
-  tipoDeEvento: string = ''; // Por ejemplo, 'HIBRIDO'
+  tipoDeEvento: string = 'Ninguno'; // Por ejemplo, 'HIBRIDO'
   ubicacion: Ubicacion | null; // Permite que ubicacion sea null
   urlEncuentro: string | null; // URL para el encuentro
   /* Opciones de formulario */
   opcionesTipoEvento:string[];
-
+  opcionesDepartamentos: any[];
+  opcionesProvincias: any[];
+  opcionesLocalidades: any[];
+  localidadesDesabilitadas: boolean;
   /*Valores defecto */
   ubicacionDefecto: Ubicacion;
+  selectUbicacion:any = {provincia:'', localidad:''};
 
   showModal:boolean = false;
+  showError:boolean = false;
   textoCopiado: string = '';
   errores: any;
   constructor(private api: ApiServicioService, private clipboard:Clipboard) {
@@ -35,9 +42,20 @@ export class CrearEventoComponent {
     this.urlEncuentro = null;
     this.horaFin = 'Ninguno';
     this.horaInicio = 'Ninguno';
-    this.opcionesTipoEvento = ['VIRTUAL', 'PRESENCIAL', 'HIBRIDO']
-    this.ubicacionDefecto = new Ubicacion();
+    this.opcionesTipoEvento = ['Ninguno','VIRTUAL', 'PRESENCIAL', 'HIBRIDO']
+    this.ubicacionDefecto = new Ubicacion;
     this.errores = baseErrors();
+    this.opcionesDepartamentos = [{id:0, nombre:'Ninguno'}];
+    this.opcionesProvincias = [{id:0, nombre:'Ninguno'}];
+    this.opcionesLocalidades = [{id:0, nombre:'Ninguno'}];
+    this.localidadesDesabilitadas = true;
+  }
+  ngOnInit(): void {
+      this.obtenerDepartamentos();
+      this.obtenerProvincias();
+  }
+  redireccionar(url:string){
+    window.location.href = url;
   }
   enviarFormulario() {
     let formulario = {
@@ -61,20 +79,27 @@ export class CrearEventoComponent {
     console.log("Formulario Antes: ",formulario);
     console.log("Formulario Despues: ",modificarFormulario(formulario));
     if(!tieneErrores(this.errores)){
+      
+      if(formulario.ubicacion){
+        formulario.ubicacion.provincia = encontrarNombrePorId(this.opcionesProvincias, parseInt(formulario.ubicacion.provincia))
+        formulario.ubicacion.localidad = encontrarNombrePorId(this.opcionesLocalidades, parseInt(formulario.ubicacion.localidad))
+      }
       this.postEventoApi(modificarFormulario(formulario));
     }
   }
-
+  provinciaCambiada(id: any){
+    this.obtenerLocalidades(id);
+  }
   valorCambiadoTipoEvento(){
-    if(this.tipoDeEvento === this.opcionesTipoEvento[0]){//Virtual
+    if(this.tipoDeEvento === "VIRTUAL"){//Virtual
       this.urlEncuentro = '';
       this.ubicacion = null;
     }
-    if(this.tipoDeEvento === this.opcionesTipoEvento[1]){//Presencial
+    if(this.tipoDeEvento === "PRESENCIAL"){//Presencial
       this.ubicacion = this.ubicacionDefecto;
       this.urlEncuentro = null;
     }
-    if(this.tipoDeEvento === this.opcionesTipoEvento[2]){//Hibrido
+    if(this.tipoDeEvento === "HIBRIDO"){//Hibrido
       this.ubicacion = this.ubicacionDefecto;
       this.urlEncuentro = '';
     }
@@ -110,16 +135,45 @@ export class CrearEventoComponent {
       (error) => { console.error('Error al crear el departamento', error); }// Puedes manejar el error de la manera que desees
     );
   }
+  /* METODOS GENERALES LLAMADAS API */
+  obtenerDepartamentos(){
+    this.api.getDepartamentos(
+      (data) => { this.opcionesDepartamentos=this.opcionesDepartamentos.concat(data); console.log(data); },// Maneja los datos exitosos
+      (error) => { console.error(error);}// Maneja el error (opcional)
+    );
+  }
+  obtenerProvincias(){
+    this.api.getProvincias(
+      (data) => { this.opcionesProvincias=this.opcionesProvincias.concat(data);  console.log(data);},// Maneja los datos exitosos
+      (error) => { console.error(error);}// Maneja el error (opcional)
+    );   
+  }
+  obtenerLocalidades(id:any){
+    console.log(id);
+    this.api.getLocalidades(
+      id,
+      (data) => { this.opcionesLocalidades=this.opcionesLocalidades.concat(data); console.log(data); this.localidadesDesabilitadas = false;},// Maneja los datos exitosos
+      (error) => { console.error(error);}// Maneja el error (opcional)
+    ); 
+     
+  }
+  
 }
 
-
-
-
-export class Ubicacion {
-  provincia: string = '';
-  localidad: string = '';
-  calle: string = '';
-  altura: number = 0;
-  piso: number = 0;
-  codigoPostal: number = 0;
+class Ubicacion {
+  provincia: string;
+  localidad: string;
+  calle: string;
+  altura: number;
+  piso: number;
+  codigoPostal: number;
+  constructor() {
+    this.provincia='0';
+    this.localidad='0';
+    this.calle='';
+    this.altura=0;
+    this.piso=0;
+    this.codigoPostal=0;
+  }
 }
+

@@ -38,7 +38,7 @@ export function validarFormulario(formulario: any) {
     }
    */
     errores.departamento = formulario.departamento === 0? 'El campo departamento es obligatorio': '';
-    errores.tipoEvento = !formulario.tipoEvento? 'El campo tipo de evento es obligatorio':'';
+    errores.tipoEvento = !formulario.tipoEvento || formulario.tipoEvento === 'Ninguno'? 'El campo tipo de evento es obligatorio':'';
   
   
     if (formulario.tipoEvento === 'PRESENCIAL' || formulario.tipoEvento === 'HIBRIDO') {
@@ -76,7 +76,7 @@ function obtenerFecha(fecha: string){
     const anio = fechaOriginal.getFullYear();
 
     // Formatea la fecha en el formato "día/mes/año"
-    const fechaFormateada = `${dia}/${mes}/${anio}`;
+    const fechaFormateada = `${dia}-${mes}-${anio}`;
 
     return fechaFormateada;
 
@@ -86,11 +86,11 @@ export function modificarFormulario(formulario: any){
         flyer:formulario.flyer,
         nombre:formulario.nombre,
         descripcion:formulario.descripcion,
-        fechaInicio: obtenerFecha(formulario.fechaInicio) + ' ' + formulario.horaInicio,
-        fechaFin: obtenerFecha(formulario.fechaFin) + ' ' + formulario.horaFin,
+        fechaInicio: obtenerFecha(formulario.fechaInicio) + 'T' + formulario.horaInicio,
+        fechaFin: obtenerFecha(formulario.fechaFin) + 'T' + formulario.horaFin,
         urlInvitacion:formulario.urlInvitacion,
         departamento:formulario.departamento,
-        tipoEvento:formulario.tipoDeEvento,
+        tipoEvento:formulario.tipoEvento,
         ubicacion:formulario.ubicacion,
         urlEncuentro:formulario.urlEncuentro,
       };
