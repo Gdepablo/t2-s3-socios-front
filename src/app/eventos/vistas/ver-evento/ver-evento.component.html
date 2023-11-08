@@ -23,32 +23,32 @@
                 <div class="fila-1">
                     <h3>Fecha inicio</h3>
                   
-                    <label>10/11/2023</label>
+                    <label>{{fechaInicio}}</label>
                 </div>
             </div>
             <div class="fila">
                 <div class="fila-1">
                     <h3>Organizador</h3>
                     
-                    <label>Economia, Desarollo Regional y PyME</label>
+                    <label>{{evento.depto.nombreDeDepartamento}}</label>
                 </div>
                 <div class="fila-1">
                     <h3>Fecha finalización</h3>
                  
-                    <label>10/11/2023</label>
+                    <label>{{fechaFin}}</label>
                 </div>
             </div>
             <div class="fila">
                 <div class="fila-1">
                     <h3>Modalidad</h3>
                    
-                    <label>Virtual</label>
+                    <label>{{evento.tipo}}</label>
                     
                 </div>
                 <div class="fila-1">
                     <h3>Hora</h3>
                     
-                    <label>16:00 - 18:00 hs</label>
+                    <label>{{horaInicio}} hs - {{horaFin}} hs</label>
                    
                 </div>
             </div>
@@ -56,8 +56,8 @@
     </div>
     <div class="box4">
         <h3>Descripcion de evento: </h3>
-        <p>En la Feria de Alimentos Saludables, encontrarás una amplia variedad de opciones deliciosas y nutritivas, desde productos orgánicos 
-            hasta platos preparados con ingredientes frescos y naturales. Nuestro evento reúne a productores locales, chefs talentosos y amantes de la comida consciente en un ambiente festivo que celebra la sostenibilidad y el cuidado de la salud.
+        <p>
+            {{evento.descripcion}}
         </p>
         <br>
         <br>
@@ -74,11 +74,11 @@
             <div class="fila-1">
                 Email
             </div>
-            <div class="fila-1">
+            <!-- <div class="fila-1">
                 Estado
-            </div>
+            </div> -->
         </div>
-        <div class="users-add-dep" *ngIf="opcionesParticipantes.length!==0">
+        <div class="users-add-dep" *ngIf="evento.participantes.length!==0">
             <ul >
                 <li *ngFor="let participante of listarParticipante()">
                     <div class="row-li-users">
@@ -92,9 +92,9 @@
                             <div class="fila-2">
                                 {{participante.email}}
                             </div>
-                            <div class="fila-3">
+                            <!-- <div class="fila-3">
                                 <div class="fila-3-1" [ngClass]="getClasePorEstado(participante.estado)">{{participante.estado}}</div>
-                            </div>
+                            </div> -->
                             <!-- <div class="fila-3">
                                 <span class="material-icons" type="button" >visibility</span>
                                 <span class="material-icons" type="button" (click)="eliminarParticipante(usuario.nombre)">cancel</span>
