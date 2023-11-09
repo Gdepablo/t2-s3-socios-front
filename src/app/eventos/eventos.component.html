@@ -4,8 +4,32 @@
           Gestion de Eventos
         </h1>
     </div>
-    <br>
-    <a href="/eventos/crear-evento" class="btn btn-copal">Agregar Evento</a>
-    <a href="/eventos/ver-evento/1" class="btn btn-copal">Ver Evento 1</a>
-    <a href="/eventos/editar-evento/1" class="btn btn-copal">Editar Evento 1</a>
+    <div class="container-buttons mt-3">
+      <a href="/eventos/crear-evento" class="btn btn-copal">Agregar Evento</a>
+      <a href="/eventos/ver-evento/1" class="btn btn-copal">Ver Evento 1</a>
+      <a href="/eventos/editar-evento/1" class="btn btn-copal">Editar Evento 1</a>    
+    </div>
+</div>
+<!--INFO CARGADA-->
+<div *ngIf="!loadding && infoCargada" class="relative max-w-[1126px] mx-auto mt-3">
+  <!--ZONA BOTONES-->
+  <app-filtro></app-filtro>
+  <br>
+  <div class="container-cards">
+    <app-card></app-card>
+    <app-card></app-card>
+    <app-card></app-card>
+    <app-card></app-card>
+  </div>
+</div>
+
+<!--LOADDING DE CARGA-->
+<div *ngIf="loadding" class="relative max-w-[1126px] mx-auto">
+  <app-loading ></app-loading>
+</div>
+
+<!--ERROR DE CARGA DE INFORMACION-->
+<div *ngIf="!loadding && !infoCargada" class="relative max-w-[1126px] mx-auto">
+  <br>
+  <h1 class="text-center"> No se encontraron eventos para mostrar...</h1>
 </div>
