@@ -84,7 +84,7 @@
     align-items: center;
     justify-content: center;
 }
-#punto{
+.punto{
     display: flex;
     height: 70%;
 }
