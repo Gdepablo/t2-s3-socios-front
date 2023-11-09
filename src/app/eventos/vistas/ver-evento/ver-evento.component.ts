@@ -60,9 +60,9 @@ export interface Departamento {
 
 export interface Participante {
   nombre: string,
-  empresa: string,
+  apellido:string,
+  organizacion: string,
   email:string,
-  estado:string
 }
 export interface Evento {
   id: number;
@@ -123,21 +123,21 @@ export class VerEventoComponent implements OnInit {
     urlEncuentro: 'meet.google.com/abc-def-ghi',
     participantes:[ 
       {nombre: "alex",
-      empresa: "dota",
-      email:"alexdota@gmail.com",
-      estado:"aceptado"},
+      apellido:"aceptado",
+      organizacion: "dota",
+      email:"alexdota@gmail.com",},
       {nombre: "alex",
-      empresa: "dota",
-      email:"alexdota@gmail.com",
-      estado:"aceptado"},
+      apellido:"aceptado",
+      organizacion: "dota",
+      email:"alexdota@gmail.com"},
       {nombre: "alex",
-      empresa: "cavana",
-      email:"alexcavana@gmail.com",
-      estado:"rechazado"},
+      apellido:"rechazado",
+      organizacion: "cavana",
+      email:"alexcavana@gmail.com"},
       {nombre: "alex",
-      empresa: "romero",
-      email:"alexromero@gmail.com",
-      estado:"pendiente"}],
+      apellido:"pendiente",
+      organizacion: "romero",
+      email:"alexromero@gmail.com"}],
     depto: {
       id: 2,
       fechaCreacion: '2023-11-07T13:36:21.276279',
@@ -193,6 +193,7 @@ export class VerEventoComponent implements OnInit {
       localidad: 'Mar del Plata',
     },
     };
+   
     this.horaInicio=this.obtenerhora(this.evento.fecha.inicio);
     this.horaFin=this.obtenerhora(this.evento.fecha.fin);
     this.fechaInicio=this.obtenerfecha(this.evento.fecha.inicio);
