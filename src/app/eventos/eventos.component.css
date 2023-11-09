@@ -7,5 +7,26 @@
     background-color: #67b4c0;
     color: white;
 }
+.text-center{
+    text-align: center;
+}
 
+.container-buttons{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
 
+.container-cards{
+    width: 100%;
+    height: auto;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content:flex-start;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+}

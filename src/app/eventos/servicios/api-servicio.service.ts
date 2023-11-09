@@ -131,6 +131,17 @@ export class ApiServicioService {
         }
       );
   }
+  
+  getEventosCopal(setter: (data: any) => void, setterError: (data: any) => void, errorHandler: (error: any) => void): void {
+    this.http.get(this.urlEventos).subscribe(
+      (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
+      (error) => {
+        // En caso de error, Llama a la función "errorHandler" si se proporciona
+        if (errorHandler) { errorHandler(error); }
+        setterError([]);// Establece una lista vacía como respuesta
+      }
+    );
+  }
 
   /* ########################################################################################################################## */
 }

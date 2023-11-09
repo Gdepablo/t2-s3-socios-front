@@ -69,7 +69,7 @@ export class EditarEventoComponent implements OnInit{
   }
   ngOnInit(): void {
     this.obtenerEstados();
-      this.obtenerProvincias();
+    this.obtenerProvincias();
   }
 
   obtenerId(){
