@@ -91,8 +91,9 @@ export function modificarFormulario(formulario: any){
         urlInvitacion:formulario.urlInvitacion,
         departamento:formulario.departamento,
         tipoEvento:formulario.tipoEvento,
-        ubicacion:formulario.ubicacion,
-        urlEncuentro:formulario.urlEncuentro,
+        ubicacion:formulario.tipoEvento === 'PRESENCIAL' || formulario.tipoEvento==='HIBRIDO'?formulario.ubicacion: null,
+        urlEncuentro:formulario.tipoEvento === 'VIRTUAL' || formulario.tipoEvento==='HIBRIDO'?formulario.urlEncuentro: null,
+        estado:formulario.estado
       };
     return cambioFormulario;
 }
