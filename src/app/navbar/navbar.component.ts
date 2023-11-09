@@ -13,7 +13,7 @@ export class NavbarComponent implements OnInit {
   ngOnInit() {}
   public ocultarNav(){
     const currentURL = window.location.href;
-    const urlToHide = 'tu-url-aqui';
+    const urlToHide = 'http://localhost:4200/eventos/registrarse';
     console.log(currentURL);  
     if (currentURL === urlToHide) {
       const navElement = document.getElementById('nav');

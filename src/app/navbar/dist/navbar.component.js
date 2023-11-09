@@ -15,7 +15,7 @@ var NavbarComponent = /** @class */ (function () {
     NavbarComponent.prototype.ngOnInit = function () { };
     NavbarComponent.prototype.ocultarNav = function () {
         var currentURL = window.location.href;
-        var urlToHide = 'tu-url-aqui';
+        var urlToHide = 'http://localhost:4200/eventos/registrarse';
         console.log(currentURL);
         if (currentURL === urlToHide) {
             var navElement = document.getElementById('nav');

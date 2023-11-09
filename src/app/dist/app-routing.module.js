@@ -57,7 +57,7 @@ var routes = [
             { path: "crear-evento", component: crear_evento_component_1.CrearEventoComponent },
             { path: "ver-evento/:id", component: ver_evento_component_1.VerEventoComponent },
             { path: "editar-evento/:id", component: editar_evento_component_1.EditarEventoComponent },
-            { path: "registrase", component: registarse_formulario_evento_component_1.RegistarseFormularioEventoComponent }
+            { path: "registrarse", component: registarse_formulario_evento_component_1.RegistarseFormularioEventoComponent }
         ] },
     // Fin gestion de socios
     { path: "**", component: page_not_found_component_component_1.PageNotFoundComponent },
