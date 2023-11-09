@@ -18,6 +18,7 @@ import { EventosComponent } from "./eventos/eventos.component";
 import { CrearEventoComponent } from "./eventos/vistas/crear-evento/crear-evento.component";
 import { VerEventoComponent } from "./eventos/vistas/ver-evento/ver-evento.component";
 import { EditarEventoComponent } from "./eventos/vistas/editar-evento/editar-evento.component";
+import { RegistarseFormularioEventoComponent } from "./eventos/vistas/registarse-formulario-evento/registarse-formulario-evento.component";
 
 const routes: Routes = [
   //Inicio gestion de Socios
@@ -49,12 +50,14 @@ const routes: Routes = [
     {path: "", component: EventosComponent},
     {path:"crear-evento", component: CrearEventoComponent},
     {path:"ver-evento/:id", component: VerEventoComponent},
-    {path:"editar-evento/:id", component: EditarEventoComponent}
+    {path:"editar-evento/:id", component: EditarEventoComponent},
+    {path:"registrase", component:RegistarseFormularioEventoComponent}
   ]},
   // Fin gestion de socios
   { path: "**", component: PageNotFoundComponent }, // Not found
 ];
   //Fin de Departamentos
+
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule, RouterOutlet],

@@ -6,7 +6,20 @@ import { Component, OnInit } from "@angular/core";
   styleUrls: ["./navbar.component.css"],
 })
 export class NavbarComponent implements OnInit {
-  constructor() {}
+  constructor() {
+    this.ocultarNav();
+  }
 
   ngOnInit() {}
+  public ocultarNav(){
+    const currentURL = window.location.href;
+    const urlToHide = 'tu-url-aqui';
+    console.log(currentURL);  
+    if (currentURL === urlToHide) {
+      const navElement = document.getElementById('nav');
+      if (navElement) {
+          navElement.style.display = 'none'; // Oculta el elemento con el ID 'nav'
+      }
+    }
+  }
 }

@@ -31,11 +31,12 @@ import { CrearEventoComponent } from './eventos/vistas/crear-evento/crear-evento
 import { VerEventoComponent } from './eventos/vistas/ver-evento/ver-evento.component';
 import { LoadingComponent } from './eventos/componentes/loading/loading.component';
 import { EditarEventoComponent } from './eventos/vistas/editar-evento/editar-evento.component';
+import { RegistarseFormularioEventoComponent } from './eventos/vistas/registarse-formulario-evento/registarse-formulario-evento.component';
 
 
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent, EventosComponent, CrearEventoComponent, VerEventoComponent, LoadingComponent, EditarEventoComponent],
+  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent, EventosComponent, CrearEventoComponent, VerEventoComponent, LoadingComponent, EditarEventoComponent, RegistarseFormularioEventoComponent],
   imports: [
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
