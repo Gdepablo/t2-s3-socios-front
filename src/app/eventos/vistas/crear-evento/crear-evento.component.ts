@@ -18,7 +18,7 @@ export class CrearEventoComponent implements OnInit{
   horaInicio: string = '';// Formato hh:mm:ss
   fechaFin: string = ''; // Formato 'dd/mm/yyyy '
   horaFin: string = '';// Formato hh:mm:ss
-  urlInvitacion: string = 'https://meet.google.com/vzo-sxtq-nkc'; // URL para invitación
+  urlInvitacion: string = ''; // URL para invitación
   departamento: number = 0; // ID del departamento
   tipoDeEvento: string = 'Ninguno'; // Por ejemplo, 'HIBRIDO'
   ubicacion: Ubicacion | null; // Permite que ubicacion sea null
@@ -37,6 +37,7 @@ export class CrearEventoComponent implements OnInit{
   showError:boolean = false;
   textoCopiado: string = '';
   errores: any;
+  idEventoCreado: number = 0;
   constructor(private api: ApiServicioService, private clipboard:Clipboard) {
     this.ubicacion = null; // Puedes inicializarla como null si no se proporciona
     this.urlEncuentro = null;
@@ -126,12 +127,15 @@ export class CrearEventoComponent implements OnInit{
     return tiempos;
   }
 
+  redirigirAlEvento(){
+    this.redireccionar('/eventos/ver-evento/' + this.idEventoCreado);
+  }
 
   /*METODOS PARA FORMULARIOS */
   postEventoApi(datos: any){
     this.api.postEvento(
       datos,
-      (response) => { console.log('Departamento creado exitosamente', response); this.mostrarModal();},// Puedes realizar acciones adicionales en caso de éxito
+      (response) => { console.log('Departamento creado exitosamente', response); this.urlInvitacion = response.urlInvitacion; this.idEventoCreado = response.id; this.mostrarModal();},// Puedes realizar acciones adicionales en caso de éxito
       (error) => { console.error('Error al crear el departamento', error); }// Puedes manejar el error de la manera que desees
     );
   }

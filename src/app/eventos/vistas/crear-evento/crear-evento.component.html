@@ -186,7 +186,6 @@
 <!-- SECCION DEL MODAL -->
 <!-- Button trigger modal--> 
 
-   <button (click)="mostrarModal()" class="btn" type="button">Abrir Modal</button>
 
     <div *ngIf="showModal" class="modal fade centered-modal" tabindex="-1" aria-labelledby="exampleModalLabel" [ngClass]="{ 'show visibleModal': showModal }">
       <div class="modal-dialog">
@@ -206,7 +205,7 @@
                 <p *ngIf="textoCopiado!==''">{{textoCopiado}}</p>
                 
                 <p class="size-text-23 font-Monserrat text-center">Las personas que usen este vínculo de reunión deben obtener tu permiso para unirse a ella.</p>                
-                <button class="btn btn-copal">Ver Evento</button>
+                <button class="btn btn-copal" (click)="redirigirAlEvento()" >Ver Evento</button>
             </div>
 
           </div>
