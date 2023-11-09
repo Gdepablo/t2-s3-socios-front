@@ -9,6 +9,7 @@ export class ApiServicioService {
   private urlCrearEvento = this.urlEventos + '/crear-evento'
   private urlProvincias = this.base + '/provincias'
   private urlDepartamentos = this.base + '/subDepartamento?formato=basico'
+  private urlEstados = this.base + '/eventos/estados';
 
   constructor(private http: HttpClient) { }
   
@@ -37,6 +38,16 @@ export class ApiServicioService {
   }
   getDepartamentos(setter: (data: any) => void, errorHandler: (error: any) => void): void {
     this.http.get(this.urlDepartamentos).subscribe(
+      (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
+      (error) => {
+        // En caso de error, Llama a la función "errorHandler" si se proporciona
+        if (errorHandler) { errorHandler(error); }
+        setter([]);// Establece una lista vacía como respuesta
+      }
+    );
+  }
+  getEstados(setter: (data: any) => void, errorHandler: (error: any) => void): void {
+    this.http.get(this.urlEstados).subscribe(
       (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
       (error) => {
         // En caso de error, Llama a la función "errorHandler" si se proporciona
