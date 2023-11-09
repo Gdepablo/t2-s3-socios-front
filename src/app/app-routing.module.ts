@@ -17,7 +17,7 @@ import { FormularioSuperDepartamentoDepartamentoComponent } from "./departamento
 import { EventosComponent } from "./eventos/eventos.component";
 import { CrearEventoComponent } from "./eventos/vistas/crear-evento/crear-evento.component";
 import { VerEventoComponent } from "./eventos/vistas/ver-evento/ver-evento.component";
-import { EditarEventoComponent } from "./eventos/vistas/editar-evento/editar-evento/editar-evento.component";
+import { EditarEventoComponent } from "./eventos/vistas/editar-evento/editar-evento.component";
 
 const routes: Routes = [
   //Inicio gestion de Socios
