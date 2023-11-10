@@ -4,30 +4,71 @@
           Gestion de Eventos
         </h1>
     </div>
-    <div class="container-buttons mt-3">
-      <a href="/eventos/crear-evento" class="btn btn-copal">Agregar Evento</a>
+    <div class="container-buttons mt-3 mb-3">
+      <a href="/eventos/crear-evento" class="btn btn-copal-d">Agregar Evento</a>
       <a href="/eventos/ver-evento/1" class="btn btn-copal">Ver Evento 1</a>
       <a href="/eventos/editar-evento/1" class="btn btn-copal">Editar Evento 1</a>    
     </div>
-</div>
-<!--INFO CARGADA-->
-<div *ngIf="!loadding && infoCargada" class="relative max-w-[1126px] mx-auto mt-3">
-  <!--ZONA BOTONES-->
-  <app-filtro></app-filtro>
-  <br>
-  <div class="container-cards">
-    <app-card></app-card>
-    <app-card></app-card>
-    <app-card></app-card>
-    <app-card></app-card>
+      <!--ZONA FILTRO-->
+  <div class="container-filter" >
+    <div class="container-select">
+      <select class="form-select" [(ngModel)]="selectDepartamento">
+        <option [value]="0" disabled selected>Por departamento</option>
+        <option *ngFor="let dep of opcionesDepartamentos" [value]="dep.id">{{dep.nombre}}</option>
+      </select>
+    </div>
+    <div class="container-select">
+      <select class="form-select" [(ngModel)]="selectModalidad">
+        <option value="Por Modalidad" disabled selected>Por modalidad</option>
+        <option *ngFor="let mod of opcionesTipoEvento" [value]="mod">{{mod}}</option>
+      </select>
+    </div>
+    <div class="container-select">
+      <select class="form-select" [(ngModel)]="selectEstado">
+        <option [value]="0" disabled selected>Por estado</option>
+        <option *ngFor="let estado of opcionesEstados" [value]="estado.id">{{estado.nombre}}</option> 
+      </select>
+
+    </div>
+    <div class="container-select">
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Buscar..." [(ngModel)]="inputNombre">
+        <span class="input-group-text">
+          <i class="material-icons search-icon" type="button" (click)="enviarFiltros()">search</i>
+        </span>
+      </div>
+      
+    </div>
   </div>
 </div>
+
+<!--INFO CARGADA-->
+<div *ngIf="!loadding && infoCargada" class="relative max-w-[1126px] mx-auto mt-3 principal">
+  <br>
+  <!--ZONA CARDS-->
+  <div class="container-cards">
+    <app-card *ngFor="let evento of eventosCopal" [infoEvento]="evento" ></app-card>
+  </div>
+
+  <!--ZONA PAGINABLE-->
+  <div class="aling-end-position" *ngIf="eventosCopal.length > 0">
+    <div class="w3-center">
+      <div class="w3-bar">
+        <a href="" class="w3-button sig-page" *ngIf="(paginaActual + 1) > 1">&laquo; Anterior</a>
+        <a href="" class="w3-button actual-page">{{(paginaActual + 1)}}</a>
+        <a href="" class="w3-button">de</a>
+        <a href="" class="w3-button">{{totalPaginas}}</a>
+        <a href="" class="w3-button sig-page" *ngIf="(paginaActual + 1) < totalPaginas ">Siguiente &raquo;</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <!--LOADDING DE CARGA-->
 <div *ngIf="loadding" class="relative max-w-[1126px] mx-auto">
   <app-loading ></app-loading>
 </div>
-
 <!--ERROR DE CARGA DE INFORMACION-->
 <div *ngIf="!loadding && !infoCargada" class="relative max-w-[1126px] mx-auto">
   <br>

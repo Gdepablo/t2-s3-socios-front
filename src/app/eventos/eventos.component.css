@@ -7,6 +7,16 @@
     background-color: #67b4c0;
     color: white;
 }
+.btn-copal-d{
+    background-color:#67b4c0;
+    color: white;
+    
+}
+.btn-copal-d:hover{
+    background-color: white;
+    color: #67b4c0;
+    border: 1px solid #67b4c0;
+}
 .text-center{
     text-align: center;
 }
@@ -22,11 +32,52 @@
 .container-cards{
     width: 100%;
     height: auto;
-    padding: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
     box-sizing: border-box;
     display: flex;
     justify-content:flex-start;
     align-items: flex-start;
-    gap: 10px;
+    gap: 15px;
     flex-wrap: wrap;
+}
+
+.container-filter{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+}
+.container-select{
+    width: 250px;
+    height: auto;
+}
+.expand-total{
+    width: 100%;
+}
+.option-select{
+    width: 250px;
+}
+
+.container-paginable{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.actual-page{
+    background-color: #67b4c0;
+    color: white;
+}
+.sig-page{
+    color: #67b4c0;
+}
+.principal{
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+.aling-end-position{
+    margin-top: auto;
 }

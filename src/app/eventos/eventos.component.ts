@@ -10,21 +10,70 @@ export class EventosComponent implements OnInit{
   eventosCopal: any[];
   loadding: boolean;
   infoCargada: boolean;
-
+  //Opciones
+  opcionesDepartamentos: any[];
+  opcionesEstados: any[];
+  opcionesTipoEvento: any[];
+  //Formulario
+  selectDepartamento:number;
+  selectEstado: number;
+  selectModalidad: string;
+  inputNombre: string;
+  //Paginable
+  totalPaginas: number;
+  paginaActual: number;
   constructor(private api: ApiServicioService) {
+    this.opcionesTipoEvento = ['VIRTUAL', 'PRESENCIAL', 'HIBRIDO'];
+    this.opcionesDepartamentos = [];
+    this.opcionesEstados = [];
     this.eventosCopal = [];  
     this.loadding = true;
     this.infoCargada = false;
+    this.selectDepartamento = 0;
+    this.selectEstado = 0;
+    this.selectModalidad = 'Por Modalidad';
+    this.inputNombre = '';
+    this.totalPaginas = 0;
+    this.paginaActual = 0;
   }
   ngOnInit(): void {
       this.obtenerEventosCopal();
+      this.obtenerDepartamentos();
+      this.obtenerEstados();
   }
+  hayEventos(){
+    return this.eventosCopal.length !== 0;
+  }
+  enviarFiltros(){
+    console.log('dep:',this.selectDepartamento,'est:', this.selectEstado,'mod:', this.selectModalidad,'input: ', this.inputNombre);
+    
+  }
+
+  /* ################################# LLAMADAS A LA API ############################################## */
+  /* OBTENGO LOS EVENTOS DE COPAL */
   obtenerEventosCopal(){
     this.loadding = true;
     this.api.getEventosCopal(
-      (data) => { this.eventosCopal = data.content;  console.log(data.content); this.loadding = false;this.infoCargada = true;},// Maneja los datos exitosos
+      (data) => { 
+        this.eventosCopal = data.content;  console.log(data.content); this.loadding = false;this.infoCargada = true;
+        this.totalPaginas = data.totalPages; this.paginaActual = data.number;
+      },// Maneja los datos exitosos
       (data) => {this.eventosCopal = data; this.loadding = false;},//Manejo la carga de datos en caso de error.
       (error) => { console.error(error);}// Maneja el error (opcional)
     ); 
+  }
+  /* OBTENTGO LOS ESTADOS DE LOS EVENTOS */
+  obtenerEstados(){
+    this.api.getEstados(
+      (data) => { this.opcionesEstados=data;  console.log(data);},// Maneja los datos exitosos
+      (error) => { console.error(error);}// Maneja el error (opcional)
+    ); 
+  }
+  /* OBTENGO LOS DEPARTAMENTOS */
+  obtenerDepartamentos(){
+    this.api.getDepartamentos(
+      (data) => { this.opcionesDepartamentos=data; console.log(data); },// Maneja los datos exitosos
+      (error) => { console.error(error);}// Maneja el error (opcional)
+    );
   }
 }
