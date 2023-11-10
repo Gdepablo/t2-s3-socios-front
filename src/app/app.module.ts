@@ -49,7 +49,7 @@ import { RegistarseFormularioEventoComponent } from './eventos/vistas/registarse
     SidebarModule,
     RouterOutlet,
     dialogConfirmDeleteModuleModule,
-    HttpClientModule
+    HttpClientModule,
   ],
   providers: [],
   bootstrap: [AppComponent],
