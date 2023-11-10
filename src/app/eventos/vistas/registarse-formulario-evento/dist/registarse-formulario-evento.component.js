@@ -10,7 +10,16 @@ exports.RegistarseFormularioEventoComponent = void 0;
 var core_1 = require("@angular/core");
 var RegistarseFormularioEventoComponent = /** @class */ (function () {
     function RegistarseFormularioEventoComponent() {
+        this.inputValue = '';
+        this.validarCampo();
     }
+    RegistarseFormularioEventoComponent.prototype.validarCampo = function () {
+        var buttons = document.querySelectorAll('.btnInscripcion');
+        var input = document.getElementById("input");
+        var puntito = document.getElementById("validacion");
+        // Esta función se encarga de la validación si es necesario.
+        // No es necesario actualizar "isInvalid" en este caso.
+    };
     RegistarseFormularioEventoComponent = __decorate([
         core_1.Component({
             selector: 'app-registarse-formulario-evento',
