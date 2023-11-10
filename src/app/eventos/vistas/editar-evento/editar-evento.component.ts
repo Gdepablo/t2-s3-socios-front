@@ -142,15 +142,15 @@ export class EditarEventoComponent implements OnInit{
     return tiempos;
   }
   cargarInformacion(){
-    const [fechaFin, horaFin] = obtenerFechaYHora(this.eventoSel.fecha.fin);
-    const [fechaInicio, horaInicio] = obtenerFechaYHora(this.eventoSel.fecha.inicio);
+    const [fechaFin, horaFin] = obtenerFechaYHora(this.eventoSel.fin);
+    const [fechaInicio, horaInicio] = obtenerFechaYHora(this.eventoSel.inicio);
     console.log('Fecha Inicio:', fechaInicio);
     console.log('Hora Inicio:', horaInicio);
     console.log('Fecha fin:', fechaFin);
     console.log('Hora fin:', horaFin); 
 
     this.nombre = this.eventoSel.nombre;
-    this.departamento = parseInt(this.eventoSel.depto.id);
+    this.departamento = parseInt(this.eventoSel.departamento.id);
     this.flyer = this.eventoSel.flyer;
     this.urlInvitacion = this.eventoSel.urlInvitacion;
     this.descripcion = this.eventoSel.descripcion;
