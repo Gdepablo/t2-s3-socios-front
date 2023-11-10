@@ -2,12 +2,12 @@
     <img [src]="infoEvento.flyer" alt="imagen_evento" class="image-evento">
     <div class="container-description-event">
         <p class="text-tittle">{{infoEvento.nombre}}</p>
-        <p>{{infoEvento.fechaHoraInicio}}.</p>
-        <p>{{infoEvento.ubicacion}}.</p>
+        <p class="text-center">{{infoEvento.fechaHoraInicio}}.</p>
+        <p class="text-center">{{infoEvento.ubicacion}}.</p>
         <p class="text-resalt">{{infoEvento.departamento}}</p>
     </div>
     <div class="container-state">
-        <p class="state-event" [ngClass]="{'comenzando': infoEvento.estado==='COMENZANDO', 'sin-comenzar': infoEvento.estado==='SIN COMENZAR', 'finalizado': infoEvento.estado==='FINALIZADO'}">{{infoEvento.estado}}</p>
+        <p class="state-event" [ngClass]="{'comenzando': infoEvento.estado==='COMENZANDO', 'sin-comenzar': infoEvento.estado==='SIN COMENZAR', 'finalizado': infoEvento.estado==='SUSPENDIDO', 'cancelado':infoEvento.estado==='CANCELADO'}">{{infoEvento.estado}}</p>
     </div>
     
     <div class="container-actions">
