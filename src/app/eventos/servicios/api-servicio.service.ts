@@ -4,12 +4,13 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
   providedIn: 'root'
 })
 export class ApiServicioService {
-  private base = 'http://localhost:5000';
+  private base = 'https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar';
   private urlEventos = this.base + '/eventos';
   private urlCrearEvento = this.urlEventos + '/crear-evento'
   private urlProvincias = this.base + '/provincias'
   private urlDepartamentos = this.base + '/subDepartamento?formato=basico'
   private urlEstados = this.base + '/eventos/estados';
+  private urlUsuarios = this.base + '/usuarios?formato=basico'
 
   constructor(private http: HttpClient) { }
   
@@ -48,6 +49,16 @@ export class ApiServicioService {
   }
   getEstados(setter: (data: any) => void, errorHandler: (error: any) => void): void {
     this.http.get(this.urlEstados).subscribe(
+      (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
+      (error) => {
+        // En caso de error, Llama a la función "errorHandler" si se proporciona
+        if (errorHandler) { errorHandler(error); }
+        setter([]);// Establece una lista vacía como respuesta
+      }
+    );
+  }
+  getUsuarios(setter: (data: any) => void, errorHandler: (error: any) => void): void {
+    this.http.get(this.urlUsuarios).subscribe(
       (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
       (error) => {
         // En caso de error, Llama a la función "errorHandler" si se proporciona
@@ -142,6 +153,33 @@ export class ApiServicioService {
       }
     );
   }
+  getEventosCopalFilter(tipoEvento:string, depId:number,estado:number, page:number,setter: (data: any) => void, setterError: (data: any) => void, errorHandler: (error: any) => void): void {
+    this.http.get(this.urlEventos).subscribe(
+      (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
+      (error) => {
+        // En caso de error, Llama a la función "errorHandler" si se proporciona
+        if (errorHandler) { errorHandler(error); }
+        setterError([]);// Establece una lista vacía como respuesta
+      }
+    );
+  }
 
   /* ########################################################################################################################## */
+  //LLAMADA PARA REGISTRAR UN USUARIO A UN EVENTO
+  //eventos/{idEvento}/participantes
+  postRegistro(data: any,idEvento:number, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
+    const url = this.urlEventos + `/${idEvento}/participantes`;
+    this.http.post(url, data).subscribe(
+        response => { 
+          if (successCallback) { successCallback(response); }
+          console.log(response);
+          return;
+        },
+        error => {
+          console.log(error);
+          if (errorCallback) { errorCallback(error); }
+          return;
+        }
+      );
+  }
 }
