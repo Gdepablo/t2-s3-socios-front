@@ -44,6 +44,7 @@
 <div *ngIf="!loadding && infoCargada" class="relative max-w-[1126px] mx-auto mt-3 principal">
   <br>
   <!--ZONA CARDS-->
+  <p *ngIf="eventosCopal.length===0" class="text-center">No hay eventos que mostrar.</p>
   <div class="container-cards">
     <app-card *ngFor="let evento of eventosCopal" [infoEvento]="evento" ></app-card>
   </div>
