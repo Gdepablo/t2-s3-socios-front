@@ -39,7 +39,7 @@
                         </div>
                         <div class="fila-input">
                             <select id="input2" name="user" [(ngModel)]="formularioRegistro.invitadoPor">
-                                <option *ngFor="let usuario of usuario; let i=index" [ngValue]="usuario.id" class="custom-option">{{usuario.nombre}}</option>
+                                <option *ngFor="let usuario of usuariosObtenidos; let i=index" [ngValue]="usuario.id" class="custom-option">{{usuario.nombre}}</option>
                             </select>
                         </div>
                     </div>

@@ -12,15 +12,7 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
     function RegistarseFormularioEventoComponent(servicioAPI) {
         this.servicioAPI = servicioAPI;
         this.campos = ['input', 'input1', 'input2', 'input3', 'input4'];
-        this.usuario = [
-            {
-                id: 0,
-                nombre: 'Seleccionar'
-            }, {
-                id: 1,
-                nombre: 'alexander'
-            }
-        ];
+        this.usuariosObtenidos = [];
         this.formularioRegistro = {
             nombre: '',
             apellido: '',
@@ -51,12 +43,13 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
     };
     RegistarseFormularioEventoComponent.prototype.getUsuarios = function () {
         var _this = this;
-        this.servicioAPI.getUsuarios().subscribe(function (data) {
+        this.servicioAPI.getUsuarios(function (data) {
             // Manejar los datos obtenidos del servicio aquí
-            data = _this.usuario;
-            console.log('Listado de usuarios básico:', data);
+            console.log('Usuarios obtenidos:', data);
+            _this.usuariosObtenidos = data;
         }, function (error) {
-            console.error('Error al obtener el listado de usuarios básico:', error);
+            // Manejar el error aquí si es necesario
+            console.error('Error al obtener usuarios:', error);
         });
     };
     RegistarseFormularioEventoComponent = __decorate([

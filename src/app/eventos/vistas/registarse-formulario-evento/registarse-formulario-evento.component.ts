@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component,OnInit  } from '@angular/core';
 import {ApiServicioService} from '../../servicios/api-servicio.service'
 
 export interface Usuario{
@@ -17,20 +17,12 @@ export interface FormularioRegristroEnviar{
   templateUrl: './registarse-formulario-evento.component.html',
   styleUrls: ['./registarse-formulario-evento.component.css']
 })
-export class RegistarseFormularioEventoComponent {
+export class RegistarseFormularioEventoComponent implements OnInit {
   campos = ['input','input1', 'input2', 'input3','input4'];
   formularioRegistro: FormularioRegristroEnviar;
-  usuario:Array<Usuario>;
+  usuariosObtenidos:Array<Usuario>;
   constructor(private servicioAPI:ApiServicioService){
-    this.usuario=[
-      {
-        id:0,
-        nombre:'Seleccionar'
-      },{
-        id:1,
-        nombre:'alexander'
-      }
-    ]
+    this.usuariosObtenidos=[]
     this.formularioRegistro = {
       nombre: '',
       apellido: '',
@@ -61,14 +53,15 @@ export class RegistarseFormularioEventoComponent {
     return valorInput.trim() === '';
   }
   getUsuarios() {
-    this.servicioAPI.getUsuarios().subscribe(
+    this.servicioAPI.getUsuarios(
       (data) => {
         // Manejar los datos obtenidos del servicio aquí
-        data=this.usuario;
-        console.log('Listado de usuarios básico:', data);
+        console.log('Usuarios obtenidos:', data);
+        this.usuariosObtenidos=data;
       },
       (error) => {
-        console.error('Error al obtener el listado de usuarios básico:', error);
+        // Manejar el error aquí si es necesario
+        console.error('Error al obtener usuarios:', error);
       }
     );
   }
