@@ -20,13 +20,11 @@ var VerEventoComponent = /** @class */ (function () {
             fechaCreacion: '2023-11-07T13:36:27.0376928',
             fechaBaja: null,
             flyer: 'url imagen',
-            nombre: 'Encuentro Anual de emprendedores',
-            descripcion: 'En la Feria de Alimentos Saludables, encontrarás una amplia variedad de opciones deliciosas y nutritivas, desde productos orgánicos hasta platos preparados con ingredientes frescos y naturales. Nuestro evento reúne a productores locales, chefs talentosos y amantes de la comida consciente en un ambiente festivo que celebra la sostenibilidad y el cuidado de la salud.o',
-            fecha: {
-                inicio: '2023-11-11T15:05:00',
-                fin: '2023-03-12T17:07:00'
-            },
-            tipo: 'HIBRIDO',
+            nombre: 'PRUEBA Encuentro Anual de emprendedores',
+            descripcion: ' Prueba En la Feria de Alimentos Saludables, encontrarás una amplia variedad de opciones deliciosas y nutritivas, desde productos orgánicos hasta platos preparados con ingredientes frescos y naturales. Nuestro evento reúne a productores locales, chefs talentosos y amantes de la comida consciente en un ambiente festivo que celebra la sostenibilidad y el cuidado de la salud.o',
+            inicio: '2023-11-11T00:00:00',
+            fin: '2023-03-12T17:08:00',
+            tipo: 'PRUEBA',
             urlInvitacion: 'link',
             urlEncuentro: 'meet.google.com/abc-def-ghi',
             participantes: [
@@ -47,13 +45,13 @@ var VerEventoComponent = /** @class */ (function () {
                     organizacion: "romero",
                     email: "alexromero@gmail.com" }
             ],
-            depto: {
+            departamento: {
                 id: 2,
                 fechaCreacion: '2023-11-07T13:36:21.276279',
                 fechaBaja: null,
                 icono: 'icono',
-                nombreDeDepartamento: 'Departamento micro prueba',
-                descripcion: 'Un departamento micro',
+                nombreDeDepartamento: 'PRUEBA Departamento micro parueba',
+                descripcion: ' PRUEBA Un departamento micro',
                 autoridades: [
                     {
                         id: 2,
@@ -102,10 +100,10 @@ var VerEventoComponent = /** @class */ (function () {
                 localidad: 'Mar del Plata'
             }
         };
-        this.horaInicio = this.obtenerhora(this.evento.fecha.inicio);
-        this.horaFin = this.obtenerhora(this.evento.fecha.fin);
-        this.fechaInicio = this.obtenerfecha(this.evento.fecha.inicio);
-        this.fechaFin = this.obtenerfecha(this.evento.fecha.fin);
+        this.horaInicio = this.obtenerhora(this.evento.inicio);
+        this.horaFin = this.obtenerhora(this.evento.fin);
+        this.fechaInicio = this.obtenerfecha(this.evento.inicio);
+        this.fechaFin = this.obtenerfecha(this.evento.fin);
     }
     VerEventoComponent.prototype.ngOnInit = function () {
         this.obtenerId();
