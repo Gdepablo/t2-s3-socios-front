@@ -11,13 +11,13 @@ var core_1 = require("@angular/core");
 var ApiServicioService = /** @class */ (function () {
     function ApiServicioService(http) {
         this.http = http;
-        this.base = 'http://localhost:5000';
+        this.base = 'https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar';
         this.urlEventos = this.base + '/eventos';
         this.urlCrearEvento = this.urlEventos + '/crear-evento';
         this.urlProvincias = this.base + '/provincias';
         this.urlDepartamentos = this.base + '/subDepartamento?formato=basico';
         this.urlEstados = this.base + '/eventos/estados';
-        this.baseURL = 'URL_DE_TU_SERVIDOR';
+        this.urlUsuarios = this.base + '/usuarios?formato=basico';
     }
     /* funciones generales */
     ApiServicioService.prototype.getProvincias = function (setter, errorHandler) {
@@ -53,6 +53,16 @@ var ApiServicioService = /** @class */ (function () {
     };
     ApiServicioService.prototype.getEstados = function (setter, errorHandler) {
         this.http.get(this.urlEstados).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+        function (error) {
+            // En caso de error, Llama a la función "errorHandler" si se proporciona
+            if (errorHandler) {
+                errorHandler(error);
+            }
+            setter([]); // Establece una lista vacía como respuesta
+        });
+    };
+    ApiServicioService.prototype.getUsuarios = function (setter, errorHandler) {
+        this.http.get(this.urlUsuarios).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
         function (error) {
             // En caso de error, Llama a la función "errorHandler" si se proporciona
             if (errorHandler) {
@@ -148,10 +158,34 @@ var ApiServicioService = /** @class */ (function () {
             setterError([]); // Establece una lista vacía como respuesta
         });
     };
-    //Get para obtener Usuarios para registraseParticipantes
-    ApiServicioService.prototype.getUsuarios = function () {
-        var url = this.baseURL + "/usuarios?formato=basico";
-        return this.http.get(url);
+    ApiServicioService.prototype.getEventosCopalFilter = function (tipoEvento, depId, estado, page, setter, setterError, errorHandler) {
+        this.http.get(this.urlEventos).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+        function (error) {
+            // En caso de error, Llama a la función "errorHandler" si se proporciona
+            if (errorHandler) {
+                errorHandler(error);
+            }
+            setterError([]); // Establece una lista vacía como respuesta
+        });
+    };
+    /* ########################################################################################################################## */
+    //LLAMADA PARA REGISTRAR UN USUARIO A UN EVENTO
+    //eventos/{idEvento}/participantes
+    ApiServicioService.prototype.postRegistro = function (data, idEvento, successCallback, errorCallback) {
+        var url = this.urlEventos + ("/" + idEvento + "/participantes");
+        this.http.post(url, data).subscribe(function (response) {
+            if (successCallback) {
+                successCallback(response);
+            }
+            console.log(response);
+            return;
+        }, function (error) {
+            console.log(error);
+            if (errorCallback) {
+                errorCallback(error);
+            }
+            return;
+        });
     };
     ApiServicioService = __decorate([
         core_1.Injectable({
