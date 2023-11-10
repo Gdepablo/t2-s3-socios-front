@@ -81,7 +81,7 @@
     margin-top: 10px;
     display: flex;
     font-weight: bold;
-    justify-content: start;
+    justify-content: flex-start;
 }
 .box4 p{
     display: flex;
@@ -91,7 +91,7 @@
 }
 .box4 h1{
     display: flex;
-    justify-content: start;
+    justify-content: flex-start;
     font-weight: bold;
     font-size: 140%;
 }
@@ -119,7 +119,7 @@
     width: 33.333333%;
     height: 30px;
     display: flex;
-    justify-content: start;
+    justify-content:flex-start;
     margin-left: 1%;
     
 }

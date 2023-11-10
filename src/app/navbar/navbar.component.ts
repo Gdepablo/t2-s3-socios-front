@@ -14,7 +14,7 @@ export class NavbarComponent implements OnInit {
   public ocultarNav(){
     const currentURL = window.location.href;
     const urlToHide = 'http://localhost:4200/eventos/registrarse';
-    console.log(currentURL);  
+     
     if (currentURL === urlToHide) {
       const navElement = document.getElementById('nav');
       if (navElement) {
