@@ -5,9 +5,7 @@
         </h1>
     </div>
     <div class="container-buttons mt-3 mb-3">
-      <a href="/eventos/crear-evento" class="btn btn-copal-d">Agregar Evento</a>
-      <a href="/eventos/ver-evento/1" class="btn btn-copal">Ver Evento 1</a>
-      <a href="/eventos/editar-evento/1" class="btn btn-copal">Editar Evento 1</a>    
+      <a href="/eventos/crear-evento" class="btn btn-copal-d">Agregar Evento</a>    
     </div>
       <!--ZONA FILTRO-->
   <div class="container-filter" >
@@ -46,6 +44,7 @@
 <div *ngIf="!loadding && infoCargada" class="relative max-w-[1126px] mx-auto mt-3 principal">
   <br>
   <!--ZONA CARDS-->
+  <p *ngIf="eventosCopal.length===0" class="text-center">No hay eventos que mostrar.</p>
   <div class="container-cards">
     <app-card *ngFor="let evento of eventosCopal" [infoEvento]="evento" ></app-card>
   </div>
@@ -54,11 +53,11 @@
   <div class="aling-end-position" *ngIf="eventosCopal.length > 0">
     <div class="w3-center">
       <div class="w3-bar">
-        <a href="" class="w3-button sig-page" *ngIf="(paginaActual + 1) > 1">&laquo; Anterior</a>
+        <a href="" class="w3-button sig-page" *ngIf="(paginaActual + 1) > 1" type="button" (click)="llamarPagina(paginaActual - 1)">&laquo; Anterior</a>
         <a href="" class="w3-button actual-page">{{(paginaActual + 1)}}</a>
         <a href="" class="w3-button">de</a>
         <a href="" class="w3-button">{{totalPaginas}}</a>
-        <a href="" class="w3-button sig-page" *ngIf="(paginaActual + 1) < totalPaginas ">Siguiente &raquo;</a>
+        <a href="" class="w3-button sig-page" *ngIf="(paginaActual + 1) < totalPaginas " type="button" (click)="llamarPagina(paginaActual + 1)">Siguiente &raquo;</a>
       </div>
     </div>
   </div>

@@ -45,11 +45,34 @@ export class EventosComponent implements OnInit{
     return this.eventosCopal.length !== 0;
   }
   enviarFiltros(){
-    console.log('dep:',this.selectDepartamento,'est:', this.selectEstado,'mod:', this.selectModalidad,'input: ', this.inputNombre);
-    
+//    console.log('dep:',this.selectDepartamento,'est:', this.selectEstado,'mod:', this.selectModalidad,'input: ', this.inputNombre);
+    this.obtenerEventosCopalFiltrados();
   }
 
   /* ################################# LLAMADAS A LA API ############################################## */
+  //LLAMADA EVENTOS FILTRADOS
+  obtenerEventosCopalFiltrados(){
+    this.loadding = true;
+    let filtros = '' + 
+    (this.selectDepartamento === 0?'': `departamentoId=${this.selectDepartamento}&`) +
+    (this.selectModalidad ==='Por Modalidad'? '': `tipoEvento=${this.selectModalidad}&`) + 
+    (this.selectEstado === 0? '': `estadoId=${this.selectEstado}`);
+    
+    if(filtros.endsWith('&')){
+      filtros = filtros.slice(0, -1);
+    }
+    console.log(filtros);
+    this.api.getEventosCopalFilter(
+      filtros,
+      (data) => { 
+        this.eventosCopal = data.content;  console.log(data.content); this.loadding = false;this.infoCargada = true;
+        this.totalPaginas = data.totalPages; this.paginaActual = data.number;
+      },// Maneja los datos exitosos
+      (data) => {this.eventosCopal = data; this.loadding = false;},//Manejo la carga de datos en caso de error.
+      (error) => { console.error(error);}// Maneja el error (opcional)
+    ); 
+  }
+
   /* OBTENGO LOS EVENTOS DE COPAL */
   obtenerEventosCopal(){
     this.loadding = true;
@@ -75,5 +98,18 @@ export class EventosComponent implements OnInit{
       (data) => { this.opcionesDepartamentos=data; console.log(data); },// Maneja los datos exitosos
       (error) => { console.error(error);}// Maneja el error (opcional)
     );
+  }
+  /*  llamar a pagina */
+  llamarPagina(pagina:number){
+    this.loadding = true;
+    this.api.getPage(
+      pagina,
+      (data) => { 
+        this.eventosCopal = data.content;  console.log(data.content); this.loadding = false;this.infoCargada = true;
+        this.totalPaginas = data.totalPages; this.paginaActual = data.number;
+      },// Maneja los datos exitosos
+      (data) => {this.eventosCopal = data; this.loadding = false;},//Manejo la carga de datos en caso de error.
+      (error) => { console.error(error);}// Maneja el error (opcional)
+    ); 
   }
 }

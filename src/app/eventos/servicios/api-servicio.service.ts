@@ -68,6 +68,31 @@ export class ApiServicioService {
       }
     );
   }
+
+  getPage(page:number, setter: (data: any) => void, setterError: (data: any) => void, errorHandler: (error: any) => void): void {
+    const url = this.urlEventos + `?page=${page}`;
+    this.http.get(url).subscribe(
+      (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
+      (error) => {
+        // En caso de error, Llama a la función "errorHandler" si se proporciona
+        if (errorHandler) { errorHandler(error); }
+        setterError([]);// Establece una lista vacía como respuesta
+      }
+    );
+  }
+  ///eventos/invitacion/{código}
+  getEventoPorCodigo(codigo: string, setter: (data: any) => void, errorHandler: (error: any) => void): void {
+    const url = this.urlEventos + `/invitacion/${codigo}`;
+    this.http.get(url).subscribe(
+      (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
+      (error) => {
+        // En caso de error, Llama a la función "errorHandler" si se proporciona
+        if (errorHandler) { errorHandler(error); }
+        setter([]);// Establece una lista vacía como respuesta
+      }
+    );
+  }
+
   /* ########################################################################################################################## */
   /* LLAMADAS PROPIAS DE CREAR EVENTOS */
   /* obtengo la info para el formulario crear evento */
@@ -154,8 +179,10 @@ export class ApiServicioService {
       }
     );
   }
-  getEventosCopalFilter(tipoEvento:string, depId:number,estado:number, page:number,setter: (data: any) => void, setterError: (data: any) => void, errorHandler: (error: any) => void): void {
-    this.http.get(this.urlEventos).subscribe(
+  getEventosCopalFilter(filter: string,setter: (data: any) => void, setterError: (data: any) => void, errorHandler: (error: any) => void): void {
+    //eventos?tipoEvento=HIBRIDO&departamentoId=1&estadoId=2&page=1
+    const url = this.urlEventos + `?${filter}`;
+    this.http.get(url).subscribe(
       (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
       (error) => {
         // En caso de error, Llama a la función "errorHandler" si se proporciona
