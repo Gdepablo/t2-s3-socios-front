@@ -9,9 +9,12 @@ exports.__esModule = true;
 exports.RegistarseFormularioEventoComponent = void 0;
 var core_1 = require("@angular/core");
 var RegistarseFormularioEventoComponent = /** @class */ (function () {
-    function RegistarseFormularioEventoComponent(servicioAPI) {
+    function RegistarseFormularioEventoComponent(servicioAPI, route) {
         this.servicioAPI = servicioAPI;
+        this.route = route;
         this.campos = ['input', 'input1', 'input2', 'input3', 'input4'];
+        //para capturar el id de la ruta donde estamos y pedir con un get el evento segun id
+        this.parametro = "";
         this.usuariosObtenidos = [];
         this.formularioRegistro = {
             nombre: '',
@@ -20,9 +23,19 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
             organizacion: '',
             invitadoPor: 0 // Puedes asignar el valor correcto según tu lógica
         };
+        this.obtenerId();
     }
     RegistarseFormularioEventoComponent.prototype.ngOnInit = function () {
         this.getUsuarios();
+    };
+    RegistarseFormularioEventoComponent.prototype.obtenerId = function () {
+        var _this = this;
+        this.route.paramMap.subscribe(function (params) {
+            var id = params.get('id');
+            _this.parametro = id ? id : ""; // 'id' es el nombre del parámetro definido en la ruta
+            console.log("Parametro: ", _this.parametro);
+        });
+        //se llama al proximo - llamar evento por su ID
     };
     RegistarseFormularioEventoComponent.prototype.enviarDatos = function () {
         var _this = this;

@@ -1,5 +1,6 @@
 import { Component,OnInit  } from '@angular/core';
-import {ApiServicioService} from '../../servicios/api-servicio.service'
+import {ApiServicioService} from '../../servicios/api-servicio.service';
+import { ActivatedRoute } from '@angular/router';
 
 export interface Usuario{
   id:number,
@@ -17,11 +18,15 @@ export interface FormularioRegristroEnviar{
   templateUrl: './registarse-formulario-evento.component.html',
   styleUrls: ['./registarse-formulario-evento.component.css']
 })
+
 export class RegistarseFormularioEventoComponent implements OnInit {
+  parametro:string;
   campos = ['input','input1', 'input2', 'input3','input4'];
   formularioRegistro: FormularioRegristroEnviar;
   usuariosObtenidos:Array<Usuario>;
-  constructor(private servicioAPI:ApiServicioService){
+  constructor(private servicioAPI:ApiServicioService,private route: ActivatedRoute){
+    //para capturar el id de la ruta donde estamos y pedir con un get el evento segun id
+    this.parametro="";
     this.usuariosObtenidos=[]
     this.formularioRegistro = {
       nombre: '',
@@ -30,10 +35,20 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       organizacion: '',
       invitadoPor:0 // Puedes asignar el valor correcto según tu lógica
     };
+    this.obtenerId();
   }
 
   ngOnInit(): void {
     this.getUsuarios();
+  }
+  public obtenerId(){
+    this.route.paramMap.subscribe(params => {
+      let id = params.get('id');
+      this.parametro = id? id: "" ; // 'id' es el nombre del parámetro definido en la ruta
+      console.log("Parametro: ", this.parametro);
+    });
+    //se llama al proximo - llamar evento por su ID
+    
   }
 
   enviarDatos() {
