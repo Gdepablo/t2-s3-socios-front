@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
@@ -10,7 +11,7 @@ export class ApiServicioService {
   private urlProvincias = this.base + '/provincias'
   private urlDepartamentos = this.base + '/subDepartamento?formato=basico'
   private urlEstados = this.base + '/eventos/estados';
-
+  private baseURL = 'URL_DE_TU_SERVIDOR';
   constructor(private http: HttpClient) { }
   
   /* funciones generales */
@@ -143,5 +144,10 @@ export class ApiServicioService {
     );
   }
 
+  //Get para obtener Usuarios para registraseParticipantes
+  getUsuarios(): Observable<any> {
+    const url = `${this.baseURL}/usuarios?formato=basico`;
+    return this.http.get(url);
+  }
   /* ########################################################################################################################## */
 }

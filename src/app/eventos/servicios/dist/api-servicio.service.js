@@ -11,11 +11,13 @@ var core_1 = require("@angular/core");
 var ApiServicioService = /** @class */ (function () {
     function ApiServicioService(http) {
         this.http = http;
-        this.base = 'http://localhost:8080';
+        this.base = 'http://localhost:5000';
         this.urlEventos = this.base + '/eventos';
         this.urlCrearEvento = this.urlEventos + '/crear-evento';
         this.urlProvincias = this.base + '/provincias';
-        this.urlLocalidades = this.base + '/localidades';
+        this.urlDepartamentos = this.base + '/subDepartamento?formato=basico';
+        this.urlEstados = this.base + '/eventos/estados';
+        this.baseURL = 'URL_DE_TU_SERVIDOR';
     }
     /* funciones generales */
     ApiServicioService.prototype.getProvincias = function (setter, errorHandler) {
@@ -29,8 +31,28 @@ var ApiServicioService = /** @class */ (function () {
         });
     };
     ApiServicioService.prototype.getLocalidades = function (idProvincia, setter, errorHandler) {
-        var url = this.urlLocalidades + ("/" + idProvincia);
+        var url = this.urlProvincias + ("/" + idProvincia + "/localidades");
         this.http.get(url).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+        function (error) {
+            // En caso de error, Llama a la función "errorHandler" si se proporciona
+            if (errorHandler) {
+                errorHandler(error);
+            }
+            setter([]); // Establece una lista vacía como respuesta
+        });
+    };
+    ApiServicioService.prototype.getDepartamentos = function (setter, errorHandler) {
+        this.http.get(this.urlDepartamentos).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+        function (error) {
+            // En caso de error, Llama a la función "errorHandler" si se proporciona
+            if (errorHandler) {
+                errorHandler(error);
+            }
+            setter([]); // Establece una lista vacía como respuesta
+        });
+    };
+    ApiServicioService.prototype.getEstados = function (setter, errorHandler) {
+        this.http.get(this.urlEstados).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
         function (error) {
             // En caso de error, Llama a la función "errorHandler" si se proporciona
             if (errorHandler) {
@@ -70,7 +92,7 @@ var ApiServicioService = /** @class */ (function () {
     };
     /* POST para crear el evento */
     ApiServicioService.prototype.postEvento = function (data, successCallback, errorCallback) {
-        this.http.post(this.urlCrearEvento, data).subscribe(function (response) {
+        this.http.post(this.urlEventos, data).subscribe(function (response) {
             if (successCallback) {
                 successCallback(response);
             }
@@ -115,6 +137,21 @@ var ApiServicioService = /** @class */ (function () {
             }
             return;
         });
+    };
+    ApiServicioService.prototype.getEventosCopal = function (setter, setterError, errorHandler) {
+        this.http.get(this.urlEventos).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+        function (error) {
+            // En caso de error, Llama a la función "errorHandler" si se proporciona
+            if (errorHandler) {
+                errorHandler(error);
+            }
+            setterError([]); // Establece una lista vacía como respuesta
+        });
+    };
+    //Get para obtener Usuarios para registraseParticipantes
+    ApiServicioService.prototype.getUsuarios = function () {
+        var url = this.baseURL + "/usuarios?formato=basico";
+        return this.http.get(url);
     };
     ApiServicioService = __decorate([
         core_1.Injectable({
