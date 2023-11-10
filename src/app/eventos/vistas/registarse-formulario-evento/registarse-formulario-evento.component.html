@@ -18,38 +18,40 @@
                 <div class="fila1-1">
                     <div class="fila1-1-1">
                         <div class="fila-label">
-                            <p id="validacion">*</p>
+                            <p id="validacion"  [style.color]="esCampoInvalido('input') ? 'red' : 'transparent'"  >*</p>
                             <label>Nombre</label> 
                         </div>
                         <div class="fila-label">
-                            <p id="validacion">*</p>
+                            <p id="validacion" [style.color]="esCampoInvalido('input1') ? 'red' : 'transparent'"  >*</p>
                             <label>Mail</label>
                         </div>
                         <div class="fila-label">
-                            <p id="validacion" >*</p>
+                            <p id="validacion" [style.color]="esCampoInvalido('input2') ? 'red' : 'transparent'"  >*</p>
                             <label>Quien lo invito?</label> 
                         </div>
                     </div>
                     <div class="fila1-1-2">
                         <div class="fila-input">
-                            <input id="input"/>
+                            <input id="input" [(ngModel)]="formularioRegistro.nombre"/>
                         </div>
                         <div class="fila-input">
-                            <input id="input" />
+                            <input id="input1" [(ngModel)]="formularioRegistro.email"/>
                         </div>
                         <div class="fila-input">
-                            <input id="input" />
+                            <select id="input2" name="user" [(ngModel)]="formularioRegistro.invitadoPor">
+                                <option *ngFor="let usuario of usuario; let i=index" [ngValue]="usuario.id" class="custom-option">{{usuario.nombre}}</option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 <div class="fila1-2">
                     <div class="fila1-2-1">
                         <div class="fila-label">
-                            <p id="validacion" >*</p>
+                            <p id="validacion" [style.color]="esCampoInvalido('input3') ? 'red' : 'transparent'" >*</p>
                             <label>Apellido</label> 
                         </div>
                         <div class="fila-label">
-                            <p id="validacion" class="punto">*</p>
+                            <p id="validacion" class="punto" [style.color]="esCampoInvalido('input4') ? 'red' : 'transparent'" >*</p>
                             <label>Empresa/Cámara que pertenece</label> 
                         </div>
                         <div class="fila-label">
@@ -58,10 +60,10 @@
                     </div>
                     <div class="fila1-2-2">
                         <div class="fila-input">
-                            <input id="input"/>
+                            <input id="input3" [(ngModel)]="formularioRegistro.apellido"/>
                         </div>
                         <div class="fila-input">
-                            <input id="input" />
+                            <input id="input4" [(ngModel)]="formularioRegistro.organizacion" />
                         </div>
                         <div class="fila-input">
                             
@@ -76,7 +78,7 @@
             </div>
             <div class="fila3">
                 <div class="fila3-1">
-                    <button class=" btnInscripcion">INSCRIPCIÓN</button>
+                    <button class=" btnInscripcion" (click)="enviarDatos()"  >INSCRIPCIÓN</button>
                     <button class="btnCancelar">CANCELAR</button>
                 </div>
             </div>

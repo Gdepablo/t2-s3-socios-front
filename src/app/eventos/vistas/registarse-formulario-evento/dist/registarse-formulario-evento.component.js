@@ -9,16 +9,55 @@ exports.__esModule = true;
 exports.RegistarseFormularioEventoComponent = void 0;
 var core_1 = require("@angular/core");
 var RegistarseFormularioEventoComponent = /** @class */ (function () {
-    function RegistarseFormularioEventoComponent() {
-        this.inputValue = '';
-        this.validarCampo();
+    function RegistarseFormularioEventoComponent(servicioAPI) {
+        this.servicioAPI = servicioAPI;
+        this.campos = ['input', 'input1', 'input2', 'input3', 'input4'];
+        this.usuario = [
+            {
+                id: 0,
+                nombre: 'Seleccionar'
+            }, {
+                id: 1,
+                nombre: 'alexander'
+            }
+        ];
+        this.formularioRegistro = {
+            nombre: '',
+            apellido: '',
+            email: '',
+            organizacion: '',
+            invitadoPor: 0 // Puedes asignar el valor correcto según tu lógica
+        };
     }
-    RegistarseFormularioEventoComponent.prototype.validarCampo = function () {
-        var buttons = document.querySelectorAll('.btnInscripcion');
-        var input = document.getElementById("input");
-        var puntito = document.getElementById("validacion");
-        // Esta función se encarga de la validación si es necesario.
-        // No es necesario actualizar "isInvalid" en este caso.
+    RegistarseFormularioEventoComponent.prototype.ngOnInit = function () {
+        this.getUsuarios();
+    };
+    RegistarseFormularioEventoComponent.prototype.enviarDatos = function () {
+        var _this = this;
+        var hayCampoInvalido = this.campos.some(function (id) { return _this.esCampoInvalido(id); });
+        if (hayCampoInvalido) {
+            console.log('Al menos un campo está vacío. No se pueden enviar los datos.');
+        }
+        else {
+            // Todos los campos están llenos, puedes enviar los datos y hacer el  servicio POST al 
+            //backend
+            console.log('Todos los campos están llenos. Enviar datos...');
+            console.log(this.formularioRegistro);
+        }
+    };
+    RegistarseFormularioEventoComponent.prototype.esCampoInvalido = function (id) {
+        var valorInput = document.getElementById(id).value;
+        return valorInput.trim() === '';
+    };
+    RegistarseFormularioEventoComponent.prototype.getUsuarios = function () {
+        var _this = this;
+        this.servicioAPI.getUsuarios().subscribe(function (data) {
+            // Manejar los datos obtenidos del servicio aquí
+            data = _this.usuario;
+            console.log('Listado de usuarios básico:', data);
+        }, function (error) {
+            console.error('Error al obtener el listado de usuarios básico:', error);
+        });
     };
     RegistarseFormularioEventoComponent = __decorate([
         core_1.Component({
