@@ -1,20 +1,20 @@
-<div class="container-card">
-    <img src="assets/imagen.png" alt="imagen_evento" class="image-evento">
+<div *ngIf="infoEvento" class="container-card">
+    <img [src]="infoEvento.flyer" alt="imagen_evento" class="image-evento">
     <div class="container-description-event">
-        <p class="text-tittle">NOMBRE DEL EVENTO CON NOMBRE LARGO</p>
-        <p class="text-informacion">Viernes, 30 de Noviembre 2023, 19:00</p>
-        <p class="text-informacion">Av. La plata 605, Buenos Aires</p>
-        <p class="text-resalt">Departamento Técnico</p>
+        <p class="text-tittle">{{infoEvento.nombre}}</p>
+        <p>{{infoEvento.fechaHoraInicio}}.</p>
+        <p>{{infoEvento.ubicacion}}.</p>
+        <p class="text-resalt">{{infoEvento.departamento}}</p>
     </div>
     <div class="container-state">
-        <p class="state-event">Activo</p>
+        <p class="state-event" [ngClass]="{'comenzando': infoEvento.estado==='COMENZANDO', 'sin-comenzar': infoEvento.estado==='SIN COMENZAR', 'finalizado': infoEvento.estado==='FINALIZADO'}">{{infoEvento.estado}}</p>
     </div>
     
     <div class="container-actions">
         <div class="container-options">
-            <img src="assets/logos/link.png" alt="logo_link" class="icon-option">
-            <img src="assets/logos/view.png" alt="logo_view" class="icon-option">
-            <img src="assets/logos/edit.png" alt="logo_edit" class="icon-option">
+            <img src="assets/logos/link.png" alt="logo_link" class="icon-option" type="button">
+            <img src="assets/logos/view.png" alt="logo_view" class="icon-option" type="button" (click)="ver()">
+            <img src="assets/logos/edit.png" alt="logo_edit" class="icon-option" type="button" (click)="editar()">
         </div>
     </div>
 </div>
