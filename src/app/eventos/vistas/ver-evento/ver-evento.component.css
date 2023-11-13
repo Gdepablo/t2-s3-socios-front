@@ -5,10 +5,6 @@
     --color-background: #f5f5f5; 
 }
 
-.container-global{
-    
-}
-
 /*Box 1 */
 .box1{
     height: 30px;
@@ -27,6 +23,7 @@
 .box2 .img-box2{
     height: 100%;
     width: 100%;
+    object-fit: contain;
 }
 /*Box 3*/
 .box3{
@@ -45,7 +42,7 @@
     width: 25%;
     display: flex;
     justify-content: center;
-    background-color: #C5E2E5;
+    background-color: #b2d9dd;
     height: 20px;
     margin-top: 15px;
 }
@@ -108,12 +105,12 @@
 }
 .box5 .fila .fila-1{
     width: 33.33333%;
-    background-color: #0c0c13;
+    background-color: #283549;
     color: white;
     height: 30px;
     display: flex;
     justify-content: center;
-    border: 1px solid rgba(224, 219, 206, 0.747) ;
+    /* border: 1px solid rgba(224, 219, 206, 0.747) ; */
 }
 .box5 .fila .fila-2{
     width: 33.333333%;

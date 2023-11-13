@@ -64,22 +64,23 @@ export interface Participante {
   organizacion: string,
   email:string,
 }
+export interface Imagen {
+  urlPublica : string;
+}
 export interface Evento {
   id: number;
   fechaCreacion: string;
   fechaBaja: string | null;
-  flyer: string;
+  flyer: Imagen;
   nombre: string;
   descripcion: string;
-  fecha: {
-    inicio: string;
-    fin: string;
-  };
+  fechaInicio: string;
+  fechaFin: string;
   tipo: string;
   urlInvitacion: string;
   urlEncuentro: string;
   participantes: Array<Participante>; // Puedes especificar el tipo correcto si es necesario
-  depto: Departamento;
+  departamento: Departamento;
   estado: {
     id: number;
     fechaCreacion: string;
@@ -102,6 +103,8 @@ export class VerEventoComponent implements OnInit {
   horaFin:string;
   fechaInicio:string;
   fechaFin:string;
+  eventoProximo:boolean;
+  loading : boolean;
   
   constructor(private route: ActivatedRoute, private api:ApiServicioService) {
     //para capturar el id de la ruta donde estamos y pedir con un get el evento segun id
@@ -111,13 +114,11 @@ export class VerEventoComponent implements OnInit {
     id: 1,
     fechaCreacion: '2023-11-07T13:36:27.0376928',
     fechaBaja: null,
-    flyer: 'url imagen',
+    flyer: {urlPublica : 'urlimagen'},
     nombre: 'Encuentro Anual de emprendedores',
     descripcion: 'En la Feria de Alimentos Saludables, encontrarás una amplia variedad de opciones deliciosas y nutritivas, desde productos orgánicos hasta platos preparados con ingredientes frescos y naturales. Nuestro evento reúne a productores locales, chefs talentosos y amantes de la comida consciente en un ambiente festivo que celebra la sostenibilidad y el cuidado de la salud.o',
-    fecha: {
-      inicio: '2023-11-11T15:05:00',
-      fin: '2023-03-12T17:07:00',
-    },
+    fechaInicio: '2023-11-11T00:00:00',
+    fechaFin: '2023-03-12T17:08:00',
     tipo: 'HIBRIDO',
     urlInvitacion: 'link',
     urlEncuentro: 'meet.google.com/abc-def-ghi',
@@ -138,7 +139,7 @@ export class VerEventoComponent implements OnInit {
       apellido:"pendiente",
       organizacion: "romero",
       email:"alexromero@gmail.com"}],
-    depto: {
+    departamento: {
       id: 2,
       fechaCreacion: '2023-11-07T13:36:21.276279',
       fechaBaja: null,
@@ -194,10 +195,15 @@ export class VerEventoComponent implements OnInit {
     },
     };
    
-    this.horaInicio=this.obtenerhora(this.evento.fecha.inicio);
-    this.horaFin=this.obtenerhora(this.evento.fecha.fin);
-    this.fechaInicio=this.obtenerfecha(this.evento.fecha.inicio);
-    this.fechaFin=this.obtenerfecha(this.evento.fecha.fin);
+    this.horaInicio=this.obtenerhora(this.evento.fechaInicio);
+    console.log(this.horaInicio);
+    this.horaFin=this.obtenerhora(this.evento.fechaFin);
+    console.log(this.horaFin);
+    this.fechaInicio=this.obtenerfecha(this.evento.fechaInicio);
+    this.fechaFin=this.obtenerfecha(this.evento.fechaFin);
+
+    this.eventoProximo = false;
+    this.loading = true;
   }
 
   ngOnInit(): void {
@@ -218,6 +224,8 @@ export class VerEventoComponent implements OnInit {
         // Manejar la respuesta exitosa aquí
         console.log('Evento obtenido:', response);
         this.evento=response;
+        this.setearFechasYHoras();
+        this.loading = false;
       },
       (error) => {
         // Manejar errores aquí
@@ -250,6 +258,33 @@ export class VerEventoComponent implements OnInit {
     let arreglo=[];
     arreglo=fecha.split('T');
     return arreglo[0];
+  }
+
+  //remover cuando se arregle
+  linkImagen(): string {
+    return this.evento.flyer.urlPublica.replace('utn', '');
+  }
+
+  setearFechasYHoras(){
+    this.horaInicio=this.obtenerhora(this.evento.fechaInicio);
+    console.log(this.horaInicio);
+    this.horaFin=this.obtenerhora(this.evento.fechaFin);
+    console.log(this.horaFin);
+    this.fechaInicio=this.obtenerfecha(this.evento.fechaInicio);
+    this.fechaFin=this.obtenerfecha(this.evento.fechaFin);
+
+    this.identificarEventoProximo();
+  }
+
+  identificarEventoProximo(){
+    const fechaHora1 = new Date(this.evento.fechaInicio);
+    const fechaHora2 = new Date();
+
+    const diferenciaMilisegundos = Math.abs(fechaHora1.getTime() - fechaHora2.getTime());
+    
+    const limite24Horas = 24 * 60 * 60 * 1000;
+
+    this.eventoProximo = diferenciaMilisegundos < limite24Horas;
   }
 }
 
