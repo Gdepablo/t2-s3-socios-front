@@ -80,7 +80,9 @@
             </div>
             <!--CARGA DE LA IMAGEN-->
             <div class="container-imagen">
-                <button class="btn btn-copal"> CARGAR IMAGEN DEL EVENTO </button>
+                <label  class="text-nowrap size-text-23 font-Monserrat">Imagen del Evento</label>
+                <!--<button class="btn btn-copal"> CARGAR IMAGEN DEL EVENTO </button>-->
+                <input class="" type="file" (change)="onFileSelected($event)" accept="image/png, image/jpeg, image/jpg" title="Seleccione imagen" />
             </div>
             <!--CARGA DE ESTADO-->
             <div class="row-input">
@@ -145,7 +147,8 @@
                 </div>
                 <div class="row-middle">
                     <label class="text-nowrap size-text-23 font-Monserrat">* Localidad:</label>
-                    <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.localidad" [disabled]="localidadesDesabilitadas">
+                    <select class=" size-text-23 space-total copal-custom font-Monserrat" [(ngModel)]="ubicacion.localidad" [disabled]="localidadesDesabilitadas || ubicacion.provincia === '0'">
+                        <option *ngIf="opcionesLocalidades.length===1" [value]="0">Primero Seleccione una Provincia</option>
                         <option *ngFor="let loc of opcionesLocalidades" [value]="loc.id" class="option-select size-text-23 font-Monserrat">{{loc.nombre}}</option>
                     </select>
                 </div>

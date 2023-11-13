@@ -46,6 +46,8 @@ export class EditarEventoComponent implements OnInit{
   errores: any;
   provinciaSeleccionada: any;
 
+  imagen: any;
+
   infoCargada:boolean;
   isLoadding:boolean;
   errorEvento:boolean;
@@ -55,17 +57,17 @@ export class EditarEventoComponent implements OnInit{
     this.infoCargada = false;
     this.urlEncuentro = '';
     this.opcionesTipoEvento = ['VIRTUAL', 'PRESENCIAL', 'HIBRIDO']
-    this.ubicacionDefecto = new Ubicacion('','','',0,0,0);
+    this.ubicacionDefecto = new Ubicacion('0','0','',0,0,0);
     this.ubicacion = this.ubicacionDefecto; // Puedes inicializarla como null si no se proporciona
     this.errores = baseErrors();
     this.opcionesDepartamentos = [];
-    this.opcionesProvincias = [];
-    this.opcionesLocalidades = [];
+    this.opcionesProvincias = [{id:0, nombre:'Ninguno'}];
+    this.opcionesLocalidades = [{id:0, nombre:'Ninguno'}];
     this.opcionesEstados = [];
     this.localidadesDesabilitadas = true;
     this.isLoadding = true;
     this.errorEvento = false;
-    this.provinciaSeleccionada = {id:0, nombre:'Ninguno'};
+   // this.provinciaSeleccionada = {id:0, nombre:'Ninguno'};
   }
   ngOnInit(): void {
     this.obtenerEstados();
@@ -115,6 +117,7 @@ export class EditarEventoComponent implements OnInit{
     }
   }
   provinciaCambiada(id: any){
+    this.opcionesLocalidades=[{id:0, nombre:'Ninguno'}];
     this.obtenerLocalidades(id);
   }
 
@@ -142,16 +145,16 @@ export class EditarEventoComponent implements OnInit{
     return tiempos;
   }
   cargarInformacion(){
-    const [fechaFin, horaFin] = obtenerFechaYHora(this.eventoSel.fin);
-    const [fechaInicio, horaInicio] = obtenerFechaYHora(this.eventoSel.inicio);
-    console.log('Fecha Inicio:', fechaInicio);
-    console.log('Hora Inicio:', horaInicio);
-    console.log('Fecha fin:', fechaFin);
-    console.log('Hora fin:', horaFin); 
+    const [fechaFin, horaFin] = obtenerFechaYHora(this.eventoSel.fechaFin);
+    const [fechaInicio, horaInicio] = obtenerFechaYHora(this.eventoSel.fechaInicio);
+    // console.log('Fecha Inicio:', fechaInicio);
+    // console.log('Hora Inicio:', horaInicio);
+    // console.log('Fecha fin:', fechaFin);
+    // console.log('Hora fin:', horaFin); 
 
     this.nombre = this.eventoSel.nombre;
     this.departamento = parseInt(this.eventoSel.departamento.id);
-    this.flyer = this.eventoSel.flyer;
+    this.flyer = this.eventoSel.flyer.urlPublica;
     this.urlInvitacion = this.eventoSel.urlInvitacion;
     this.descripcion = this.eventoSel.descripcion;
     this.fechaInicio = fechaInicio;
@@ -159,10 +162,17 @@ export class EditarEventoComponent implements OnInit{
     this.fechaFin = fechaFin;
     this.horaFin = horaFin;
     this.urlEncuentro =this.eventoSel.urlEncuentro;
+    this.estadoEvento = this.eventoSel.estado.id;
 
     this.tipoDeEvento = this.eventoSel.tipo;
     if(this.tipoDeEvento === 'VIRTUAL' || this.tipoDeEvento === 'HIBRIDO'){
       this.urlEncuentro = this.eventoSel.urlEncuentro;
+
+      if(this.tipoDeEvento === 'VIRTUAL'){
+        this.infoCargada = true; 
+        this.isLoadding = false;
+
+      }
     }
     if(this.tipoDeEvento === 'PRESENCIAL' || this.tipoDeEvento === 'HIBRIDO'){
       this.ubicacion.altura = this.eventoSel.ubicacion.altura;
@@ -172,7 +182,7 @@ export class EditarEventoComponent implements OnInit{
       const idProvincia = buscarIdPorNombre(this.opcionesProvincias, this.eventoSel.ubicacion.provincia)
       this.ubicacion.provincia = '' + idProvincia;
       this.setearLocalidades(idProvincia, this.eventoSel.ubicacion.localidad);
-      this.estadoEvento = this.eventoSel.estado.id;
+      
     }
     //finalizo la carga
     
@@ -181,11 +191,11 @@ export class EditarEventoComponent implements OnInit{
   /*METODOS PARA FORMULARIOS */
   postEventoApi(datos: any){
     console.log('datos que se envian: ', datos);
-    
+    const id = parseInt(this.parametro);
     this.api.putEvento(
-      parseInt(this.parametro),
+      id,
       datos,
-      (response) => { console.log('Departamento creado exitosamente', response); this.mostrarModal();},// Puedes realizar acciones adicionales en caso de éxito
+      (response) => { console.log('Departamento creado exitosamente', response); this.postImagen(id) ; this.mostrarModal();},
       (error) => { console.error('Error al crear el departamento', error); this.mostrarErrorModal();}// Puedes manejar el error de la manera que desees
     );
   }
@@ -199,16 +209,15 @@ export class EditarEventoComponent implements OnInit{
   }
   obtenerProvincias(){
     this.api.getProvincias(
-      (data) => { this.opcionesProvincias=data;  console.log(data);},// Maneja los datos exitosos
+      (data) => { this.opcionesProvincias= this.opcionesProvincias.concat(data); console.log(data); this.obtenerDepartamentos();  },// Maneja los datos exitosos
       (error) => { console.error(error);}// Maneja el error (opcional)
-    );
-    this.obtenerDepartamentos();  
+    ); 
   }
   obtenerLocalidades(id:any){
     console.log(id);
     this.api.getLocalidades(
       id,
-      (data) => { this.opcionesLocalidades=data; console.log(data); this.localidadesDesabilitadas = false;},// Maneja los datos exitosos
+      (data) => { this.opcionesLocalidades= this.opcionesLocalidades.concat(data); console.log(data); this.localidadesDesabilitadas = false;},// Maneja los datos exitosos
       (error) => { console.error(error);}// Maneja el error (opcional)
     );  
   }
@@ -239,6 +248,23 @@ export class EditarEventoComponent implements OnInit{
         this.isLoadding = false;},// Maneja los datos exitosos
       (error) => { console.error(error);}// Maneja el error (opcional)
     );  
+  }
+
+  onFileSelected(event: any): void {
+    this.imagen = event.target.files[0];
+  }
+
+  postImagen(id : number){
+    if (this.imagen) {
+      this.api.subirImagen(id,this.imagen).subscribe(
+        (response) => {
+          console.log('Imagen subida exitosamente', response);
+        },
+        (error) => {
+          console.error('Error al subir la imagen', error);
+        }
+      );
+    }
   }
 }
 
