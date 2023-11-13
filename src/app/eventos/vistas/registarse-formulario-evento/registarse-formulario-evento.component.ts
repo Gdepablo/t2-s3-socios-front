@@ -36,6 +36,8 @@ export class RegistarseFormularioEventoComponent implements OnInit {
   formularioRegistro: FormularioRegristroEnviar;
   usuariosObtenidos:Array<Usuario>;
   isLoadding: boolean;
+  exito: boolean;
+  error: boolean;
   constructor(private servicioAPI:ApiServicioService, private route: ActivatedRoute){
     this.eventoAsociado = null;
     this.codigo = '';
@@ -48,17 +50,9 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       organizacion: '',
       invitadoPor:0 // Puedes asignar el valor correcto según tu lógica
     };
-    this.evento={
-      id: 1,
-      flyer: "string",
-      nombre: "string",
-      fechaHoraInicio: "string",
-      urlInvitacion: "",
-      departamento: "string",
-      ubicacion: "string",
-      estado: "string"
-    }
-    this.obtenerId();
+    //
+    this.exito = false;
+    this.error = false;
   }
 
   ngOnInit(): void {
@@ -84,14 +78,16 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       //backend
       console.log('Todos los campos están llenos. Enviar datos...');
       console.log(this.formularioRegistro);
-      this.servicioAPI.postRegistro(this.formularioRegistro, this.evento.id,
+      this.servicioAPI.postRegistro(this.formularioRegistro, this.eventoAsociado.id,
         (response) => {
           // Manejar la respuesta exitosa aquí
           console.log('Registro exitoso:', response);
+          this.exito = true;
         },
         (error) => {
           // Manejar el error aquí
           console.error('Error al registrar participante:', error);
+          this.error = true;
         }
       );
     }
@@ -136,9 +132,11 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       id,
       (response) => {
         console.log('Se envio el formulario con exito', response);
+        
       },
       (error) => {
         console.error('Error al enviar el registro', error);
+        
       }
       );
   }

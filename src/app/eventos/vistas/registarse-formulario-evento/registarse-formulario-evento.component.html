@@ -80,6 +80,12 @@
             </div>
         </div>
     </div>
+    <div *ngIf="exito" class="alert alert-success" role="alert">
+        Se registro correctamente
+      </div>
+      <div *ngIf="error" class="alert alert-danger" role="alert">
+        Ocurrio un error al registrarse!
+      </div>
 </div>
 <div *ngIf="eventoAsociado === null" class="relative max-w-[1126px] mx-auto">
     <br>
