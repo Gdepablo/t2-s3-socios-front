@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiServicioService } from './servicios/api-servicio.service';
+import { construirParametrosURL} from './funciones';
 
 @Component({
   selector: 'app-eventos',
@@ -10,6 +11,7 @@ export class EventosComponent implements OnInit{
   eventosCopal: any[];
   loadding: boolean;
   infoCargada: boolean;
+  seAplicoFiltro: boolean;
   //Opciones
   opcionesDepartamentos: any[];
   opcionesEstados: any[];
@@ -29,6 +31,7 @@ export class EventosComponent implements OnInit{
     this.eventosCopal = [];  
     this.loadding = true;
     this.infoCargada = false;
+    this.seAplicoFiltro = false;
     this.selectDepartamento = 0;
     this.selectEstado = 0;
     this.selectModalidad = 'Por Modalidad';
@@ -41,27 +44,29 @@ export class EventosComponent implements OnInit{
       this.obtenerDepartamentos();
       this.obtenerEstados();
   }
+  redireccionar(url:string){
+    window.location.href = url;
+  }
   hayEventos(){
     return this.eventosCopal.length !== 0;
   }
   enviarFiltros(){
+    this.seAplicoFiltro = true;
 //    console.log('dep:',this.selectDepartamento,'est:', this.selectEstado,'mod:', this.selectModalidad,'input: ', this.inputNombre);
     this.obtenerEventosCopalFiltrados();
   }
-
+  resetearFiltros(){
+    this.selectDepartamento = 0;
+    this.selectEstado = 0;
+    this.selectModalidad = 'Por Modalidad';
+    this.obtenerEventosCopal();
+  }
   /* ################################# LLAMADAS A LA API ############################################## */
   //LLAMADA EVENTOS FILTRADOS
   obtenerEventosCopalFiltrados(){
     this.loadding = true;
-    let filtros = '' + 
-    (this.selectDepartamento === 0?'': `departamentoId=${this.selectDepartamento}&`) +
-    (this.selectModalidad ==='Por Modalidad'? '': `tipoEvento=${this.selectModalidad}&`) + 
-    (this.selectEstado === 0? '': `estadoId=${this.selectEstado}`);
-    
-    if(filtros.endsWith('&')){
-      filtros = filtros.slice(0, -1);
-    }
-    console.log(filtros);
+    let filtros = construirParametrosURL(this.selectDepartamento, this.selectModalidad, this.selectEstado);
+    console.log('filtros: ',filtros);
     this.api.getEventosCopalFilter(
       filtros,
       (data) => { 
@@ -102,8 +107,14 @@ export class EventosComponent implements OnInit{
   /*  llamar a pagina */
   llamarPagina(pagina:number){
     this.loadding = true;
+    let url = construirParametrosURL(this.selectDepartamento,this.selectModalidad, this.selectEstado);
+    url = url === ''? `page=${pagina}`: `&page=${pagina}`;
+    url = '?' + url;
+    console.log('pagina:',url);
+    
     this.api.getPage(
-      pagina,
+      this.seAplicoFiltro,
+      url,
       (data) => { 
         this.eventosCopal = data.content;  console.log(data.content); this.loadding = false;this.infoCargada = true;
         this.totalPaginas = data.totalPages; this.paginaActual = data.number;

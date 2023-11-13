@@ -81,3 +81,9 @@
 .aling-end-position{
     margin-top: auto;
 }
+.total-width{
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    background-color: #67b4c0;
+}
