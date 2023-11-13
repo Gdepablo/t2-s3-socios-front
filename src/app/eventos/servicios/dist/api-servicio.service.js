@@ -71,6 +71,29 @@ var ApiServicioService = /** @class */ (function () {
             setter([]); // Establece una lista vacía como respuesta
         });
     };
+    ApiServicioService.prototype.getPage = function (page, setter, setterError, errorHandler) {
+        var url = this.urlEventos + ("?page=" + page);
+        this.http.get(url).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+        function (error) {
+            // En caso de error, Llama a la función "errorHandler" si se proporciona
+            if (errorHandler) {
+                errorHandler(error);
+            }
+            setterError([]); // Establece una lista vacía como respuesta
+        });
+    };
+    ///eventos/invitacion/{código}
+    ApiServicioService.prototype.getEventoPorCodigo = function (codigo, setter, errorHandler) {
+        var url = this.urlEventos + ("/invitacion/" + codigo);
+        this.http.get(url).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+        function (error) {
+            // En caso de error, Llama a la función "errorHandler" si se proporciona
+            if (errorHandler) {
+                errorHandler(error);
+            }
+            setter([]); // Establece una lista vacía como respuesta
+        });
+    };
     /* ########################################################################################################################## */
     /* LLAMADAS PROPIAS DE CREAR EVENTOS */
     /* obtengo la info para el formulario crear evento */
@@ -158,8 +181,10 @@ var ApiServicioService = /** @class */ (function () {
             setterError([]); // Establece una lista vacía como respuesta
         });
     };
-    ApiServicioService.prototype.getEventosCopalFilter = function (tipoEvento, depId, estado, page, setter, setterError, errorHandler) {
-        this.http.get(this.urlEventos).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+    ApiServicioService.prototype.getEventosCopalFilter = function (filter, setter, setterError, errorHandler) {
+        //eventos?tipoEvento=HIBRIDO&departamentoId=1&estadoId=2&page=1
+        var url = this.urlEventos + ("?" + filter);
+        this.http.get(url).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
         function (error) {
             // En caso de error, Llama a la función "errorHandler" si se proporciona
             if (errorHandler) {

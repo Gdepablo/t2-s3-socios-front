@@ -2,6 +2,16 @@ import { Component,OnInit  } from '@angular/core';
 import {ApiServicioService} from '../../servicios/api-servicio.service'
 import { ActivatedRoute } from '@angular/router';
 
+export interface Evento{
+  id: number,
+  flyer: string,
+  nombre: string,
+  fechaHoraInicio: string,
+  urlInvitacion: string,
+  departamento: string,
+  ubicacion: string,
+  estado: string
+}
 export interface Usuario{
   id:number,
   nombre:string
@@ -18,6 +28,7 @@ export interface FormularioRegristroEnviar{
   templateUrl: './registarse-formulario-evento.component.html',
   styleUrls: ['./registarse-formulario-evento.component.css']
 })
+
 export class RegistarseFormularioEventoComponent implements OnInit {
   codigo: string;
   eventoAsociado: any;
@@ -37,6 +48,17 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       organizacion: '',
       invitadoPor:0 // Puedes asignar el valor correcto según tu lógica
     };
+    this.evento={
+      id: 1,
+      flyer: "string",
+      nombre: "string",
+      fechaHoraInicio: "string",
+      urlInvitacion: "",
+      departamento: "string",
+      ubicacion: "string",
+      estado: "string"
+    }
+    this.obtenerId();
   }
 
   ngOnInit(): void {
@@ -62,6 +84,16 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       //backend
       console.log('Todos los campos están llenos. Enviar datos...');
       console.log(this.formularioRegistro);
+      this.servicioAPI.postRegistro(this.formularioRegistro, this.evento.id,
+        (response) => {
+          // Manejar la respuesta exitosa aquí
+          console.log('Registro exitoso:', response);
+        },
+        (error) => {
+          // Manejar el error aquí
+          console.error('Error al registrar participante:', error);
+        }
+      );
     }
   }
   regresar(){

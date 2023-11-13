@@ -81,7 +81,7 @@ export interface Evento {
   urlEncuentro: string;
   participantes: Array<Participante>; // Puedes especificar el tipo correcto si es necesario
   departamento: Departamento;
-  estado: {
+  estado:{
     id: number;
     fechaCreacion: string;
     fechaBaja: string | null;
@@ -114,12 +114,12 @@ export class VerEventoComponent implements OnInit {
     id: 1,
     fechaCreacion: '2023-11-07T13:36:27.0376928',
     fechaBaja: null,
-    flyer: {urlPublica : 'urlimagen'},
-    nombre: 'Encuentro Anual de emprendedores',
-    descripcion: 'En la Feria de Alimentos Saludables, encontrarás una amplia variedad de opciones deliciosas y nutritivas, desde productos orgánicos hasta platos preparados con ingredientes frescos y naturales. Nuestro evento reúne a productores locales, chefs talentosos y amantes de la comida consciente en un ambiente festivo que celebra la sostenibilidad y el cuidado de la salud.o',
-    fechaInicio: '2023-11-11T00:00:00',
-    fechaFin: '2023-03-12T17:08:00',
-    tipo: 'HIBRIDO',
+    flyer: 'url imagen',
+    nombre: 'PRUEBA Encuentro Anual de emprendedores',
+    descripcion: ' Prueba En la Feria de Alimentos Saludables, encontrarás una amplia variedad de opciones deliciosas y nutritivas, desde productos orgánicos hasta platos preparados con ingredientes frescos y naturales. Nuestro evento reúne a productores locales, chefs talentosos y amantes de la comida consciente en un ambiente festivo que celebra la sostenibilidad y el cuidado de la salud.o',
+    inicio: '2023-11-11T00:00:00',
+    fin: '2023-03-12T17:08:00',
+    tipo: 'PRUEBA',
     urlInvitacion: 'link',
     urlEncuentro: 'meet.google.com/abc-def-ghi',
     participantes:[ 
@@ -144,8 +144,8 @@ export class VerEventoComponent implements OnInit {
       fechaCreacion: '2023-11-07T13:36:21.276279',
       fechaBaja: null,
       icono: 'icono',
-      nombreDeDepartamento: 'Departamento micro prueba',
-      descripcion: 'Un departamento micro',
+      nombreDeDepartamento: 'PRUEBA Departamento micro parueba',
+      descripcion: ' PRUEBA Un departamento micro',
       autoridades: [
         {
           id: 2,
@@ -195,15 +195,10 @@ export class VerEventoComponent implements OnInit {
     },
     };
    
-    this.horaInicio=this.obtenerhora(this.evento.fechaInicio);
-    console.log(this.horaInicio);
-    this.horaFin=this.obtenerhora(this.evento.fechaFin);
-    console.log(this.horaFin);
-    this.fechaInicio=this.obtenerfecha(this.evento.fechaInicio);
-    this.fechaFin=this.obtenerfecha(this.evento.fechaFin);
-
-    this.eventoProximo = false;
-    this.loading = true;
+    this.horaInicio=this.obtenerhora(this.evento.inicio);
+    this.horaFin=this.obtenerhora(this.evento.fin);
+    this.fechaInicio=this.obtenerfecha(this.evento.inicio);
+    this.fechaFin=this.obtenerfecha(this.evento.fin);
   }
 
   ngOnInit(): void {
