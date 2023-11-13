@@ -1,5 +1,6 @@
 import { Component,OnInit  } from '@angular/core';
 import {ApiServicioService} from '../../servicios/api-servicio.service'
+import { ActivatedRoute } from '@angular/router';
 
 export interface Usuario{
   id:number,
@@ -18,10 +19,16 @@ export interface FormularioRegristroEnviar{
   styleUrls: ['./registarse-formulario-evento.component.css']
 })
 export class RegistarseFormularioEventoComponent implements OnInit {
+  codigo: string;
+  eventoAsociado: any;
   campos = ['input','input1', 'input2', 'input3','input4'];
   formularioRegistro: FormularioRegristroEnviar;
   usuariosObtenidos:Array<Usuario>;
-  constructor(private servicioAPI:ApiServicioService){
+  isLoadding: boolean;
+  constructor(private servicioAPI:ApiServicioService, private route: ActivatedRoute){
+    this.eventoAsociado = null;
+    this.codigo = '';
+    this.isLoadding = true;
     this.usuariosObtenidos=[]
     this.formularioRegistro = {
       nombre: '',
@@ -34,8 +41,17 @@ export class RegistarseFormularioEventoComponent implements OnInit {
 
   ngOnInit(): void {
     this.getUsuarios();
+    this.obtenerId();
   }
-
+  obtenerId(){
+    this.route.paramMap.subscribe(params => {
+      let id = params.get('id');
+      this.codigo = id? id: "" ; // 'id' es el nombre del parámetro definido en la ruta
+      console.log("Codigo: ", this.codigo);
+    });
+    //Llamo al evento
+    this.getEvento();
+  }
   enviarDatos() {
     const hayCampoInvalido = this.campos.some(id => this.esCampoInvalido(id));
 
@@ -48,6 +64,9 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       console.log(this.formularioRegistro);
     }
   }
+  regresar(){
+    window.location.href = '/eventos';
+  }
   esCampoInvalido(id: string): boolean {
     const valorInput = (document.getElementById(id) as HTMLInputElement).value;
     return valorInput.trim() === '';
@@ -56,14 +75,39 @@ export class RegistarseFormularioEventoComponent implements OnInit {
     this.servicioAPI.getUsuarios(
       (data) => {
         // Manejar los datos obtenidos del servicio aquí
-        console.log('Usuarios obtenidos:', data);
         this.usuariosObtenidos=data;
       },
       (error) => {
         // Manejar el error aquí si es necesario
-        console.error('Error al obtener usuarios:', error);
+        console.error('Error al obtener los usuarios:', error);
       }
     );
   }
-  
+  getEvento() {
+    this.servicioAPI.getEventoPorCodigo(
+      this.codigo,
+      (data) => {
+        // Manejar los datos obtenidos del servicio aquí
+        console.log('evento:', data);
+        this.eventoAsociado=data;
+      },
+      (error) => {
+        // Manejar el error aquí si es necesario
+        console.error('Error al obtener el evento:', error);
+      }
+    );
+    this.isLoadding = false;
+  } 
+  enviarFormulario(data:any, id:number){
+    this.servicioAPI.postRegistro(
+      data, 
+      id,
+      (response) => {
+        console.log('Se envio el formulario con exito', response);
+      },
+      (error) => {
+        console.error('Error al enviar el registro', error);
+      }
+      );
+  }
 }

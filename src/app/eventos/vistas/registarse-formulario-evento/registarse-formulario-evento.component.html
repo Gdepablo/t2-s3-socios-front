@@ -1,14 +1,10 @@
-<div  class="relative overflow-x-auto max-w-[1126px] mx-auto h-[650px] container-global">
-    <div class="box">
-        <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2x1 pl-4 py-7 justify-start">
-          Gestion de Eventos
-        </h1>
-    </div>
-    <div class="box1">
-        <a href="/eventos">Regresar</a>
-    </div>
-    <div class="box2">Reservar un lugar</div>  
-    <div class="box3">
+<div  class="relative max-w-[1126px] mx-auto container-global mt-3">
+    <div class="box2 mb-3 font-Monserrat">Reservar un lugar</div>
+    <div class="box3" *ngIf="!isLoadding && eventoAsociado!==null">
+        <div class="infoEvento" >
+            <p class="font-Monserrat">Evento: <strong>{{eventoAsociado.nombre}}</strong></p>
+            <p class="font-Monserrat">Inicio: {{eventoAsociado.fechaHoraInicio}}</p>
+        </div>
         <div class="box3-children1">
             <div class="fila">
                 <p>*</p>
@@ -79,9 +75,17 @@
             <div class="fila3">
                 <div class="fila3-1">
                     <button class=" btnInscripcion" (click)="enviarDatos()"  >INSCRIPCIÓN</button>
-                    <button class="btnCancelar">CANCELAR</button>
+                    <button class="btnCancelar" (click)="regresar()">CANCELAR</button>
                 </div>
             </div>
         </div>
     </div>
+</div>
+<div *ngIf="eventoAsociado === null" class="relative max-w-[1126px] mx-auto">
+    <br>
+    <h1>No existe un evento asociado..</h1>
+</div>
+<div *ngIf="isLoadding" class="relative max-w-[1126px] mx-auto">
+    <br>
+    <app-loading></app-loading>
 </div>
