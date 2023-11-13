@@ -52,7 +52,7 @@ const routes: Routes = [
     {path:"crear-evento", component: CrearEventoComponent},
     {path:"ver-evento/:id", component: VerEventoComponent},
     {path:"editar-evento/:id", component: EditarEventoComponent},
-    {path:"registrarse/:id", component:RegistarseFormularioEventoComponent}
+    {path:"invitacion/:id", component:RegistarseFormularioEventoComponent}
   ]},
   // Fin gestion de socios
   { path: "**", component: PageNotFoundComponent }, // Not found
