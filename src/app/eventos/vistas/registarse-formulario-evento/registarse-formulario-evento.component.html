@@ -82,14 +82,14 @@
     </div>
     <div *ngIf="exito" class="alert alert-success" role="alert">
         Se registro correctamente
-      </div>
-      <div *ngIf="error" class="alert alert-danger" role="alert">
+    </div>
+    <div *ngIf="error" class="alert alert-danger" role="alert">
         Ocurrio un error al registrarse!
-      </div>
+    </div>
 </div>
-<div *ngIf="eventoAsociado === null" class="relative max-w-[1126px] mx-auto">
+<div *ngIf="eventoAsociado === null" class="relative max-w-[1126px] mx-auto noFound">
     <br>
-    <h1>No existe un evento asociado..</h1>
+    <h1 class="texto">No existe un evento asociado..</h1>
 </div>
 <div *ngIf="isLoadding" class="relative max-w-[1126px] mx-auto">
     <br>

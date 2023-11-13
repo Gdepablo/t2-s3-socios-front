@@ -193,3 +193,17 @@ option{
 .invalido {
     background-color: red;
 }
+.noFound{
+    background-color: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    height: 500px;
+    
+    align-items: center;
+    border: solid 2px #283549;
+    border-radius: 20px;
+}
+.texto{
+    font-size: 60px;
+    color: #000000;
+}
