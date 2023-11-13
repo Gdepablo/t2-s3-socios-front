@@ -13,8 +13,10 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
         this.servicioAPI = servicioAPI;
         this.route = route;
         this.campos = ['input', 'input1', 'input2', 'input3', 'input4'];
-        //para capturar el id de la ruta donde estamos y pedir con un get el evento segun id
-        this.parametro = "";
+        this.isVisible = true; // Inicialmente visible
+        this.eventoAsociado = null;
+        this.codigo = '';
+        this.isLoadding = true;
         this.usuariosObtenidos = [];
         this.formularioRegistro = {
             nombre: '',
@@ -23,30 +25,27 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
             organizacion: '',
             invitadoPor: 0 // Puedes asignar el valor correcto según tu lógica
         };
-        this.evento = {
-            id: 1,
-            flyer: "string",
-            nombre: "string",
-            fechaHoraInicio: "string",
-            urlInvitacion: "",
-            departamento: "string",
-            ubicacion: "string",
-            estado: "string"
-        };
-        this.obtenerId();
+        //
+        this.exito = false;
+        this.error = false;
     }
     RegistarseFormularioEventoComponent.prototype.ngOnInit = function () {
         this.getUsuarios();
+        this.obtenerId();
     };
     RegistarseFormularioEventoComponent.prototype.obtenerId = function () {
         var _this = this;
         this.route.paramMap.subscribe(function (params) {
             var id = params.get('id');
-            _this.parametro = id ? id : ""; // 'id' es el nombre del parámetro definido en la ruta
-            console.log("Parametro: ", _this.parametro);
-            _this.obtenerEventoPorCodigo(_this.parametro);
+            _this.codigo = id ? id : ""; // 'id' es el nombre del parámetro definido en la ruta
+            console.log("Codigo: ", _this.codigo);
         });
-        //se llama al proximo - llamar evento por su ID
+        //Llamo al evento
+        this.getEvento();
+    };
+    // Método para cambiar la visibilidad
+    RegistarseFormularioEventoComponent.prototype.toggleVisibility = function () {
+        this.isVisible = !this.isVisible;
     };
     RegistarseFormularioEventoComponent.prototype.enviarDatos = function () {
         var _this = this;
@@ -57,16 +56,22 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
         else {
             // Todos los campos están llenos, puedes enviar los datos y hacer el  servicio POST al 
             //backend
+            this.isVisible = false;
             console.log('Todos los campos están llenos. Enviar datos...');
             console.log(this.formularioRegistro);
-            this.servicioAPI.postRegistro(this.formularioRegistro, this.evento.id, function (response) {
+            this.servicioAPI.postRegistro(this.formularioRegistro, this.eventoAsociado.id, function (response) {
                 // Manejar la respuesta exitosa aquí
                 console.log('Registro exitoso:', response);
+                _this.exito = true;
             }, function (error) {
                 // Manejar el error aquí
                 console.error('Error al registrar participante:', error);
+                _this.error = true;
             });
         }
+    };
+    RegistarseFormularioEventoComponent.prototype.regresar = function () {
+        window.location.href = '/eventos';
     };
     RegistarseFormularioEventoComponent.prototype.esCampoInvalido = function (id) {
         var valorInput = document.getElementById(id).value;
@@ -76,22 +81,29 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
         var _this = this;
         this.servicioAPI.getUsuarios(function (data) {
             // Manejar los datos obtenidos del servicio aquí
-            console.log('Usuarios obtenidos:', data);
             _this.usuariosObtenidos = data;
         }, function (error) {
             // Manejar el error aquí si es necesario
-            console.error('Error al obtener usuarios:', error);
+            console.error('Error al obtener los usuarios:', error);
         });
     };
-    RegistarseFormularioEventoComponent.prototype.obtenerEventoPorCodigo = function (codigo) {
+    RegistarseFormularioEventoComponent.prototype.getEvento = function () {
         var _this = this;
-        this.servicioAPI.getEventoPorCodigo(codigo, function (data) {
+        this.servicioAPI.getEventoPorCodigo(this.codigo, function (data) {
             // Manejar los datos obtenidos del servicio aquí
-            console.log('Evento obtenido:', data);
-            _this.evento = data;
+            console.log('evento:', data);
+            _this.eventoAsociado = data;
         }, function (error) {
             // Manejar el error aquí si es necesario
-            console.error('Error al obtener el evento por código:', error);
+            console.error('Error al obtener el evento:', error);
+        });
+        this.isLoadding = false;
+    };
+    RegistarseFormularioEventoComponent.prototype.enviarFormulario = function (data, id) {
+        this.servicioAPI.postRegistro(data, id, function (response) {
+            console.log('Se envio el formulario con exito', response);
+        }, function (error) {
+            console.error('Error al enviar el registro', error);
         });
     };
     RegistarseFormularioEventoComponent = __decorate([

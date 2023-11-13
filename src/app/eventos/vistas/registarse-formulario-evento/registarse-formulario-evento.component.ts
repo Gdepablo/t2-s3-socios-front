@@ -30,6 +30,7 @@ export interface FormularioRegristroEnviar{
 })
 
 export class RegistarseFormularioEventoComponent implements OnInit {
+  
   codigo: string;
   eventoAsociado: any;
   campos = ['input','input1', 'input2', 'input3','input4'];
@@ -68,6 +69,12 @@ export class RegistarseFormularioEventoComponent implements OnInit {
     //Llamo al evento
     this.getEvento();
   }
+  isVisible = true; // Inicialmente visible
+
+  // Método para cambiar la visibilidad
+  toggleVisibility() {
+    this.isVisible = !this.isVisible;
+  }
   enviarDatos() {
     const hayCampoInvalido = this.campos.some(id => this.esCampoInvalido(id));
 
@@ -76,6 +83,7 @@ export class RegistarseFormularioEventoComponent implements OnInit {
     } else {
       // Todos los campos están llenos, puedes enviar los datos y hacer el  servicio POST al 
       //backend
+      this.isVisible = false;
       console.log('Todos los campos están llenos. Enviar datos...');
       console.log(this.formularioRegistro);
       this.servicioAPI.postRegistro(this.formularioRegistro, this.eventoAsociado.id,
@@ -140,4 +148,33 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       }
       );
   }
+
+ 
+
+  
+
+
+
+
+
+
+
+
+
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
