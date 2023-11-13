@@ -78,7 +78,7 @@
     text-align: center;
 }
 
-.comenzando{
+.comenzado{
     background-color: #04c39a;
     color: white;
 }
@@ -87,10 +87,14 @@
     color: white;
 }
 .finalizado{
-    background-color: #808b9b;
+    background-color: #8a8d90;
+    color: white; 
+}
+.suspendido{
+    background-color: #ffdc6a;
     color: white;
 }
 .cancelado{
-    background-color: tomato;
+    background-color: #df6a74;
     color: white;
 }

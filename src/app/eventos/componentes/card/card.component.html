@@ -1,18 +1,19 @@
 <div *ngIf="infoEvento" class="container-card">
-    <img [src]="infoEvento.flyer" alt="imagen_evento" class="image-evento">
+    <img [src]="infoEvento.flyer.urlPublica" alt="imagen_evento" class="image-evento">
     <div class="container-description-event">
         <p class="text-tittle">{{infoEvento.nombre}}</p>
         <p class="text-center">{{infoEvento.fechaHoraInicio}}.</p>
-        <p class="text-center">{{infoEvento.ubicacion}}.</p>
+        <p class="text-center" *ngIf="infoEvento.tipoDeEvento !== 'VIRTUAL'" >{{infoEvento.ubicacion}}.</p>
+        <p class="text-center" *ngIf="infoEvento.tipoDeEvento === 'VIRTUAL'">Encuentro virtual: {{infoEvento.urlEncuentro}}</p>
         <p class="text-resalt">{{infoEvento.departamento}}</p>
     </div>
     <div class="container-state">
-        <p class="state-event" [ngClass]="{'comenzando': infoEvento.estado==='COMENZANDO', 'sin-comenzar': infoEvento.estado==='SIN COMENZAR', 'finalizado': infoEvento.estado==='SUSPENDIDO', 'cancelado':infoEvento.estado==='CANCELADO'}">{{infoEvento.estado}}</p>
+        <p class="state-event" [ngClass]="{'comenzado': infoEvento.estado==='COMENZADO', 'sin-comenzar': infoEvento.estado==='SIN COMENZAR', 'finalizado': infoEvento.estado==='TERMINADO', 'suspendido':infoEvento.estado==='SUSPENDIDO','cancelado':infoEvento.estado==='CANCELADO'}">{{infoEvento.estado}}</p>
     </div>
     
     <div class="container-actions">
         <div class="container-options">
-            <img src="assets/logos/link.png" alt="logo_link" class="icon-option" type="button">
+            <a [href]="infoEvento.urlInvitacion" title="Formulario de registro"><img src="assets/logos/link.png" alt="logo_link" class="icon-option" type="button" ></a>
             <img src="assets/logos/view.png" alt="logo_view" class="icon-option" type="button" (click)="ver()">
             <img src="assets/logos/edit.png" alt="logo_edit" class="icon-option" type="button" (click)="editar()">
         </div>
