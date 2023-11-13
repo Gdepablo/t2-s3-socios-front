@@ -6,7 +6,7 @@ import { Component, OnInit } from "@angular/core";
   styleUrls: ["./navbar.component.css"],
 })
 export class NavbarComponent implements OnInit {
-  private urlFront:string = 'http://localhost:4200';
+  private urlFront:string = 'https://acc-squad-m1s2-front-dev.dds.disilab.cpci.org.ar';
   constructor() {
     this.ocultarNav();
   }
@@ -14,9 +14,10 @@ export class NavbarComponent implements OnInit {
   ngOnInit() {}
   public ocultarNav(){
     const currentURL = window.location.href;
+    const urlLocal = 'http://localhost:4200' + '/eventos/invitacion';
     const urlToHide = this.urlFront + '/eventos/invitacion';
      
-    if (currentURL.startsWith(urlToHide)) {
+    if (currentURL.startsWith(urlToHide) || currentURL.startsWith(urlLocal)) {
       const navElement = document.getElementById('nav');
       const mainElement = document.getElementById('main');
       if (navElement) {
