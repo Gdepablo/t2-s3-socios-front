@@ -1,3 +1,4 @@
+import { Ubicacion } from './../ver-evento/ver-evento.component';
 import { Formulario } from "src/app/departamento/formulario-departamento/formulario-departamento.component";
 
 export function baseErrors(){
@@ -19,17 +20,36 @@ export function baseErrors(){
         urlEncuentro: '',
       };
 }
+function validarFechas(fechaInicioStr: string, fechaFinStr: string): boolean {
+  const fechaInicio = new Date(fechaInicioStr);
+  const fechaFin = new Date(fechaFinStr);
 
+  if (!isNaN(fechaInicio.getTime()) && !isNaN(fechaFin.getTime())) {
+    return fechaInicio <= fechaFin;
+  }
+  return false;
+}
+function validarHoras(fechaInicioStr: string, fechaFinStr: string, horaInicioStr: string, horaFinStr: string): boolean {
+  const fechaInicio = fechaInicioStr ? new Date(`${fechaInicioStr}T${horaInicioStr}`) : null;
+  const fechaFin = fechaFinStr ? new Date(`${fechaFinStr}T${horaFinStr}`) : null;
+
+  if (fechaInicio && fechaFin) {
+    return fechaInicio < fechaFin;
+  } else if (!fechaInicio && !fechaFin) {
+    return horaInicioStr < horaFinStr;
+  }
+  return false;
+}
 // Define una función para realizar validaciones
 export function validarFormulario(formulario: any) {
     const errores = baseErrors();
     
     errores.nombre = !formulario.nombre ? 'El campo nombre es obligatorio': '';
     errores.descripcion = !formulario.descripcion? 'El campo descripcion es obligatorio': '';
-    errores.fechaInicio = !formulario.fechaInicio? 'El campo fecha de inicio es obligatorio': '';
-    errores.horaInicio = !formulario.horaInicio || formulario.horaInicio==='Ninguno'? 'El campo Hora de Inicio es obligatorio': '';
-    errores.fechaFin = !formulario.fechaFin ? 'El campo fecha de fin es obligatorio': '';
-    errores.horaFin = !formulario.horaFin || formulario.horaFin==='Ninguno'? 'El campo Hora de Finalizacion es obligatorio': '';
+    errores.fechaInicio = !formulario.fechaInicio? 'El campo fecha de inicio es obligatorio': validarFechas(formulario.fechaInicio, formulario.fechaFin)? '': 'La fecha de Inicio debe ser menor';
+    errores.horaInicio = !formulario.horaInicio || formulario.horaInicio==='Ninguno'? 'El campo Hora de Inicio es obligatorio': validarHoras(formulario.fechaInicio, formulario.fechaFin, formulario.horaInicio, formulario.horaFin)? '': 'La hora de inicio debe ser menor';
+    errores.fechaFin = !formulario.fechaFin ? 'El campo fecha de fin es obligatorio': validarFechas(formulario.fechaInicio, formulario.fechaFin)? '': 'La fecha de Fin debe ser mayor.';
+    errores.horaFin = !formulario.horaFin || formulario.horaFin==='Ninguno'? 'El campo Hora de Finalizacion es obligatorio': validarHoras(formulario.fechaInicio, formulario.fechaFin, formulario.horaInicio, formulario.horaFin)? '': 'o La hora de fin debe ser mayor.';
   
 /*     if (!formulario.urlInvitacion) {
       errores.urlInvitacion = 'El campo URL de invitación es obligatorio';
@@ -37,20 +57,20 @@ export function validarFormulario(formulario: any) {
       errores.urlInvitacion = 'El formato de la URL de invitación es incorrecto';
     }
    */
-    errores.departamento = formulario.departamento === 0? 'El campo departamento es obligatorio': '';
+    errores.departamento = formulario.departamento === 0? 'Debe seleccionar una Organizacion': '';
     errores.tipoEvento = !formulario.tipoEvento || formulario.tipoEvento === 'Ninguno'? 'El campo tipo de evento es obligatorio':'';
   
   
     if (formulario.tipoEvento === 'PRESENCIAL' || formulario.tipoEvento === 'HIBRIDO') {
-      errores.ubicacionProvincia = !formulario.ubicacion.provincia?'El campo ubicación es obligatorio':'';
-      errores.ubicacionLocalidad = !formulario.ubicacion.localidad?'El campo ubicación es obligatorio':'';
-      errores.ubicacionCalle = !formulario.ubicacion.calle?'El campo ubicación es obligatorio':'';
-      errores.ubicacionAltura = !formulario.ubicacion.altura?'El campo ubicación es obligatorio':'';
+      errores.ubicacionProvincia = formulario.ubicacion.provincia==='0'?'El campo provincia es obligatorio':'';
+      errores.ubicacionLocalidad = formulario.ubicacion.localidad ==='0'?'El campo localidad es obligatorio':'';
+      errores.ubicacionCalle = !formulario.ubicacion.calle?'El campo calle es obligatorio':'';
+      errores.ubicacionAltura = !formulario.ubicacion.altura?'El campo altura es obligatorio':'';
     }
     if(formulario.tipoEvento === 'VIRTUAL' || formulario.tipoEvento === 'HIBRIDO'){
         const regexURL = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
-
-        errores.urlEncuentro = !formulario.urlEncuentro ? "El campo de la URL del encuentro es obligatorio": regexURL.test(formulario.urlEncuentro)?'': 'El formato de la URL de encuentro es incorrecto';
+        errores.urlEncuentro = !formulario.urlEncuentro ? "El campo de la URL del encuentro es obligatorio": '';
+        //errores.urlEncuentro = !formulario.urlEncuentro ? "El campo de la URL del encuentro es obligatorio": regexURL.test(formulario.urlEncuentro)?'': 'El formato de la URL de encuentro es incorrecto';
     }
 
     return errores;
