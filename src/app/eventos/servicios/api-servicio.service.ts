@@ -7,6 +7,7 @@ import { Observable } from 'rxjs';
 export class ApiServicioService {
   private base = 'https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar';
   private urlEventos = this.base + '/eventos';
+  private urlBusqueda = this.base + '/eventos/search';
   private urlCrearEvento = this.urlEventos + '/crear-evento'
   private urlProvincias = this.base + '/provincias'
   private urlDepartamentos = this.base + '/subDepartamento?formato=basico'
@@ -69,8 +70,12 @@ export class ApiServicioService {
     );
   }
 
-  getPage(page:number, setter: (data: any) => void, setterError: (data: any) => void, errorHandler: (error: any) => void): void {
-    const url = this.urlEventos + `?page=${page}`;
+  getPage(filtroAPlicado: boolean,parametros: string, setter: (data: any) => void, setterError: (data: any) => void, errorHandler: (error: any) => void): void {
+    
+    let url = filtroAPlicado? this.urlBusqueda: this.urlEventos; 
+    url += parametros;
+    console.log('llama a: ', url);
+    
     this.http.get(url).subscribe(
       (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
       (error) => {
@@ -88,7 +93,7 @@ export class ApiServicioService {
       (error) => {
         // En caso de error, Llama a la función "errorHandler" si se proporciona
         if (errorHandler) { errorHandler(error); }
-        setter([]);// Establece una lista vacía como respuesta
+        setter(null);// Establece una lista vacía como respuesta
       }
     );
   }
@@ -181,7 +186,7 @@ export class ApiServicioService {
   }
   getEventosCopalFilter(filter: string,setter: (data: any) => void, setterError: (data: any) => void, errorHandler: (error: any) => void): void {
     //eventos?tipoEvento=HIBRIDO&departamentoId=1&estadoId=2&page=1
-    const url = this.urlEventos + `?${filter}`;
+    const url = this.urlBusqueda + `?${filter}`;
     this.http.get(url).subscribe(
       (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
       (error) => {
@@ -210,4 +215,12 @@ export class ApiServicioService {
         }
       );
   }
+
+  subirImagen(idEvento:number, file: File ): Observable<any> {
+    const formData = new FormData();
+    formData.append('imagen', file);
+    const url = this.urlEventos + `/${idEvento}/imagen`;
+    return this.http.post(url, formData);
+  }
+
 }
