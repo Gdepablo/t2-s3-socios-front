@@ -33,6 +33,7 @@ export class CrearEventoComponent implements OnInit{
   ubicacionDefecto: Ubicacion;
   selectUbicacion:any = {provincia:'', localidad:''};
 
+  imagen: any;  
   showModal:boolean = false;
   showError:boolean = false;
   textoCopiado: string = '';
@@ -89,6 +90,7 @@ export class CrearEventoComponent implements OnInit{
     }
   }
   provinciaCambiada(id: any){
+    this.opcionesLocalidades=[{id:0, nombre:'Ninguno'}];
     this.obtenerLocalidades(id);
   }
   valorCambiadoTipoEvento(){
@@ -135,7 +137,7 @@ export class CrearEventoComponent implements OnInit{
   postEventoApi(datos: any){
     this.api.postEvento(
       datos,
-      (response) => { console.log('Departamento creado exitosamente', response); this.urlInvitacion = response.urlInvitacion; this.idEventoCreado = response.id; this.mostrarModal();},// Puedes realizar acciones adicionales en caso de éxito
+      (response) => { console.log('Departamento creado exitosamente', response); this.urlInvitacion = response.urlInvitacion; this.idEventoCreado = response.id; this.postImagen(this.idEventoCreado); this.mostrarModal();},
       (error) => { console.error('Error al crear el departamento', error); }// Puedes manejar el error de la manera que desees
     );
   }
@@ -160,6 +162,23 @@ export class CrearEventoComponent implements OnInit{
       (error) => { console.error(error);}// Maneja el error (opcional)
     ); 
      
+  }
+
+  onFileSelected(event: any): void {
+    this.imagen = event.target.files[0];
+  }
+
+  postImagen(id : number){
+    if (this.imagen) {
+      this.api.subirImagen(id,this.imagen).subscribe(
+        (response) => {
+          console.log('Imagen subida exitosamente', response);
+        },
+        (error) => {
+          console.error('Error al subir la imagen', error);
+        }
+      );
+    }
   }
   
 }
