@@ -7,7 +7,7 @@
     <div class="box1">
         <a href="/eventos">Regresar</a>
     </div>
-    <div *ngIf="!loading">
+    <div *ngIf="!loading && evento">
         <div class="box2">  
             <img class="img-box2" [src]="evento.flyer.urlPublica" alt="Flyer del evento"/>
         </div>
@@ -24,7 +24,7 @@
                     <div class="fila-1">
                         <h3>Fecha inicio</h3>
                     
-                    <label>{{evento.departamento.nombreDeDepartamento}}</label>
+                    <label>{{evento.fechaInicio.substring(0,10)}}</label>
                 </div>
                 <div class="fila">
                     <div class="fila-1">
@@ -35,7 +35,7 @@
                     <div class="fila-1">
                         <h3>Fecha finalización</h3>
                     
-                        <label>{{fechaFin}}</label>
+                        <label>{{evento.fechaFin.substring(0,10)}}</label>
                     </div>
                 </div>
                 <div class="fila">
@@ -48,7 +48,7 @@
                     <div class="fila-1">
                         <h3>Horario</h3>
                         
-                        <label>{{horaInicio}} hs - {{horaFin}} hs</label>
+                        <label>{{evento.fechaInicio.substring(11,17)}} hs - {{evento.fechaFin.substring(11,17)}} hs</label>
                     
                     </div>
                 </div>

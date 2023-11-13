@@ -98,107 +98,15 @@ export interface Evento {
 
 export class VerEventoComponent implements OnInit {
   parametro: string;
-  evento: Evento;
-  horaInicio:string;
-  horaFin:string;
-  fechaInicio:string;
-  fechaFin:string;
-  eventoProximo:boolean;
-  loading : boolean;
-  
+  loading = true;
+  evento: any;
+  eventoProximo: any;
   constructor(private route: ActivatedRoute, private api:ApiServicioService) {
     //para capturar el id de la ruta donde estamos y pedir con un get el evento segun id
     this.parametro="";
     // Inicialización del objeto evento
-    this.evento = {
-    id: 1,
-    fechaCreacion: '2023-11-07T13:36:27.0376928',
-    fechaBaja: null,
-    flyer: 'url imagen',
-    nombre: 'PRUEBA Encuentro Anual de emprendedores',
-    descripcion: ' Prueba En la Feria de Alimentos Saludables, encontrarás una amplia variedad de opciones deliciosas y nutritivas, desde productos orgánicos hasta platos preparados con ingredientes frescos y naturales. Nuestro evento reúne a productores locales, chefs talentosos y amantes de la comida consciente en un ambiente festivo que celebra la sostenibilidad y el cuidado de la salud.o',
-    inicio: '2023-11-11T00:00:00',
-    fin: '2023-03-12T17:08:00',
-    tipo: 'PRUEBA',
-    urlInvitacion: 'link',
-    urlEncuentro: 'meet.google.com/abc-def-ghi',
-    participantes:[ 
-      {nombre: "alex",
-      apellido:"aceptado",
-      organizacion: "dota",
-      email:"alexdota@gmail.com",},
-      {nombre: "alex",
-      apellido:"aceptado",
-      organizacion: "dota",
-      email:"alexdota@gmail.com"},
-      {nombre: "alex",
-      apellido:"rechazado",
-      organizacion: "cavana",
-      email:"alexcavana@gmail.com"},
-      {nombre: "alex",
-      apellido:"pendiente",
-      organizacion: "romero",
-      email:"alexromero@gmail.com"}],
-    departamento: {
-      id: 2,
-      fechaCreacion: '2023-11-07T13:36:21.276279',
-      fechaBaja: null,
-      icono: 'icono',
-      nombreDeDepartamento: 'PRUEBA Departamento micro parueba',
-      descripcion: ' PRUEBA Un departamento micro',
-      autoridades: [
-        {
-          id: 2,
-          fechaCreacion: '2023-11-07T13:36:21.260544',
-          fechaBaja: null,
-          rol: {
-            id: 2,
-            fechaCreacion: '2023-11-07T13:36:21.073052',
-            fechaBaja: null,
-            rol: 'Presidente',
-          },
-          usuario: {
-            id: 2,
-            fechaCreacion: '2023-11-07T13:36:20.948048',
-            fechaBaja: null,
-            nickName: 'usuario2',
-            nombre: 'Alejandro',
-            apellido: 'Bestani',
-            tipoDeUsuario: {
-              id: 3,
-              fechaCreacion: '2023-11-07T13:36:20.885544',
-              fechaBaja: null,
-              nombreTipoUsuario: 'PLENARIO',
-            },
-            nombreCompleto: 'Alejandro Bestani',
-          },
-        },
-      ],
-      usuariosAsociados: [],
-    },
-    estado: {
-      id: 1,
-      fechaCreacion: '2023-11-07T13:36:27.0236851',
-      fechaBaja: null,
-      nombre: 'SIN COMENZAR',
-    },
-    ubicacion: {
-      id: 1,
-      fechaCreacion: '2023-11-07T13:36:27.0236851',
-      fechaBaja: null,
-      calle: 'Una calle',
-      altura: 123,
-      codigoPostal: 157,
-      piso: 1,
-      provincia: 'Buenos Aires',
-      localidad: 'Mar del Plata',
-    },
-    };
-   
-    this.horaInicio=this.obtenerhora(this.evento.inicio);
-    this.horaFin=this.obtenerhora(this.evento.fin);
-    this.fechaInicio=this.obtenerfecha(this.evento.inicio);
-    this.fechaFin=this.obtenerfecha(this.evento.fin);
+    this.evento = null;
+  
   }
 
   ngOnInit(): void {
@@ -219,7 +127,7 @@ export class VerEventoComponent implements OnInit {
         // Manejar la respuesta exitosa aquí
         console.log('Evento obtenido:', response);
         this.evento=response;
-        this.setearFechasYHoras();
+        //this.setearFechasYHoras();
         this.loading = false;
       },
       (error) => {
@@ -231,10 +139,10 @@ export class VerEventoComponent implements OnInit {
   listarParticipante(){
     return this.evento.participantes;
   }
-  eliminarParticipante(id:string){
+  /* eliminarParticipante(id:string){
     this.evento.participantes = this.evento.participantes.filter(usuario => usuario.nombre !== id);
     console.log("Se elimino el usuario: ", id);
-  }
+  } */
   getClasePorEstado(estado: string): string {
     if (estado === 'aceptado') {
       return 'estado-aceptado';
@@ -260,7 +168,7 @@ export class VerEventoComponent implements OnInit {
     return this.evento.flyer.urlPublica.replace('utn', '');
   }
 
-  setearFechasYHoras(){
+  /* setearFechasYHoras(){
     this.horaInicio=this.obtenerhora(this.evento.fechaInicio);
     console.log(this.horaInicio);
     this.horaFin=this.obtenerhora(this.evento.fechaFin);
@@ -269,7 +177,7 @@ export class VerEventoComponent implements OnInit {
     this.fechaFin=this.obtenerfecha(this.evento.fechaFin);
 
     this.identificarEventoProximo();
-  }
+  } */
 
   identificarEventoProximo(){
     const fechaHora1 = new Date(this.evento.fechaInicio);
