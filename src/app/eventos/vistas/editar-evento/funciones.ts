@@ -6,8 +6,8 @@ export function obtenerFechaYHora(cadenaFechaHora: string): [string, string] {
       return ['', ''];
     }
   
-    const fecha = fechaHora.toISOString().slice(0, 10); // Obtener "año-mes-día"
-    const hora = fechaHora.toISOString().slice(11, 19); // Obtener "hora:minuto:segundo"
+    const fecha = cadenaFechaHora.slice(0, 10); // Obtener "año-mes-día"
+    const hora = cadenaFechaHora.slice(11, 19); // Obtener "hora:minuto:segundo"
   
     return [fecha, hora];
   }
