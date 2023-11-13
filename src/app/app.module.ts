@@ -1,5 +1,7 @@
 import { NgModule } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
+import { ReactiveFormsModule, FormsModule } from '@angular/forms'; // Importa ReactiveFormsModule y FormsModule
+
 //Rutas
 import { RouterOutlet } from "@angular/router";
 import { AppRoutingModule } from "./app-routing.module";
@@ -34,11 +36,12 @@ import { EditarEventoComponent } from './eventos/vistas/editar-evento/editar-eve
 import { FiltroComponent } from './eventos/componentes/filtro/filtro.component';
 import { CardComponent } from './eventos/componentes/card/card.component';
 import { RegistarseFormularioEventoComponent } from './eventos/vistas/registarse-formulario-evento/registarse-formulario-evento.component';
+import { CrearEventov1Component } from './eventos/vistas/crear-eventov1/crear-eventov1.component';
 
 
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent, EventosComponent, CrearEventoComponent, VerEventoComponent, LoadingComponent, EditarEventoComponent, FiltroComponent, CardComponent, RegistarseFormularioEventoComponent],
+  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent, EventosComponent, CrearEventoComponent, VerEventoComponent, LoadingComponent, EditarEventoComponent, FiltroComponent, CardComponent, RegistarseFormularioEventoComponent, CrearEventov1Component],
   imports: [
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
@@ -50,6 +53,8 @@ import { RegistarseFormularioEventoComponent } from './eventos/vistas/registarse
     RouterOutlet,
     dialogConfirmDeleteModuleModule,
     HttpClientModule,
+    ReactiveFormsModule, 
+    FormsModule 
   ],
   providers: [],
   bootstrap: [AppComponent],

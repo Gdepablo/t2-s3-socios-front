@@ -19,6 +19,7 @@ import { CrearEventoComponent } from "./eventos/vistas/crear-evento/crear-evento
 import { VerEventoComponent } from "./eventos/vistas/ver-evento/ver-evento.component";
 import { EditarEventoComponent } from "./eventos/vistas/editar-evento/editar-evento.component";
 import { RegistarseFormularioEventoComponent } from "./eventos/vistas/registarse-formulario-evento/registarse-formulario-evento.component";
+import { CrearEventov1Component } from "./eventos/vistas/crear-eventov1/crear-eventov1.component";
 
 const routes: Routes = [
   //Inicio gestion de Socios
@@ -51,7 +52,7 @@ const routes: Routes = [
     {path:"crear-evento", component: CrearEventoComponent},
     {path:"ver-evento/:id", component: VerEventoComponent},
     {path:"editar-evento/:id", component: EditarEventoComponent},
-    {path:"registrarse", component:RegistarseFormularioEventoComponent}
+    {path:"invitacion/:id", component:RegistarseFormularioEventoComponent}
   ]},
   // Fin gestion de socios
   { path: "**", component: PageNotFoundComponent }, // Not found
