@@ -8,7 +8,15 @@
         <p class="text-resalt">{{infoEvento.departamento}}</p>
     </div>
     <div class="container-state">
-        <p class="state-event" [ngClass]="{'comenzado': infoEvento.estado==='COMENZADO', 'sin-comenzar': infoEvento.estado==='SIN COMENZAR', 'finalizado': infoEvento.estado==='TERMINADO', 'suspendido':infoEvento.estado==='SUSPENDIDO','cancelado':infoEvento.estado==='CANCELADO'}">{{infoEvento.estado}}</p>
+        <div class="w3-dropdown-click">
+            <p class="state-event" [ngClass]="{'comenzado': infoEvento.estado==='COMENZADO', 'sin-comenzar': infoEvento.estado==='SIN COMENZAR', 'finalizado': infoEvento.estado==='TERMINADO', 'suspendido':infoEvento.estado==='SUSPENDIDO','cancelado':infoEvento.estado==='CANCELADO'}">{{infoEvento.estado}}</p>
+            <i class="material-icons custom-icon">save</i>
+            <div id="Demo" class="w3-dropdown-content w3-bar-block w3-border w3-show">
+              <a href="#" class="w3-bar-item w3-button">Link 1</a>
+              <a href="#" class="w3-bar-item w3-button">Link 2</a>
+              <a href="#" class="w3-bar-item w3-button">Link 3</a>
+            </div>
+          </div>
     </div>
     
     <div class="container-actions">
