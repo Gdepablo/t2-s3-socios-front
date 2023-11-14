@@ -101,13 +101,13 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   }
 
   verSocio(id: String) {
-    this.router.navigate(["/gestion-de-socios/ver-socio"]);
     this.socioService.editMode = false
     this.socioService.getUserById(id).subscribe((item: any) => {
       this.usuarioAEditar = item; //Guardo el item que me devuelve el servicio en editdata
       this.socioService.notificarVistaSocio.emit(this.usuarioAEditar)
       this.socioService.patchearFormulario(this.formData, this.usuarioAEditar);
     });
+    this.router.navigate(["/gestion-de-socios/ver-socio"]);
   }
 
   public insertarUsuarioDePrueba(): void {
