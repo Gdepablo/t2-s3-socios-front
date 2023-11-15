@@ -27,6 +27,13 @@
     justify-content: center;
     align-items: center;
 }
+.state-zone{
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+}
 .state-event{
     width: 160px;
     height: 40px;
@@ -97,4 +104,10 @@
 .cancelado{
     background-color: #df6a74;
     color: white;
+}
+.custom-icon{
+    width: auto;
+    padding-right: 5px;
+    box-sizing: border-box;
+    align-self: center;
 }
