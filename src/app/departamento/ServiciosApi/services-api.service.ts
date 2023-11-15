@@ -9,7 +9,7 @@ import { catchError } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class APIService {
-  private base = 'http://localhost:8080';
+  private base = 'https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar';
   private apiUrlRoles = this.base + '/departamentos/roles'; // Reemplaza con tu URL real
   private apiUrlGrupos = this.base + '/departamentos?formato=basico';
   private apiUrlUsuarios = this.base + '/usuarios?formato=basico';

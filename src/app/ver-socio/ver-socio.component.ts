@@ -9,12 +9,15 @@ import {SocioService} from "../SocioService/socioService.service";
 export class VerSocioComponent implements OnInit{
   formData: any;
 
-  constructor(private socioService: SocioService) {}
+  constructor(private socioService: SocioService) {
+    this.formData =  null;
+  }
 
   ngOnInit() {
+    console.log("Datos:",this.formData);
+    //No llama a este emisor ver que esta fallando...
     this.socioService.notificarVistaSocio.subscribe((data: any) => {
       this.formData = data;
-      console.log(data)
       console.log(data.usuario.nombre)
     })
 

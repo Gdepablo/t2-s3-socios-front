@@ -8,7 +8,19 @@
         <p class="text-resalt">{{infoEvento.departamento}}</p>
     </div>
     <div class="container-state">
-        <p class="state-event" [ngClass]="{'comenzado': infoEvento.estado==='COMENZADO', 'sin-comenzar': infoEvento.estado==='SIN COMENZAR', 'finalizado': infoEvento.estado==='TERMINADO', 'suspendido':infoEvento.estado==='SUSPENDIDO','cancelado':infoEvento.estado==='CANCELADO'}">{{infoEvento.estado}}</p>
+        <div class="w3-dropdown-click">
+            <div *ngIf="!seCambioEstado()" class="state-zone" [ngClass]="{'comenzado': infoEvento.estado==='COMENZADO', 'sin-comenzar': infoEvento.estado==='SIN COMENZAR', 'finalizado': infoEvento.estado==='TERMINADO', 'suspendido':infoEvento.estado==='SUSPENDIDO','cancelado':infoEvento.estado==='CANCELADO'}">
+                <p class="state-event" (click)="editarMiEstado()">{{infoEvento.estado}}</p>
+                <!--<i *ngIf="seCambioEstado()" class="material-icons custom-icon">save</i>  -->  
+            </div>
+            <div *ngIf="nuevoEstado && seCambioEstado()" class="state-zone" [ngClass]="{'comenzado': nuevoEstado==='COMENZADO', 'sin-comenzar': nuevoEstado==='SIN COMENZAR', 'finalizado': nuevoEstado==='TERMINADO', 'suspendido':nuevoEstado==='SUSPENDIDO','cancelado':nuevoEstado==='CANCELADO'}">
+                <p class="state-event" (click)="editarMiEstado()">{{nuevoEstado}}</p>
+                <i class="material-icons custom-icon" (click)="editarEstadoEvento()">save</i>    
+            </div>
+            <div id="Demo" class="w3-dropdown-content w3-bar-block w3-border w3-show" [ngClass]="{'w3-show':modificar}">
+              <a *ngFor="let estado of estados" class="w3-bar-item w3-button" (click)="modificarEstado(estado.nombre, estado.id)">{{estado.nombre}}</a>
+            </div>
+          </div>
     </div>
     
     <div class="container-actions">

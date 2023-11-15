@@ -2,5 +2,5 @@
 
 export const environment = {
     production: true,
-    APIURL: "http://localhost:8080"
+    APIURL: "https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar"
 };

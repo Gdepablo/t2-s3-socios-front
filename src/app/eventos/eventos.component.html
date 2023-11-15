@@ -48,7 +48,7 @@
   <!--ZONA CARDS-->
   <p *ngIf="eventosCopal.length===0" class="text-center">No hay eventos que mostrar.</p>
   <div class="container-cards">
-    <app-card *ngFor="let evento of eventosCopal" [infoEvento]="evento" ></app-card>
+    <app-card *ngFor="let evento of eventosCopal" [infoEvento]="evento" [estados]="opcionesEstados"></app-card>
   </div>
 
   <!--ZONA PAGINABLE-->
