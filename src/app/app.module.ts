@@ -37,11 +37,14 @@ import { FiltroComponent } from './eventos/componentes/filtro/filtro.component';
 import { CardComponent } from './eventos/componentes/card/card.component';
 import { RegistarseFormularioEventoComponent } from './eventos/vistas/registarse-formulario-evento/registarse-formulario-evento.component';
 import { CrearEventov1Component } from './eventos/vistas/crear-eventov1/crear-eventov1.component';
+import { EspaciosColaborativosComponent } from './espacios-colaborativos/espacios-colaborativos.component';
+import { FormularioReservacionComponent } from './espacios-colaborativos/vistas/formulario-reservacion/formulario-reservacion.component';
+import { VerMiReservacionComponent } from './espacios-colaborativos/vistas/ver-mi-reservacion/ver-mi-reservacion.component';
 
 
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent, EventosComponent, CrearEventoComponent, VerEventoComponent, LoadingComponent, EditarEventoComponent, FiltroComponent, CardComponent, RegistarseFormularioEventoComponent, CrearEventov1Component],
+  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent, EventosComponent, CrearEventoComponent, VerEventoComponent, LoadingComponent, EditarEventoComponent, FiltroComponent, CardComponent, RegistarseFormularioEventoComponent, CrearEventov1Component, EspaciosColaborativosComponent, FormularioReservacionComponent, VerMiReservacionComponent],
   imports: [
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
