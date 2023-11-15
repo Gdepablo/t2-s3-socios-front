@@ -1,6 +1,7 @@
 import { Component,OnInit  } from '@angular/core';
 import {ApiServicioService} from '../../servicios/api-servicio.service'
 import { ActivatedRoute } from '@angular/router';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 export interface Evento{
   id: number,
@@ -44,7 +45,8 @@ export class RegistarseFormularioEventoComponent implements OnInit {
   isLoadding: boolean;
   exito: boolean;
   error: boolean;
-  constructor(private servicioAPI:ApiServicioService, private route: ActivatedRoute){
+  valorEmail: string = '';
+  constructor(private servicioAPI:ApiServicioService, private route: ActivatedRoute,private fb: FormBuilder){
     this.eventoCompleto= {
     };
     this.imagen={
@@ -75,6 +77,7 @@ export class RegistarseFormularioEventoComponent implements OnInit {
     //
     this.exito = false;
     this.error = false;
+    
   }
   
 
@@ -193,6 +196,7 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       }
     );
   }
+  
 }
 
 

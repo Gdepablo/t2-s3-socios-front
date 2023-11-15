@@ -35,7 +35,24 @@
                             <input id="input" [(ngModel)]="formularioRegistro.nombre"/>
                         </div>
                         <div class="fila-input">
-                            <input id="input1" [(ngModel)]="formularioRegistro.email"/>
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="input1" 
+                                name="email"
+                                [(ngModel)]="formularioRegistro.email" 
+                                id="email" formControlName="email"
+                                required
+                                pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                                oninvalid="this.setCustomValidity('Por favor, introduce un correo electrónico válido.')"
+                                oninput="this.setCustomValidity('')"
+                            />
+                            <div class="invalid-feedback">
+                                <div *ngIf="!valorEmail">El campo de correo electrónico es obligatorio.</div>
+                                <div *ngIf="valorEmail && !valorEmail.match('[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}')">
+                                  Por favor, introduce un correo electrónico válido.
+                                </div>
+                              </div>
                         </div>
                         <div class="fila-input">
                             <select id="input2" name="user" [(ngModel)]="formularioRegistro.invitadoPor">

@@ -26,8 +26,8 @@ var FormularioSuperDepartamentoDepartamentoComponent = /** @class */ (function (
             descripcion: this.formularioEnviarDefecto.descripcion,
             autoridades: []
         };
-        this.opcionesRol = [this.rolDefecto];
-        this.opcionesUsuarios = [this.usuarioDefecto];
+        this.opcionesRol = [];
+        this.opcionesUsuarios = [];
         this.inputGrupoNombre = "";
         this.inputGrupoDescripcion = "";
         this.inputUsuarioNombre = "";
@@ -72,7 +72,7 @@ var FormularioSuperDepartamentoDepartamentoComponent = /** @class */ (function (
         this.inputUsuarioRol = this.rolDefecto;
     };
     FormularioSuperDepartamentoDepartamentoComponent.prototype.agregarUsuario = function () {
-        if (this.inputUsuario.id !== 0) {
+        if (this.inputUsuario && this.inputUsuario.id !== 0) {
             this.usuariosDepartamento.push({ usuario: this.inputUsuario, rol: this.inputUsuarioRol });
             console.log("lISTA:", this.inputUsuarioRol);
             console.log("Usuarios Departamentos: ", this.usuariosDepartamento);
@@ -88,22 +88,31 @@ var FormularioSuperDepartamentoDepartamentoComponent = /** @class */ (function (
         console.log("Se elimino el usuario: ", id);
     };
     FormularioSuperDepartamentoDepartamentoComponent.prototype.enviarGrupo = function () {
-        console.log("DATOS PARA ENVIAR ");
-        this.formularioEnviar.nombreDeDepartamento = this.inputGrupoNombre;
-        this.formularioEnviar.descripcion = this.inputGrupoDescripcion;
-        console.log(this.formularioEnviar);
-        this.mostrarVentanaExitoYRedirigir();
-        var grupoData = this.formularioEnviar;
-        // Llama a la función crearGrupo del servicio
-        this.api.crearGrupo(grupoData, function (response) {
-            // Esta función se ejecutará cuando la solicitud sea exitosa
-            console.log('Grupo creado/enviado con éxito:', response);
-            // Aquí puedes realizar cualquier acción adicional después de la creación del grupo.
-        }, function (error) {
-            // Esta función se ejecutará si ocurre un error en la solicitud
-            console.error('Error al crear el grupo:', error);
-            // Aquí puedes manejar el error de acuerdo a tus necesidades.
-        });
+        if (this.inputGrupoNombre.trim() === '' || this.inputGrupoDescripcion.trim() === '') {
+            alert('Por favor, completa todos los campos.');
+            return;
+        }
+        else {
+            // Lógica para enviar el formulario si los campos no están vacíos
+            // Puedes realizar aquí la lógica de envío de datos al servidor, etc.
+            console.log('Formulario enviado con éxito.');
+            console.log("DATOS PARA ENVIAR ");
+            this.formularioEnviar.nombreDeDepartamento = this.inputGrupoNombre;
+            this.formularioEnviar.descripcion = this.inputGrupoDescripcion;
+            console.log(this.formularioEnviar);
+            this.mostrarVentanaExitoYRedirigir();
+            var grupoData = this.formularioEnviar;
+            // Llama a la función crearGrupo del servicio
+            this.api.crearGrupo(grupoData, function (response) {
+                // Esta función se ejecutará cuando la solicitud sea exitosa
+                console.log('Grupo creado/enviado con éxito:', response);
+                // Aquí puedes realizar cualquier acción adicional después de la creación del grupo.
+            }, function (error) {
+                // Esta función se ejecutará si ocurre un error en la solicitud
+                console.error('Error al crear el grupo:', error);
+                // Aquí puedes manejar el error de acuerdo a tus necesidades.
+            });
+        }
     };
     FormularioSuperDepartamentoDepartamentoComponent.prototype.mostrarVentanaExitoYRedirigir = function () {
         var _this = this;

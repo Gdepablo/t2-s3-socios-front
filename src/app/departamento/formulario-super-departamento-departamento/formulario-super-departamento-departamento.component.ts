@@ -71,6 +71,7 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
     this.ObtenerUsuariosApi();
     this.ObtenerRolesApi();
   }
+  
   private ObtenerRolesApi(){
     // Llamar a la función getRoles del servicio y obtener los datos
     this.apiService.getRoles().subscribe(
@@ -132,6 +133,13 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
   }
 
   enviarGrupo(){
+    if (this.inputGrupoNombre.trim() === '' || this.inputGrupoDescripcion.trim() === '') {
+      alert('Por favor, completa todos los campos.');
+      return;
+    }else{
+      // Lógica para enviar el formulario si los campos no están vacíos
+    // Puedes realizar aquí la lógica de envío de datos al servidor, etc.
+    console.log('Formulario enviado con éxito.');
     console.log("DATOS PARA ENVIAR ");
     this.formularioEnviar.nombreDeDepartamento=this.inputGrupoNombre;
     this.formularioEnviar.descripcion=this.inputGrupoDescripcion;
@@ -147,7 +155,10 @@ export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit 
       // Esta función se ejecutará si ocurre un error en la solicitud
       console.error('Error al crear el grupo:', error);
       // Aquí puedes manejar el error de acuerdo a tus necesidades.
-    });
+    }); 
+    }
+
+    
   }
   
   mostrarVentanaExitoYRedirigir() {

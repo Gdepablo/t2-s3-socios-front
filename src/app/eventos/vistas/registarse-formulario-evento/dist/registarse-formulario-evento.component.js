@@ -9,10 +9,12 @@ exports.__esModule = true;
 exports.RegistarseFormularioEventoComponent = void 0;
 var core_1 = require("@angular/core");
 var RegistarseFormularioEventoComponent = /** @class */ (function () {
-    function RegistarseFormularioEventoComponent(servicioAPI, route) {
+    function RegistarseFormularioEventoComponent(servicioAPI, route, fb) {
         this.servicioAPI = servicioAPI;
         this.route = route;
+        this.fb = fb;
         this.campos = ['input', 'input1', 'input2', 'input3', 'input4'];
+        this.valorEmail = '';
         this.isVisible = true; // Inicialmente visible
         this.eventoCompleto = {};
         this.imagen = {
