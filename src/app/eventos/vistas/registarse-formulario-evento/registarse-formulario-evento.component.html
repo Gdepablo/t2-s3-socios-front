@@ -1,9 +1,9 @@
 <div  class="relative max-w-[1126px] mx-auto container-global mt-3">
     <div class="box2 mb-3 font-Monserrat">Reservar un lugar</div>
     <div class="box3"  *ngIf="!isLoadding && eventoAsociado!==null">
-        <div class="box3-children">  
+        <!-- <div class="box3-children">  
             <img class="img-box3" [src]="eventoCompleto.flyer.urlPublica" alt="Flyer del evento"/>
-        </div>
+        </div> -->
         <div class="infoEvento"*ngIf="isVisible" >
             <p class="font-Monserrat">Evento: <strong>{{eventoAsociado.nombre}}</strong></p>
             <p class="font-Monserrat">Inicio: {{eventoAsociado.fechaHoraInicio}}</p>
@@ -75,9 +75,14 @@
                             <input id="input3" [(ngModel)]="formularioRegistro.apellido"/>
                         </div>
                         <div class="fila-input">
-                            <input id="input4" [(ngModel)]="formularioRegistro.organizacion" />
+                            <select id="input4" name="user" [(ngModel)]="formularioRegistro.organizacion">
+                                <option *ngFor="let usuario of listaSocios; let i=index" [ngValue]="usuario" class="custom-option">{{usuario.nombre}}</option>
+                                <option value="otra">Otra</option>
+                            </select>
                         </div>
-                        <div class="fila-input">
+                        <div *ngIf="formularioRegistro.organizacion === 'otra'" class="fila-input">
+                            
+                            <input type="text" id="otraOrganizacion" name="otraOrganizacion" [(ngModel)]="otraOrganizacion">
                         </div>
                     </div>    
                 </div>
