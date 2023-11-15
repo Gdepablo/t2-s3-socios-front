@@ -13,11 +13,13 @@ var ApiServicioService = /** @class */ (function () {
         this.http = http;
         this.base = 'https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar';
         this.urlEventos = this.base + '/eventos';
+        this.urlBusqueda = this.base + '/eventos/search';
         this.urlCrearEvento = this.urlEventos + '/crear-evento';
         this.urlProvincias = this.base + '/provincias';
         this.urlDepartamentos = this.base + '/subDepartamento?formato=basico';
         this.urlEstados = this.base + '/eventos/estados';
         this.urlUsuarios = this.base + '/usuarios?formato=basico';
+        this.urlSocios = this.base + '/socios?formato=basico';
     }
     /* funciones generales */
     ApiServicioService.prototype.getProvincias = function (setter, errorHandler) {
@@ -71,8 +73,10 @@ var ApiServicioService = /** @class */ (function () {
             setter([]); // Establece una lista vacía como respuesta
         });
     };
-    ApiServicioService.prototype.getPage = function (page, setter, setterError, errorHandler) {
-        var url = this.urlEventos + ("?page=" + page);
+    ApiServicioService.prototype.getPage = function (filtroAPlicado, parametros, setter, setterError, errorHandler) {
+        var url = filtroAPlicado ? this.urlBusqueda : this.urlEventos;
+        url += parametros;
+        console.log('llama a: ', url);
         this.http.get(url).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
         function (error) {
             // En caso de error, Llama a la función "errorHandler" si se proporciona
@@ -91,7 +95,7 @@ var ApiServicioService = /** @class */ (function () {
             if (errorHandler) {
                 errorHandler(error);
             }
-            setter([]); // Establece una lista vacía como respuesta
+            setter(null); // Establece una lista vacía como respuesta
         });
     };
     /* ########################################################################################################################## */
@@ -183,7 +187,7 @@ var ApiServicioService = /** @class */ (function () {
     };
     ApiServicioService.prototype.getEventosCopalFilter = function (filter, setter, setterError, errorHandler) {
         //eventos?tipoEvento=HIBRIDO&departamentoId=1&estadoId=2&page=1
-        var url = this.urlEventos + ("?" + filter);
+        var url = this.urlBusqueda + ("?" + filter);
         this.http.get(url).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
         function (error) {
             // En caso de error, Llama a la función "errorHandler" si se proporciona
@@ -202,7 +206,6 @@ var ApiServicioService = /** @class */ (function () {
             if (successCallback) {
                 successCallback(response);
             }
-            console.log(response);
             return;
         }, function (error) {
             console.log(error);
@@ -210,6 +213,23 @@ var ApiServicioService = /** @class */ (function () {
                 errorCallback(error);
             }
             return;
+        });
+    };
+    ApiServicioService.prototype.subirImagen = function (idEvento, file) {
+        var formData = new FormData();
+        formData.append('imagen', file);
+        var url = this.urlEventos + ("/" + idEvento + "/imagen");
+        return this.http.post(url, formData);
+    };
+    //Solicitud para obtener los socios 
+    ApiServicioService.prototype.getSocios = function (setter, errorHandler) {
+        this.http.get(this.urlSocios).subscribe(function (data) { setter(data); }, // Llama a la función "setter" para guardar los datos
+        function (error) {
+            // En caso de error, Llama a la función "errorHandler" si se proporciona
+            if (errorHandler) {
+                errorHandler(error);
+            }
+            setter([]); // Establece una lista vacía como respuesta
         });
     };
     ApiServicioService = __decorate([

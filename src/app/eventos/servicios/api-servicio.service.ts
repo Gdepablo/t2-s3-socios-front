@@ -12,7 +12,8 @@ export class ApiServicioService {
   private urlProvincias = this.base + '/provincias'
   private urlDepartamentos = this.base + '/subDepartamento?formato=basico'
   private urlEstados = this.base + '/eventos/estados';
-  private urlUsuarios = this.base + '/usuarios?formato=basico'
+  private urlUsuarios = this.base + '/usuarios?formato=basico';
+  private urlSocios=this.base +'/socios?formato=basico';
 
   constructor(private http: HttpClient) { }
   
@@ -205,7 +206,7 @@ export class ApiServicioService {
     this.http.post(url, data).subscribe(
         response => { 
           if (successCallback) { successCallback(response); }
-          console.log(response);
+          
           return;
         },
         error => {
@@ -221,6 +222,18 @@ export class ApiServicioService {
     formData.append('imagen', file);
     const url = this.urlEventos + `/${idEvento}/imagen`;
     return this.http.post(url, formData);
+  }
+
+  //Solicitud para obtener los socios 
+  getSocios(setter: (data: any) => void, errorHandler: (error: any) => void): void {
+    this.http.get(this.urlSocios).subscribe(
+      (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
+      (error) => {
+        // En caso de error, Llama a la función "errorHandler" si se proporciona
+        if (errorHandler) { errorHandler(error); }
+        setter([]);// Establece una lista vacía como respuesta
+      }
+    );
   }
 
 }

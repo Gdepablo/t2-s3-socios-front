@@ -49,10 +49,12 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
         this.miFormulario = this.fb.group({
             email: ['', [forms_1.Validators.required, forms_1.Validators.email]]
         });
+        this.otraOrganizacion = "";
     }
     RegistarseFormularioEventoComponent.prototype.ngOnInit = function () {
         this.getUsuarios();
         this.obtenerId();
+        this.getSocios();
     };
     RegistarseFormularioEventoComponent.prototype.obtenerId = function () {
         var _this = this;
@@ -79,6 +81,9 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
             //backend
             this.isVisible = false;
             console.log('Todos los campos están llenos. Enviar datos...');
+            if (this.formularioRegistro.organizacion == "otra") {
+                this.formularioRegistro.organizacion = this.otraOrganizacion;
+            }
             console.log(this.formularioRegistro);
             this.servicioAPI.postRegistro(this.formularioRegistro, this.eventoAsociado.id, function (response) {
                 // Manejar la respuesta exitosa aquí
@@ -148,6 +153,17 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
         // Puedes agregar aquí tu lógica personalizada de validación de correo electrónico
         // Por ahora, simplemente verifica si contiene un '@'
         return email.includes('@');
+    };
+    RegistarseFormularioEventoComponent.prototype.getSocios = function () {
+        var _this = this;
+        this.servicioAPI.getSocios(function (data) {
+            // Manejar los datos obtenidos del servicio aquí
+            _this.listaSocios = data;
+            console.log("listado de socios : ", _this.listaSocios);
+        }, function (error) {
+            // Manejar el error aquí si es necesario
+            console.error('Error al obtener los usuarios:', error);
+        });
     };
     RegistarseFormularioEventoComponent = __decorate([
         core_1.Component({
