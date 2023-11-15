@@ -10,10 +10,12 @@ exports.EditarFormularioGrupoDepartamentoComponent = void 0;
 var core_1 = require("@angular/core");
 var usuarios_1 = require("./usuarios");
 var EditarFormularioGrupoDepartamentoComponent = /** @class */ (function () {
-    function EditarFormularioGrupoDepartamentoComponent(apiService, ApiService) {
+    function EditarFormularioGrupoDepartamentoComponent(apiService, ApiService, route) {
         this.apiService = apiService;
         this.ApiService = ApiService;
+        this.route = route;
         this.rolDefecto = { id: 0, rol: "Seleccione el Rol" };
+        this.parametro = "";
         this.usuarioDefecto = { id: 0, nombre: "NINGUNO" }; //usuarios 
         this.formularioEnviarDefecto = {
             nombreDeDepartamento: "",
@@ -25,10 +27,11 @@ var EditarFormularioGrupoDepartamentoComponent = /** @class */ (function () {
             descripcion: this.formularioEnviarDefecto.descripcion,
             autoridades: []
         };
-        this.opcionesRol = [this.rolDefecto];
+        this.opcionesRol = [];
         this.inputUsuarioRol = this.opcionesRol[0];
-        this.opcionesUsuarios = [this.usuarioDefecto];
+        this.opcionesUsuarios = [];
         this.inputUsuario = this.opcionesUsuarios[0];
+        this.grupoInformacion = null;
         this.inputGrupoNombre = usuarios_1.grupo.name;
         this.inputGrupoDescripcion = usuarios_1.grupo.description;
         this.listarGrupoUsuarios = usuarios_1.grupo.usuarios;
@@ -39,7 +42,27 @@ var EditarFormularioGrupoDepartamentoComponent = /** @class */ (function () {
     EditarFormularioGrupoDepartamentoComponent.prototype.ngOnInit = function () {
         this.ObtenerRolesApi();
         this.ObtenerUsuariosApi();
+        this.obtenerId();
         var cantidadElementos = this.listarGrupoUsuarios.length;
+    };
+    EditarFormularioGrupoDepartamentoComponent.prototype.obtenerId = function () {
+        var _this = this;
+        this.route.paramMap.subscribe(function (params) {
+            var id = params.get('id');
+            _this.parametro = id ? id : ""; // 'id' es el nombre del parámetro definido en la ruta
+            console.log("mi grupo id: ", _this.parametro);
+        });
+        this.ObtenerGrupo(parseInt(this.parametro));
+    };
+    EditarFormularioGrupoDepartamentoComponent.prototype.ObtenerGrupo = function (idHijo) {
+        var _this = this;
+        // Llamar a la función getRoles del servicio y obtener los datos
+        this.ApiService.getGrupo(idHijo, function (data) {
+            _this.grupoInformacion = data;
+            console.log("Grupo: ", data);
+        }, // Maneja los datos exitosos
+        function (error) { console.error(error); } // Maneja el error (opcional)
+        );
     };
     EditarFormularioGrupoDepartamentoComponent.prototype.ObtenerRolesApi = function () {
         var _this = this;

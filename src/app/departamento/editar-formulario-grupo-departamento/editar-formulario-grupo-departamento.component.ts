@@ -91,7 +91,10 @@ import { ActivatedRoute } from '@angular/router';
       // Llamar a la función getRoles del servicio y obtener los datos
         this.ApiService.getGrupo(
           idHijo,
-          (data) => { this.grupoInformacion = data; console.log("Grupo: ",data); },// Maneja los datos exitosos
+          (data) => { 
+            this.grupoInformacion = data; console.log("Grupo: ",data);
+           },// Maneja los datos exitosos
+           
           (error) => { console.error(error); }// Maneja el error (opcional)
         );
       
