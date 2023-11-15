@@ -14,7 +14,22 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
         this.route = route;
         this.campos = ['input', 'input1', 'input2', 'input3', 'input4'];
         this.isVisible = true; // Inicialmente visible
-        this.eventoAsociado = null;
+        this.eventoCompleto = {};
+        this.imagen = {
+            urlPublica: ""
+        };
+        this.eventoAsociado = {
+            id: 2,
+            flyer: {
+                urlPublica: ""
+            },
+            nombre: "",
+            fechaHoraInicio: "",
+            urlInvitacion: "",
+            departamento: "",
+            ubicacion: "",
+            estado: ""
+        };
         this.codigo = '';
         this.isLoadding = true;
         this.usuariosObtenidos = [];
@@ -87,12 +102,18 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
             console.error('Error al obtener los usuarios:', error);
         });
     };
+    RegistarseFormularioEventoComponent.prototype.obtenerhora = function (fecha) {
+        var arreglo = [];
+        arreglo = fecha.split('T');
+        return arreglo[1].slice(0, -3);
+    };
     RegistarseFormularioEventoComponent.prototype.getEvento = function () {
         var _this = this;
         this.servicioAPI.getEventoPorCodigo(this.codigo, function (data) {
             // Manejar los datos obtenidos del servicio aquí
             console.log('evento:', data);
             _this.eventoAsociado = data;
+            _this.getEventoCompleto(_this.eventoAsociado.id);
         }, function (error) {
             // Manejar el error aquí si es necesario
             console.error('Error al obtener el evento:', error);
@@ -104,6 +125,17 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
             console.log('Se envio el formulario con exito', response);
         }, function (error) {
             console.error('Error al enviar el registro', error);
+        });
+    };
+    RegistarseFormularioEventoComponent.prototype.getEventoCompleto = function (id) {
+        var _this = this;
+        this.servicioAPI.getEvento(id, function (response) {
+            // Manejar la respuesta exitosa aquí
+            console.log('Evento Completo:', response);
+            _this.eventoCompleto = response;
+        }, function (error) {
+            // Manejar errores aquí
+            console.error('Error al obtener el evento:', error);
         });
     };
     RegistarseFormularioEventoComponent = __decorate([

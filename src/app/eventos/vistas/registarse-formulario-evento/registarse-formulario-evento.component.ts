@@ -4,13 +4,16 @@ import { ActivatedRoute } from '@angular/router';
 
 export interface Evento{
   id: number,
-  flyer: string,
+  flyer: Imagen,
   nombre: string,
   fechaHoraInicio: string,
   urlInvitacion: string,
   departamento: string,
   ubicacion: string,
   estado: string
+}
+export interface Imagen {
+  urlPublica : string;
 }
 export interface Usuario{
   id:number,
@@ -23,6 +26,7 @@ export interface FormularioRegristroEnviar{
   organizacion: string,
   invitadoPor: number //id usuario
 }
+
 @Component({
   selector: 'app-registarse-formulario-evento',
   templateUrl: './registarse-formulario-evento.component.html',
@@ -30,9 +34,10 @@ export interface FormularioRegristroEnviar{
 })
 
 export class RegistarseFormularioEventoComponent implements OnInit {
-  
+  eventoCompleto: any;
+  imagen:Imagen;
   codigo: string;
-  eventoAsociado: any;
+  eventoAsociado: Evento;
   campos = ['input','input1', 'input2', 'input3','input4'];
   formularioRegistro: FormularioRegristroEnviar;
   usuariosObtenidos:Array<Usuario>;
@@ -40,7 +45,23 @@ export class RegistarseFormularioEventoComponent implements OnInit {
   exito: boolean;
   error: boolean;
   constructor(private servicioAPI:ApiServicioService, private route: ActivatedRoute){
-    this.eventoAsociado = null;
+    this.eventoCompleto= {
+    };
+    this.imagen={
+      urlPublica:""
+    };
+    this.eventoAsociado = {
+      id:2,
+      flyer:{
+        urlPublica:""
+      },
+      nombre:"",
+      fechaHoraInicio:"",
+      urlInvitacion:"",
+      departamento:"",
+      ubicacion:"",
+      estado:""
+    };
     this.codigo = '';
     this.isLoadding = true;
     this.usuariosObtenidos=[]
@@ -55,6 +76,7 @@ export class RegistarseFormularioEventoComponent implements OnInit {
     this.exito = false;
     this.error = false;
   }
+  
 
   ngOnInit(): void {
     this.getUsuarios();
@@ -65,9 +87,11 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       let id = params.get('id');
       this.codigo = id? id: "" ; // 'id' es el nombre del parámetro definido en la ruta
       console.log("Codigo: ", this.codigo);
+      
     });
     //Llamo al evento
     this.getEvento();
+    
   }
   isVisible = true; // Inicialmente visible
 
@@ -119,6 +143,12 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       }
     );
   }
+  
+  obtenerhora(fecha:string){
+    let arreglo=[];
+    arreglo=fecha.split('T');
+    return arreglo[1].slice(0,-3);
+  }
   getEvento() {
     this.servicioAPI.getEventoPorCodigo(
       this.codigo,
@@ -126,6 +156,7 @@ export class RegistarseFormularioEventoComponent implements OnInit {
         // Manejar los datos obtenidos del servicio aquí
         console.log('evento:', data);
         this.eventoAsociado=data;
+        this.getEventoCompleto(this.eventoAsociado.id);
       },
       (error) => {
         // Manejar el error aquí si es necesario
@@ -147,21 +178,21 @@ export class RegistarseFormularioEventoComponent implements OnInit {
         
       }
       );
-  }
-
+  } 
  
-
-  
-
-
-
-
-
-
-
-
-
-
+  getEventoCompleto(id:number){
+    this.servicioAPI.getEvento(id, 
+      (response) => {
+        // Manejar la respuesta exitosa aquí
+        console.log('Evento Completo:', response);
+        this.eventoCompleto=response;
+      },
+      (error) => {
+        // Manejar errores aquí
+        console.error('Error al obtener el evento:', error);
+      }
+    );
+  }
 }
 
 

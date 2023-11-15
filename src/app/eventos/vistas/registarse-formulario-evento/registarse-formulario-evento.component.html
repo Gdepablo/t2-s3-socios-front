@@ -1,9 +1,13 @@
 <div  class="relative max-w-[1126px] mx-auto container-global mt-3">
     <div class="box2 mb-3 font-Monserrat">Reservar un lugar</div>
     <div class="box3"  *ngIf="!isLoadding && eventoAsociado!==null">
+        <div class="box3-children">  
+            <img class="img-box3" [src]="eventoCompleto.flyer.urlPublica" alt="Flyer del evento"/>
+        </div>
         <div class="infoEvento"*ngIf="isVisible" >
             <p class="font-Monserrat">Evento: <strong>{{eventoAsociado.nombre}}</strong></p>
             <p class="font-Monserrat">Inicio: {{eventoAsociado.fechaHoraInicio}}</p>
+            <p class="font-Monserrat">Descripcion: {{eventoCompleto.descripcion}}</p>
         </div>
         <div class="box3-children1" *ngIf="isVisible">
             <div class="fila">

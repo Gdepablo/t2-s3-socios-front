@@ -109,6 +109,17 @@ option{
     width: 80%;
     border-bottom: solid 1px #5fbec9;
 }
+
+.box3-children{
+    height: 200px;
+    background-color: white;
+}
+.box3-children .img-box3{
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+}
+
 .box3-children1  .fila1 .fila1-2{
     display: flex;
     flex-direction: row;
@@ -206,4 +217,16 @@ option{
 .texto{
     font-size: 60px;
     color: #000000;
+}
+.infoEvento{
+    border: 1px solid #5fbec9;
+    height: 170px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    
+}
+.infoEvento p{
+    font-size: 18px;
 }
