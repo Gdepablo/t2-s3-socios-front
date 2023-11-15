@@ -8,6 +8,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 exports.__esModule = true;
 exports.RegistarseFormularioEventoComponent = void 0;
 var core_1 = require("@angular/core");
+var forms_1 = require("@angular/forms");
 var RegistarseFormularioEventoComponent = /** @class */ (function () {
     function RegistarseFormularioEventoComponent(servicioAPI, route, fb) {
         this.servicioAPI = servicioAPI;
@@ -45,6 +46,9 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
         //
         this.exito = false;
         this.error = false;
+        this.miFormulario = this.fb.group({
+            email: ['', [forms_1.Validators.required, forms_1.Validators.email]]
+        });
     }
     RegistarseFormularioEventoComponent.prototype.ngOnInit = function () {
         this.getUsuarios();
@@ -139,6 +143,11 @@ var RegistarseFormularioEventoComponent = /** @class */ (function () {
             // Manejar errores aquí
             console.error('Error al obtener el evento:', error);
         });
+    };
+    RegistarseFormularioEventoComponent.prototype.isValidEmail = function (email) {
+        // Puedes agregar aquí tu lógica personalizada de validación de correo electrónico
+        // Por ahora, simplemente verifica si contiene un '@'
+        return email.includes('@');
     };
     RegistarseFormularioEventoComponent = __decorate([
         core_1.Component({

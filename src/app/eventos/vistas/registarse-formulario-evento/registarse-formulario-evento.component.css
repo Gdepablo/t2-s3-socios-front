@@ -230,3 +230,11 @@ option{
 .infoEvento p{
     font-size: 18px;
 }
+#fila-input-email {
+    display: flex;
+    
+}
+#fila-input-email #email-validation{
+    font-size: 10px;
+    color: red;
+}

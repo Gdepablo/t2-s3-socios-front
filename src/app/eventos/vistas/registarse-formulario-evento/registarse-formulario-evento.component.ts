@@ -45,7 +45,9 @@ export class RegistarseFormularioEventoComponent implements OnInit {
   isLoadding: boolean;
   exito: boolean;
   error: boolean;
+  miFormulario: FormGroup;
   valorEmail: string = '';
+
   constructor(private servicioAPI:ApiServicioService, private route: ActivatedRoute,private fb: FormBuilder){
     this.eventoCompleto= {
     };
@@ -77,7 +79,9 @@ export class RegistarseFormularioEventoComponent implements OnInit {
     //
     this.exito = false;
     this.error = false;
-    
+    this.miFormulario = this.fb.group({
+      email: ['', [Validators.required, Validators.email]]
+    });
   }
   
 
@@ -127,6 +131,7 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       );
     }
   }
+ 
   regresar(){
     window.location.href = '/eventos';
   }
@@ -196,7 +201,11 @@ export class RegistarseFormularioEventoComponent implements OnInit {
       }
     );
   }
-  
+  isValidEmail(email: string): boolean {
+    // Puedes agregar aquí tu lógica personalizada de validación de correo electrónico
+    // Por ahora, simplemente verifica si contiene un '@'
+    return email.includes('@');
+  }
 }
 
 
