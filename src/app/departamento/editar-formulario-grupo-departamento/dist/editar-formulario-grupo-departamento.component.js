@@ -57,10 +57,7 @@ var EditarFormularioGrupoDepartamentoComponent = /** @class */ (function () {
     EditarFormularioGrupoDepartamentoComponent.prototype.ObtenerGrupo = function (idHijo) {
         var _this = this;
         // Llamar a la función getRoles del servicio y obtener los datos
-        this.ApiService.getGrupo(idHijo, function (data) {
-            _this.grupoInformacion = data;
-            console.log("Grupo: ", data);
-        }, // Maneja los datos exitosos
+        this.ApiService.getGrupo(idHijo, function (data) { _this.grupoInformacion = data; console.log("Grupo: ", data); }, // Maneja los datos exitosos
         function (error) { console.error(error); } // Maneja el error (opcional)
         );
     };
