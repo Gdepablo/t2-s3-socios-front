@@ -10,3 +10,58 @@
     border: none;
     background-color: white;
 }
+.custom-input{
+    border: none;
+    border-bottom: 2px solid #67B4C0;
+}
+.custom-textarea{
+    border: none;
+    border-bottom: 2px solid #67B4C0;
+}
+.custom-input, .custom-label, .custom-select, .custom-textarea{
+    font-size: 18px;
+    font-family: "Montserrat";
+}
+.container-actions{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-copal-active{
+    background-color: #67B4C0;
+    color: white;
+    width: 200px;
+}
+.btn-copal-active:hover{
+    background-color: white;
+    border: 1px solid #67B4C0;
+    color: #67B4C0;
+}
+.btn-copal{
+    background-color: white;
+    border: 1px solid #67B4C0;
+    color: #67B4C0;
+    width: 200px;
+}
+.btn-copal:hover{
+    background-color: #67B4C0;
+    color: white;
+}
+.btn-closed{
+    background-color: #67B4C0;
+    color: white;
+    border-radius: 50%;
+}
+.visibleModal{
+    display: block;
+    background-color: rgba(0, 0, 0, 0.5); /* Color de fondo con transparencia */
+}
+
+.text-title{
+    font-size: 18px;
+    font-weight: bold;
+}
