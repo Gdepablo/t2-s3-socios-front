@@ -13,30 +13,30 @@
             <div class="col-6">
                 <div class="input-group custom-group">
                     <label class="input-group-text custom-label">* Seleccione espacio</label>
-                    <select class="form-select custom-select">
+                    <select class="form-select custom-select" [(ngModel)]="formulario.campos['espacio'].valorInicial" (blur)="formulario.campos['espacio'].fieldTouched()">
                         <option selected>Open this select menu</option>
                         <option value="1">One</option>
                         <option value="2">Two</option>
                         <option value="3">Three</option>
                     </select>                 
                 </div>
-                <div class="alert alert-danger" role="alert">
-                    Seleccione un espacio
+                <div *ngIf="formulario.campos['espacio'].touched" class="alert alert-danger" role="alert">
+                    {{formulario.validarCampos()['espacio']}}
                 </div>  
             </div>
             <!--Seleccion del departamento a cargo-->
             <div class="col-6">
                 <div class="input-group custom-group">
                     <label class="input-group-text custom-label">Departamento a cargo</label>
-                    <select class="form-select custom-select">
+                    <select class="form-select custom-select" [(ngModel)]="formulario.campos['departamento'].valorInicial" (blur)="formulario.campos['departamento'].fieldTouched()">
                         <option selected>Open this select menu</option>
                         <option value="1">One</option>
                         <option value="2">Two</option>
                         <option value="3">Three</option>
                     </select>                    
                 </div>
-                <div class="alert alert-danger" role="alert">
-                    Seleccione un departamento
+                <div *ngIf="formulario.campos['departamento'].touched" class="alert alert-danger" role="alert">
+                    {{formulario.validarCampos()['departamento']}}
                 </div>
             </div>
         </div>
@@ -45,19 +45,20 @@
             <div class="col-6">
                 <div class="input-group custom-group">
                     <label class="input-group-text custom-label">* Responsable</label>
-                    <input type="text" class="form-control custom-input">                   
+                    <input type="text" class="form-control custom-input" [(ngModel)]="formulario.campos['responsable'].valorInicial" (blur)="formulario.campos['responsable'].fieldTouched()">                   
                 </div>
-                <div class="alert alert-danger" role="alert">
-                    Debe indicar un responsable
+                <div *ngIf="formulario.tieneErrores('responsable')" class="alert alert-danger" role="alert">
+                    {{formulario.validarCampos()['responsable']}}
                 </div>  
             </div>
             <div class="col-6">
                 <div class="input-group custom-group">
+                    <!--[(ngModel)]="formulario.campos['nombre'].valorInicial" name="nombre" placeholder="Nombre" (blur)="formulario.campos['nombre'].fieldTouched()"-->
                     <label class="input-group-text custom-label">* Mail</label>
-                    <input type="text" class="form-control custom-input">                   
+                    <input type="text" class="form-control custom-input" [(ngModel)]="formulario.campos['mail'].valorInicial" (blur)="formulario.campos['mail'].fieldTouched()">                   
                 </div>
-                <div class="alert alert-danger" role="alert">
-                    Mail invalido
+                <div *ngIf="formulario.tieneErrores('mail')" class="alert alert-danger" role="alert">
+                    {{formulario.validarCampos()['mail']}}
                 </div> 
             </div>
         </div>
@@ -66,19 +67,19 @@
             <div class="col-6">
                 <div class="input-group custom-group">
                     <label class="input-group-text custom-label">*Hora Inicio</label>
-                    <input type="time" class="form-control custom-input">                   
+                    <input type="time" class="form-control custom-input" [(ngModel)]="formulario.campos['horaInicio'].valorInicial" (blur)="formulario.campos['horaInicio'].fieldTouched()">                   
                 </div>
-                <div class="alert alert-danger" role="alert">
-                    Fecha de inicio Invalida
+                <div *ngIf="formulario.campos['horaInicio'].touched" class="alert alert-danger" role="alert">
+                    {{formulario.validarCampos()['horaInicio']}}
                 </div> 
             </div>
             <div class="col-6">
                 <div class="input-group custom-group">
                     <label class="input-group-text custom-label">* Hora finalización</label>
-                    <input type="time" class="form-control custom-input">                   
+                    <input type="time" class="form-control custom-input" [(ngModel)]="formulario.campos['horaFin'].valorInicial" (blur)="formulario.campos['horaFin'].fieldTouched()">                   
                 </div>
-                <div class="alert alert-danger" role="alert">
-                    Fecha de finalizacion Invalida
+                <div *ngIf="formulario.campos['horaFin'].touched" class="alert alert-danger" role="alert">
+                    {{formulario.validarCampos()['horaFin']}}
                 </div> 
             </div>
         </div>
@@ -88,10 +89,10 @@
             <div class="col-6">
                 <div class="input-group custom-group">
                     <label class="input-group-text custom-label">* Fecha de reserva</label>
-                    <input type="date" class="form-control custom-input">                    
+                    <input type="date" class="form-control custom-input" [(ngModel)]="formulario.campos['fechaReserva'].valorInicial" (blur)="formulario.campos['fechaReserva'].fieldTouched()">                    
                 </div>
-                <div class="alert alert-danger" role="alert">
-                    Fecha de Reserva invalida
+                <div *ngIf="formulario.campos['fechaReserva'].touched" class="alert alert-danger" role="alert">
+                    {{formulario.validarCampos()['fechaReserva']}}
                 </div>  
             </div>
             <!--Seleccion del departamento a cargo-->
@@ -145,12 +146,12 @@
 
             <p class="text-center">Este código te permitirá realizar un seguimiento de tu reserva y obtener información actualizada</p>
         </div>
-        <div class="modal-footer">
-        <!--
+      <!--  <div class="modal-footer">
+        
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
           <button type="button" class="btn btn-primary">Save changes</button>
-        -->
-        </div>
+        
+        </div>-->
       </div>
     </div>
   </div>
