@@ -1,7 +1,60 @@
 <div class="relative overflow-x-auto max-w-[1126px] mx-auto">
-    <div>
-        <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6 justify-center">
-          Gestion de Espacios Colaborativos
-        </h1>
+  <div>
+    <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6 justify-center">
+      Gestion de Espacios Colaborativos
+    </h1>
+  </div>
+  <!-- Zona Filtros -->
+  <!-- <div class="grid-box">
+    <mat-form-field class="custom-mat-form-field" color="primary" >
+      <mat-label>Favorite food</mat-label>
+      <mat-select>
+        <mat-option *ngFor="let food of foods" [value]="food.value">{{ food.viewValue }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field class="custom-mat-form-field" color="primary" >
+      <mat-label>Favorite food</mat-label>
+      <mat-select>
+        <mat-option *ngFor="let food of foods" [value]="food.value">{{ food.viewValue }}</mat-option>
+      </mat-select>
+    </mat-form-field >
+    <mat-form-field class="custom-mat-form-field" color="primary">
+      <mat-label>Favorite food</mat-label>
+      <mat-select>
+        <mat-option *ngFor="let food of foods" [value]="food.value">{{ food.viewValue }}</mat-option>
+      </mat-select>
+    </mat-form-field >
+    <mat-form-field class="custom-mat-form-field" color="primary">
+      <mat-label>Favorite food</mat-label>
+      <mat-select>
+        <mat-option *ngFor="let food of foods" [value]="food.value">{{ food.viewValue }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div> -->
+  <div class="container">
+    <div class="box">
+      <a clas="linkBack" href="">Regresar</a>
+      <div class="filaFiltro">
+        <select class="w3-select input-custom caja-input" name="rol-user">
+          <option disabled selected  class="custom-option">Selecciona un rol</option>
+          <option *ngFor="let elemento of foods; let i=index" [ngValue]="elemento" class="custom-option">{{elemento.viewValue}}</option>
+        </select> 
+        <select class="w3-select input-custom caja-input" name="rol-user">
+          <option disabled selected value="" class="custom-option">Selecciona un rol</option>
+          <option *ngFor="let elemento of foods; let i=index" [ngValue]="elemento" class="custom-option">{{elemento.viewValue}}</option>
+        </select> 
+        <select class="w3-select input-custom caja-input" name="rol-user">
+          <option disabled selected value="" class="custom-option">Selecciona un rol</option>
+          <option *ngFor="let elemento of foods; let i=index" [ngValue]="elemento" class="custom-option">{{elemento.viewValue}}</option>
+        </select> 
+          <input type="text" placeholder="Buscar.." class="search-input"/>
+      </div>
+      <div class="filaCard">
+
+      </div>
     </div>
+    <div class="box1">
+      <app-card-reservas></app-card-reservas>
+    </div>
+  </div>
 </div>
