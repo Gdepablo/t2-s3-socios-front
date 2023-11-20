@@ -14,3 +14,21 @@ export function validarEmail(email: string): string{
   
     return ''; // La dirección de correo electrónico es válida
   }
+
+// Función de validación para comprobar si la horaFin es mayor que la horaInicio y si ambas son horas válidas
+export function validarHoraFin(horaInicio: string, horaFin: string): string {
+  if (!esHoraValida(horaInicio) || !esHoraValida(horaFin)) {
+    return 'Ingrese horas válidas.';
+  }
+
+  const horaInicioDate = new Date(`2000-01-01T${horaInicio}`);
+  const horaFinDate = new Date(`2000-01-01T${horaFin}`);
+
+  return horaFinDate <= horaInicioDate ? 'La hora de finalización debe ser mayor que la hora de inicio.' : '';
+}
+
+// Función para verificar si una cadena representa una hora válida
+function esHoraValida(hora: string): boolean {
+  const patronHora = /^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$/;
+  return patronHora.test(hora);
+}
