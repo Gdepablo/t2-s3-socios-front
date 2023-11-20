@@ -1,6 +1,10 @@
+*:not(.material-icons) {
+    font-family: "Montserrat";
+}
 .custom-group{
     background-color: white;
     border: none;
+    width: 100%;
 }
 .custom-select{
     border: none;
@@ -63,5 +67,70 @@
 
 .text-title{
     font-size: 18px;
+    font-weight: bold;
+}
+.custom-select-multiple{
+    width: 100%;
+}
+
+.group-recursos{
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+.btn-total{
+    width: 100%;
+}
+.desplegable-copal{
+    width: 100%;
+    background-color: white;
+    border-bottom: 2px solid #67B4C0;
+}
+.marca-bien{
+    color: green;
+    font-weight: bold;
+}
+
+.btn-multiple{
+    background-color: white;
+    width: 100%;
+    color: black;
+    font-size: 18px;
+    font-family: "Montserrat";
+    border-bottom: 2px solid #67B4C0;
+}
+.custom-multiple{
+    flex:1;
+    background-color: #67B4C0;
+}
+.c-multiple{
+    width: 100%;
+}
+.centered-modal{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.input-code{
+    width: 400px;
+    font-size: 18px;
+    font-family: "Montserrat";
+}
+.center-items{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+}
+.mensaje-exitoso{
+    background-color: #d1e7dd;
+    width: 400px;
+    padding: 3px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    text-align: center;
     font-weight: bold;
 }
