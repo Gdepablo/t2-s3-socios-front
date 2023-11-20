@@ -1,28 +1,35 @@
 <div class="relative overflow-x-auto max-w-[1126px] mx-auto mt-3 mb-3">
-    <img src="assets/logos/copal.png" alt="">
+    <img src="assets/logos/copal.png" alt="logo">
 </div>
 <br>
 <br>
 <!--Principal de ver mi formulario-->
 <div class="relative overflow-x-auto max-w-[1126px] mx-auto mt-3">
-    <div class="container-search">
+    <div *ngIf="!exitoBusqueda" class="container-search">
         <h1 class="title-search">Seguimiento de reserva:</h1>
-        <input type="text" class="form-control custom-input" placeholder="Codigo de Reserva">
-        <button class="btn btn-copal">Buscar</button>
-        <button *ngIf="true" class="btn btn-copal">
+        <input type="text" class="form-control custom-input" placeholder="Codigo de Reserva" [(ngModel)]="inputCodigo">
+        <button *ngIf="!loadding" class="btn btn-copal" (click)="colsutarReserva()">Buscar</button>
+        <button *ngIf="loadding" class="btn btn-copal">
             <span class="spinner-border spinner-border-sm"></span>
             Buscando..
           </button>
     </div>
 
     <!--Busqueda fallida o incorrecta-->
-    <div class="alert alert-danger mt-3" role="alert">
-        Codigo de evento Incorrecto.
+    <div *ngIf="errorBusqueda" class="container-error">
+        <div class="alert alert-danger alert-dismissible fade show mt-3 display-total" role="alert">
+            <div class="d-flex display-img">
+                <img src="assets/logos/alert-triangle.png" alt="logo error" class="custom-img">
+                <strong>Codigo de Reserva invalido..</strong>    
+            </div>
+            
+            <button type="button" class="btn btn-close" data-bs-dismiss="alert" aria-label="Close" (click)="closeError()">X</button>
+        </div>    
     </div>
 </div>
 
 <!--Caso de Busqueda exitosa-->
-<div class="relative overflow-x-auto max-w-[1126px] mx-auto mt-3">
+<div *ngIf="exitoBusqueda" class="relative overflow-x-auto max-w-[1126px] mx-auto mt-3">
     <h1 class="title-search color-copal">Información de Seguimiento - #2a8ef7</h1>
     <table class="table mt-3">
         <thead>
@@ -47,5 +54,5 @@
         </tbody>
   </table>
 
-  <button class="btn btn-copal mt-3">Volver</button>
+  <button class="btn btn-copal mt-3" (click)="resetearVista()">Volver</button>
 </div>
