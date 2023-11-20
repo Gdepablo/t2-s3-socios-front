@@ -10,6 +10,7 @@ import {ApiServiceService} from './Servicios/api-service.service'
 })
 export class FormularioReservacionComponent implements OnInit {
   showModal:boolean;
+  showError: boolean;
   isLoadding: boolean;
   formulario: Formulario;
   //Opciones listas
@@ -24,6 +25,7 @@ export class FormularioReservacionComponent implements OnInit {
 
   constructor(private clipboard:Clipboard, private api: ApiServiceService) {
     this.showModal = false;
+    this.showError = false;
     this.isLoadding = false;
     //formulario
     this.formulario = new Formulario({
@@ -62,6 +64,17 @@ export class FormularioReservacionComponent implements OnInit {
       ()=>{ this.opcionesDepartamentos = []; }
     );
   }
+  solicitudReserva(reserva: any){
+    this.api.crearReserva(reserva,
+      (response)=>{         
+        this.isLoadding = false;
+        this.showModal = true;},
+      ()=>{
+        this.isLoadding = false;
+        this.showError = true;
+      }
+      );
+  }
   //Funciones de la clase
   enviarFormulario(){
     this.isLoadding = true;
@@ -71,13 +84,13 @@ export class FormularioReservacionComponent implements OnInit {
       let reserva = JSON.parse(this.formulario.obtenerRespuestaJSON());
       reserva = { ...reserva, recursos: this.selectedOptions };
       console.log('reserva: ', reserva);
-      
-      
+      this.solicitudReserva(reserva);
+      /*
       setTimeout(() => {
         console.log("Delayed for 3 second.");
         this.isLoadding = false;
         this.showModal = true;
-      }, 3000);
+      }, 3000);*/
     }
     else{
       this.isLoadding = false;
@@ -85,6 +98,7 @@ export class FormularioReservacionComponent implements OnInit {
     
   }
   closeModal(){ this.showModal = false; this.formulario.reiniciarValores(); this.cerrarOpciones();}
+  closeError(){ this.showError = false; }
   toggleOption(optionId: number): void {
     // Verifica si la opción ya está seleccionada
     const index = this.selectedOptions.indexOf(optionId);

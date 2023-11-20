@@ -143,7 +143,7 @@
           <button type="button" class="btn btn-closed" (click)="closeModal()">X</button>
         </div>
         <div class="modal-body center-items">
-            <h1 class="text-center"></h1>
+            <br>
             <p class="text-center">Tu código de seguimiento es :</p>
             <div class="input-group input-code">
                 <input type="text" class="form-control" placeholder="Username" [value]="inputCodigo">
@@ -152,12 +152,24 @@
             <p *ngIf="textoCopiado" class="mensaje-exitoso">Se copio al portapapeles</p>
             <p class="text-center">Este código te permitirá realizar un seguimiento de tu reserva y obtener información actualizada</p>
         </div>
-      <!--  <div class="modal-footer">
-        
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Save changes</button>
-        
-        </div>-->
       </div>
     </div>
   </div>
+
+    <!-- Modal ERROR -->
+    <div *ngIf="showError" class="modal fade centered-modal" tabindex="-1" aria-labelledby="exampleModalLabel" [ngClass]="{ 'show visibleModal': showError }">
+        <div class="modal-dialog" style="width: 500px;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title text-title" id="exampleModalLabel">¡Upps ocurrio un error!</h1>
+              <button type="button" class="btn btn-closed" (click)="closeError()">X</button>
+            </div>
+            <div class="modal-body center-items">
+                <div class="rounded-container">
+                    <img src="assets/logos/alert-triangle.png" alt="logo alert" class="logo-alerta">
+                </div>
+                <p class="text-center">Ocurrio un error al solicitar la reserva.</p>
+            </div>
+          </div>
+        </div>
+      </div>

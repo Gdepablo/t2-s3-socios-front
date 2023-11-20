@@ -134,3 +134,22 @@
     text-align: center;
     font-weight: bold;
 }
+
+.rounded-container {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: #f8d7da;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .logo-alerta {
+    width: 70px;
+    height: 80px;
+    padding-bottom: 10px;
+    object-fit: fill;
+    box-sizing: border-box; /* Incluye el borde y el relleno en las dimensiones */
+  }
+  
