@@ -1,1 +1,51 @@
-<p>ver-mi-reservacion works!</p>
+<div class="relative overflow-x-auto max-w-[1126px] mx-auto mt-3 mb-3">
+    <img src="assets/logos/copal.png" alt="">
+</div>
+<br>
+<br>
+<!--Principal de ver mi formulario-->
+<div class="relative overflow-x-auto max-w-[1126px] mx-auto mt-3">
+    <div class="container-search">
+        <h1 class="title-search">Seguimiento de reserva:</h1>
+        <input type="text" class="form-control custom-input" placeholder="Codigo de Reserva">
+        <button class="btn btn-copal">Buscar</button>
+        <button *ngIf="true" class="btn btn-copal">
+            <span class="spinner-border spinner-border-sm"></span>
+            Buscando..
+          </button>
+    </div>
+
+    <!--Busqueda fallida o incorrecta-->
+    <div class="alert alert-danger mt-3" role="alert">
+        Codigo de evento Incorrecto.
+    </div>
+</div>
+
+<!--Caso de Busqueda exitosa-->
+<div class="relative overflow-x-auto max-w-[1126px] mx-auto mt-3">
+    <h1 class="title-search color-copal">Información de Seguimiento - #2a8ef7</h1>
+    <table class="table mt-3">
+        <thead>
+            <tr class="custom-table">
+                <th scope="col" class="custom-row">FECHA</th>
+                <th scope="col">DETALLE TRACKING</th>
+            </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td class="custom-row">Mark</td>
+            <td>Otto</td>
+        </tr>
+        <tr>
+            <td class="custom-row">Thornton</td>
+            <td>@fat</td>
+        </tr>
+        <tr>
+            <td class="custom-row">Larry the Bird</td>
+            <td>@twitter</td>
+        </tr>
+        </tbody>
+  </table>
+
+  <button class="btn btn-copal mt-3">Volver</button>
+</div>
