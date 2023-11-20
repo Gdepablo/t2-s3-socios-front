@@ -14,13 +14,11 @@
                 <div class="input-group custom-group">
                     <label class="input-group-text custom-label">* Seleccione espacio</label>
                     <select class="form-select custom-select" [(ngModel)]="formulario.campos['espacio'].valorInicial" (blur)="formulario.campos['espacio'].fieldTouched()">
-                        <option selected>Open this select menu</option>
-                        <option value="1">One</option>
-                        <option value="2">Two</option>
-                        <option value="3">Three</option>
+                        <option selected value="" disabled>Elija un espacio...</option>
+                        <option *ngFor="let op of opcionesEspacios" [value]="op.id">{{op.nombre}}</option>
                     </select>                 
                 </div>
-                <div *ngIf="formulario.campos['espacio'].touched" class="alert alert-danger" role="alert">
+                <div *ngIf="formulario.tieneErrores('espacio')" class="alert alert-danger" role="alert">
                     {{formulario.validarCampos()['espacio']}}
                 </div>  
             </div>
@@ -29,13 +27,11 @@
                 <div class="input-group custom-group">
                     <label class="input-group-text custom-label">Departamento a cargo</label>
                     <select class="form-select custom-select" [(ngModel)]="formulario.campos['departamento'].valorInicial" (blur)="formulario.campos['departamento'].fieldTouched()">
-                        <option selected>Open this select menu</option>
-                        <option value="1">One</option>
-                        <option value="2">Two</option>
-                        <option value="3">Three</option>
+                        <option selected value="" disabled>Seleccione el departamento</option>
+                        <option *ngFor="let op of opcionesDepartamentos" [value]="op.id">{{op.nombre}}</option>
                     </select>                    
                 </div>
-                <div *ngIf="formulario.campos['departamento'].touched" class="alert alert-danger" role="alert">
+                <div *ngIf="formulario.tieneErrores('departamento')" class="alert alert-danger" role="alert">
                     {{formulario.validarCampos()['departamento']}}
                 </div>
             </div>
@@ -69,7 +65,7 @@
                     <label class="input-group-text custom-label">*Hora Inicio</label>
                     <input type="time" class="form-control custom-input" [(ngModel)]="formulario.campos['horaInicio'].valorInicial" (blur)="formulario.campos['horaInicio'].fieldTouched()">                   
                 </div>
-                <div *ngIf="formulario.campos['horaInicio'].touched" class="alert alert-danger" role="alert">
+                <div *ngIf="formulario.tieneErrores('horaInicio')" class="alert alert-danger" role="alert">
                     {{formulario.validarCampos()['horaInicio']}}
                 </div> 
             </div>
@@ -78,7 +74,7 @@
                     <label class="input-group-text custom-label">* Hora finalización</label>
                     <input type="time" class="form-control custom-input" [(ngModel)]="formulario.campos['horaFin'].valorInicial" (blur)="formulario.campos['horaFin'].fieldTouched()">                   
                 </div>
-                <div *ngIf="formulario.campos['horaFin'].touched" class="alert alert-danger" role="alert">
+                <div *ngIf="formulario.tieneErrores('horaFin')" class="alert alert-danger" role="alert">
                     {{formulario.validarCampos()['horaFin']}}
                 </div> 
             </div>
@@ -91,28 +87,35 @@
                     <label class="input-group-text custom-label">* Fecha de reserva</label>
                     <input type="date" class="form-control custom-input" [(ngModel)]="formulario.campos['fechaReserva'].valorInicial" (blur)="formulario.campos['fechaReserva'].fieldTouched()">                    
                 </div>
-                <div *ngIf="formulario.campos['fechaReserva'].touched" class="alert alert-danger" role="alert">
+                <div *ngIf="formulario.tieneErrores('fechaReserva')" class="alert alert-danger" role="alert">
                     {{formulario.validarCampos()['fechaReserva']}}
                 </div>  
             </div>
             <!--Seleccion del departamento a cargo-->
             <div class="col-6">
-                <div class="input-group custom-group">
+                <!--Falta mejorar el aspecto de los checkeds y nada mas-->
+                <div class="input-group">
                     <label class="input-group-text custom-label">Recursos</label>
-                    <select class="form-select custom-select">
-                        <option selected>Open this select menu</option>
-                        <option value="1">One</option>
-                        <option value="2">Two</option>
-                        <option value="3">Three</option>
-                    </select>                    
-                </div>
+                    <div class="dropdown custom-multiple">
+                      <button class="btn btn-multiple dropdown-toggle" type="button" (click)="toggleOptions()">
+                        Seleccionados: {{ selectedOptions.length }}
+                      </button>
+                      <div class="dropdown-menu c-multiple" [class.show]="showOptions">
+                        <span *ngFor="let op of opcionesRecursos" (click)="toggleOption(op.id)" class="dropdown-item">
+                          {{selectedOptions.includes(op.id) ? '&#10003;' : '&#9744;'}} {{op.nombre}}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  
             </div>
         </div>
         <br>
         <div class="row mb-3">
             <div class="col-12">
                 <div class="form-floating">
-                    <textarea class="form-control custom-textarea" placeholder="Leave a comment here" id="floatingTextarea" style="height: 100px"></textarea>
+                    <textarea class="form-control custom-textarea" placeholder="" id="floatingTextarea" style="height: 100px"[(ngModel)]="formulario.campos['descripcion'].valorInicial"></textarea>
                     <label for="floatingTextarea custom-label">Descripción adicional</label>
                 </div>
             </div>
@@ -131,7 +134,6 @@
 
 <br>
 <br>
-  
   <!-- Modal -->
   <div *ngIf="showModal" class="modal fade centered-modal" tabindex="-1" aria-labelledby="exampleModalLabel" [ngClass]="{ 'show visibleModal': showModal }">
     <div class="modal-dialog">
@@ -140,10 +142,14 @@
           <h1 class="modal-title text-title" id="exampleModalLabel">¡Gracias por reservar con nosotros!</h1>
           <button type="button" class="btn btn-closed" (click)="closeModal()">X</button>
         </div>
-        <div class="modal-body">
-            <h1 class="text-center "></h1>
+        <div class="modal-body center-items">
+            <h1 class="text-center"></h1>
             <p class="text-center">Tu código de seguimiento es :</p>
-
+            <div class="input-group input-code">
+                <input type="text" class="form-control" placeholder="Username" [value]="inputCodigo">
+                <span class="material-icons input-group-text" (click)="copiarPortapapeles()">content_copy</span>
+            </div>
+            <p *ngIf="textoCopiado" class="mensaje-exitoso">Se copio al portapapeles</p>
             <p class="text-center">Este código te permitirá realizar un seguimiento de tu reserva y obtener información actualizada</p>
         </div>
       <!--  <div class="modal-footer">
