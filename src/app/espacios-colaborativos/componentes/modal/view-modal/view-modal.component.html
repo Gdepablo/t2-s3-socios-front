@@ -1,0 +1,22 @@
+<div *ngIf="showModal" class="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Detalle Reserva</h2>
+            <div class="estado-var" [ngClass]="getClasePorEstado(infoReservas.estado)" >{{infoReservas.estado}}</div>
+            <button (click)="cerrarModal()">X</button>
+          </div>
+      
+          <!-- Body del Modal -->
+          <div class="modal-body">
+            <p>Reserva #{{ infoReservas.nroReserva }}</p>
+            <p>Responsable: {{ infoReservas.personaCargo }}</p>
+            <p>Fecha reserva: {{ infoReservas.fechaCompleta }}</p>
+            <p>Hora reserva: {{ infoReservas.hora }}</p>
+            <p>Correo electrónico: {{ infoReservas.correoElectronico }}</p>
+            <p>Espacio: {{ infoReservas.espacioSala }}</p>
+            <p>Recursos: {{ infoReservas.recursos }}</p>
+            <p>Descripción adicional: {{ infoReservas.descripcionAdicional }}</p>
+            <p>Observaciones: {{ infoReservas.observaciones }}</p>
+          </div>
+    </div>
+</div>
