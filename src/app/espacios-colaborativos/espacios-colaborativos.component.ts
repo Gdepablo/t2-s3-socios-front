@@ -36,6 +36,7 @@ export class EspaciosColaborativosComponent {
     {value: 'pizza-1', viewValue: 'Pizza'},
     {value: 'tacos-2', viewValue: 'Tacos'},
   ];
+  mostrarModal = false;
   constructor(){
     this.opcionesTipoReserva = ['ACEPTADO', 'PENDIENTE', 'RECHAZADO'];
     this.opcionesDepartamentos = [];
@@ -79,5 +80,22 @@ export class EspaciosColaborativosComponent {
     return this.reservasCopal.length !== 0;
     
   }
+  abrirModal(): void {
+    this.mostrarModal = true;
+    console.log("Modal abierto");
+  }
 
+  cerrarModal(): void {
+    this.mostrarModal = false;
+    console.log("Modal cerrado");
+  }
+  abrirModalEdit(): void {
+    this.mostrarModal = true;
+    console.log("Modal abierto");
+  }
+
+  cerrarModalEdit(): void {
+    this.mostrarModal = false;
+    console.log("Modal cerrado");
+  }
 }

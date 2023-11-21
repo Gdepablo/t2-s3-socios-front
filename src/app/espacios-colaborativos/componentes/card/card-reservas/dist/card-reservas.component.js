@@ -10,6 +10,8 @@ exports.CardReservasComponent = void 0;
 var core_1 = require("@angular/core");
 var CardReservasComponent = /** @class */ (function () {
     function CardReservasComponent() {
+        this.mostrarModal = false;
+        this.mostrarModalEdit = false;
         this.estado = 'aceptado';
         console.log("arreglo de infoReservas: ", this.infoReservas);
     }
@@ -23,6 +25,22 @@ var CardReservasComponent = /** @class */ (function () {
         else {
             return 'estado-rechazado';
         }
+    };
+    CardReservasComponent.prototype.abrirModal = function () {
+        this.mostrarModal = true;
+        console.log("Modal abierto");
+    };
+    CardReservasComponent.prototype.cerrarModal = function () {
+        this.mostrarModal = false;
+        console.log("Modal cerrado");
+    };
+    CardReservasComponent.prototype.abrirModalEdit = function () {
+        this.mostrarModalEdit = true;
+        console.log("Modal edit abierto");
+    };
+    CardReservasComponent.prototype.cerrarModalEdit = function () {
+        this.mostrarModalEdit = false;
+        console.log("Modal edit cerrado");
     };
     __decorate([
         core_1.Input()

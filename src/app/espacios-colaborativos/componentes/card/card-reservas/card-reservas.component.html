@@ -19,19 +19,20 @@
             <p>{{infoReservas.personaCargo}}</p>
           </div>
         </div>
+         
         <footer class="w3-container w3-white card-footer">
-          
             <div class="estado" >
                 <div class="estado-var" [ngClass]="getClasePorEstado(infoReservas.estado)">
                     <p>{{infoReservas.estado}}</p>
                 </div>
             </div> 
             <div class="footerIconos">
-                <img src="../../../../../assets/logos/seenbtn.png" alt="logo_view" class="icon-option" type="button">
-                <img src="../../../../../assets/logos/editbtn.png" alt="logo_edit" class="icon-option" type="button">
+                <img src="../../../../../assets/logos/seenbtn.png" alt="logo_view" class="icon-option" type="button" (click)="abrirModal()">
+                <img src="../../../../../assets/logos/editbtn.png" alt="logo_edit" class="icon-option" type="button" (click)="abrirModalEdit()" >
                 <img src="../../../../../assets/logos/trashbtn.png" alt="logo_trash" class="icon-option" type="button">
             </div>
-        </footer>
+            <app-edit-modal [showModalEdit]="mostrarModalEdit" (closeModal)="cerrarModalEdit()" [infoReservas]="infoReservas" ></app-edit-modal>
+            <app-view-modal  [showModal]="mostrarModal" (closeModal)="cerrarModal()" [infoReservas]="infoReservas"></app-view-modal>
+          </footer>
     </div>
-    
 </div>

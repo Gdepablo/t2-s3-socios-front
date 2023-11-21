@@ -15,6 +15,7 @@ var EspaciosColaborativosComponent = /** @class */ (function () {
             { value: 'pizza-1', viewValue: 'Pizza' },
             { value: 'tacos-2', viewValue: 'Tacos' },
         ];
+        this.mostrarModal = false;
         this.opcionesTipoReserva = ['ACEPTADO', 'PENDIENTE', 'RECHAZADO'];
         this.opcionesDepartamentos = [];
         this.opcionesEstados = [];
@@ -55,6 +56,22 @@ var EspaciosColaborativosComponent = /** @class */ (function () {
     EspaciosColaborativosComponent.prototype.hayEventos = function () {
         console.log(this.reservasCopal.length);
         return this.reservasCopal.length !== 0;
+    };
+    EspaciosColaborativosComponent.prototype.abrirModal = function () {
+        this.mostrarModal = true;
+        console.log("Modal abierto");
+    };
+    EspaciosColaborativosComponent.prototype.cerrarModal = function () {
+        this.mostrarModal = false;
+        console.log("Modal cerrado");
+    };
+    EspaciosColaborativosComponent.prototype.abrirModalEdit = function () {
+        this.mostrarModal = true;
+        console.log("Modal abierto");
+    };
+    EspaciosColaborativosComponent.prototype.cerrarModalEdit = function () {
+        this.mostrarModal = false;
+        console.log("Modal cerrado");
     };
     EspaciosColaborativosComponent = __decorate([
         core_1.Component({
