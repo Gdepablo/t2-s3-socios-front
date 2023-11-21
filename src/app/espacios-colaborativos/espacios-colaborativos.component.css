@@ -60,7 +60,5 @@
 
 .container .box1{
     display: grid;
-    grid-template-rows: 50px;
-   
+    grid-template-columns: repeat(3,33.0%); 
 }
-

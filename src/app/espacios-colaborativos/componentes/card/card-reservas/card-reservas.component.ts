@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component,Input } from '@angular/core';
 import { partition } from 'rxjs';
 
 @Component({
@@ -9,9 +9,13 @@ import { partition } from 'rxjs';
 
 
 export class CardReservasComponent {
+  
+  @Input() infoReservas:any;
+
   estado:string;
   constructor(){
     this.estado='aceptado';
+    console.log("arreglo de infoReservas: ",this.infoReservas);
   }
   getClasePorEstado(estado: string): string {
     if (estado === 'aceptado') {
@@ -22,4 +26,6 @@ export class CardReservasComponent {
       return 'estado-rechazado';
     }
   }
+  
+ 
 }

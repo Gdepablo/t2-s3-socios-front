@@ -1,29 +1,29 @@
 <div class="conteiner-cards">
     <div class="w3-card-4 card">
         <header class="w3-container w3-white card-header">
-          <h2>Nro. Reserva: </h2>
-          <h2>Espacio: </h2>
+          <h2>Nro. Reserva: {{infoReservas.nroReserva}} </h2>
+          <h2>Espacio: {{infoReservas.espacioSala}} </h2>
         </header>
         
         <div class="w3-container card-descripcion">
           <div class="fecha">
             <img src="../../../../../assets/logos/calendar.jpg"/>
-            <p>Viernes, 30 de Noviembre 2023</p>
+            <p>{{infoReservas.fechaCompleta}}</p>
           </div>
           <div class="hora">
             <img src="../../../../../assets/logos/clock.jpg"/>
-            <p>13:00-14:00</p>
+            <p>{{infoReservas.hora}}</p>
           </div>
           <div class="personaCargo">
             <img src="../../../../../assets/logos/user.jpg" />
-            <p>Mailen Brado</p>
+            <p>{{infoReservas.personaCargo}}</p>
           </div>
         </div>
         <footer class="w3-container w3-white card-footer">
           
-            <div class="estado">
-                <div class="estado-var" [ngClass]="getClasePorEstado(estado)">
-                    <p>{{estado}}</p>
+            <div class="estado" >
+                <div class="estado-var" [ngClass]="getClasePorEstado(infoReservas.estado)">
+                    <p>{{infoReservas.estado}}</p>
                 </div>
             </div> 
             <div class="footerIconos">
@@ -33,71 +33,5 @@
             </div>
         </footer>
     </div>
-    <div class="w3-card-4 card">
-        <header class="w3-container w3-blue">
-          <h1>Header</h1>
-        </header>
-        <div class="w3-container">
-          <p>Lorem ipsum...</p>
-        </div>
-        <footer class="w3-container w3-blue">
-          <h5>Footer</h5>
-        </footer>
-    </div>
-    <div class="w3-card-4 card">
-        <header class="w3-container w3-blue">
-              <h1>Header</h1>
-        </header>
-            
-        <div class="w3-container">
-              <p>Lorem ipsum...</p>
-        </div>
-            
-        <footer class="w3-container w3-blue">
-              <h5>Footer</h5>
-        </footer>
-            
-    </div>
-    <div class="w3-card-4 card">
-
-        <header class="w3-container w3-blue">
-              <h1>Header</h1>
-        </header>
-            
-        <div class="w3-container">
-              <p>Lorem ipsum...</p>
-        </div>
-            
-        <footer class="w3-container w3-blue">
-            <h5>Footer</h5>
-        </footer>
-            
-    </div>
-    <div class="w3-card-4 card">
-        <header class="w3-container w3-blue">
-            <h2>Nro. Reserva: </h2>
-        </header>
-                
-        <div class="w3-container">
-            <p>Lorem ipsum...</p>
-        </div>      
-        <footer class="w3-container w3-blue">
-                <h5>Footer</h5>
-        </footer>
-       
-    </div>
-        <div class="w3-card-4 card">
-            <header class="w3-container w3-blue">
-                <h1>Header</h1>
-            </header>
-                    
-            <div class="w3-container">
-                <p>Lorem ipsum...</p>
-            </div>
-                    
-            <footer class="w3-container w3-blue">
-                <h5>Footer</h5>
-            </footer>
-                    
-        </div>
+    
 </div>

@@ -45,7 +45,7 @@
         </select> 
         <select class="w3-select input-custom caja-input" name="rol-user">
           <option disabled selected value="" class="custom-option">Selecciona un rol</option>
-          <option *ngFor="let elemento of foods; let i=index" [ngValue]="elemento" class="custom-option">{{elemento.viewValue}}</option>
+          <option *ngFor="let elemento of opcionesTipoReserva; let i=index" [ngValue]="elemento" class="custom-option">{{elemento}}</option>
         </select> 
           <input type="text" placeholder="Buscar.." class="search-input"/>
       </div>
@@ -54,7 +54,8 @@
       </div>
     </div>
     <div class="box1">
-      <app-card-reservas></app-card-reservas>
+      <app-card-reservas *ngFor="let reserva of reservasCopal" [infoReservas]="reserva"></app-card-reservas>
     </div>
+   
   </div>
 </div>

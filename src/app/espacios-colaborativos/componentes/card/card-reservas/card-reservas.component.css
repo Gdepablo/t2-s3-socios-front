@@ -82,19 +82,21 @@
     height: 30px;
     text-align: center;
 }
-.estado .estado-var p{
-    margin-top:5px;
+.estado-var p {
+    margin-top: 5px;
 }
-.estado-aceptado{
+
+.estado-aceptado {
     background-color: #04C39A;
     color: white;
 }
-.estado-pendiente{
+
+.estado-pendiente {
     background-color: #C39904;
     color: white;
 }
 
-.estado-rechazado{
+.estado-rechazado {
     background-color: #FF0000;
     color: white;
 }

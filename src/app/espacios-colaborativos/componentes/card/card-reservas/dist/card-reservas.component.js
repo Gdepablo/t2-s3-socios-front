@@ -11,6 +11,7 @@ var core_1 = require("@angular/core");
 var CardReservasComponent = /** @class */ (function () {
     function CardReservasComponent() {
         this.estado = 'aceptado';
+        console.log("arreglo de infoReservas: ", this.infoReservas);
     }
     CardReservasComponent.prototype.getClasePorEstado = function (estado) {
         if (estado === 'aceptado') {
@@ -23,6 +24,9 @@ var CardReservasComponent = /** @class */ (function () {
             return 'estado-rechazado';
         }
     };
+    __decorate([
+        core_1.Input()
+    ], CardReservasComponent.prototype, "infoReservas");
     CardReservasComponent = __decorate([
         core_1.Component({
             selector: 'app-card-reservas',
