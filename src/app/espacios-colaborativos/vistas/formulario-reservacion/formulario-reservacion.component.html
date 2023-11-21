@@ -41,10 +41,10 @@
             <div class="col-6">
                 <div class="input-group custom-group">
                     <label class="input-group-text custom-label">* Responsable</label>
-                    <input type="text" class="form-control custom-input" [(ngModel)]="formulario.campos['responsable'].valorInicial" (blur)="formulario.campos['responsable'].fieldTouched()">                   
+                    <input type="text" class="form-control custom-input" [(ngModel)]="formulario.campos['nombre'].valorInicial" (blur)="formulario.campos['nombre'].fieldTouched()">                   
                 </div>
-                <div *ngIf="formulario.tieneErrores('responsable')" class="alert alert-danger" role="alert">
-                    {{formulario.validarCampos()['responsable']}}
+                <div *ngIf="formulario.tieneErrores('nombre')" class="alert alert-danger" role="alert">
+                    {{formulario.validarCampos()['nombre']}}
                 </div>  
             </div>
             <div class="col-6">
@@ -85,10 +85,10 @@
             <div class="col-6">
                 <div class="input-group custom-group">
                     <label class="input-group-text custom-label">* Fecha de reserva</label>
-                    <input type="date" class="form-control custom-input" [(ngModel)]="formulario.campos['fechaReserva'].valorInicial" (blur)="formulario.campos['fechaReserva'].fieldTouched()">                    
+                    <input type="date" class="form-control custom-input" [(ngModel)]="formulario.campos['fecha'].valorInicial" (blur)="formulario.campos['fecha'].fieldTouched()">                    
                 </div>
-                <div *ngIf="formulario.tieneErrores('fechaReserva')" class="alert alert-danger" role="alert">
-                    {{formulario.validarCampos()['fechaReserva']}}
+                <div *ngIf="formulario.tieneErrores('fecha')" class="alert alert-danger" role="alert">
+                    {{formulario.validarCampos()['fecha']}}
                 </div>  
             </div>
             <!--Seleccion del departamento a cargo-->
