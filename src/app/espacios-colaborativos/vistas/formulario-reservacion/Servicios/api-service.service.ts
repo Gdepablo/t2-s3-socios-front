@@ -30,7 +30,7 @@ export class ApiServiceService {
   }
   private postReserva(reserva: any){
     let url = this.apiUrl + '/espacios-colaborativos/reservas';
-    return this.http.post<any>(url, reserva);
+    return this.http.post<any>(url,{...reserva});
   }
 
   //Funciones para obtener datos en el servicio
@@ -89,9 +89,13 @@ export class ApiServiceService {
         console.log('Respuesta:', response);// Puedes realizar acciones adicionales aquí
         successHandler(response);
       },
-      error: (error) => {
-        console.error('Error en la solicitud POST:', error);// Puedes manejar errores aquí
-        console.error('Mensaje de error:', error.message);
+      error: (response) => {
+        console.log('status error: ', response.status);
+        console.log('codigo: ', response.error.text);
+        
+        
+        console.error('Error en la solicitud POST:', response);// Puedes manejar errores aquí
+        console.error('Mensaje de error:', response.message);
         errorHandler();
       }
     });  

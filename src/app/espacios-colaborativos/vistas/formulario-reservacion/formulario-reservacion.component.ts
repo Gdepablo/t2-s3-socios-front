@@ -66,28 +66,18 @@ export class FormularioReservacionComponent implements OnInit {
     );
   }
   solicitudReserva(reserva: any){
-    const reservac = {
-      descripcion : "Se reserva el espacio colaborativo para dictar un seminario",
-      fecha : "2023-11-25",
-      horaInicio : "23:30:00",
-      horaFin : "23:50:00",
-      departamento : 2,
-      responsable : {
-          nombre : "Jon Doe",
-          mail : "jondoe@gmail.com"
-      },
-      recursosSolicitados : [3,5],
-      espacioFisico : 3
-    };
     
-    this.api.crearReserva(reservac,
+    this.api.crearReserva(
+      reserva,
       response => {
         // Maneja la respuesta exitosa aquí
         console.log('Reserva creada exitosamente:', response);
+        this.showModal = true;
       },
       () => {
         // Maneja el error aquí
         console.error('Error al crear la reserva.');
+        this.showError = true;
       }
     );
       this.isLoadding = false;
@@ -104,12 +94,6 @@ export class FormularioReservacionComponent implements OnInit {
       console.log('Reserva final: ', reserva);
       
       this.solicitudReserva(reserva);
-      /*
-      setTimeout(() => {
-        console.log("Delayed for 3 second.");
-        this.isLoadding = false;
-        this.showModal = true;
-      }, 3000);*/
     }
     else{
       this.isLoadding = false;
