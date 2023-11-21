@@ -33,8 +33,13 @@
 
 <!--Caso de Busqueda exitosa-->
 <div *ngIf="exitoBusqueda" class="relative overflow-x-auto max-w-[1126px] mx-auto mt-3">
-    <h1 class="title-search color-copal"><strong>Información de Seguimiento: </strong>{{reserva.reserva.codigoDeSeguimiento}}</h1>
-    <p class="title-search"><strong>Responsable: </strong>{{reserva.reserva.responsable.nombreCompleto}}</p>
+    <h1 class="title-search color-copal mb-2 text-center">Información de Seguimiento</h1>
+    <p class="title"><strong>Codigo Seguimiento: </strong>{{reserva.reserva.codigoDeSeguimiento}}</p>
+    <p class="title"><strong>Responsable: </strong>{{reserva.reserva.responsable.nombreCompleto}}</p>
+    <p class="title"><strong>Email: </strong>{{reserva.reserva.responsable.mail}}</p>
+    <p class="title"><strong>Espacio Reservado: </strong>{{reserva.reserva.espacioFisico.nombre}}</p>
+    <p class="title"><strong>Descripcion Reserva: </strong>{{reserva.reserva.descripcion}}</p>
+    <p class="title"><strong>Duracion: </strong>{{reserva.reserva.horaInicio.substring(0,5) + ' a ' + reserva.reserva.horaFin.substring(0,5)}}</p>
     <table class="table mt-3">
         <thead>
             <tr class="custom-table">
@@ -43,11 +48,14 @@
             </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let estado of reserva.estados">
-            <td class="custom-row">{{reserva.reserva.fechaCreacion.substring(0,11)}}</td>
-            <td>Actualmente, estamos procesando tu solicitud y la estamos revisando cuidadosamente.</td>
-        </tr>
-
+           <tr>
+                <td class="custom-row">{{personalizarFecha(reserva.reserva.fechaCreacion.substring(0,10))}}</td>
+                <td>Actualmente, estamos procesando tu solicitud y la estamos revisando cuidadosamente.</td>
+           </tr> 
+            <tr *ngFor="let estado of reserva.estados">
+                <td class="custom-row">{{personalizarFecha(reserva.reserva.fechaCreacion.substring(0,10))}}</td>
+                <td>Actualmente, estamos procesando tu solicitud y la estamos revisando cuidadosamente.</td>
+            </tr>
         </tbody>
   </table>
 

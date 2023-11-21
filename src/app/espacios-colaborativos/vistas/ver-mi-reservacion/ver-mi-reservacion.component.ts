@@ -31,18 +31,6 @@ export class VerMiReservacionComponent implements OnInit{
       this.obtenerReservacion();
     }
     this.loadding = false;
-    /*
-    setTimeout(()=>{
-      if(Math.random() < 0.4){
-        this.exitoBusqueda = true;
-        this.errorBusqueda = false;
-      }
-      else{
-        this.errorBusqueda = true;
-      }
-      this.loadding = false;
-    }, 3000);*/
-
   }
   resetearVista(){
     this.exitoBusqueda = false;
@@ -52,6 +40,10 @@ export class VerMiReservacionComponent implements OnInit{
     this.reserva = null;
   }
   closeError(){ this.errorBusqueda = false;}
+  personalizarFecha(fecha:string){
+    const [anio, mes, dia] = fecha.split('-')
+    return `${dia}/${mes}/${anio}`
+  }
 
   //Llamadas a la API
   obtenerReservacion(){
