@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Formulario, Campo } from './modelos/modelos';
-import { esRequerido, validarEmail, validarHoraFin } from './modelos/validacionesModelo';
+import { esRequerido, validarEmail, validarHoraFin, adecuarRespuesta} from './modelos/validacionesModelo';
 import {ApiServiceService} from './Servicios/api-service.service'
+import { json } from 'stream/consumers';
 @Component({
   selector: 'app-formulario-reservacion',
   templateUrl: './formulario-reservacion.component.html',
@@ -31,9 +32,9 @@ export class FormularioReservacionComponent implements OnInit {
     this.formulario = new Formulario({
       espacio:new Campo("espacio", '', [esRequerido]),
       departamento:new Campo("departamento", '', [esRequerido]),
-      fechaReserva:new Campo("fechaReserva", '', [esRequerido]),
+      fecha:new Campo("fecha", '', [esRequerido]),
       mail: new Campo("mail", '', [esRequerido, validarEmail]),
-      responsable: new Campo("responsable", '', [esRequerido]),
+      nombre: new Campo("nombre", '', [esRequerido]),
       horaInicio: new Campo("horaInicio", '', [esRequerido]),
       horaFin: new Campo("horaFin", '', [esRequerido]),
       descripcion: new Campo('descripcion', '',[])
@@ -65,15 +66,31 @@ export class FormularioReservacionComponent implements OnInit {
     );
   }
   solicitudReserva(reserva: any){
-    this.api.crearReserva(reserva,
-      (response)=>{         
-        this.isLoadding = false;
-        this.showModal = true;},
-      ()=>{
-        this.isLoadding = false;
-        this.showError = true;
+    const reservac = {
+      descripcion : "Se reserva el espacio colaborativo para dictar un seminario",
+      fecha : "2023-11-25",
+      horaInicio : "23:30:00",
+      horaFin : "23:50:00",
+      departamento : 2,
+      responsable : {
+          nombre : "Jon Doe",
+          mail : "jondoe@gmail.com"
+      },
+      recursosSolicitados : [3,5],
+      espacioFisico : 3
+    };
+    
+    this.api.crearReserva(reservac,
+      response => {
+        // Maneja la respuesta exitosa aquí
+        console.log('Reserva creada exitosamente:', response);
+      },
+      () => {
+        // Maneja el error aquí
+        console.error('Error al crear la reserva.');
       }
-      );
+    );
+      this.isLoadding = false;
   }
   //Funciones de la clase
   enviarFormulario(){
@@ -83,7 +100,9 @@ export class FormularioReservacionComponent implements OnInit {
     if(this.formulario.esValido()){
       let reserva = JSON.parse(this.formulario.obtenerRespuestaJSON());
       reserva = { ...reserva, recursos: this.selectedOptions };
-      console.log('reserva: ', reserva);
+      reserva = adecuarRespuesta(reserva); 
+      console.log('Reserva final: ', reserva);
+      
       this.solicitudReserva(reserva);
       /*
       setTimeout(() => {
