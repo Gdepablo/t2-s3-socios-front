@@ -3,7 +3,8 @@ export class Campo {
   constructor(
     public nombre: string,
     public valorInicial: string = '',
-    public validaciones: ((valor: string) => string)[] = []
+    public validaciones: ((valor: string) => string)[] = [],
+    public campoRef: string = ''
   ) {
     this.touched = false;
   }
@@ -81,15 +82,5 @@ export class Formulario {
     for (const nombreCampo in this.campos) {
       this.campos[nombreCampo].touched = true;
     }
-  }
-  validarRelacionCampos(campoNombre1: string, campoNombre2: string, validacion: (valor1: string, valor2: string) => string): string {
-    const campo1 = this.campos[campoNombre1];
-    const campo2 = this.campos[campoNombre2];
-
-    if (campo1 && campo2) {
-      return validacion(campo1.valorInicial, campo2.valorInicial);
-    }
-
-    return 'Los campos proporcionados no existen en el formulario.';
   }
 }

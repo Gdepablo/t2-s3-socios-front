@@ -16,9 +16,9 @@ export class ApiServiceService {
     this.baseModulo = this.apiUrl + '/espacios-colaborativos'; //Base de este servicio
   }
   //Observables cada uno configurado con su ruta
-  private getEspacios(): Observable<any[]> {
+  private getEspacios(): Observable<any> {
     let url = this.baseModulo + '/espacios';
-    return this.http.get<any[]>(url);
+    return this.http.get<any>(url);
   }
   private getRecursos(): Observable<any[]>{
     let url = this.baseModulo + '/recursos';
@@ -37,16 +37,16 @@ export class ApiServiceService {
   //GET ESPACIOS
   public obtenerEspacios(setter: (data: any[]) => void, setterError: () => void){
     this.getEspacios().subscribe({
-        next: data => {// Callback para datos
-          console.log('Exito llamada: ', data);
-          setter(data);//setter la data
+        next: res => {// Callback para datos
+          console.log('Exito llamada: ', res.content);
+          setter(res.content);//setter la data
         },
         error: error => {// Callback para errores
           console.log('Error: ', error);
          setterError(); //setter funcion error
         },
         complete: () => {// Callback para la finalización
-          console.log('Termino la llamada');
+          console.log('Termino la llamada Espacios');
         }
       }); 
   }
@@ -62,7 +62,7 @@ export class ApiServiceService {
           setterError();
         },
         complete: () => {// Callback para la finalización
-          console.log('Termino la llamada');
+          console.log('Termino la llamada Recursos');
         }
       });  
   }
@@ -78,7 +78,7 @@ export class ApiServiceService {
           setterError();
         },
         complete: () => {// Callback para la finalización
-          console.log('Termino la llamada');
+          console.log('Termino la llamada Departamentos');
         }
       });  
   }

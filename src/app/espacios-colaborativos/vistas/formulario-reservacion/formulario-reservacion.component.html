@@ -68,6 +68,9 @@
                 <div *ngIf="formulario.tieneErrores('horaInicio')" class="alert alert-danger" role="alert">
                     {{formulario.validarCampos()['horaInicio']}}
                 </div> 
+                <div *ngIf="esHoraInicioInvalida(formulario.campos['fecha'].valorInicial,formulario.campos['horaInicio'].valorInicial)" class="alert alert-danger" role="alert">
+                    La Hora de Inicio debe ser mayor que la hora actual..
+                </div> 
             </div>
             <div class="col-6">
                 <div class="input-group custom-group">
@@ -76,6 +79,9 @@
                 </div>
                 <div *ngIf="formulario.tieneErrores('horaFin')" class="alert alert-danger" role="alert">
                     {{formulario.validarCampos()['horaFin']}}
+                </div> 
+                <div *ngIf="esHoraFinInvalida(formulario.campos['horaInicio'].valorInicial,formulario.campos['horaFin'].valorInicial)" class="alert alert-danger" role="alert">
+                    La Hora de finaliacion debe ser Mayor...
                 </div> 
             </div>
         </div>
@@ -143,7 +149,6 @@
           <button type="button" class="btn btn-closed" (click)="closeModal()">X</button>
         </div>
         <div class="modal-body center-items">
-            <br>
             <p class="text-center">Tu código de seguimiento es :</p>
             <div class="input-group input-code">
                 <input type="text" class="form-control" placeholder="Username" [value]="inputCodigo">
@@ -151,6 +156,7 @@
             </div>
             <p *ngIf="textoCopiado" class="mensaje-exitoso">Se copio al portapapeles</p>
             <p class="text-center">Este código te permitirá realizar un seguimiento de tu reserva y obtener información actualizada</p>
+            <a href="/espacios-colaborativos/reservacion" class="btn btn-copal" type="button"> Ver estado Reserva</a>
         </div>
       </div>
     </div>

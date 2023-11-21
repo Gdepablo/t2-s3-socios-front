@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Formulario, Campo } from './modelos/modelos';
-import { esRequerido, validarEmail, validarHoraFin, adecuarRespuesta} from './modelos/validacionesModelo';
+import { esRequerido, validarEmail, invalidaHoraFin, adecuarRespuesta, validarFecha, esHoraValida, esFechaValida} from './modelos/validacionesModelo';
 import {ApiServiceService} from './Servicios/api-service.service'
 import { json } from 'stream/consumers';
 @Component({
@@ -32,11 +32,11 @@ export class FormularioReservacionComponent implements OnInit {
     this.formulario = new Formulario({
       espacio:new Campo("espacio", '', [esRequerido]),
       departamento:new Campo("departamento", '', [esRequerido]),
-      fecha:new Campo("fecha", '', [esRequerido]),
+      fecha:new Campo("fecha", '', [esRequerido, validarFecha]),
       mail: new Campo("mail", '', [esRequerido, validarEmail]),
       nombre: new Campo("nombre", '', [esRequerido]),
       horaInicio: new Campo("horaInicio", '', [esRequerido]),
-      horaFin: new Campo("horaFin", '', [esRequerido]),
+      horaFin: new Campo("horaFin", '', [esRequerido],'horaInicio'),
       descripcion: new Campo('descripcion', '',[])
     });
   }
@@ -72,6 +72,7 @@ export class FormularioReservacionComponent implements OnInit {
       response => {
         // Maneja la respuesta exitosa aquí
         console.log('Reserva creada exitosamente:', response);
+        this.inputCodigo = response.codigo;
         this.showModal = true;
       },
       () => {
@@ -85,14 +86,11 @@ export class FormularioReservacionComponent implements OnInit {
   //Funciones de la clase
   enviarFormulario(){
     this.isLoadding = true;
-    console.log("Es valido: ",this.formulario.esValido());
     
     if(this.formulario.esValido()){
       let reserva = JSON.parse(this.formulario.obtenerRespuestaJSON());
       reserva = { ...reserva, recursos: this.selectedOptions };
       reserva = adecuarRespuesta(reserva); 
-      console.log('Reserva final: ', reserva);
-      
       this.solicitudReserva(reserva);
     }
     else{
@@ -119,5 +117,29 @@ export class FormularioReservacionComponent implements OnInit {
     this.textoCopiado = true;
     this.clipboard.copy(this.inputCodigo);
     setTimeout(() => { this.textoCopiado = false;}, 1000); // Espera un segundo (1000 ms)
+  }
+
+  esHoraFinInvalida(horaInicio: string, horaFin: string): boolean {
+    if (esHoraValida(horaInicio) && esHoraValida(horaFin)) {
+      const horaInicioDate = new Date(`2000-01-01T${horaInicio}`);
+      const horaFinDate = new Date(`2000-01-01T${horaFin}`);
+      // Devuelve true si la horaFin es menor o igual a la horaInicio
+      return horaFinDate <= horaInicioDate;
+    }
+    // Devuelve false si alguna de las horas no es válida
+    return false;
+  }
+  esHoraInicioInvalida(fecha: string, horaInicio: string): boolean {
+    if (esFechaValida(fecha) && esHoraValida(horaInicio)) {
+      const fechaSeleccionada = new Date(`${fecha}T${horaInicio}`);
+      const fechaHoy = new Date();
+      
+      // Verifica si la fecha es hoy y la hora de inicio es menor o igual a la hora actual
+      if (fechaSeleccionada.toDateString() === fechaHoy.toDateString() && fechaSeleccionada <= fechaHoy) {
+        return true; // La hora de inicio es menor o igual a la hora actual en el día de hoy
+      }
+    }
+  
+    return false; // Devuelve false si la fecha o la hora no son válidas
   }
 }
