@@ -85,14 +85,16 @@ export class ApiServiceService {
   // POST RESERVA
   public crearReserva(reserva: any, successHandler: (res: any) => void, errorHandler: () => void){
     this.postReserva(reserva).subscribe({
-      next: response => {
+      next: (response) => {
         console.log('Respuesta:', response);// Puedes realizar acciones adicionales aquí
         successHandler(response);
       },
-      error: error => {
+      error: (error) => {
         console.error('Error en la solicitud POST:', error);// Puedes manejar errores aquí
+        console.error('Mensaje de error:', error.message);
         errorHandler();
       }
     });  
   }
+
 }
