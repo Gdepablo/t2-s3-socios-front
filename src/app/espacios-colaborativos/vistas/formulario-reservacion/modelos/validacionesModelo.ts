@@ -32,3 +32,21 @@ function esHoraValida(hora: string): boolean {
   const patronHora = /^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$/;
   return patronHora.test(hora);
 }
+
+
+export function adecuarRespuesta(reserva: any){
+  let reserva_modifcada = {
+      "descripcion" : reserva.descripcion,
+      "fecha" : reserva.fecha,
+      "horaInicio" : reserva.horaInicio + ':00',
+      "horaFin" : reserva.horaFin + ':00',
+      "departamento" : Number(reserva.departamento),
+      "responsable" : {
+          "nombre" : reserva.nombre,
+          "mail" : reserva.mail
+      },
+      "recursosSolicitados" : reserva.recursos,
+      "espacioFisico" : Number(reserva.espacio)
+  };
+  return reserva_modifcada;
+}
