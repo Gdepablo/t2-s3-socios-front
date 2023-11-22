@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiServiceService } from './Servicios/api-service.service'
+import { retry } from 'rxjs';
 
 @Component({
   selector: 'app-ver-mi-reservacion',
@@ -53,8 +54,22 @@ export class VerMiReservacionComponent implements OnInit{
       ()=>{ this.errorBusqueda = true; }
       );
   }
+  mensajePorEstado(id: number): string {
+    return mensaje[id];
+  }
 }
 
+interface MensajesPorEstado {
+  [key: number]: string;
+}
+
+const mensaje: MensajesPorEstado = {
+  1: 'Actualmente, estamos procesando tu solicitud y la estamos revisando cuidadosamente.',
+  2: '¡Enhorabuena! Tu reserva ha sido Aceptada y estamos emocionados de tenerte con nosotros.',
+  3: '¡Buenas Noticias! Tu reserva ha sido Aceptada, pero parcialmente..',
+  4: 'Lamentablemente... Tu reserva ha sido Rechazada.',
+  5: 'Esta reserva ha sido cancelada...'
+};
 
 export class Campo {
   touched: boolean;
