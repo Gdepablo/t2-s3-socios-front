@@ -50,7 +50,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
     })
 
     this.socioService.guardado.subscribe( (id) => 
-    this.socioService.updateUser(id, this.formData).subscribe()
+      this.socioService.updateUser(id, this.formData).subscribe()
     )
 
     this.obtenerAreas()
@@ -70,6 +70,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
 
   private obtenerAreas() {
     this.socioService.getAreas().subscribe((areasJSON: any) => {
+      this.socioService.areasArray = [];
       areasJSON.forEach((area: any) => {
         this.socioService.areasArray.push({ area: area.area, id: area.id });
       });
@@ -88,6 +89,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   }
 
   updateUser(id: String): void {
+    console.log(this.socioService.editMode);
     this.router.navigate(["/gestion-de-socios/editar-socio"]);
     this.socioService.getUserById(id).subscribe((usuario: any) => {
       this.socioService.editMode = true;
@@ -107,7 +109,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
       this.socioService.notificarVistaSocio.emit(this.usuarioAEditar)
       this.socioService.patchearFormulario(this.formData, this.usuarioAEditar);
     });
-    this.router.navigate(["/gestion-de-socios/ver-socio"]);
+	  this.router.navigate(["/gestion-de-socios/ver-socio"]);
   }
 
   public insertarUsuarioDePrueba(): void {

@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { SocioService } from "../SocioService/socioService.service";
 import { FormGroup, FormControl, Validators } from "@angular/forms";
-import { AfterViewInit, Component, EventEmitter, HostListener, OnDestroy, OnInit, Output } from "@angular/core";
+import { AfterContentInit,AfterViewInit, Component, EventEmitter, HostListener, OnDestroy, OnInit, Output } from "@angular/core";
 import { Router } from "@angular/router";
 import { Subject } from "rxjs";
 
@@ -17,23 +17,23 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
   ) {}
   allSocios: any[] = [];
   provinciasArray: any[] = [];
+  localidadesArray: any[] = [];
   tipoDeSociosArray: any[] = [];
   tipoDeUsuariosArray: any[] = [];
   areasArray: any[] = [];
   disableSaveButton: boolean = false;
   fileName = '';
   imagenAEnviar: any
+  modoEditar : boolean = this.socioService.editMode;
 
   ngOnInit() {
     //Tengo la sensación de que el array NO se vacia.
-    this.obtenerTipoDeUsuario();
+    //this.obtenerTipoDeUsuario();
     this.obtenerTipoDeSocio();
     this.obtenerAreas();
     this.obtenerProvincias();
 
-
     this.socioService.prueba.emit(this.formData);
-
   }
 
   private obtenerTipoDeUsuario() {
@@ -52,51 +52,79 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
   }
 
   private obtenerTipoDeSocio() {
+    
     this.socioService.getTipoDeSocio().subscribe((tipoDeSocioJSON: any) => {
+      
+      this.socioService.tipoDeSociosArray = [];
       tipoDeSocioJSON.forEach((tipoDeSocio: any) => {
         this.socioService.tipoDeSociosArray.push({
           nombre: tipoDeSocio.nombreTipoSocio,
           id: tipoDeSocio.id,
         }); //nombreTipoSocio viene del back, asi se llama en el JSON.
       }); //Por algun motivo me los está trayendo duplicados, REVISAR.
+      
       this.tipoDeSociosArray = this.socioService.tipoDeSociosArray;
+      this.formData.get('tipoDeSocio').setValue(this.setearSelect(this.formData.get('tipoDeSocio').value, this.tipoDeSociosArray));
     });
   }
 
   private obtenerAreas() {
+    this.socioService.areasArray = [];
     this.socioService.getAreas().subscribe((areasJSON: any) => {
       areasJSON.forEach((area: any) => {
         this.socioService.areasArray.push({ nombre: area.area, id: area.id });
       });
       this.areasArray = this.socioService.areasArray;
+      this.formData.get('area').setValue(this.setearSelect(this.formData.get('area').value, this.areasArray));
     });
   }
   
   private obtenerProvincias() {
+    let listado: any[] = [];
     this.socioService.getProvincias().subscribe((provinciasJSON: any) => {
-      provinciasJSON.provincias.forEach((provincia: any) => {
-        this.socioService.provincias.push({
+      provinciasJSON.forEach((provincia: any) => {
+        listado.push({
           nombre: provincia.nombre,
           id: provincia.id,
         });
       });
+      this.socioService.provincias = listado;
       this.provinciasArray = this.socioService.provincias;
+      this.formData.get('provincia').setValue(this.setearSelect(this.formData.get('provincia').value, this.provinciasArray));
+      this.obtenerLocalidades(this.formData.get('provincia').value.id)
     });
+    
+  }
+
+  obtenerLocalidades(idProvincia: any) {
+    
+    this.socioService.getLocalidades(idProvincia).subscribe((data: any) => {
+      this.socioService.localidades = [];
+      data.forEach((localidad: any) => {
+        this.socioService.localidades.push({
+          nombre: localidad.nombre,
+          id: localidad.id,
+        });
+      });
+      this.localidadesArray = this.socioService.localidades;
+      this.formData.get('localidad').setValue(this.setearSelect(this.formData.get('localidad').value, this.localidadesArray));
+    });
+    
   }
 
   ngOnDestroy(): void {
     this.allSocios = [];
     this.provinciasArray = [];
-    this.tipoDeSociosArray = [];
+    //this.tipoDeSociosArray = [];
     this.tipoDeUsuariosArray = [];
     this.areasArray = [];
   }
-
+  
   //Los campos del array son NOMBRE y ID para polimorfismo.
 
   formData: any = new FormGroup({
     id: new FormControl(null, null), //Ponemos el campo idTipoDeSocio y eso o no vale la pena? Saque el idProvincia
-    username: new FormControl(null, [
+    /*username: new FormControl(null, [
       Validators.required,
       Validators.minLength(1),
       Validators.maxLength(30),
@@ -107,7 +135,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       Validators.minLength(8),
       Validators.maxLength(30),
     ]),
-    tipoDeUsuario: new FormControl(null, Validators.required),
+    tipoDeUsuario: new FormControl(null, Validators.required),*/
     nombreEmpresa: new FormControl(null, [
       Validators.required,
       Validators.minLength(3),
@@ -161,7 +189,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       Validators.max(200000),
     ]),
     piso: new FormControl(null, [
-      Validators.required,
+      
       Validators.min(1),
       Validators.max(165),
     ]),
@@ -171,11 +199,8 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       Validators.maxLength(4),
     ]),
     provincia: new FormControl(null, Validators.required),
-    urlLogo: new FormControl(null, [
-      Validators.required,
-      Validators.minLength(1),
-      Validators.maxLength(90),
-    ]),
+    localidad: new FormControl(null, Validators.required),
+    urlLogo: new FormControl(null,null)
   }); // Este form es el que esta vinculado al HTML.
 
   saveData(): void {
@@ -183,8 +208,23 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     const id = this.formData.get("id").value;
 
     if (id == null) {
-      this.socioService.saveUser(this.formData).subscribe();
+      this.socioService.saveUser(this.formData).subscribe(
+        response => { 
+          console.log(response);
+          if(this.imagenAEnviar){
+            console.log("voy a enviar imagen");
+            this.saveImagen(this.imagenAEnviar);
+          }
+
+        }
+        
+      );
     } else if (this.socioService.editMode) {
+      
+      if(this.imagenAEnviar){
+        console.log("voy a enviar imagen");
+        this.saveImagen(this.imagenAEnviar);
+      }
       this.socioService.guardado.emit(id);
     } else {
       this.socioService.editMode = true;
@@ -192,13 +232,17 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     this.router.navigate([""]);
   }
 
+  saveImagen(imagen : File){
+    const formData = new FormData();
+    formData.append('imagen', imagen);
+
+    this.socioService.saveImagen(formData, this.formData.get("id").value).subscribe()
+  }
+
   private isCuitValid(cuit: string): boolean {
     const regexCuit = /^(20|23|24|27|30|33|34)([0-9]{9}|-[0-9]{8}-[0-9]{1})$/g;
     return regexCuit.test(cuit);
   }
-
-  // Si esto rompe, hacé un log y escribime el error que sale...
-  // console.log(this.formData.get("tipoDeUsuario").value);
 
   private isValid() { //No lo voy a usar, Kevin arreglalo
     let username: string = this.formData.get("username").value;
@@ -349,8 +393,20 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
        /* const fReader = new FileReader();
     fReader.readAsDataURL(this.formData.get('urlLogo').value);
     fReader.onloadend = (event) => {
-      this.logo = event.target!.result;* El mostrar será para otro momento*/
-    }
-    
+    this.logo = event.target!.result;* El mostrar será para otro momento}*/
 
+  onFileSelected(event: any) {
+    const selectedFile = event.target.files[0];
+    this.imagenAEnviar = selectedFile;
+  }
 
+  setearSelect(string : string, array : any) {
+    return array.find((item : any ) => item.nombre === string);
+  }
+  
+
+  mostrar(){
+    console.log(this.socioService.editMode);
+  }
+
+}
