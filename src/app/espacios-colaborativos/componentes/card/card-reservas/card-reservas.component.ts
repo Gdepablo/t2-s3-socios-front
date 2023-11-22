@@ -11,22 +11,29 @@ import { partition } from 'rxjs';
 export class CardReservasComponent {
   @Input() infoReservas:any;
 
-  estado:string;
+  estado:number;
   mostrarModal = false;
   mostrarModalEdit=false;
 
   constructor(){
-    this.estado='aceptado';
+    this.estado=0;
     console.log("arreglo de infoReservas: ",this.infoReservas);
   }
   
-  getClasePorEstado(estado: string): string {
-    if (estado === 'aceptado') {
-      return 'estado-aceptado';
-    } else if (estado === 'pendiente') {
-      return 'estado-pendiente';
-    } else {
-      return 'estado-rechazado';
+  getClasePorEstado(estado: number): string {
+    switch (estado) {
+      case 0:
+        return 'estado-cancelado';
+      case 1:
+        return 'estado-pendiente';
+      case 2:
+        return 'estado-aceptado';
+      case 3:
+        return 'estado-aceptado-parcial';
+      case 4:
+        return 'estado-rechazado';
+      default:
+        return 'estado-desconocido';
     }
   }
   

@@ -1,29 +1,29 @@
 <div class="conteiner-cards">
     <div class="w3-card-4 card">
         <header class="w3-container w3-white card-header">
-          <h2>Nro. Reserva: {{infoReservas.nroReserva}} </h2>
-          <h2>Espacio: {{infoReservas.espacioSala}} </h2>
+          <h2>Nro. Reserva: {{infoReservas.id}} </h2>
+          <h2>Espacio: {{infoReservas.espacioFisico.nombre}} </h2>
         </header>
         
         <div class="w3-container card-descripcion">
           <div class="fecha">
             <img src="../../../../../assets/logos/calendar.jpg"/>
-            <p>{{infoReservas.fechaCompleta}}</p>
+            <p id="fecha"></p>
           </div>
           <div class="hora">
             <img src="../../../../../assets/logos/clock.jpg"/>
-            <p>{{infoReservas.hora}}</p>
+            <p></p>
           </div>
           <div class="personaCargo">
             <img src="../../../../../assets/logos/user.jpg" />
-            <p>{{infoReservas.personaCargo}}</p>
+            <p>{{infoReservas.responsable.nombreCompleto}}</p>
           </div>
         </div>
          
         <footer class="w3-container w3-white card-footer">
             <div class="estado" >
-                <div class="estado-var" [ngClass]="getClasePorEstado(infoReservas.estado)">
-                    <p>{{infoReservas.estado}}</p>
+                <div class="estado-var" >
+                    <p></p>
                 </div>
             </div> 
             <div class="footerIconos">

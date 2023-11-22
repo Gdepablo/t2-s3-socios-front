@@ -2,7 +2,7 @@
     <div class="modal">
         <div class="modal-header">
             <h2>Detalle Reserva</h2>
-            <div class="estado-var" [ngClass]="getClasePorEstado(infoReservas.estado)" >{{infoReservas.estado}}</div>
+            <div class="estado-var" [ngClass]="getClasePorEstado(infoReservas.estado.id)" >{{infoReservas.estado.nombre}}</div>
             <button (click)="cerrarModal()">X</button>
           </div>
       

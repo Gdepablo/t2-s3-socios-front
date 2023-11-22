@@ -12,17 +12,22 @@ var ViewModalComponent = /** @class */ (function () {
     function ViewModalComponent() {
         this.showModal = false;
         this.closeModal = new core_1.EventEmitter();
-        this.estado = "";
+        this.estado = 0;
     }
     ViewModalComponent.prototype.getClasePorEstado = function (estado) {
-        if (estado === 'aceptado') {
-            return 'estado-aceptado';
-        }
-        else if (estado === 'pendiente') {
-            return 'estado-pendiente';
-        }
-        else {
-            return 'estado-rechazado';
+        switch (estado) {
+            case 0:
+                return 'estado-cancelado';
+            case 1:
+                return 'estado-pendiente';
+            case 2:
+                return 'estado-aceptado';
+            case 3:
+                return 'estado-aceptado-parcial';
+            case 4:
+                return 'estado-rechazado';
+            default:
+                return 'estado-desconocido';
         }
     };
     ViewModalComponent.prototype.cerrarModal = function () {

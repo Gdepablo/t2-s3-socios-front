@@ -12,22 +12,44 @@ var EditModalComponent = /** @class */ (function () {
     function EditModalComponent() {
         this.showModalEdit = false;
         this.closeModal = new core_1.EventEmitter();
-        this.estado = "";
+        this.estados = [
+            { id: 0, nombre: 'cancelado' },
+            { id: 1, nombre: 'pendiente' },
+            { id: 2, nombre: 'aceptado' },
+            { id: 3, nombre: 'aceptado parcial' },
+            { id: 4, nombre: 'rechazado' }
+        ];
+        this.estado = 0;
+        this.estadoSeleccionado = 0;
     }
+    EditModalComponent.prototype.ngOnInit = function () {
+        // Establecer el valor inicial basado en infoReservas.estado.id
+        // Por ejemplo, asumamos que infoReservas.estado.id ya tiene un valor asignado
+        this.estadoSeleccionado = 0;
+    };
     EditModalComponent.prototype.cerrarModal = function () {
         this.showModalEdit = false;
         this.closeModal.emit();
     };
     EditModalComponent.prototype.getClasePorEstado = function (estado) {
-        if (estado === 'aceptado') {
-            return 'estado-aceptado';
+        switch (estado) {
+            case 0:
+                return 'estado-cancelado';
+            case 1:
+                return 'estado-pendiente';
+            case 2:
+                return 'estado-aceptado';
+            case 3:
+                return 'estado-aceptado-parcial';
+            case 4:
+                return 'estado-rechazado';
+            default:
+                console.log("Estado desconocido: ", estado);
+                return 'estado-desconocido';
         }
-        else if (estado === 'pendiente') {
-            return 'estado-pendiente';
-        }
-        else {
-            return 'estado-rechazado';
-        }
+    };
+    EditModalComponent.prototype.cambiarEstado = function () {
+        console.log('Nuevo estado seleccionado:', this.estadoSeleccionado);
     };
     __decorate([
         core_1.Input()

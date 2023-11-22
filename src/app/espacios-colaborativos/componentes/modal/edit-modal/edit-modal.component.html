@@ -2,7 +2,13 @@
     <div class="modal">
         <div class="modal-header">
             <h2>Detalle Reserva</h2>
-            <div class="estado-var" [ngClass]="getClasePorEstado(infoReservas.estado)" >{{infoReservas.estado}}</div>
+            
+            <div class="estado">
+              <select [(ngModel)]=" estadoSeleccionado"  class="estado-var" [class]="getClasePorEstado(estadoSeleccionado)"  (change)="cambiarEstado()">
+                <option [value]="infoReservas.estado.id">{{infoReservas.estado.nombre}}</option>
+                <option *ngFor="let option of estados" [value]="option.id">{{option.nombre}}</option>
+              </select>              
+            </div>
             <button (click)="cerrarModal()">X</button>
           </div>
       

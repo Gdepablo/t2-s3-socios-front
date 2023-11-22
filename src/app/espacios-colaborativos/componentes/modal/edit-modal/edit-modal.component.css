@@ -34,15 +34,7 @@
     text-align: center;
     align-items: center;
   }
-  .estado-aceptado {
-    background-color: #04C39A;
-    color: white;
-  }
   
-  .estado-pendiente {
-    background-color: #C39904;
-    color: white;
-  }
   .btnAgregar{
     width: 140px;
     background-color:#67B4C0;
@@ -61,11 +53,35 @@
     background-color: #67B4C0;
 }
 .btnAgregar:hover{
-    color: #67B4C0;
-    background-color: white;
-    border: solid 1px #67B4C0;
+  color: #67B4C0;
+  background-color: white;
+  border: solid 1px #67B4C0;
 }
-  .estado-rechazado {
-    background-color: #FF0000;
-    color: white;
-  }
+.estado-aceptado {
+  background-color: #04C39A;
+  color: white;
+}
+
+.estado-pendiente {
+  background-color: #C39904;
+  color: white;
+}
+
+.estado-rechazado {
+  background-color: #FF0000;
+  color: white;
+}
+.estado-cancelado {
+  background-color: #6d7271; /* El color que desees para el estado cancelado */
+  color: white;
+}
+
+.estado-aceptado-parcial {
+  background-color: #04C39A; /* El color que desees para el estado aceptado parcial */
+  color: white;
+}
+
+.estado-desconocido {
+  background-color: #67B4C0; /* El color que desees para cualquier otro estado desconocido */
+  color: white;
+}

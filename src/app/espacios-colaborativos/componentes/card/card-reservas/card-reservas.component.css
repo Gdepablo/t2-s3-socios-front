@@ -58,7 +58,12 @@
 }
 .conteiner-cards .card .card-descripcion p{
    padding-top: 5px;
+   padding-left: 10px;
 }
+#fecha{
+    padding-top: 0;
+}
+
 .conteiner-cards .card .card-footer{
     height: 50px;
     display: grid;
@@ -100,6 +105,21 @@
     background-color: #FF0000;
     color: white;
 }
+.estado-cancelado {
+    background-color: #6d7271; /* El color que desees para el estado cancelado */
+    color: white;
+  }
+  
+.estado-aceptado-parcial {
+    background-color: #04C39A; /* El color que desees para el estado aceptado parcial */
+    color: white;
+}
+  
+.estado-desconocido {
+    background-color: #67B4C0; /* El color que desees para cualquier otro estado desconocido */
+    color: white;
+}
+  
 .footerIconos{
     display: grid;
     grid-template-columns: repeat(3,20%);

@@ -12,18 +12,23 @@ var CardReservasComponent = /** @class */ (function () {
     function CardReservasComponent() {
         this.mostrarModal = false;
         this.mostrarModalEdit = false;
-        this.estado = 'aceptado';
+        this.estado = 0;
         console.log("arreglo de infoReservas: ", this.infoReservas);
     }
     CardReservasComponent.prototype.getClasePorEstado = function (estado) {
-        if (estado === 'aceptado') {
-            return 'estado-aceptado';
-        }
-        else if (estado === 'pendiente') {
-            return 'estado-pendiente';
-        }
-        else {
-            return 'estado-rechazado';
+        switch (estado) {
+            case 0:
+                return 'estado-cancelado';
+            case 1:
+                return 'estado-pendiente';
+            case 2:
+                return 'estado-aceptado';
+            case 3:
+                return 'estado-aceptado-parcial';
+            case 4:
+                return 'estado-rechazado';
+            default:
+                return 'estado-desconocido';
         }
     };
     CardReservasComponent.prototype.abrirModal = function () {

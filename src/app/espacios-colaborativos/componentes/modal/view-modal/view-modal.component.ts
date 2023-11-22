@@ -11,18 +11,25 @@ export class ViewModalComponent {
   @Output() closeModal = new EventEmitter<void>();
 
   
-  estado:string;
+  estado:number;
 
   constructor(){
-    this.estado="";
+    this.estado=0;
   }
-  getClasePorEstado(estado: string): string {
-    if (estado === 'aceptado') {
-      return 'estado-aceptado';
-    } else if (estado === 'pendiente') {
-      return 'estado-pendiente';
-    } else {
-      return 'estado-rechazado';
+  getClasePorEstado(estado: number): string {
+    switch (estado) {
+      case 0:
+        return 'estado-cancelado';
+      case 1:
+        return 'estado-pendiente';
+      case 2:
+        return 'estado-aceptado';
+      case 3:
+        return 'estado-aceptado-parcial';
+      case 4:
+        return 'estado-rechazado';
+      default:
+        return 'estado-desconocido';
     }
   }
   cerrarModal(): void {
