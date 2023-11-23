@@ -12,9 +12,11 @@ export class ViewModalComponent {
 
   
   estado:number;
-
+  fechaFormateada:string;
   constructor(){
     this.estado=0;
+    var fechaString = "2023-11-30";
+    this.fechaFormateada = this.formatearFecha(fechaString);
   }
   getClasePorEstado(estado: number): string {
     switch (estado) {
@@ -36,4 +38,23 @@ export class ViewModalComponent {
     this.showModal = false;
     this.closeModal.emit();
   }
+  public formatearFecha(fechaString:string) {
+    // Convertir la cadena de fecha a un objeto Date
+    var fecha = new Date(fechaString);
+
+    // Días de la semana y meses en español
+    var diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+    var meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+    // Obtener el día de la semana, el día del mes y el mes
+    var diaSemana = diasSemana[fecha.getDay()];
+    var diaMes = fecha.getDate();
+    var mes = meses[fecha.getMonth()];
+    var anio = fecha.getFullYear();
+
+    // Construir la cadena de fecha formateada
+    var fechaFormateada = diaSemana + ', ' + diaMes + ' de ' + mes + ' ' + anio;
+
+    return fechaFormateada;
+}
 }
