@@ -1,9 +1,41 @@
-<div  class="flex flex-col min-h-screen relative">
-  <!-- content -->
+<div  class="flex flex-col h-full">
+  <!-- 
   <main  id="main" class="w-full h-full grow mt-[100px]">
     <router-outlet></router-outlet>
   </main>
-  <!-- nav -->
+  
   <app-sidebar  class="fixed top-0 left-0"></app-sidebar>
-  <app-navbar id="nav"  class="fixed top-0 left-0 w-full"></app-navbar>
+  <app-navbar id="nav"  class="fixed top-0 left-0 w-full"></app-navbar>-->
+  <div class=" sticky-top flex flex-row">
+    
+    <button id="hamburgermenu" class="mx-4 my-2" (click)="sidenav.toggle()">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-menu-2 copal" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+        <path d="M4 6l16 0"></path>
+        <path d="M4 12l16 0"></path>
+        <path d="M4 18l16 0"></path>
+      </svg>
+    </button>
+    <app-navbar id="nav" class="w-full"></app-navbar>
+  </div>
+  <mat-sidenav-container >
+    <mat-sidenav #sidenav mode="side">
+      <app-sidebar ></app-sidebar>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+
+
+
+  
+  <!--div id="contenido" class="flex flex-1 flex-row">
+    <app-sidebar  class="copal-sidebar"></app-sidebar>
+    <main  id="main" class="w-full ">
+      <router-outlet></router-outlet>
+    </main>
+  </div-->
 </div>

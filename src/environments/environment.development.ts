@@ -10,3 +10,4 @@ export const environmentLocal = {
     local:true,
     APIURL: "http://localhost:8080"
 };
+
