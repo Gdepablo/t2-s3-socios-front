@@ -28,11 +28,7 @@ export class EspaciosColaborativosComponent implements OnInit{
   selectEstado: number;
   selectModalidad: string;
   inputNombre: string;
-  foods: Food[] = [
-    {value: 'steak-0', viewValue: 'Steak'},
-    {value: 'pizza-1', viewValue: 'Pizza'},
-    {value: 'tacos-2', viewValue: 'Tacos'},
-  ];
+  
   mostrarModal = false;
   constructor( private apiService: ApiServiceService){
     this.opcionesDepartamentos = [];

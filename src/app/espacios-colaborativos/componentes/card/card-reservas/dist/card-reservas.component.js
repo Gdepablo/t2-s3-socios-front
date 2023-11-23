@@ -12,8 +12,12 @@ var CardReservasComponent = /** @class */ (function () {
     function CardReservasComponent() {
         this.mostrarModal = false;
         this.mostrarModalEdit = false;
+        this.mostrarModalDelete = false;
         this.estado = 0;
-        console.log("arreglo de infoReservas: ", this.infoReservas);
+        this.horaInicioSinSegundo = '';
+        this.horaFinSinSegundo = '';
+        var fechaString = "2023-11-30";
+        this.fechaFormateada = this.formatearFecha(fechaString);
     }
     CardReservasComponent.prototype.getClasePorEstado = function (estado) {
         switch (estado) {
@@ -46,6 +50,29 @@ var CardReservasComponent = /** @class */ (function () {
     CardReservasComponent.prototype.cerrarModalEdit = function () {
         this.mostrarModalEdit = false;
         console.log("Modal edit cerrado");
+    };
+    CardReservasComponent.prototype.abrirModalDelete = function () {
+        this.mostrarModalDelete = true;
+        console.log("Modal Delete abierto");
+    };
+    CardReservasComponent.prototype.cerrarModalDelete = function () {
+        this.mostrarModalDelete = false;
+        console.log("Modal Modal Delete cerrado");
+    };
+    CardReservasComponent.prototype.formatearFecha = function (fechaString) {
+        // Convertir la cadena de fecha a un objeto Date
+        var fecha = new Date(fechaString);
+        // Días de la semana y meses en español
+        var diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+        var meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        // Obtener el día de la semana, el día del mes y el mes
+        var diaSemana = diasSemana[fecha.getDay()];
+        var diaMes = fecha.getDate();
+        var mes = meses[fecha.getMonth()];
+        var anio = fecha.getFullYear();
+        // Construir la cadena de fecha formateada
+        var fechaFormateada = diaSemana + ', ' + diaMes + ' de ' + mes + ' ' + anio;
+        return fechaFormateada;
     };
     __decorate([
         core_1.Input()

@@ -11,11 +11,6 @@ var core_1 = require("@angular/core");
 var EspaciosColaborativosComponent = /** @class */ (function () {
     function EspaciosColaborativosComponent(apiService) {
         this.apiService = apiService;
-        this.foods = [
-            { value: 'steak-0', viewValue: 'Steak' },
-            { value: 'pizza-1', viewValue: 'Pizza' },
-            { value: 'tacos-2', viewValue: 'Tacos' },
-        ];
         this.mostrarModal = false;
         this.opcionesDepartamentos = [];
         this.opcionesEstados = [];

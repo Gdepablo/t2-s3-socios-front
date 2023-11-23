@@ -71,7 +71,7 @@ export class ApiServiceService {
   public obtenerReservasEstados(setter: (data: any[]) => void, setterError: () => void){
     this.getReservasEstados().subscribe({
         next: data => {// Callback para datos
-          console.log('Exito llamada: ', data);
+          /* console.log('Exito llamada: ', data); */
           setter(data);
         },
         error: error => {// Callback para errores
@@ -79,7 +79,7 @@ export class ApiServiceService {
           setterError();
         },
         complete: () => {// Callback para la finalización
-          console.log('Termino la llamada Departamentos');
+         /*  console.log('Termino la llamada Departamentos'); */
         }
       });  
   }
