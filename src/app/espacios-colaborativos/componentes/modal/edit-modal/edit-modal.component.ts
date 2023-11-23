@@ -45,9 +45,8 @@ export class EditModalComponent implements OnInit {
     this.closeModal.emit();
   }
   getClasePorEstado(estado: number): string {
+    console.log("Funcion getClasePorEstado: ",estado);
     switch (estado) {
-      case 0:
-        return 'estado-cancelado';
       case 1:
         return 'estado-pendiente';
       case 2:
@@ -56,6 +55,8 @@ export class EditModalComponent implements OnInit {
         return 'estado-aceptado-parcial';
       case 4:
         return 'estado-rechazado';
+      case 5:
+        return 'estado-cancelado';
       default:
         console.log("Estado desconocido: ", estado);
         return 'estado-desconocido';
@@ -91,6 +92,7 @@ export class EditModalComponent implements OnInit {
       data => {
         // Lógica para manejar los datos exitosos
         this.opcionesTipoReserva=data;
+        console.log("Estados traidos: ",this.opcionesTipoReserva);
         // Aquí puedes asignar los datos a una propiedad de tu componente si es necesario
       },
       () => {

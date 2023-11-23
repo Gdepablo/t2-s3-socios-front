@@ -25,8 +25,6 @@ var DeleteModalComponent = /** @class */ (function () {
     };
     DeleteModalComponent.prototype.getClasePorEstado = function (estado) {
         switch (estado) {
-            case 0:
-                return 'estado-cancelado';
             case 1:
                 return 'estado-pendiente';
             case 2:
@@ -35,6 +33,8 @@ var DeleteModalComponent = /** @class */ (function () {
                 return 'estado-aceptado-parcial';
             case 4:
                 return 'estado-rechazado';
+            case 5:
+                return 'estado-cancelado';
             default:
                 return 'estado-desconocido';
         }

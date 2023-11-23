@@ -32,9 +32,8 @@ var EditModalComponent = /** @class */ (function () {
         this.closeModal.emit();
     };
     EditModalComponent.prototype.getClasePorEstado = function (estado) {
+        console.log("Funcion getClasePorEstado: ", estado);
         switch (estado) {
-            case 0:
-                return 'estado-cancelado';
             case 1:
                 return 'estado-pendiente';
             case 2:
@@ -43,6 +42,8 @@ var EditModalComponent = /** @class */ (function () {
                 return 'estado-aceptado-parcial';
             case 4:
                 return 'estado-rechazado';
+            case 5:
+                return 'estado-cancelado';
             default:
                 console.log("Estado desconocido: ", estado);
                 return 'estado-desconocido';
@@ -71,6 +72,7 @@ var EditModalComponent = /** @class */ (function () {
         this.apiService.obtenerReservasEstados(function (data) {
             // Lógica para manejar los datos exitosos
             _this.opcionesTipoReserva = data;
+            console.log("Estados traidos: ", _this.opcionesTipoReserva);
             // Aquí puedes asignar los datos a una propiedad de tu componente si es necesario
         }, function () {
             // Lógica para manejar errores
