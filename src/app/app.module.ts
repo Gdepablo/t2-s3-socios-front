@@ -40,7 +40,8 @@ import { CrearEventov1Component } from './eventos/vistas/crear-eventov1/crear-ev
 import { EspaciosColaborativosComponent } from './espacios-colaborativos/espacios-colaborativos.component';
 import { FormularioReservacionComponent } from './espacios-colaborativos/vistas/formulario-reservacion/formulario-reservacion.component';
 import { VerMiReservacionComponent } from './espacios-colaborativos/vistas/ver-mi-reservacion/ver-mi-reservacion.component';
-
+import {MatToolbarModule} from '@angular/material/toolbar';
+import {MatSidenavModule} from '@angular/material/sidenav';
 
 
 @NgModule({
@@ -57,7 +58,9 @@ import { VerMiReservacionComponent } from './espacios-colaborativos/vistas/ver-m
     dialogConfirmDeleteModuleModule,
     HttpClientModule,
     ReactiveFormsModule, 
-    FormsModule 
+    FormsModule,
+    MatToolbarModule,
+    MatSidenavModule
   ],
   providers: [],
   bootstrap: [AppComponent],
