@@ -25,11 +25,13 @@
     
         <div class="container-view-autority">
             <h1 class="row-dep-info title-text">Autoridades</h1>
+            <p *ngIf="info.autoridades.length === 0">No hay autoridades asignadas.</p>
             <div *ngFor="let autoridad of info.autoridades" class="row-info">
                 <p class="row-info-role">{{autoridad.rol.rol}}</p>
                 <p class="row-info-user">{{autoridad.usuario.nombre + " " + autoridad.usuario.apellido}}</p>
             </div>
             <h1 class="row-dep-info title-text">Usuarios</h1>
+            <p *ngIf="info.usuariosAsociados.length === 0">No hay usuarios asignados.</p>
             <div *ngFor="let usuario of info.usuariosAsociados" class="row-info">
                 <p class="row-userasig">{{usuario.nombre + " " + usuario.apellido}}</p>
             </div>
