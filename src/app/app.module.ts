@@ -67,7 +67,7 @@ import { DeleteModalComponent } from './espacios-colaborativos/componentes/modal
     ReactiveFormsModule, 
     FormsModule,
     MatToolbarModule,
-    MatSidenavModule
+    MatSidenavModule,
     MatFormFieldModule,
     MatSelectModule, 
     MatInputModule, 
