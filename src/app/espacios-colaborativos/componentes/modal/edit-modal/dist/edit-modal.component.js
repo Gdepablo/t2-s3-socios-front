@@ -9,23 +9,23 @@ exports.__esModule = true;
 exports.EditModalComponent = void 0;
 var core_1 = require("@angular/core");
 var EditModalComponent = /** @class */ (function () {
-    function EditModalComponent() {
+    function EditModalComponent(apiService) {
+        this.apiService = apiService;
         this.showModalEdit = false;
         this.closeModal = new core_1.EventEmitter();
-        this.estados = [
-            { id: 0, nombre: 'cancelado' },
-            { id: 1, nombre: 'pendiente' },
-            { id: 2, nombre: 'aceptado' },
-            { id: 3, nombre: 'aceptado parcial' },
-            { id: 4, nombre: 'rechazado' }
-        ];
         this.estado = 0;
         this.estadoSeleccionado = 0;
+        var fechaString = "2023-11-30";
+        this.fechaFormateada = this.formatearFecha(fechaString);
+        this.opcionesEstados = [];
+        this.editarEstado = { estado: 1, detalle: "" };
     }
     EditModalComponent.prototype.ngOnInit = function () {
         // Establecer el valor inicial basado en infoReservas.estado.id
         // Por ejemplo, asumamos que infoReservas.estado.id ya tiene un valor asignado
-        this.estadoSeleccionado = 0;
+        this.estadoSeleccionado = this.infoReservas.estadoActual.estado.id;
+        this.getReservasEstado();
+        this.cambiarEstado();
     };
     EditModalComponent.prototype.cerrarModal = function () {
         this.showModalEdit = false;
@@ -49,7 +49,53 @@ var EditModalComponent = /** @class */ (function () {
         }
     };
     EditModalComponent.prototype.cambiarEstado = function () {
-        console.log('Nuevo estado seleccionado:', this.estadoSeleccionado);
+        return this.estadoSeleccionado;
+    };
+    EditModalComponent.prototype.formatearFecha = function (fechaString) {
+        // Convertir la cadena de fecha a un objeto Date
+        var fecha = new Date(fechaString);
+        // Días de la semana y meses en español
+        var diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+        var meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        // Obtener el día de la semana, el día del mes y el mes
+        var diaSemana = diasSemana[fecha.getDay()];
+        var diaMes = fecha.getDate();
+        var mes = meses[fecha.getMonth()];
+        var anio = fecha.getFullYear();
+        // Construir la cadena de fecha formateada
+        var fechaFormateada = diaSemana + ', ' + diaMes + ' de ' + mes + ' ' + anio;
+        return fechaFormateada;
+    };
+    EditModalComponent.prototype.getReservasEstado = function () {
+        var _this = this;
+        this.apiService.obtenerReservasEstados(function (data) {
+            // Lógica para manejar los datos exitosos
+            _this.opcionesTipoReserva = data;
+            // Aquí puedes asignar los datos a una propiedad de tu componente si es necesario
+        }, function () {
+            // Lógica para manejar errores
+            console.log('Error al obtener reservas estados');
+        });
+    };
+    EditModalComponent.prototype.putReservaEstado = function (id, nuevoEstado) {
+        this.apiService.editarReserva(id, nuevoEstado, function (response) {
+            // Maneja la respuesta exitosa aquí
+            console.log("Se hizo el put exitosamente");
+            console.log("Datos actualzados:", nuevoEstado);
+        }, function () {
+            // Maneja el error aquí
+        });
+    };
+    EditModalComponent.prototype.editarEstadoEnviar = function () {
+        this.editarEstado.estado = this.cambiarEstado();
+        console.log("id de reserva: ", this.infoReservas.id);
+        console.log("DATOS A enviar: ", this.editarEstado);
+        this.putReservaEstado(this.infoReservas.id, this.editarEstado);
+        this.cerrarModal();
+        this.recargarPagina();
+    };
+    EditModalComponent.prototype.recargarPagina = function () {
+        window.location.reload();
     };
     __decorate([
         core_1.Input()
