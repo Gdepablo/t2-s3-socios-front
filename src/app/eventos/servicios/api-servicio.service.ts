@@ -16,8 +16,9 @@ export class ApiServicioService {
   private urlSocios=this.base +'/socios?formato=basico';
 
   constructor(private http: HttpClient) { }
-  
+
   /* funciones generales */
+
   getProvincias(setter: (data: any) => void, errorHandler: (error: any) => void): void {
     this.http.get(this.urlProvincias).subscribe(
       (data) => { setter(data); },// Llama a la función "setter" para guardar los datos
@@ -235,5 +236,17 @@ export class ApiServicioService {
       }
     );
   }
-
+  putEventoEstado(id_evento:any, id_estado:any, successCallback: ()=> void, errorCallback: ()=> void){
+    let url = this.urlEventos + `/${id_evento}/${id_estado}`;
+    this.http.put(url,{}).subscribe(
+      response => {
+        console.log('Actualización exitosa:', response);
+        successCallback();
+      },
+      error => {
+        console.error('Error al actualizar:', error);
+        errorCallback();
+      }
+    );
+  }
 }

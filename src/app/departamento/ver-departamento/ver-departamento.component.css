@@ -91,6 +91,5 @@
     height: 150px;
     width: 150px;
     border-radius: 50%;
-    object-fit: cover;
-    background-color: #62a7b5;
+    object-fit: scale-down;
 }

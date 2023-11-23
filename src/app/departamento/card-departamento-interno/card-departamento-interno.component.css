@@ -62,8 +62,8 @@
 
 .image-logo-dep{
     height: 100px;
-    width: 100px;
-    object-fit: cover;
+    width: 250px;
+    object-fit: scale-down;
     border-radius: 50%;
 }
 

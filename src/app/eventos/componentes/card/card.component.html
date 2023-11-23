@@ -1,4 +1,4 @@
-<div *ngIf="infoEvento" class="container-card">
+<div *ngIf="infoEvento" class="container-card" [ngClass]="{'edit-success': exito,'edit-error':falla}">
     <img [src]="infoEvento.flyer.urlPublica" alt="imagen_evento" class="image-evento">
     <div class="container-description-event">
         <p class="text-tittle">{{infoEvento.nombre}}</p>
@@ -13,6 +13,7 @@
                 <p class="state-event" (click)="editarMiEstado()">{{infoEvento.estado}}</p>
                 <!--<i *ngIf="seCambioEstado()" class="material-icons custom-icon">save</i>  -->  
             </div>
+            
             <div *ngIf="nuevoEstado && seCambioEstado()" class="state-zone" [ngClass]="{'comenzado': nuevoEstado==='COMENZADO', 'sin-comenzar': nuevoEstado==='SIN COMENZAR', 'finalizado': nuevoEstado==='TERMINADO', 'suspendido':nuevoEstado==='SUSPENDIDO','cancelado':nuevoEstado==='CANCELADO'}">
                 <p class="state-event" (click)="editarMiEstado()">{{nuevoEstado}}</p>
                 <i class="material-icons custom-icon" (click)="editarEstadoEvento()">save</i>    
@@ -30,4 +31,5 @@
             <img src="assets/logos/edit.png" alt="logo_edit" class="icon-option" type="button" (click)="editar()">
         </div>
     </div>
+    
 </div>
