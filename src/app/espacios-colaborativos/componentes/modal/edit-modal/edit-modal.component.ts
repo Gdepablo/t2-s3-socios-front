@@ -119,9 +119,15 @@ export class EditModalComponent implements OnInit {
     console.log("DATOS A enviar: ",this.editarEstado);
     this.putReservaEstado(this.infoReservas.id,this.editarEstado);
     this.cerrarModal();
-    this.recargarPagina();
+    /* this.recargarPagina(); */
+    this.recargarConRetraso();
   }
   recargarPagina() {
     window.location.reload();
+  }
+  recargarConRetraso() {
+    setTimeout(() => {
+      this.recargarPagina();
+    }, 1500); // Espera de 2 segundos (2000 milisegundos) antes de recargar la página
   }
 }

@@ -94,10 +94,17 @@ var EditModalComponent = /** @class */ (function () {
         console.log("DATOS A enviar: ", this.editarEstado);
         this.putReservaEstado(this.infoReservas.id, this.editarEstado);
         this.cerrarModal();
-        this.recargarPagina();
+        /* this.recargarPagina(); */
+        this.recargarConRetraso();
     };
     EditModalComponent.prototype.recargarPagina = function () {
         window.location.reload();
+    };
+    EditModalComponent.prototype.recargarConRetraso = function () {
+        var _this = this;
+        setTimeout(function () {
+            _this.recargarPagina();
+        }, 1500); // Espera de 2 segundos (2000 milisegundos) antes de recargar la página
     };
     __decorate([
         core_1.Input()
