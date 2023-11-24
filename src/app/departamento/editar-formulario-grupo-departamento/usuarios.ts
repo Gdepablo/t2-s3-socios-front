@@ -16,7 +16,7 @@ export interface atributosGrupo {
 export const grupo: atributosGrupo = {
     id: 0,
     name: "Departamento Tecnico",
-    description:"descripcion del departamento tecnico",
+    description:"desco tecnico",
     usuarios: [
         { id: 1, rol: "Presidente" ,nombre:"asdsad"},
         { id: 2, rol: "Vicepresidente",nombre:"alexander" },

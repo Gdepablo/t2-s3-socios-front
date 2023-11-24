@@ -69,7 +69,7 @@
                                     
                                     <span><strong>Rol Asignado: </strong>{{autoridad.rol.rol}} </span>
                                     <div>
-                                        <span class="material-icons" type="button" (click)="filtrarAutoridad(autoridad.usuario.id)" >cancel</span>  
+                                        <span class="material-icons" type="button" (click)="eliminarAutoridad(autoridad.id)" >cancel</span>  
                                     </div>
                                 </div>
                             </li>
@@ -110,7 +110,7 @@
                                     <span><strong>Usuario: </strong>{{usuario.nombre}}</span>
                                     <!--<span><strong>Rol Asignado: </strong></span>-->
                                     <div>
-                                        <span class="material-icons" type="button" (click)="filtrarUsuario(usuario.id)">cancel</span>
+                                        <span class="material-icons" type="button" (click)="eliminarUsuario(usuario.id)">cancel</span>
                                     </div>
                                 </div>
                             </li>

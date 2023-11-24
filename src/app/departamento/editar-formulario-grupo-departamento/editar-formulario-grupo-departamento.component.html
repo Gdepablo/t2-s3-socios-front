@@ -28,17 +28,18 @@
     </div>
      <!--Caja 3 --> 
     <div class="font-Monserrat box3">
-        <h2>Datos de usuario</h2>
+        <h2>Autoridades</h2>
         <br>
         <br>
-        <div class="users-add-dep">
+        <div *ngIf="autoridades.length !== 0" class="users-add-dep">
             <ul>
-                <li *ngFor="let usuario of listarUsuarios()">
+                <li *ngFor="let autoridad of autoridades; let i = index">
                     <div class="row-li-users">
-                        <span><strong>Usuario: </strong>{{usuario.nombre}}</span>
-                        <span><strong>Rol Asignado: </strong>{{usuario.rol}}</span>
-                        <div class="boton">
-                            <span class="material-icons" type="button"  (click)=eliminarUsuarioCargado(usuario.nombre)>cancel</span>
+                        <span><strong>Nombre: </strong>{{autoridad.usuario.nombre}} </span>
+                        
+                        <span><strong>Rol Asignado: </strong>{{autoridad.rol.rol}} </span>
+                        <div>
+                            <span class="material-icons" type="button" (click)="eliminarAutoridad(autoridad.id)" >cancel</span>  
                         </div>
                     </div>
                 </li>
@@ -64,7 +65,7 @@
     <div class="font-monserrat box4">
         <div class="btn box4-hijo">
             <img src="../../../assets/logos/icono-nuevo.png" class="icono"/>
-            <button type="button" class="btn-nuevo"  (click)="agregarUsuario()">Agregar nuevo usuario</button>
+            <button type="button" class="btn-nuevo"  (click)="agregarAutoridad()">Agregar nuevo usuario</button>
         </div>
     </div>
     <!--Caja 5-->

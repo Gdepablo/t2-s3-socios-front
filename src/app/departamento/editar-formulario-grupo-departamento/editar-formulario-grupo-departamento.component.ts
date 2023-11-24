@@ -15,7 +15,7 @@ import { ActivatedRoute } from '@angular/router';
   export interface FormularioEnviar{
     nombreDeDepartamento:string;
     descripcion:string;
-    autoridades:Array<Autoridades>;
+    //autoridades:Array<Autoridades>;
   }
  
 
@@ -33,22 +33,21 @@ import { ActivatedRoute } from '@angular/router';
     opcionesUsuarios:Array<Usuario>;//usuarios
     inputUsuario:Usuario;
     usuarioDefecto:Usuario = {id:0, nombre:"NINGUNO"};//usuarios 
-
+    
     inputGrupoNombre:string;
     inputGrupoDescripcion:string;
-    listarGrupoUsuarios: Array<any>;
-    inputUsuarioNombre:string;
-    
+
+    autoridades:any[];
     formularioEnviarDefecto:FormularioEnviar={
       nombreDeDepartamento:"",
       descripcion:"",
-      autoridades:[]
+      //autoridades:[]
     }
   
     formularioEnviar:FormularioEnviar={
       nombreDeDepartamento:this.formularioEnviarDefecto.nombreDeDepartamento,
       descripcion: this.formularioEnviarDefecto.descripcion,
-      autoridades:[]
+      //autoridades:[]
     }
     
     grupoInformacion: any
@@ -64,9 +63,8 @@ import { ActivatedRoute } from '@angular/router';
 
       this.inputGrupoNombre=grupo.name;
       this.inputGrupoDescripcion=grupo.description;
-      this.listarGrupoUsuarios=grupo.usuarios;
-      this.inputUsuarioNombre="";
-      console.log("Listar Usuario: ",this.listarGrupoUsuarios);
+
+      this.autoridades = [];
     }
 
 
@@ -75,7 +73,7 @@ import { ActivatedRoute } from '@angular/router';
       this.ObtenerRolesApi();
       this.ObtenerUsuariosApi();
       this.obtenerId();
-      const cantidadElementos = this.listarGrupoUsuarios.length;
+      //const cantidadElementos = this.listarGrupoUsuarios.length;
     }
 
     private obtenerId(){
@@ -91,7 +89,9 @@ import { ActivatedRoute } from '@angular/router';
       // Llamar a la función getRoles del servicio y obtener los datos
         this.ApiService.getGrupo(
           idHijo,
-          (data) => { this.grupoInformacion = data; console.log("Grupo: ",data); },// Maneja los datos exitosos
+          (data) => { this.grupoInformacion = data; 
+            this.setearAutoridades();
+            console.log("Grupo: ",data); },// Maneja los datos exitosos
           (error) => { console.error(error); }// Maneja el error (opcional)
         );
       
@@ -126,67 +126,96 @@ import { ActivatedRoute } from '@angular/router';
 
     //Funcion me permite  agregar los usuarios de grupo.autoridades a formularioEnviar.autoridades 
     //siguiendo los parametros de rolId y usuarioID
-    asignarRolesYUsuarios() {
-      this.formularioEnviar.autoridades = this.listarGrupoUsuarios.map(listarGrupoUsuarios => {
-        const rol = this.opcionesRol.find(opcion => opcion.rol === listarGrupoUsuarios .rol);
+    // asignarRolesYUsuarios() {
+    //   this.formularioEnviar.autoridades = this.listarGrupoUsuarios.map(listarGrupoUsuarios => {
+    //     const rol = this.opcionesRol.find(opcion => opcion.rol === listarGrupoUsuarios .rol);
   
-        if (rol) {
-          return {
-            rolId: rol.id,
-            usuarioId: listarGrupoUsuarios .id
-          };
-        } else {
-          return {
-            usuarioId: listarGrupoUsuarios .id,
-            rolId: 0
-          };
-        }
-      });
+    //     if (rol) {
+    //       return {
+    //         rolId: rol.id,
+    //         usuarioId: listarGrupoUsuarios .id
+    //       };
+    //     } else {
+    //       return {
+    //         usuarioId: listarGrupoUsuarios .id,
+    //         rolId: 0
+    //       };
+    //     }
+    //   });
+    // }
+
+    private setearAutoridades(){
+      let grupo_autoridades = this.grupoInformacion.autoridades;
+      this.autoridades = grupo_autoridades.map((autoridad: any) => (
+        {rol: {id: autoridad.rol.id, rol:autoridad.rol.rol}, usuario: {id: autoridad.usuario.id, nombre: autoridad.usuario.nombreCompleto}, id : autoridad.id}
+        )
+      );
     }
     
 
-    agregarUsuario(){
-      if(this.inputUsuario.id !== 0 ){
-        this.listarGrupoUsuarios.push({id:this.listarGrupoUsuarios.length+1 ,rol:this.inputUsuarioRol.rol,nombre:this.inputUsuario.nombre});
-        console.log("lISTA ROL :",this.inputUsuarioRol);
-        console.log("Usuarios Departamentos: ",this.listarGrupoUsuarios);
-        this.formularioEnviar.autoridades.push({rolId:this.inputUsuarioRol.id, usuarioId:this.inputUsuario.id});        
-        console.log("Autoridades a Enviar: ",this.formularioEnviar.autoridades);
-        this.resetearInputUsuario();
-      }
-      else{
-        alert("Usuario a agregar Invalido");
-      }
+    // agregarUsuario(){
+    //   if(this.inputUsuario.id !== 0 ){
+    //     this.listarGrupoUsuarios.push({id:this.listarGrupoUsuarios.length+1 ,rol:this.inputUsuarioRol.rol,nombre:this.inputUsuario.nombre});
+    //     console.log("lISTA ROL :",this.inputUsuarioRol);
+    //     console.log("Usuarios Departamentos: ",this.listarGrupoUsuarios);
+    //     this.formularioEnviar.autoridades.push({rolId:this.inputUsuarioRol.id, usuarioId:this.inputUsuario.id});        
+    //     console.log("Autoridades a Enviar: ",this.formularioEnviar.autoridades);
+    //     this.resetearInputUsuario();
+    //   }
+    //   else{
+    //     alert("Usuario a agregar Invalido");
+    //   }
       
+    // }
+
+    
+  public agregarAutoridad(){
+    if(this.inputUsuario.id !== 0 && this.inputUsuarioRol.id !== 0){
+      
+      this.ApiService.agregarAutoridadAGrupo(parseInt(this.parametro),this.inputUsuario.id, this.inputUsuarioRol.id).subscribe({
+        next: (v) => {
+          this.autoridades.push({usuario: this.inputUsuario, rol: this.inputUsuarioRol, id : v.id})
+          this.resetearInputUsuario();
+        }
+      });
     }
+  }
     
     resetearInputUsuario(){
       this.inputUsuario = this.usuarioDefecto;
       this.inputUsuarioRol=this.rolDefecto;
     }
-    eliminarUsuarioCargado(id:string){
-      this.listarGrupoUsuarios = this.listarGrupoUsuarios.filter( usuario => usuario.nombre !== id);
-      console.log("Se elimino el usuario: ", id);
-      console.log("Id del grupo: ");
-      console.log("Nombre del grupo: ",this.inputGrupoNombre);
-      console.log("Descripcion del grupo: ",this.inputGrupoDescripcion);
-      console.log("Usuarios: ",this.listarGrupoUsuarios);
-    }
+    // eliminarUsuarioCargado(id:string){
+    //   this.listarGrupoUsuarios = this.listarGrupoUsuarios.filter( usuario => usuario.nombre !== id);
+    //   console.log("Se elimino el usuario: ", id);
+    //   console.log("Id del grupo: ");
+    //   console.log("Nombre del grupo: ",this.inputGrupoNombre);
+    //   console.log("Descripcion del grupo: ",this.inputGrupoDescripcion);
+    //   console.log("Usuarios: ",this.listarGrupoUsuarios);
+    // }
+    
     editarUsuario(usuario: atributosUsuario) {
       console.log("Id del grupo: ");
       console.log("Nombre del grupo: ",this.inputGrupoNombre);
       console.log("Descripcion del grupo: ",this.inputGrupoDescripcion);
-      console.log("Usuarios: ",this.listarGrupoUsuarios);
     }
 
-    listarUsuarios(){
-      this.asignarRolesYUsuarios()
-      return this.listarGrupoUsuarios;
-    }
+    eliminarAutoridad(id:number){
+      this.ApiService.eliminarAutoridad(id).subscribe({
+        next: (v) => {
+          this.autoridades = this.autoridades.filter( autoridad => autoridad.id !== id);
+        }
+      });
+    }  
+
+    // listarUsuarios(){
+    //   this.asignarRolesYUsuarios()
+    //   return this.listarGrupoUsuarios;
+    // }
     enviarGrupo(){
       console.log("DATOS PARA ENVIAR ");
-      this.formularioEnviar.nombreDeDepartamento=this.inputGrupoNombre;
-      this.formularioEnviar.descripcion=this.inputGrupoDescripcion;
+      this.formularioEnviar.nombreDeDepartamento=this.grupoInformacion.nombreDeDepartamento;
+      this.formularioEnviar.descripcion=this.grupoInformacion.descripcion;
       console.log(this.formularioEnviar);
       this.editarGrupo(1,this.formularioEnviar)
     }

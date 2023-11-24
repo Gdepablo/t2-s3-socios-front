@@ -95,6 +95,7 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
   public agregarUsuario(){
     if(this.selectedUser.id !== 0){
       this.usuariosAsociados.push(this.selectedUser);
+      this.api.agregarUsuarioASubdepartamento(parseInt(this.parametro),this.selectedUser.id).subscribe();
       this.selectedUser = this.usuarioDefecto;
     }
   }
@@ -103,15 +104,36 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
     this.usuariosAsociados = this.usuariosAsociados.filter( user => user.id !== id);
   }
 
+  eliminarUsuario(id:number){
+    this.api.eliminarUsuarioASubdepartamento(parseInt(this.parametro), id).subscribe({
+      next: (v) => {
+        this.usuariosAsociados = this.usuariosAsociados.filter( user => user.id !== id);
+      }
+    });
+  }
+
   public agregarAutoridad(){
     if(this.selectedAutoridadRol.id !== 0 && this.selectedAutoridadUser.id !== 0){
-      this.autoridades.push({usuario: this.selectedAutoridadUser, rol: this.selectedAutoridadRol});
-      this.selectedAutoridadRol = this.rolDefecto;
-      this.selectedAutoridadUser = this.usuarioDefecto;
+      
+      this.api.agregarAutoridadASubdepartamento(parseInt(this.parametro),this.selectedAutoridadUser.id, this.selectedAutoridadRol.id).subscribe({
+        next: (v) => {
+          this.autoridades.push({usuario: this.selectedAutoridadUser, rol: this.selectedAutoridadRol, id : v.id})
+          this.selectedAutoridadRol = this.rolDefecto;
+          this.selectedAutoridadUser = this.usuarioDefecto;
+        }
+      });
     }
   }
   filtrarAutoridad(id:number){
     this.autoridades = this.autoridades.filter( autoridad => autoridad.usuario.id !== id);
+  }
+
+  eliminarAutoridad(id:number){
+    this.api.eliminarAutoridad(id).subscribe({
+      next: (v) => {
+        this.autoridades = this.autoridades.filter( autoridad => autoridad.id !== id);
+      }
+    });
   }
 
 
@@ -134,8 +156,8 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
   
   private setearAutoridades(){
     let dep_auto = this.subDepartamento.autoridades;
-    this. autoridades = dep_auto.map((autoridad: any) => (
-      {rol: {id: autoridad.rol.id, rol:autoridad.rol.rol}, usuario: {id: autoridad.usuario.id, nombre: autoridad.usuario.nombre}}
+    this.autoridades = dep_auto.map((autoridad: any) => (
+      {rol: {id: autoridad.rol.id, rol:autoridad.rol.rol}, usuario: {id: autoridad.usuario.id, nombre: autoridad.usuario.nombreCompleto}, id : autoridad.id}
       )
     );
   }
@@ -149,30 +171,32 @@ export class FormularioDepartamentoEditarComponent implements OnInit{
     
     }
   private setearUsuarioAsignados(){
-    let usuarios = this.subDepartamento.usuariosAsignados;
+    let usuarios = this.subDepartamento.usuariosAsociados;
     this.usuariosAsociados = usuarios.map((user: any) => ({
-      id: user.id, nombre: user.nombre
+      id: user.id, nombre: user.nombreCompleto
     }));
+    
   }
 
   public editarDepartamento(){
     
     const formulario = {
-      icono: this.subDepartamento.icono,
+      //icono: this.subDepartamento.icono,
       nombreDeDepartamento: this.subDepartamento.nombreDeDepartamento,
       descripcion: this.subDepartamento.descripcion,
-      autoridades: this.autoridades.map(autoridad => ({rolId: autoridad.rol.id, usuarioId: autoridad.usuario.id})),
-      usuariosAsociados: this.usuariosAsociados.map(user => user.id)
+      //autoridades: this.autoridades.map(autoridad => ({rolId: autoridad.rol.id, usuarioId: autoridad.usuario.id})),
+      //usuariosAsociados: this.usuariosAsociados.map(user => user.id)
     }
     console.log(formulario);
     this.api.editarDepartamento(parseInt(this.parametro), formulario,
     (data) => { 
       let id = data.id;
-      
-      const formData = new FormData();
-      formData.append('icono', this.selectedImage);
-      this.api.agregarIcono(id, formData );
-      console.log(data); 
+      if(this.selectedImage !== null ){
+        const formData = new FormData();
+        formData.append('icono', this.selectedImage);
+        this.api.agregarIcono(id, formData );
+        console.log(data);
+      } 
       this.redirecionar("/departamentos/ver-departamento/" + this.parametro)},
     (error) => { console.error(error); }
     );

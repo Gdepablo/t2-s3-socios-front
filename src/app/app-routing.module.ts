@@ -62,6 +62,7 @@ const routes: Routes = [
     {path:"", component:EspaciosColaborativosComponent},
     {path:"reservacion-espacio", component:FormularioReservacionComponent},
     {path:"reservacion", component: VerMiReservacionComponent}
+    //TODO agregar ruta historial de uso de espacios
   ]},
   { path: "**", component: PageNotFoundComponent }, // Not found
 ];
