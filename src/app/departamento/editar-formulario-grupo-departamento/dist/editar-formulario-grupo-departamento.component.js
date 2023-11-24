@@ -10,7 +10,8 @@ exports.EditarFormularioGrupoDepartamentoComponent = void 0;
 var core_1 = require("@angular/core");
 var usuarios_1 = require("./usuarios");
 var EditarFormularioGrupoDepartamentoComponent = /** @class */ (function () {
-    function EditarFormularioGrupoDepartamentoComponent(apiService, ApiService, route) {
+    function EditarFormularioGrupoDepartamentoComponent(router, apiService, ApiService, route) {
+        this.router = router;
         this.apiService = apiService;
         this.ApiService = ApiService;
         this.route = route;
@@ -31,13 +32,46 @@ var EditarFormularioGrupoDepartamentoComponent = /** @class */ (function () {
         this.inputUsuarioRol = this.opcionesRol[0];
         this.opcionesUsuarios = [];
         this.inputUsuario = this.opcionesUsuarios[0];
+        this.idGrupo = 0;
         this.grupoInformacion = null;
         this.inputGrupoNombre = usuarios_1.grupo.name;
         this.inputGrupoDescripcion = usuarios_1.grupo.description;
         this.listarGrupoUsuarios = usuarios_1.grupo.usuarios;
         this.inputUsuarioNombre = "";
         console.log("Listar Usuario: ", this.listarGrupoUsuarios);
+        this.autoridadesTotal = [];
+        console.log("Grupo Informacion: ", this.grupoInformacion);
     }
+    EditarFormularioGrupoDepartamentoComponent.prototype.transformarArregloApi = function (info) {
+        // La lógica de transformación va aquí
+        var i = 0;
+        var autoridades = [];
+        info.forEach(function (objeto) {
+            console.log("objeto: ", objeto);
+            // Asegúrate de que autoridadesTotal[i] sea un objeto antes de asignarle propiedades
+            autoridades[i] = autoridades[i] || {};
+            autoridades[i].rolId = objeto.idRol;
+            autoridades[i].usuarioId = objeto.idUsuario;
+            i++;
+        });
+        return autoridades;
+    };
+    EditarFormularioGrupoDepartamentoComponent.prototype.transformarArreglo = function (info) {
+        // La lógica de transformación va aquí
+        var i = 0;
+        var autoridadesTotal = [];
+        info.forEach(function (objeto) {
+            console.log("objeto: ", objeto);
+            // Asegúrate de que autoridadesTotal[i] sea un objeto antes de asignarle propiedades
+            autoridadesTotal[i] = autoridadesTotal[i] || {};
+            autoridadesTotal[i].idUsuario = objeto.usuario.id;
+            autoridadesTotal[i].usuario = objeto.usuario.nombreCompleto;
+            autoridadesTotal[i].idRol = objeto.rol.id;
+            autoridadesTotal[i].rol = objeto.rol.rol;
+            i++;
+        });
+        return autoridadesTotal;
+    };
     //Llamado a las Apis
     EditarFormularioGrupoDepartamentoComponent.prototype.ngOnInit = function () {
         this.ObtenerRolesApi();
@@ -57,7 +91,13 @@ var EditarFormularioGrupoDepartamentoComponent = /** @class */ (function () {
     EditarFormularioGrupoDepartamentoComponent.prototype.ObtenerGrupo = function (idHijo) {
         var _this = this;
         // Llamar a la función getRoles del servicio y obtener los datos
-        this.ApiService.getGrupo(idHijo, function (data) { _this.grupoInformacion = data; console.log("Grupo: ", data); }, // Maneja los datos exitosos
+        this.ApiService.getGrupo(idHijo, function (data) {
+            _this.grupoInformacion = data;
+            console.log("Grupo(id:", idHijo, "):  ", data);
+            _this.autoridadesTotal = _this.transformarArreglo(data.autoridades);
+            _this.idGrupo = data.id;
+            console.log("Transformado: ", _this.autoridadesTotal);
+        }, // Maneja los datos exitosos
         function (error) { console.error(error); } // Maneja el error (opcional)
         );
     };
@@ -105,11 +145,8 @@ var EditarFormularioGrupoDepartamentoComponent = /** @class */ (function () {
     };
     EditarFormularioGrupoDepartamentoComponent.prototype.agregarUsuario = function () {
         if (this.inputUsuario.id !== 0) {
-            this.listarGrupoUsuarios.push({ id: this.listarGrupoUsuarios.length + 1, rol: this.inputUsuarioRol.rol, nombre: this.inputUsuario.nombre });
-            console.log("lISTA ROL :", this.inputUsuarioRol);
-            console.log("Usuarios Departamentos: ", this.listarGrupoUsuarios);
-            this.formularioEnviar.autoridades.push({ rolId: this.inputUsuarioRol.id, usuarioId: this.inputUsuario.id });
-            console.log("Autoridades a Enviar: ", this.formularioEnviar.autoridades);
+            this.autoridadesTotal.push({ idUsuario: this.inputUsuario.id, usuario: this.inputUsuario.nombre, idRol: this.inputUsuarioRol.id, rol: this.inputUsuarioRol.rol });
+            console.log("Agregar Usuario: ", this.autoridadesTotal);
             this.resetearInputUsuario();
         }
         else {
@@ -121,12 +158,12 @@ var EditarFormularioGrupoDepartamentoComponent = /** @class */ (function () {
         this.inputUsuarioRol = this.rolDefecto;
     };
     EditarFormularioGrupoDepartamentoComponent.prototype.eliminarUsuarioCargado = function (id) {
-        this.listarGrupoUsuarios = this.listarGrupoUsuarios.filter(function (usuario) { return usuario.nombre !== id; });
+        this.autoridadesTotal = this.autoridadesTotal.filter(function (usuario) { return usuario.usuario !== id; });
         console.log("Se elimino el usuario: ", id);
         console.log("Id del grupo: ");
         console.log("Nombre del grupo: ", this.inputGrupoNombre);
         console.log("Descripcion del grupo: ", this.inputGrupoDescripcion);
-        console.log("Usuarios: ", this.listarGrupoUsuarios);
+        console.log("Usuarios: ", this.autoridadesTotal);
     };
     EditarFormularioGrupoDepartamentoComponent.prototype.editarUsuario = function (usuario) {
         console.log("Id del grupo: ");
@@ -139,11 +176,15 @@ var EditarFormularioGrupoDepartamentoComponent = /** @class */ (function () {
         return this.listarGrupoUsuarios;
     };
     EditarFormularioGrupoDepartamentoComponent.prototype.enviarGrupo = function () {
-        console.log("DATOS PARA ENVIAR ");
         this.formularioEnviar.nombreDeDepartamento = this.inputGrupoNombre;
         this.formularioEnviar.descripcion = this.inputGrupoDescripcion;
+        this.formularioEnviar.autoridades = this.transformarArregloApi(this.autoridadesTotal);
+        console.log("DATOS PARA ENVIAR ");
+        console.log("ID GRUPO :", this.idGrupo);
         console.log(this.formularioEnviar);
-        this.editarGrupo(1, this.formularioEnviar);
+        this.editarGrupo(this.idGrupo, this.formularioEnviar);
+        console.log("TOTALES AUTORIDADES", this.formularioEnviar.autoridades);
+        this.router.navigate(['/departamentos']);
     };
     EditarFormularioGrupoDepartamentoComponent.prototype.editarGrupo = function (id, data) {
         this.ApiService.editarGrupo(id, data, this.successCallback, this.errorCallback);

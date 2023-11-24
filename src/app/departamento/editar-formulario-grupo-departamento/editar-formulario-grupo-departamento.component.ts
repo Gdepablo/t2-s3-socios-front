@@ -1,4 +1,4 @@
-  import { Component } from '@angular/core';
+import { Component } from '@angular/core';
   import { grupo, atributosGrupo, atributosUsuario } from './usuarios'; 
   import { NgModule } from '@angular/core';
   import { FormsModule } from '@angular/forms';
@@ -6,6 +6,7 @@
   import { APIService } from '../ServiciosApi/services-api.service';
   import { ApiService } from '../ServiciosApi/api.service';
 import { getgroups } from 'process';
+import { Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
 
   export interface Rol{ id:number; rol:string;} 
@@ -17,8 +18,13 @@ import { ActivatedRoute } from '@angular/router';
     descripcion:string;
     autoridades:Array<Autoridades>;
   }
- 
-
+  export interface AutoridadesTotal{
+    idUsuario:number;
+    usuario:string;
+    idRol:number;
+    rol:string;
+  }
+  
   @Component({
     selector: 'app-editar-formulario-grupo-departamento',
     templateUrl: './editar-formulario-grupo-departamento.component.html',
@@ -26,9 +32,12 @@ import { ActivatedRoute } from '@angular/router';
   })
   export class EditarFormularioGrupoDepartamentoComponent  implements OnInit{
     inputUsuarioRol:Rol;
+    idGrupo:number;
     opcionesRol:Array<Rol>;//rol
     rolDefecto:Rol = {id:0, rol:"Seleccione el Rol"};
     parametro: string = "";
+
+    autoridadesTotal:Array<AutoridadesTotal>;// arreglo donde se guardaran las autoridades traidas y luego crear la logica para insertar o elminar 
 
     opcionesUsuarios:Array<Usuario>;//usuarios
     inputUsuario:Usuario;
@@ -53,13 +62,13 @@ import { ActivatedRoute } from '@angular/router';
     
     grupoInformacion: any
 
-    constructor(private apiService: APIService, private ApiService:ApiService, private route: ActivatedRoute ){
+    constructor(private router: Router, private apiService: APIService, private ApiService:ApiService, private route: ActivatedRoute ){
       this.opcionesRol = [];
       this.inputUsuarioRol = this.opcionesRol[0];
 
       this.opcionesUsuarios = [];
       this.inputUsuario = this.opcionesUsuarios[0];
-
+      this.idGrupo=0;
       this.grupoInformacion = null;
 
       this.inputGrupoNombre=grupo.name;
@@ -67,9 +76,53 @@ import { ActivatedRoute } from '@angular/router';
       this.listarGrupoUsuarios=grupo.usuarios;
       this.inputUsuarioNombre="";
       console.log("Listar Usuario: ",this.listarGrupoUsuarios);
+      this.autoridadesTotal=[];
+      console.log("Grupo Informacion: ",this.grupoInformacion);
+    }
+    
+    transformarArregloApi(info: any): Autoridades[] {
+      // La lógica de transformación va aquí
+    
+      let i = 0;
+      const autoridades: Autoridades[] = [];
+      
+      info.forEach((objeto: any) => {
+        console.log("objeto: ", objeto);
+        
+        // Asegúrate de que autoridadesTotal[i] sea un objeto antes de asignarle propiedades
+        autoridades[i] = autoridades[i] || {};
+        autoridades[i].rolId = objeto.idRol;
+        autoridades[i].usuarioId = objeto.idUsuario;
+        i++;
+      });
+    
+      return autoridades;
     }
 
 
+
+    transformarArreglo(info: any): AutoridadesTotal[] {
+      // La lógica de transformación va aquí
+    
+      let i = 0;
+      const autoridadesTotal: AutoridadesTotal[] = [];
+      
+      info.forEach((objeto: any) => {
+        console.log("objeto: ", objeto);
+        
+        // Asegúrate de que autoridadesTotal[i] sea un objeto antes de asignarle propiedades
+        autoridadesTotal[i] = autoridadesTotal[i] || {};
+    
+        autoridadesTotal[i].idUsuario = objeto.usuario.id;
+        autoridadesTotal[i].usuario = objeto.usuario.nombreCompleto;
+        autoridadesTotal[i].idRol = objeto.rol.id;
+        autoridadesTotal[i].rol = objeto.rol.rol;
+    
+        i++;
+      });
+    
+      return autoridadesTotal;
+    }
     //Llamado a las Apis
     ngOnInit(): void {
       this.ObtenerRolesApi();
@@ -91,10 +144,16 @@ import { ActivatedRoute } from '@angular/router';
       // Llamar a la función getRoles del servicio y obtener los datos
         this.ApiService.getGrupo(
           idHijo,
-          (data) => { this.grupoInformacion = data; console.log("Grupo: ",data); },// Maneja los datos exitosos
+          (data) => {
+            this.grupoInformacion = data;
+            console.log("Grupo(id:",idHijo,"):  ",data); 
+            this.autoridadesTotal=this.transformarArreglo(data.autoridades);
+            this.idGrupo=data.id;
+            console.log("Transformado: ",this.autoridadesTotal);
+          
+          },// Maneja los datos exitosos
           (error) => { console.error(error); }// Maneja el error (opcional)
         );
-      
     }
     private ObtenerRolesApi(){
       // Llamar a la función getRoles del servicio y obtener los datos
@@ -147,11 +206,8 @@ import { ActivatedRoute } from '@angular/router';
 
     agregarUsuario(){
       if(this.inputUsuario.id !== 0 ){
-        this.listarGrupoUsuarios.push({id:this.listarGrupoUsuarios.length+1 ,rol:this.inputUsuarioRol.rol,nombre:this.inputUsuario.nombre});
-        console.log("lISTA ROL :",this.inputUsuarioRol);
-        console.log("Usuarios Departamentos: ",this.listarGrupoUsuarios);
-        this.formularioEnviar.autoridades.push({rolId:this.inputUsuarioRol.id, usuarioId:this.inputUsuario.id});        
-        console.log("Autoridades a Enviar: ",this.formularioEnviar.autoridades);
+        this.autoridadesTotal.push({idUsuario:this.inputUsuario.id,usuario:this.inputUsuario.nombre,idRol:this.inputUsuarioRol.id,rol:this.inputUsuarioRol.rol});
+        console.log("Agregar Usuario: ", this.autoridadesTotal);
         this.resetearInputUsuario();
       }
       else{
@@ -165,12 +221,12 @@ import { ActivatedRoute } from '@angular/router';
       this.inputUsuarioRol=this.rolDefecto;
     }
     eliminarUsuarioCargado(id:string){
-      this.listarGrupoUsuarios = this.listarGrupoUsuarios.filter( usuario => usuario.nombre !== id);
+      this.autoridadesTotal = this.autoridadesTotal.filter( usuario => usuario.usuario!== id);
       console.log("Se elimino el usuario: ", id);
       console.log("Id del grupo: ");
       console.log("Nombre del grupo: ",this.inputGrupoNombre);
       console.log("Descripcion del grupo: ",this.inputGrupoDescripcion);
-      console.log("Usuarios: ",this.listarGrupoUsuarios);
+      console.log("Usuarios: ",this.autoridadesTotal);
     }
     editarUsuario(usuario: atributosUsuario) {
       console.log("Id del grupo: ");
@@ -179,16 +235,22 @@ import { ActivatedRoute } from '@angular/router';
       console.log("Usuarios: ",this.listarGrupoUsuarios);
     }
 
+   
+
     listarUsuarios(){
       this.asignarRolesYUsuarios()
       return this.listarGrupoUsuarios;
     }
     enviarGrupo(){
-      console.log("DATOS PARA ENVIAR ");
       this.formularioEnviar.nombreDeDepartamento=this.inputGrupoNombre;
       this.formularioEnviar.descripcion=this.inputGrupoDescripcion;
+      this.formularioEnviar.autoridades=this.transformarArregloApi(this.autoridadesTotal);
+      console.log("DATOS PARA ENVIAR ");
+      console.log("ID GRUPO :",this.idGrupo);
       console.log(this.formularioEnviar);
-      this.editarGrupo(1,this.formularioEnviar)
+      this.editarGrupo(this.idGrupo,this.formularioEnviar);
+      console.log("TOTALES AUTORIDADES",this.formularioEnviar.autoridades);
+      this.router.navigate(['/departamentos']);
     }
 
     editarGrupo(id: number, data: any) {
