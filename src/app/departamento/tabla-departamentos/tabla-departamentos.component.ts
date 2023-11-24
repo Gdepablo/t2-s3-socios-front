@@ -32,7 +32,8 @@ export class TablaDepartamentosComponent implements OnInit{
 
   private ObtenerGruposDepartamentos(){
     this.api.getDepartamentos(
-      (data) => { this.gruposDep = data; this.modificarDepartamentos();},// Maneja los datos exitosos
+      (data) => { this.gruposDep = data; this.modificarDepartamentos(); console.log('data: ', data);
+      },// Maneja los datos exitosos
       (error) => { console.error(error); }// Maneja el error (opcional)
     );
   

@@ -21,7 +21,7 @@ export class VerDepartamentoComponent implements OnInit {
   traerInfo(id:number){
     this.api.getMicroDepartamento(
       id,
-      (data) => { this.info= data; console.log(data); },// Maneja los datos exitosos
+      (data) => { this.info= data; console.log('data: ',data); },// Maneja los datos exitosos
       (error) => { console.error(error); this.noExiste = true; this.info = null;}// Maneja el error (opcional)
     );
   }
@@ -34,6 +34,6 @@ export class VerDepartamentoComponent implements OnInit {
     this.traerInfo(parseInt(this.parametro));
   }
   getImagen(){
-    return this.urlApi + this.info.icono;
+    return this.info.icono.urlPublica;
   }
 }
