@@ -1,9 +1,15 @@
+<div class="relative overflow-x-auto max-w-[1126px] mx-auto">
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="#">Home</a></li>
+  <li class="breadcrumb-item"><a href="/gestion-de-socios">Gestion de socios</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{formData.get('id').value? "Editar" : "Agregar"}} socio</li>
+  </ol>
+</nav>
 <div
-  class="flex w-full max-w-[1126px] mx-auto bg-ligth-blue text-dark-blue font-Monserrat text-2xl pl-2 py-6"
+  class="flex w-full max-w-[1126px] mx-auto bg-ligth-blue text-dark-blue font-Monserrat text-2xl pl-4 py-6"
 >
-  <h1 class="font-medium">Gestion de socios</h1>
-  <h1 class="font-medium px-2">|</h1>
-  <h1 class="font-extrabold">Agregar socio</h1>
+  <h1 class="font-extrabold">Gestion de socios</h1>
 </div>
 
 <section class="w-full max-w-[1126px] mx-auto py-4 px-4 xl:px-0">
@@ -14,7 +20,7 @@
     class="flex flex-col gap-8"
   >
     <span class="flex flex-row justify-between gap-4 lg:gap-8 font-Monserrat">
-      <span class="grow">
+      <!--<span class="grow">
         <h2
           class="text-xl text-center font-bold bg-dark-blue text-white py-2 px-2"
         >
@@ -68,9 +74,9 @@
                 name="tipo de Usuario"
                 formControlName="tipoDeUsuario"
               >
-                <!-- el name entiendo que es innecesario a menos que cambies algo del mat select en otro lado-->
-                <!-- NO USAR ngModel si estas usando formControl PORQUE ROMPE-->
-                <!-- esto es la propiedad del array (el .nombre). Usar esas, no las del JSON-->
+                el name entiendo que es innecesario a menos que cambies algo del mat select en otro lado
+                NO USAR ngModel si estas usando formControl PORQUE ROMPE
+                esto es la propiedad del array (el .nombre). Usar esas, no las del JSON
                 <mat-option
                   *ngFor="let tipo of tipoDeUsuariosArray"
                   [value]="tipo"
@@ -84,7 +90,7 @@
             </mat-form-field>
           </div>
         </span>
-      </span>
+      </span>-->
       <div class="grow">
         <h2
           class="text-xl text-center font-bold bg-dark-blue text-white py-2 px-2"
@@ -93,7 +99,7 @@
         </h2>
         <span class="flex flex-col">
           <div class="form-field">
-            <mat-form-field class="w-full">
+            <mat-form-field class="w-full copal-field">
               <mat-label>Nombre de la empresa</mat-label>
               <input
                 matInput
@@ -103,6 +109,7 @@
                 formControlName="nombreEmpresa"
                 maxlength="50"
                 minlength="3"
+                class="copal-input"
               />
               <mat-icon matSuffix class="text-dark-blue">business</mat-icon>
               <!-- borrar / cambiar por un icono-->
@@ -204,7 +211,7 @@
         <div class="form-field">
           <mat-form-field class="w-full">
             <mat-label>Tipo de Socio</mat-label>
-            <mat-select name="tipoDeSocio" formControlName="tipoDeSocio">
+            <mat-select name="tipoDeSocio" formControlName="tipoDeSocio" >
               <mat-option
                 *ngFor="let tipo of tipoDeSociosArray"
                 [value]="tipo"
@@ -296,7 +303,7 @@
             <mat-label class="w-full">Piso</mat-label>
             <input
               matInput
-              required
+              
               autocomplete="on"
               formControlName="piso"
               type="number"
@@ -338,6 +345,7 @@
               name="Provincia"
               formControlName='provincia'
               id='provincia'
+              (selectionChange)="obtenerLocalidades($event.value.id)"
             >
               <mat-option
                 *ngFor="let provincia of provinciasArray"
@@ -359,7 +367,27 @@
             <mat-icon>attach_file</mat-icon>
             </button>
             </div> -->
-          <mat-form-field class="w-full">
+          <mat-form-field class="w-full" name="localidad">
+            <mat-label for="Localidad">Localidad</mat-label>
+            <!--ES POR ACÁ, ES CON EL [(VALUE)] PARA EL TWO WAY BINDING-->
+            <mat-select
+            
+              name="Localidad"
+              formControlName='localidad'
+              id='localidad'
+            >
+              <mat-option
+                *ngFor="let localidad of localidadesArray"
+                [value]="localidad"
+                >{{ localidad.nombre }}</mat-option
+              >
+            </mat-select>
+            <!--<mat-error class="text-xs"
+                    *ngIf="formData.get('localidad').touched && formData.get('localidad').hasError('required')">
+              Debe completar el campo localidad.
+            </mat-error>-->
+          </mat-form-field>
+          <!--<mat-form-field class="w-full">
             <mat-label>Logo URL</mat-label>
             <input
               matInput
@@ -375,7 +403,12 @@
                     *ngIf="formData.get('urlLogo').touched && formData.get('urlLogo').hasError('required')">
               Debe completar el campo logo.
             </mat-error>
-          </mat-form-field> 
+          </mat-form-field>-->
+          <button type="button" mat-raised-button (click)="fileInput.click()">Seleccione una imagen</button>
+          <input hidden (change)="onFileSelected($event)" #fileInput type="file" id="file" accept=".png, .jpeg, .jpg">
+          <span class="file-name px-2">{{imagenAEnviar?.name}}</span>
+          <span >{{formData.get('urlLogo').value}}</span>
+          
         </div>
       </div>
     </span>
@@ -393,3 +426,4 @@
     </button>
   </form>
 </section>
+</div>

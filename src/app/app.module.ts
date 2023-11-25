@@ -40,12 +40,19 @@ import { CrearEventov1Component } from './eventos/vistas/crear-eventov1/crear-ev
 import { EspaciosColaborativosComponent } from './espacios-colaborativos/espacios-colaborativos.component';
 import { FormularioReservacionComponent } from './espacios-colaborativos/vistas/formulario-reservacion/formulario-reservacion.component';
 import { VerMiReservacionComponent } from './espacios-colaborativos/vistas/ver-mi-reservacion/ver-mi-reservacion.component';
-import { HistorialEspaciosComponent } from './espacios-colaborativos/vistas/historial-espacios/historial-espacios.component';
-
+import {MatToolbarModule} from '@angular/material/toolbar';
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {MatInputModule} from '@angular/material/input';
+import {MatSelectModule} from '@angular/material/select';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import { CardReservasComponent } from './espacios-colaborativos/componentes/card/card-reservas/card-reservas.component';
+import { ViewModalComponent } from './espacios-colaborativos/componentes/modal/view-modal/view-modal.component';
+import { EditModalComponent } from './espacios-colaborativos/componentes/modal/edit-modal/edit-modal.component';
+import { DeleteModalComponent } from './espacios-colaborativos/componentes/modal/delete-modal/delete-modal.component';
 
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent, EventosComponent, CrearEventoComponent, VerEventoComponent, LoadingComponent, EditarEventoComponent, FiltroComponent, CardComponent, RegistarseFormularioEventoComponent, CrearEventov1Component, EspaciosColaborativosComponent, FormularioReservacionComponent, VerMiReservacionComponent, HistorialEspaciosComponent],
+  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent, EventosComponent, CrearEventoComponent, VerEventoComponent, LoadingComponent, EditarEventoComponent, FiltroComponent, CardComponent, RegistarseFormularioEventoComponent, CrearEventov1Component, EspaciosColaborativosComponent, FormularioReservacionComponent, VerMiReservacionComponent, CardReservasComponent, ViewModalComponent, EditModalComponent, DeleteModalComponent],
   imports: [
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
@@ -58,7 +65,13 @@ import { HistorialEspaciosComponent } from './espacios-colaborativos/vistas/hist
     dialogConfirmDeleteModuleModule,
     HttpClientModule,
     ReactiveFormsModule, 
-    FormsModule 
+    FormsModule,
+    MatToolbarModule,
+    MatSidenavModule,
+    MatFormFieldModule,
+    MatSelectModule, 
+    MatInputModule, 
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent],

@@ -21,3 +21,6 @@ body {
 .elemento_paginacion {
   @apply font-Monserrat text-dark-blue py-4 h-2 w-3 px-3;
 }
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

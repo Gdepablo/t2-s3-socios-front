@@ -33,12 +33,12 @@
         <br>
         <div class="users-add-dep">
             <ul>
-                <li *ngFor="let usuario of listarUsuarios()">
+                <li *ngFor="let usuario of autoridadesTotal">
                     <div class="row-li-users">
-                        <span><strong>Usuario: </strong>{{usuario.nombre}}</span>
+                        <span><strong>Usuario: </strong>{{usuario.usuario}}</span>
                         <span><strong>Rol Asignado: </strong>{{usuario.rol}}</span>
                         <div class="boton">
-                            <span class="material-icons" type="button"  (click)=eliminarUsuarioCargado(usuario.nombre)>cancel</span>
+                            <span class="material-icons" type="button"  (click)=eliminarUsuarioCargado(usuario.usuario)>cancel</span>
                         </div>
                     </div>
                 </li>
@@ -64,7 +64,7 @@
     <div class="font-monserrat box4">
         <div class="btn box4-hijo">
             <img src="../../../assets/logos/icono-nuevo.png" class="icono"/>
-            <button type="button" class="btn-nuevo"  (click)="agregarUsuario()">Agregar nuevo usuario</button>
+            <button type="button" class="btn-nuevo" href="'./departamentos" (click)="agregarUsuario()">Agregar nuevo usuario</button>
         </div>
     </div>
     <!--Caja 5-->

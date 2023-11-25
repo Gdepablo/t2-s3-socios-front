@@ -18,7 +18,6 @@ export class VerSocioComponent implements OnInit{
     //No llama a este emisor ver que esta fallando...
     this.socioService.notificarVistaSocio.subscribe((data: any) => {
       this.formData = data;
-      console.log(data.usuario.nombre)
     })
 
   }
