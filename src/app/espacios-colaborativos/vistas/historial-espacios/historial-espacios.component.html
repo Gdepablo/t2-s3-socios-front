@@ -15,7 +15,6 @@
 </div>
 
 <div class="relative overflow-x-auto max-w-[1126px] mx-auto mt-3">
-  <app-loading *ngIf="loadding"></app-loading>
   <p class="message-info" *ngIf="espacioActual===0">Seleccione un espacio..</p>
   <div *ngIf="!loadding">
   <div *ngFor="let info of InfoEspacios">
