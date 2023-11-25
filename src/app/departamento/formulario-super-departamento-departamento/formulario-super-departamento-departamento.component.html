@@ -1,74 +1,86 @@
-<div class="relative overflow-x-auto max-w-[1126px] mx-auto h-[750px]">
+<div class="relative max-w-[1126px] mx-auto">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb ml-2 mb-0">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item active"><a href="/departamentos">Gestion de departamentos</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Crear Grupo</li>
+        </ol>
+      </nav>
     <!--Caja 0 -->
     <div>
-      <div class="box">
         <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6 justify-center">
-          Gestion de Departamentos | Crear Grupo
+          Gestion de Departamentos
         </h1>
-      </div>
-    </div> 
-    <!--Caja 1 --> 
-    <div class="box1">
-        <a href="/departamentos"><button class="btn btn-back"> Regresar</button></a>
     </div>
-    <br>
-    <!--Caja 2 --> 
-    <div class="font-Monserrat box2">
-        <h2>Datos de grupo</h2>
-        <br>
-        <div class="box2-hijo">
-            <h3 class="font-Monserrat" >Nombre</h3>
-            <input class="caja-input" [(ngModel)]="inputGrupoNombre" [value]="inputGrupoNombre"/>
-        </div>    
-        <br>
-        <div class="box2-hijo">
-            <h3 class="font-Monserrat">Descripción</h3>
-            <input class="caja-input" [(ngModel)]="inputGrupoDescripcion" [value]="inputGrupoDescripcion"/>
+    <button type="button" class="btn btn-copal mt-3" onclick="retroceder()">Regresar</button>
+</div> 
+<div class="relative max-w-[1126px] mx-auto">
+    <p class="header-title mt-3">Datos de Grupo Departamento</p>
+
+    <div class="container-box mt-3">
+        <div class="row mb-3">
+            <!--Seleccion del espacio-->
+            <div class="col-12">
+                <div class="input-group custom-group mb-1">
+                    <label class="input-group-text custom-label">* Nombre: </label>
+                    <input type="text" class="form-control custom-input">                   
+                </div>
+                <div  class="alert alert-danger" role="alert">
+                    {{'Error'}}
+                </div>  
+            </div>
+        </div>
+        <div class="row mb-3">
+            <!--Seleccion del espacio-->
+            <div class="col-12">
+                <div class="input-group custom-group mb-1">
+                    <label class="input-group-text custom-label">* Descripción: </label>
+                    <input type="text" class="form-control custom-input">                   
+                </div>
+                <div  class="alert alert-danger" role="alert">
+                    {{'Error'}}
+                </div>  
+            </div>
         </div>
     </div>
-     <!--Caja 3 --> 
-    <div class="font-Monserrat box3">
-        <h2>Autoridades del Grupo</h2>
-        <br>
-        <br>
-        <div class="users-add-dep" *ngIf="usuariosDepartamento.length!==0">
-            <ul >
-                <li *ngFor="let usuario of listarUsuarios()">
-                    <div class="row-li-users">
-                        <span><strong>Usuario: </strong>{{usuario.usuario.nombre}}</span>
-                        <span><strong>Rol Asignado: </strong>{{usuario.rol.rol}}</span>
-                        <span class="material-icons" type="button" (click)="eliminarUsuarioCargado(usuario.usuario.id)">cancel</span>
-                    </div>
-                </li>
-            </ul>
-        </div>
-        <br>
-        <div class="box3-hijo">
-            <h3 class="font-Monserrat">Usuario</h3>
-            <select class="w3-select input-custom caja-input" name="user" [(ngModel)]="inputUsuario">
-                <option *ngFor="let usuario of opcionesUsuarios; let i=index" [ngValue]="usuario" class="custom-option">{{usuario.nombre}}</option>
-            </select>
-        </div>
-        <br>
-        <br>
-        <div class="box3-hijo">
-            <h3 class="font-Monserrat">Rol del usuario</h3>
-            <select class="w3-select input-custom caja-input" name="rol-user" [(ngModel)]="inputUsuarioRol">
-                <option *ngFor="let rol of opcionesRol; let i=index" [ngValue]="rol" class="custom-option">{{rol.rol}}</option>
-            </select> 
-        </div>   
-    </div>
-    <!--Caja 4-->
-    <div class="font-monserrat box4">
-        <div class="btn box4-hijo">
-            <img src="../../../assets/logos/icono-nuevo.png" class="icono"/>
-            <button type="button" class="btn-nuevo" (click)="agregarUsuario()">Agregar nueva autoridad</button>
+
+    <p class="header-title mt-3">Datos de las Autoridades</p>
+    <hr>
+    <div class="container-box mt-3">
+        <div class="row mb-3">
+            <div class="col-6">
+                <div class="input-group custom-group mb-1">
+                    <label class="input-group-text custom-label">* Usuario: </label>
+                    <select class="form-select custom-select">
+                        <option selected value="" disabled>Seleccione el departamento</option>
+                        <!--<option *ngFor="let op of opcionesDepartamentos" [value]="op.id">{{op.nombre}}</option>-->
+                    </select>                    
+                </div>
+                <div  class="alert alert-danger" role="alert">
+                    {{'Tiene errores'}}
+                </div>
+            </div>
+
+            <div class="col-6">
+                <div class="input-group custom-group mb-1">
+                    <label class="input-group-text custom-label">* Tipo Rol:</label>
+                    <select class="form-select custom-select">
+                        <option selected value="" class="custom-option">Seleccione el departamento</option>
+                        <option value="" class="custom-option">Seleccione el departamento</option>
+                        <!--<option *ngFor="let op of opcionesDepartamentos" [value]="op.id">{{op.nombre}}</option>-->
+                    </select>                    
+                </div>
+                <div  class="alert alert-danger" role="alert">
+                    {{'Tiene errores'}}
+                </div>
+            </div>
         </div>
     </div>
-    <!--Caja 5-->
-    <div class="font-monserrat box5">
-        <button type="button" class="btnAgregar" (click)="enviarGrupo()">AGREGAR GRUPO</button>
-        <button type="button" class="btnCancelar" onclick="history.back">CANCELAR</button>
+    <button type="button" class="btn btn-copal btn-content" style="width: 300px;">
+        <i class="material-icons">add_circle_outline</i> <span>AGREGAR AUTORIDAD</span>
+    </button>
+    <div class="container-box container-buttons mt-3">
+        <button type="button" class="btn btn-copal">CANCELAR</button>
+        <button type="button" class="btn btn-copal-active">AGREGAR GRUPO</button>
     </div>
-    
-</div>
+</div> 

@@ -25,6 +25,7 @@ export interface FormularioEnviar{
   styleUrls: ['./formulario-super-departamento-departamento.component.css']
 })
 export class FormularioSuperDepartamentoDepartamentoComponent implements OnInit  {
+  formulario = {};
   opcionesRol:Array<Rol>;//rol
   opcionesUsuarios:Array<Usuario>;//usuarios
 
