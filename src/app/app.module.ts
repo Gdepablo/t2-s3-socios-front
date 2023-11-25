@@ -40,11 +40,12 @@ import { CrearEventov1Component } from './eventos/vistas/crear-eventov1/crear-ev
 import { EspaciosColaborativosComponent } from './espacios-colaborativos/espacios-colaborativos.component';
 import { FormularioReservacionComponent } from './espacios-colaborativos/vistas/formulario-reservacion/formulario-reservacion.component';
 import { VerMiReservacionComponent } from './espacios-colaborativos/vistas/ver-mi-reservacion/ver-mi-reservacion.component';
+import { HistorialEspaciosComponent } from './espacios-colaborativos/vistas/historial-espacios/historial-espacios.component';
 
 
 
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent, EventosComponent, CrearEventoComponent, VerEventoComponent, LoadingComponent, EditarEventoComponent, FiltroComponent, CardComponent, RegistarseFormularioEventoComponent, CrearEventov1Component, EspaciosColaborativosComponent, FormularioReservacionComponent, VerMiReservacionComponent],
+  declarations: [AppComponent, PageNotFoundComponent,DepartamentoComponent, CardDepartamentoInternoComponent, TablaDepartamentosComponent, FormularioDepartamentoComponent, EditarFormularioGrupoDepartamentoComponent, CardAgregarComponent, FormularioDepartamentoEditarComponent, VerDepartamentoComponent, FormularioSuperDepartamentoDepartamentoComponent, ModalInfoComponent, EventosComponent, CrearEventoComponent, VerEventoComponent, LoadingComponent, EditarEventoComponent, FiltroComponent, CardComponent, RegistarseFormularioEventoComponent, CrearEventov1Component, EspaciosColaborativosComponent, FormularioReservacionComponent, VerMiReservacionComponent, HistorialEspaciosComponent],
   imports: [
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
