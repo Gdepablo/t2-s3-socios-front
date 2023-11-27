@@ -1,3 +1,7 @@
+*:not(.material-icons){
+    font-family: "Montserrat";
+}
+
 .departmentocss{
     background-color: red;
 }
@@ -19,4 +23,15 @@
     background-color: white;
     color: #67b4c0;
     border: 1px solid  #67b4c0;
+}
+.header-title-page{
+    background-color: #67B4C0;
+    color: #283549;
+    font-size: 23px;
+    font-weight: bold;
+    padding: 20px;
+    text-align: center;
+}
+.container-box{
+    width: 100%;
 }
