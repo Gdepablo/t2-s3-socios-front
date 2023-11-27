@@ -32,7 +32,7 @@ export class VerSocioComponent implements OnInit{
       this.parametro = id? id: "" ; // 'id' es el nombre del parámetro definido en la ruta
       console.log("Parametro: ", this.parametro);
     });
-    
+    //se llama al proximo - llamar evento por su ID
     this.getSocio();
   }
 
@@ -45,5 +45,4 @@ export class VerSocioComponent implements OnInit{
       this.loading = false
     });
   }
-
 }

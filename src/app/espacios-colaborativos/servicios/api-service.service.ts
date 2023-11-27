@@ -14,7 +14,7 @@ export class ApiServiceService {
     this.baseModulo = this.apiUrl + '/espacios-colaborativos'; //Base de este servicio
   }
   //Observables cada uno configurado con su ruta
-  public getReservas(): Observable<object> {
+  public getReservas(): Observable<Object> {
     let url = this.baseModulo + '/reservas';
     return this.http.get<any>(url);
   }
@@ -26,6 +26,7 @@ export class ApiServiceService {
     let url = this.baseModulo + '/recursos';
     return this.http.get<any[]>(url);
   }
+
   private putReserva(id: any, data: any){
     let url = this.baseModulo + `/reservas/${id}`;
     return this.http.put<any>(url, data);
@@ -36,9 +37,9 @@ export class ApiServiceService {
   } 
   //Funciones para obtener datos en el servicio
   //GET RESERVAS
-  public obtenerReservas(setter: (data: any[]) => void, setterError: () => void){
+  public obtenerReservas(setter: (data: any) => void, setterError: () => void){
     this.getReservas().subscribe({
-        next: (res:any) => {// Callback para datos
+        next: (res: any) => {// Callback para datos
           console.log('Exito llamada: ', res);
           setter(res);//setter la data
         },
@@ -109,7 +110,16 @@ export class ApiServiceService {
       }
     });  
   }
-    
+
+  buscarPorEspacio(id : number, page : number, size : number){
+    let url = this.baseModulo + `/espacios/${id}?page=${page}&size=${size}`;
+    return this.http.get<any>(url);
+  }
+
+  public getEspacios(): Observable<any[]>{
+    let url = this.baseModulo + '/espacios';
+    return this.http.get<any[]>(url);
+  }
 
 }
 

@@ -14,9 +14,6 @@ interface Food {
   styleUrls: ['./espacios-colaborativos.component.css'],
 })
 export class EspaciosColaborativosComponent implements OnInit{
-  
- 
-  //
   page:any;
   reservasCopal: any;
   loadding: boolean;
@@ -31,6 +28,10 @@ export class EspaciosColaborativosComponent implements OnInit{
   selectEstado: number;
   selectModalidad: string;
   inputNombre: string;
+  espacios : any;
+  selectEspacio : number = 0;
+  defaultsize : number = 6;
+  defaultpage: number = 0;
   
   mostrarModal = false;
   constructor( private apiService: ApiServiceService){
@@ -50,6 +51,7 @@ export class EspaciosColaborativosComponent implements OnInit{
   ngOnInit(): void {
       this.getReservas();
       this.getReservasEstado();
+      this.getEspaciosFisicos();
   } 
   redireccionar(url:string){
     window.location.href = url;
@@ -102,5 +104,28 @@ export class EspaciosColaborativosComponent implements OnInit{
       }
     );
   }
-  
+
+  getEspaciosFisicos(){
+    this.apiService.getEspacios().subscribe(
+      (data : any) => this.espacios = data.content
+    )
+  }
+
+  buscar(){
+    if(this.selectEspacio != 0){
+      this.apiService.buscarPorEspacio(this.selectEspacio, this.defaultpage,this.defaultsize).subscribe(
+        (data) => {this.page = data; this.reservasCopal = data.content }
+      )
+    }
+    else{
+      this.getReservas();
+    }
+  }
+
+  llamarPagina(pagina:number){
+    //    this.loading = true;
+    this.apiService.buscarPorEspacio(this.selectEspacio, this.defaultpage,this.defaultsize).subscribe(
+      (data) => {this.page = data; this.reservasCopal = data.content }
+    )
+  }
 }

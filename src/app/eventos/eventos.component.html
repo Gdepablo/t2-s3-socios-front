@@ -10,38 +10,46 @@
           Gestion de Eventos
         </h1>
     </div>
-    <div class="container-buttons mt-3 mb-3">
-      <a href="/eventos/crear-evento" class="btn btn-copal-d">Agregar Evento</a>    
+    <div class="container-buttons my-2">
+      <a href="/eventos/crear-evento" class="btn btn-copal-d  font-Monserrat ">AGREGAR EVENTO</a>    
     </div>
       <!--ZONA FILTRO-->
-  <div class="container-filter" >
+  <div class="container-filter flex items-end w-full py-2 gap-5 bg-gray-200 px-4" >
     <div class="container-select">
-      <select class="form-select" [(ngModel)]="selectDepartamento">
-        <option [value]="0" selected>Por departamento</option>
+      <span>Departamento</span>
+      <select class="form-select font-Monserrat" [(ngModel)]="selectDepartamento">
+        <option value=0 >Todos</option>
         <option *ngFor="let dep of opcionesDepartamentos" [value]="dep.id">{{dep.nombre}}</option>
       </select>
     </div>
     <div class="container-select">
-      <select class="form-select" [(ngModel)]="selectModalidad">
-        <option value="Por Modalidad" selected>Por modalidad</option>
+      <span>Modalidad</span>
+      <select class="form-select font-Monserrat" [(ngModel)]="selectModalidad">
+        <option value="Por Modalidad" selected>Todos</option>
         <option *ngFor="let mod of opcionesTipoEvento" [value]="mod">{{mod}}</option>
       </select>
     </div>
     <div class="container-select">
-      <select class="form-select" [(ngModel)]="selectEstado">
-        <option [value]="0" selected>Por estado</option>
+      <span>Estado</span>
+      <select class="form-select font-Monserrat" [(ngModel)]="selectEstado">
+        <option value=0 selected>Todos (SIN COMENZAR Y COMENZADOS)</option>
         <option *ngFor="let estado of opcionesEstados" [value]="estado.id">{{estado.nombre}}</option> 
       </select>
     </div>
-    <div class="container-select custom-flex">
-        <span class="btn btn-copal" (click)="resetearFiltros()">Resetear Filtros</span>
-        <span class="btn btn-copal-d" (click)="enviarFiltros()">Buscar</span>
+    <div class="container-select">
+      <div class="input-group">
+        <!--span class="input-group-text btn btn-primary" (click)="resetearFiltros()"> Resetear Filtros </span-->
+        <div class="flex items-center">
+          <button class="btn btn-copal-d font-Monserrat h-10"  (click)="enviarFiltros()" >APLICAR FILTROS</button> 
+        </div>
+      </div>
+      
     </div>
   </div>
 </div>
 
 <!--INFO CARGADA-->
-<div *ngIf="!loadding && infoCargada" class="relative max-w-[1126px] mx-auto mt-3 principal">
+<div *ngIf="!loadding && infoCargada" class="relative max-w-[1126px] mx-auto principal">
   <br>
   <!--ZONA CARDS-->
   <p *ngIf="eventosCopal.length===0" class="text-center">No hay eventos que mostrar.</p>
@@ -53,11 +61,11 @@
   <div class="aling-end-position" *ngIf="eventosCopal.length > 0">
     <div class="w3-center">
       <div class="w3-bar">
-        <a class="w3-button sig-page" *ngIf="(paginaActual + 1) > 1" type="button" (click)="llamarPagina(paginaActual - 1)">&laquo; Anterior</a>
-        <a class="w3-button actual-page">{{(paginaActual + 1)}}</a>
+        <a class="w3-button sig-page" *ngIf="!page.first" type="button" (click)="llamarPagina(paginaActual - 1)">&laquo; Anterior</a>
+        <a class="actual-page pagina">{{(paginaActual + 1)}}</a>
         <span class="px-3">de</span>
-        <a class="w3-button">{{totalPaginas}}</a>
-        <a class="w3-button sig-page" *ngIf="(paginaActual + 1) < totalPaginas " type="button" (click)="llamarPagina(paginaActual + 1)">Siguiente &raquo;</a>
+        <a class="pagina">{{totalPaginas}}</a>
+        <a class="w3-button sig-page" *ngIf="!page.last" type="button" (click)="llamarPagina(paginaActual + 1)">Siguiente &raquo;</a>
       </div>
     </div>
   </div>
@@ -65,7 +73,7 @@
 
 
 <!--LOADDING DE CARGA-->
-<div *ngIf="loadding" class="relative max-w-[1126px] mx-auto">
+<div *ngIf="loadding" class="relative max-w-[1126px] mx-auto ">
   <app-loading ></app-loading>
 </div>
 <!--ERROR DE CARGA DE INFORMACION-->

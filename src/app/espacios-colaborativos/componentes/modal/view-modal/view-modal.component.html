@@ -10,7 +10,7 @@
       
           <!-- Body del Modal -->
           <div class="modal-body">
-            <p>Reserva #{{infoReservas.id}}</p>
+            <p>Codigo reserva #{{infoReservas.codigoDeSeguimiento}}</p>
             <p>Responsable: {{ infoReservas.responsable.nombreCompleto }}</p>
             <p>Fecha reserva: {{ fechaFormateada }}</p>
             <p>Hora reserva: {{ infoReservas.horaInicio.substring(0,5)}}-{{infoReservas.horaFin.substring(0,5)}}</p>
@@ -18,7 +18,10 @@
             <p>Espacio: {{ infoReservas.espacioFisico.nombre }}</p>
             <p>Recursos: {{ infoReservas.recursosSolicitados.nombre }}</p>
             <p>Descripción adicional: {{ infoReservas.descripcion }}</p>
-            <p>Observaciones:  </p>
+            <div *ngIf="infoReservas.estadoActual.estado.id == 3">
+              <p>Observaciones:  </p>
+              {{ infoReservas.estadoActual.detalle }}
+            </div>
           </div>
     </div>
 </div>

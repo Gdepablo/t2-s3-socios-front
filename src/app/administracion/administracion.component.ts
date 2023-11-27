@@ -13,9 +13,11 @@ import {concatMap, debounceTime, distinctUntilChanged, switchMap} from 'rxjs/ope
 @Component({
   selector: "app-administracion",
   templateUrl: "./administracion.component.html",
+  styleUrls: ["./estilo.css"]
 })
 export class AdministracionComponent implements OnInit, OnDestroy {
   searchText: string = '';
+  searchArea : string = '';
   cantElementosPorPagina: number = 4; //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
   paginaActual: number = 0;
   sociosTotales: number = 0;
@@ -24,6 +26,7 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   formData: any;
   editMode: boolean;
   areas: any[] = [];
+  page : any;
   constructor(
     private socioService: SocioService,
     private http: HttpClient,
@@ -38,9 +41,12 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   ngOnInit() {
 
 
-    this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
-      this.socios = socios.content
-    })
+    this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,this.searchText, this.searchArea).subscribe(
+      (socios) => {
+        this.page = socios
+        this.socios = socios.content
+      }
+    );
 
     this.socioService.findAll().subscribe((socios: any) => 
       { this.sociosTotales = socios.content.length}) //Socios totales de la DB.
@@ -234,32 +240,30 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   } o sea se ve que esto hace algo pero no es lo que busco*/
 
   buscarPorArea(seleccionado: string) {
-    if (seleccionado !== 'Filtrar por area') {
-      return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,'', seleccionado).subscribe((socios) =>
-        {
-          this.socios = socios.content
-          //this.ngAfterViewInit()
-        } //Llamo al afterView para skipear la asignacion de socios que hace en el onInit y quedarme con los que ya tengo
-    );} else {
-        return this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
-          this.socios = socios.content
-        })
-    }
+    // console.log(seleccionado)
+    // if (seleccionado !== 'Filtrar por area') {
+    // return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,'', seleccionado).subscribe((socios) =>
+    //   {
+    //     this.page = socios
+    //     this.socios = socios.content
+    //     //this.ngAfterViewInit()
+    //   } //Llamo al afterView para skipear la asignacion de socios que hace en el onInit y quedarme con los que ya tengo
+    // );} else {
+    //   return this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
+    //     this.socios = socios.content
+    //   })
+    // }
+    this.searchArea = seleccionado;
   }
 
-  buscarPorNombre() {
-    if(this.searchText !== ""){
-      return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,this.searchText, '').subscribe(
-        (socios) => {
-          this.socios = socios.content
-          this.ngAfterViewInit()
-        } //Llamo al afterView para skipear la asignacion de socios que hace en el onInit y quedarme con los que ya tengo
-      );
-    } else {
-      return this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
+  buscar() {
+    return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,this.searchText, this.searchArea).subscribe(
+      (socios) => {
+        this.page = socios
         this.socios = socios.content
-      })
-    }
+        this.ngAfterViewInit()
+      } //Llamo al afterView para skipear la asignacion de socios que hace en el onInit y quedarme con los que ya tengo
+    );
   }
   
   
@@ -286,6 +290,17 @@ export class AdministracionComponent implements OnInit, OnDestroy {
         location.reload();
       }
     }
+  }
+
+  llamarPagina(pagina:number){
+//    this.loading = true;
+    return this.socioService.buscarSegun(pagina, this.cantElementosPorPagina,this.searchText, this.searchArea).subscribe(
+      (socios) => {
+        this.page = socios
+        this.socios = socios.content
+        this.ngAfterViewInit()
+      } //Llamo al afterView para skipear la asignacion de socios que hace en el onInit y quedarme con los que ya tengo
+    );
   }
 
 }

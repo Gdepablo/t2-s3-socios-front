@@ -3,7 +3,7 @@ import { EventEmitter, Injectable } from "@angular/core";
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { environment } from "src/environments/environment.development";
 import { Observable } from "rxjs";
-import { FormControl } from "@angular/forms";
+import { FormArray, FormBuilder, FormControl } from "@angular/forms";
 
 @Injectable({
   providedIn: "root",
@@ -19,7 +19,7 @@ export class SocioService implements OnInit,OnDestroy{
   tipoDeUsuariosArray:any[] = []
   areasArray: any[] = []
   sociosYProvincias: any[] = []
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private fb: FormBuilder) {
    }
   ngOnInit(): void {
   }
@@ -31,7 +31,7 @@ export class SocioService implements OnInit,OnDestroy{
     this.areasArray = [];
   }
 
-  public saveUser(formData: any): Observable<any> {
+  public saveUser(formData: any): Observable<Object> {
     let formJSON = this.formatearJSON(formData);
     return this.http.post<any>(`${environment.APIURL}/socios`, formJSON); //Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
   }
@@ -67,14 +67,16 @@ export class SocioService implements OnInit,OnDestroy{
     let telefonoList: string[] = telefonoArray.map((email: string) =>
       email.trim(),
     );
+
+    let areaList : number[];
     return {
       nombreDeEmpresa: formData.get('nombreEmpresa').value,
       razonSocial: formData.get('razonSocial').value,
       cuit: formData.get('cuit').value.replace(/[^\d]/g, ''), // << llena aca
       urlSocio: formData.get('urlSocio').value,
       //urlLogo: formData.get('urlLogo').value,
-      areaId: formData.get('area').value.id,
-      tipoDeSocioId: formData.get('tipoDeSocio').value.id,
+      areasId: formData.get('area').value,
+      tipoDeSocioId: formData.get('tipoDeSocio').value,
       // usuario: {
       //   tipoDeUsuarioId: formData.get('tipoDeUsuario').value.id,
       //   nombre: formData.get('username').value,
@@ -85,8 +87,8 @@ export class SocioService implements OnInit,OnDestroy{
         altura: formData.get('altura').value,
         piso: formData.get('piso').value,
         codigoPostal: formData.get('codigoPostal').value,
-        provincia: formData.get('provincia').value.nombre,
-        localidad: formData.get('localidad').value.nombre,
+        provincia: formData.get('provincia').value,
+        localidad: formData.get('localidad').value,
       },
       contacto: {
         mail: formData.get('mail').value,
@@ -103,6 +105,18 @@ export class SocioService implements OnInit,OnDestroy{
     //Si NO es del desplegable nunca te va a mostrar nada.
     //Hice una funcion custom porque sino no me mostraba el valor con el find.
     //O sea que tenes que asignarle un valor del array de provincias SI O SI*/
+    const areasArray = usuarioAEditar.areas;
+
+    // Asegúrate de tener el FormArray
+    const areaFormArray = formData.get('area') as FormArray;
+
+    // Limpia el FormArray antes de asignar nuevos valores
+    areaFormArray.clear();
+
+    // Agrega cada número al FormArray
+    areasArray.forEach((numero : any) => {
+      areaFormArray.push(this.fb.control(numero));
+    });
 
 
     formData.patchValue({
@@ -121,12 +135,12 @@ export class SocioService implements OnInit,OnDestroy{
       urlSocio: usuarioAEditar.urlSocio,
       urlLogo: usuarioAEditar.urlLogo,
       tipoDeSocio: usuarioAEditar.nombreTipoSocio,
-      area: usuarioAEditar.area,
       provincia : usuarioAEditar.ubicacion.provincia,
       localidad : usuarioAEditar.ubicacion.localidad,
     });
 
     //return this.formatearJSON(formData); //Por el momento dejalo asi
+    console.log(formData);
   }
 
   getProvincias(): Observable<Object> {
@@ -162,11 +176,7 @@ export class SocioService implements OnInit,OnDestroy{
     nombre: string,
     area: string,
   ) {
-    if (area == "") {
-      return this.http.get<any>(
-        `${environment.APIURL}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&nombre=${nombre}`,
-      );
-    } else if (nombre == "") {
+    if (nombre == "") {
       return this.http.get<any>(
         `${environment.APIURL}/socios/search?page=${numeroPagina}&size=${tamanioPagina}&area=${area}`,
       );
@@ -176,6 +186,7 @@ export class SocioService implements OnInit,OnDestroy{
       );
     }
   }
+  
   iterarArray(array: any, id: any) {
     for (let i = 0; i < array.length; i++) {
       if (array[i].id === id) {

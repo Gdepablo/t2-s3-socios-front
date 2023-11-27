@@ -1,0 +1,264 @@
+<div class="relative max-w-[1126px] mx-auto mb-10 overflow-y-auto">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb ml-2 mb-0">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/gestion-de-socios">Socios</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{formData.get('id').value? "Editar" : "Agregar"}}
+                socio</li>
+        </ol>
+    </nav>
+    <div class="container-box">
+        <h1 class="header-title-page">
+            Gestion de Socios
+        </h1>
+    </div>
+    <div class="back-container mb-3">
+        <a href="/eventos" class="btn btn-copal"> Regresar</a>
+    </div>
+    <div class="container-box">
+        <h1 class="header-title">
+            Datos de socio
+        </h1>
+    </div>
+    <form [formGroup]="formData">
+        <div class="row mb-3">
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Nombre de la empresa</label>
+                    <!--input type="text" class="form-control custom-input" [(ngModel)]="formulario.campos['nombre'].valorInicial" (blur)="formulario.campos['nombre'].fieldTouched()"-->
+                    <input matInput type="text" required formControlName="nombreEmpresa" maxlength="50" minlength="3"
+                        class="form-control custom-input" />
+                </div>
+                <div *ngIf="formData.get('nombreEmpresa').touched && formData.get('nombreEmpresa').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    El campo es requerido
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Razon social</label>
+                    <!--input type="text" class="form-control custom-input" [(ngModel)]="formulario.campos['nombre'].valorInicial" (blur)="formulario.campos['nombre'].fieldTouched()"-->
+                    <input matInput type="text" required autocomplete="on" formControlName="razonSocial" maxlength="70"
+                        minlength="1" class="form-control custom-input" />
+                </div>
+                <div *ngIf="formData.get('razonSocial').touched && formData.get('razonSocial').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    El campo es requerido
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">CUIT</label>
+                    <input matInput type="text" required autocomplete="on" formControlName="cuit" maxlength="13"
+                        minlength="11" placeholder="20-12345698-0 20123456789"
+                        pattern="^(20|23|24|27|30|33|34)([0-9]{9}|-[0-9]{8}-[0-9]{1})$"
+                        class="form-control custom-input" />
+                </div>
+                <div *ngIf="formData.get('cuit').touched && formData.get('cuit').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    El campo es requerido
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Telefono</label>
+                    <input autocomplete="on" required formControlName="telefono" maxlength="300" minlength="1"
+                        type="text" class="form-control custom-input" />
+                </div>
+                <div *ngIf="formData.get('telefono').touched && formData.get('telefono').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    El campo es requerido
+                </div>
+            </div>
+
+        </div>
+        <div class="row mb-3">
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Email</label>
+                    <input required formControlName="mail" maxlength="90" minlength="10" type="email"
+                        class="form-control custom-input" />
+                </div>
+                <div *ngIf="formData.get('mail').touched && formData.get('mail').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    El campo es requerido
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Pagina web del socio</label>
+                    <input type="url" autocomplete="on" formControlName="urlSocio" placeholder="www.google.com"
+                        maxlength="500" minlength="1" class="form-control custom-input" />
+                </div>
+                <div *ngIf="formData.get('urlSocio').touched && formData.get('urlSocio').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    El campo es requerido
+                </div>
+            </div>
+
+        </div>
+        <div class="row mb-3">
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Tipo de socio</label>
+                    <select class="form-select custom-select" #tipoSocio name="tipoDeSocio" formControlName="tipoDeSocio">
+                        <option default selected value="">Seleccione...</option>
+                        <option *ngFor="let tipo of tipoDeSociosArray" [value]="tipo.id">{{ tipo.nombre }}</option>
+                    </select>
+                </div>
+                <div *ngIf="formData.get('tipoDeSocio').touched && formData.get('tipoDeSocio').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    Debe seleccionar un tipo de socio.
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="input-group">
+                    <label class="input-group-text custom-label">Areas de expertise</label>
+                    <div class="dropdown custom-multiple">
+                        <button class="btn btn-multiple dropdown-toggle" type="button" (click)="toggleOptions()">
+                            Seleccionados: {{ selectedOptions.length }}
+                            <!-- mostrar areas -->
+                        </button>
+                        <div class="dropdown-menu c-multiple" [class.show]="showOptions">
+                            <span *ngFor="let op of areasArray" (click)="toggleOption(op.id)" class="dropdown-item">
+                                {{selectedOptions.includes(op.id) ? '&#10003;' : '&#9744;'}} {{op.nombre}}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="formData.get('area').touched && formData.get('area').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    Debe seleccionar algun area.
+                </div>
+            </div>
+
+
+        </div>
+        <div class="row mb-3">
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Calle</label>
+                    <input required autocomplete="on" formControlName="calle" maxlength="100" minlength="1" type="text"
+                        class="form-control custom-input" />
+                </div>
+                <div *ngIf="formData.get('calle').touched && formData.get('calle').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    El campo es requerido
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Altura</label>
+                    <input required formControlName="altura" max="9999" type="text" class="form-control custom-input" />
+                </div>
+                <div *ngIf="formData.get('altura').touched && formData.get('altura').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    El campo es requerido
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Piso</label>
+                    <input required formControlName="piso" type="text" class="form-control custom-input" />
+                </div>
+                <div *ngIf="formData.get('piso').touched && formData.get('urlLogo').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    El campo es requerido
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Codigo postal</label>
+                    <input required formControlName="codigoPostal" type="text" class="form-control custom-input" />
+                </div>
+                <div *ngIf="
+                  formData.get('codigoPostal').touched &&
+                  formData.get('codigoPostal').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    El campo es requerido
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Provincia</label>
+                    <select class="form-select custom-select" name="Provincia" formControlName='provincia'
+                        id='provincia' #prov (change)="cambioProvincia(prov.value)">
+                        <option default selected value="">Seleccione...</option>
+                        <option *ngFor="let provincia of provinciasArray" [value]="provincia.id">{{ provincia.nombre }}
+                        </option>
+                    </select>
+                </div>
+                <div *ngIf="formData.get('provincia').touched && formData.get('provincia').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    Debe seleccionar una provincia.
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="input-group custom-group">
+                    <label class="input-group-text custom-label">Localidad</label>
+                    <select class="form-select custom-select" name="Localidad" formControlName='localidad'
+                        id='localidad'>
+                        <option default selected value="">Seleccione...</option>
+                        <option *ngFor="let localidad of localidadesArray" [value]="localidad.id">{{ localidad.nombre }}
+                        </option>
+                    </select>
+                </div>
+                <div *ngIf="formData.get('localidad').touched && formData.get('localidad').hasError('required')"
+                    class="alert alert-danger" role="alert">
+                    Debe seleccionar una localidad.
+                </div>
+            </div>
+        </div>
+        <button type="button" class="btn btn-copal"  (click)="fileInput.click()">
+            Seleccione imagen
+        </button>
+        <input hidden (change)="onFileSelected($event)" #fileInput type="file" id="file" accept=".png, .jpeg, .jpg" />
+        <span class="file-name px-2">{{ imagenAEnviar?.name }}</span>
+        
+        <div class="container-actions my-10">
+            <button *ngIf="!isLoadding" class="btn btn-copal-active" (click)="saveData()"
+                >GUARDAR</button>
+            <button *ngIf="isLoadding" class="btn btn-copal-active">
+                <span class="spinner-border spinner-border-sm"></span>
+                Enviando..
+            </button>
+            <button class="btn btn-copal"><a href="/gestion-de-socios">Cancelar</a></button>
+        </div>
+
+
+    </form>
+
+
+</div>
+<div *ngIf="showModal" class="modal fade centered-modal" tabindex="-1" aria-labelledby="exampleModalLabel" [ngClass]="{ 'show visibleModal': showModal }">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5 text-bold size-text-23 font-Monserrat" id="exampleModalLabel">Solicitud para crear socio</h1>
+          <button type="button" class="btn-close-copal" aria-label="Close"><a href="/gestion-de-socios">X</a></button>
+        </div>
+        <div class="modal-body center-info">
+          <div *ngIf="exitoEnvio" class="center-body">
+              <div class="centered">
+                 <img src="/assets/logos/exito.png" alt="logo_exito" class="icono_exito">  
+              </div>
+              <p class="text-message">Se ha creado el Subdepartamento con exito.</p>
+          </div>
+          <div *ngIf="fallaEnvio" class="center-body">
+            <div class="centered">
+               <img src="/assets/logos/alert-triangle.png" alt="logo_exito" class="icono_exito">  
+            </div>
+            <p class="text-message">Ocurrio un error al crear el Subdepartamento.</p>
+        </div>
+        </div>
+        <div class="modal-footer">
+        </div>
+      </div>
+    </div>
+  </div>

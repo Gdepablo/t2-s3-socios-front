@@ -58,14 +58,14 @@
     justify-content: space-around;
     align-items: center;
 }
-.container-buttons > img{
-    width: 2rem;
-    height: 2rem;
+.container-buttons > img, .container-buttons > svg{
+    width: 2.5rem;
+    height: 2.5rem;
     background-color: #67b4c0;
     border-radius: 50%;
     object-fit:scale-down;
 }
-.container-buttons > img:hover{
+.container-buttons > img:hover, .container-buttons > svg:hover{
     opacity: 0.7;
     cursor: pointer;
 }

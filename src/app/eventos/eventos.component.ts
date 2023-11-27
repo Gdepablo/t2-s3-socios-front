@@ -24,6 +24,8 @@ export class EventosComponent implements OnInit{
   //Paginable
   totalPaginas: number;
   paginaActual: number;
+
+  page:any;
   constructor(private api: ApiServicioService) {
     this.opcionesTipoEvento = ['VIRTUAL', 'PRESENCIAL', 'HIBRIDO'];
     this.opcionesDepartamentos = [];
@@ -70,6 +72,7 @@ export class EventosComponent implements OnInit{
     this.api.getEventosCopalFilter(
       filtros,
       (data) => { 
+        this.page = data;
         this.eventosCopal = data.content;  console.log(data.content); this.loadding = false;this.infoCargada = true;
         this.totalPaginas = data.totalPages; this.paginaActual = data.number;
       },// Maneja los datos exitosos
@@ -83,6 +86,8 @@ export class EventosComponent implements OnInit{
     this.loadding = true;
     this.api.getEventosCopal(
       (data) => { 
+        this.page = data;
+        console.log(this.page)
         this.eventosCopal = data.content;  console.log(data.content); this.loadding = false;this.infoCargada = true;
         this.totalPaginas = data.totalPages; this.paginaActual = data.number;
       },// Maneja los datos exitosos
@@ -108,14 +113,16 @@ export class EventosComponent implements OnInit{
   llamarPagina(pagina:number){
     this.loadding = true;
     let url = construirParametrosURL(this.selectDepartamento,this.selectModalidad, this.selectEstado);
-    url = url === ''? `page=${pagina}`: `&page=${pagina}`;
+    console.log(url);
+    url = url === ""? `page=${pagina}`: `${url}&page=${pagina}`;
     url = '?' + url;
     console.log('pagina:',url);
     
     this.api.getPage(
       this.seAplicoFiltro,
       url,
-      (data) => { 
+      (data) => {
+        this.page = data;
         this.eventosCopal = data.content;  console.log(data.content); this.loadding = false;this.infoCargada = true;
         this.totalPaginas = data.totalPages; this.paginaActual = data.number;
       },// Maneja los datos exitosos

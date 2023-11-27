@@ -1,22 +1,29 @@
 import { HttpClient } from "@angular/common/http";
 import { SocioService } from "../SocioService/socioService.service";
-import { FormGroup, FormControl, Validators } from "@angular/forms";
+import { FormBuilder, FormGroup, FormControl, Validators, FormArray } from "@angular/forms";
 import { AfterContentInit,AfterViewInit, Component, EventEmitter, HostListener, OnDestroy, OnInit, Output } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { Subject } from "rxjs";
+import { encontrarNombrePorId } from "../eventos/vistas/crear-evento/funciones";
 
 @Component({
   selector: "app-dialog-body",
-  templateUrl: "./dialog-body.component.html",
+  templateUrl: "./d.html",
   styleUrls: ["./dialog-body.component.css"],
 })
 export class DialogBodyComponent implements OnInit, OnDestroy {
+
   constructor(
     private socioService: SocioService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private fb: FormBuilder
   ) {
     this.parametro="";
+    this.isLoadding = false;
+    this.showModal = false;
+    this.exitoEnvio = false;
+      this.fallaEnvio = false;
   }
   allSocios: any[] = [];
   provinciasArray: any[] = [];
@@ -29,7 +36,14 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
   imagenAEnviar: any
   modoEditar : boolean = this.socioService.editMode;
   parametro: string;
+  isLoadding: boolean;
+  showModal: boolean;
 
+  showOptions = false;
+  selectedOptions: number[] = [];
+
+  exitoEnvio: boolean;
+  fallaEnvio: boolean;
   ngOnInit() {
     //Tengo la sensación de que el array NO se vacia.
     //this.obtenerTipoDeUsuario();
@@ -52,6 +66,8 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     //se llama al proximo - llamar evento por su ID
     this.getSocio();
   }
+  reinicairEstados(){ this.exitoEnvio = false; this.fallaEnvio = false; }
+  ocultarModal(){ this.showModal = false; this.reinicairEstados(); }
 
   getSocio(){
     this.socioService.getUserById(this.parametro).subscribe((usuario: any) => {
@@ -98,7 +114,15 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
         this.socioService.areasArray.push({ nombre: area.area, id: area.id });
       });
       this.areasArray = this.socioService.areasArray;
-      this.formData.get('area').setValue(this.setearSelect(this.formData.get('area').value, this.areasArray));
+      console.log(this.formData.get('area'));
+      let areasU = this.formData.get('area').value;
+      console.log(this.selectedOptions);
+      areasU.forEach((area : any) => {
+        this.selectedOptions.push(this.setearSelect(area, this.areasArray));
+      });
+
+      this.formData.get('area').clear();
+      
     });
   }
   
@@ -113,15 +137,20 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       });
       this.socioService.provincias = listado;
       this.provinciasArray = this.socioService.provincias;
+      console.log(this.formData.get('provincia'));
       this.formData.get('provincia').setValue(this.setearSelect(this.formData.get('provincia').value, this.provinciasArray));
       if(this.formData.get('provincia').value){
-        this.obtenerLocalidades(this.formData.get('provincia').value.id)
+        this.obtenerLocalidades(this.formData.get('provincia').value)
       }
     });
     
   }
 
-  obtenerLocalidades(idProvincia: any) {
+  cambioProvincia(value: any) {
+    this.obtenerLocalidades(value);
+  }
+
+  obtenerLocalidades(idProvincia: any){
     
     this.socioService.getLocalidades(idProvincia).subscribe((data: any) => {
       this.socioService.localidades = [];
@@ -132,9 +161,9 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
         });
       });
       this.localidadesArray = this.socioService.localidades;
+      console.log(this.formData.get('localidad'));
       this.formData.get('localidad').setValue(this.setearSelect(this.formData.get('localidad').value, this.localidadesArray));
     });
-    
   }
 
   ngOnDestroy(): void {
@@ -177,7 +206,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       Validators.required,
       Validators.minLength(1),
       Validators.maxLength(300)
-    ]), //DUDOSA EXPRESION
+    ]),
     mail: new FormControl(null, [
       Validators.required,
       Validators.minLength(10),
@@ -198,7 +227,7 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       Validators.maxLength(500),
       Validators.pattern(/^(https?:\/\/|www\.)?[A-Za-z0-9-._~:/?#[\]@!$&'()*+,;=%]+\.([A-Za-z]{2,}|xn--[A-Za-z0-9]+)/g)
     ]),
-    area: new FormControl(null, Validators.required),
+    area: new FormArray([]),
     calle: new FormControl(null, [
       Validators.required,
       Validators.minLength(1),
@@ -212,12 +241,10 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
       Validators.max(200000),
     ]),
     piso: new FormControl(null, [
-      
-      Validators.min(1),
-      Validators.max(165),
+      Validators.minLength(1),
+      Validators.maxLength(10),
     ]),
     codigoPostal: new FormControl(null, [
-      Validators.required, //todo quitar esto
       Validators.minLength(1),
       Validators.maxLength(10),
     ]),
@@ -229,19 +256,24 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
   saveData(): void {
     // Creating the variable of each form control
     const id = this.formData.get("id").value;
+    this.setearDatos();
 
+    console.log(this.formData);
     if (id == null) {
-      this.socioService.saveUser(this.formData).subscribe(
-        response => { 
+      this.socioService.saveUser(this.formData).subscribe({ 
+        next: (response : any) => {
+
           console.log(response);
           if(this.imagenAEnviar){
             console.log("voy a enviar imagen");
             this.saveImagen(this.imagenAEnviar, response.id);
           }
-
-        }
+          this.showModal = true;
+          this.exitoEnvio = true;
+        },
+        error : (e) => {this.showModal = true; this.fallaEnvio = true;}
         
-      );
+      });
     } else if (this.socioService.editMode) {
       
       if(this.imagenAEnviar){
@@ -255,6 +287,26 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     //this.router.navigate([""]); //TODO crear modal antes de redirigir
   }
 
+  setearDatos(){
+    console.log(this.selectedOptions);
+    this.formData.get('provincia').setValue(encontrarNombrePorId(this.provinciasArray, parseInt(this.formData.get('provincia').value)))
+    this.formData.get('localidad').setValue(encontrarNombrePorId(this.localidadesArray, parseInt(this.formData.get('localidad').value)))
+    //this.formData.get("area").setValue(this.selectedOptions);
+    
+    const areaFormArray = this.formData.get('area') as FormArray;
+
+    areaFormArray.clear();
+
+    // Agrega cada número al FormArray
+    this.selectedOptions.forEach(numero => {
+      areaFormArray.push(this.fb.control(numero));
+    });
+
+    console.log(this.formData.get('provincia').value);
+    console.log(this.formData.get('localidad').value);
+    console.log(this.formData.get('area'));
+  }
+
   saveImagen(imagen : File, id : number){
     const formData = new FormData();
     formData.append('imagen', imagen);
@@ -262,174 +314,28 @@ export class DialogBodyComponent implements OnInit, OnDestroy {
     this.socioService.saveImagen(formData, id).subscribe()
   }
 
-  private isCuitValid(cuit: string): boolean {
-    const regexCuit = /^(20|23|24|27|30|33|34)([0-9]{9}|-[0-9]{8}-[0-9]{1})$/g;
-    return regexCuit.test(cuit);
-  }
-
-  private isValid() { //No lo voy a usar, Kevin arreglalo
-    let username: string = this.formData.get("username").value;
-    let password = this.formData.get("password").value;
-    let tipoDeUsuario = this.formData.get("tipoDeUsuario").value; // nombre, id
-    let nombreEmpresa: string = this.formData.get("nombreEmpresa").value;
-    let razonSocial = this.formData.get("razonSocial").value;
-    let telefono: string = this.formData.get("telefono").value;
-    let mail = this.formData.get("mail").value;
-    let cuit: string = this.formData.get("cuit").value;
-    let tipoDeSocio = this.formData.get("tipoDeSocio").value; // nombre, id
-    let urlSocio = this.formData.get("urlSocio").value;
-    let area = this.formData.get("area").value; // nombre, id
-    let calle: string = this.formData.get("calle").value;
-    let altura: number = this.formData.get("altura").value;
-    let piso: number = this.formData.get("piso").value;
-    let codigoPostal: number = this.formData.get("codigoPostal").value;
-    let provincia = this.formData.get("provincia").value; // nombre, id
-    // let urlLogo = this.formData.get("urlLogo").value;
-
-    // telefono: +54? (11)|11 1234-5678, +54? (11)|11 1234-?5679
-    // const telefonoRegex = /^(011|11|15|015)\d{8}(?:,(011|11|15|015)\d{8})*$/g;
-    // Se eliminan todo menos los numeros, el + y la ,
-    // luego se matchea con el regex y se vuelve a unir
-    // telefono = telefono.trim().replace(/[^0-9,\+]/g, '').match(telefonoRegex)?.join('') || '';
-
-    const mailRegex =
-      /[a-zA-Z0-9][a-zA-Z0-9\.\+]*@([a-zA-Z\-0-9]+[\.]){1,6}[\.][a-zA-Z]{1,5}/g;
-    //mail = mail.trim().match(mailRegex)?.join("") || "";
-
-    //const urlRegex =
-      ///^(https?:\/\/|www\.)[A-Za-z0-9-._~:/?#[\]@!$&'()*+,;=%]+\.([A-Za-z]{2,}|xn--[A-Za-z0-9]+)$/g;
-   // urlSocio = urlSocio.trim().match(urlRegex)?.join("") || "";
-
-    // Nota: faltan tildes, y la ñ
-    return !(username === undefined ||
-      username === null ||
-      username === "" ||
-      username.length < 1 ||
-      username.length > 30 ||
-      //username.trim().match(/[^a-zA-Z0-9]/g) ||
-      // password
-        password === undefined ||
-      password === null ||
-      password.length < 8 ||
-      password.length > 30 ||
-      // tipoDeUsuario
-      tipoDeUsuario === null ||
-      tipoDeUsuario === "" ||
-      tipoDeUsuario === undefined ||
-      //this.tipoDeUsuariosArray.includes(tipoDeUsuario) === false ||
-        //!this.tipoDeUsuariosArray.some(user => user.nombre === tipoDeUsuario.nombre && user.id === tipoDeUsuario.id) ||
-      // nombreEmpresa
-      nombreEmpresa === null ||
-      nombreEmpresa === "" ||
-      nombreEmpresa === undefined ||
-      nombreEmpresa.length < 3 ||
-      nombreEmpresa.length > 50 ||
-      //nombreEmpresa.trim().match(/[^a-zA-Z ]/g) || // pepsi
-      // razonSocial
-      razonSocial === null ||
-      razonSocial === "" ||
-      razonSocial === undefined ||
-      razonSocial.length < 1 ||
-      razonSocial.length > 70 ||
-      //razonSocial.trim().match(/[^a-zA-Z \.]/g) || // pepsi co SRL
-      // telefono
-      telefono === null ||
-      telefono === "" ||
-      telefono === undefined ||
-      telefono.length < 1 ||
-      telefono.length > 300 || // ~13
-      // !telefono.trim().match(telefonoRegex)?.join('') ||
-      // mail
-      mail === null ||
-      mail === "" ||
-      mail === undefined ||
-      mail.length < 10 ||
-      mail.length > 90 ||
-      // cuit
-      cuit === null ||
-      cuit === "" ||
-      cuit === undefined ||
-      cuit.length < 11 ||
-      cuit.length > 13 ||
-      !this.isCuitValid(cuit) ||
-      // tipoDeSocio
-      tipoDeSocio === null ||
-      tipoDeSocio === "" ||
-      tipoDeSocio === undefined ||
-      //this.tipoDeSociosArray.includes(tipoDeSocio) === false ||
-       // !this.tipoDeSociosArray.some(user => user.nombre === tipoDeSocio.nombre && user.id === tipoDeSocio.id) ||
-      // urlSocio
-      urlSocio === null ||
-      urlSocio === "" ||
-      urlSocio === undefined ||
-      urlSocio.length < 1 ||
-      urlSocio.length > 500 ||
-      // area
-      area === null ||
-      area === "" ||
-      area === undefined ||
-      //this.areasArray.includes(area) === false ||
-       // !this.areasArray.some(user => user.nombre === area.nombre && user.id === area.id) ||
-      // calle
-      calle === null ||
-      calle === "" ||
-      calle === undefined ||
-      calle.length < 1 ||
-      calle.length > 100 ||
-      //calle.trim().match(/[^a-zA-Z ]/g) ||
-      // altura
-      altura === null ||
-      altura === undefined ||
-      altura < 1 ||
-      // piso
-      piso === null ||
-      piso === undefined ||
-      piso < 1 ||
-      piso > 165 ||
-      // codigoPostal
-      codigoPostal === null ||
-      codigoPostal === undefined ||
-      codigoPostal < 1000 ||
-      codigoPostal > 9999 ||
-      // provincia
-      provincia === null ||
-      provincia === "" ||
-      provincia === undefined // ||
-      //this.provinciasArray.includes(provincia) === false ||
-      //  !this.provinciasArray.some(user => user.nombre === provincia.nombre && user.id === provincia.id) // ||
-      // urlLogo
-      // urlLogo === null ||
-      // urlLogo === "" ||
-      // urlLogo === undefined ||
-      // urlLogo.length < 1 ||
-      // urlLogo.length > 90
-    );
-  }
-
-  /*onFileSelected(event: any) {
-
-    const file:File = event.target.files[0];
-
-        this.fileName = file.name;
-        this.imagenAEnviar = file; //Le asigno el file y despues el formatear le da la forma de
-
-       /* const fReader = new FileReader();
-    fReader.readAsDataURL(this.formData.get('urlLogo').value);
-    fReader.onloadend = (event) => {
-    this.logo = event.target!.result;* El mostrar será para otro momento}*/
-
   onFileSelected(event: any) {
     const selectedFile = event.target.files[0];
     this.imagenAEnviar = selectedFile;
   }
 
   setearSelect(string : string, array : any) {
-    return array.find((item : any ) => item.nombre === string);
+    return array.find((item : any ) => item.nombre === string).id;
   }
   
 
   mostrar(){
     console.log(this.socioService.editMode);
+  }
+
+  toggleOptions(): void { this.showOptions = !this.showOptions; }
+
+  toggleOption(optionId: number): void {
+    // Verifica si la opción ya está seleccionada
+    const index = this.selectedOptions.indexOf(optionId);
+    // Si la opción ya está seleccionada, quítala de la lista, de lo contrario, agrégala
+    if (index !== -1) { this.selectedOptions.splice(index, 1);} 
+    else { this.selectedOptions.push(optionId); }
   }
 
 }

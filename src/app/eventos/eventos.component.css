@@ -14,7 +14,7 @@
 .btn-copal-d{
     background-color:#67b4c0;
     color: white;
-    
+    z-index: 0;
 }
 .btn-copal-d:hover{
     background-color: white;
@@ -73,6 +73,15 @@
 .actual-page{
     background-color: #67b4c0;
     color: white;
+}
+.pagina{    
+    border: none;
+    display: inline-block;
+    padding: 8px 16px;
+    vertical-align: middle;
+    overflow: hidden;
+    text-decoration: none;
+    text-align: center;
 }
 .sig-page{
     color: #67b4c0;

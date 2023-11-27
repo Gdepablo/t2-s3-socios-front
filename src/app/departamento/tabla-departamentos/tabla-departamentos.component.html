@@ -16,9 +16,30 @@
             <td class="row-data">
               <div class="container-buttons-actions">
                 <div class="container-buttons">
-                  <img src="assets/logos/view.png"  alt="icono-ver" (click)="group.cambiarEstado()">
-                  <img src="assets/logos/edit.png"  alt="icono-edit" (click)="redirrecionar('departamentos/editar-grupo/' + group.id)">
-                  <img src="assets/logos/trash.png" alt="icono-delete" type="button" data-bs-toggle="modal" data-bs-target="#id_modal_delete" (click)="seleccionaGrupo(gruposDep[i])">
+                  <!-- <img src="assets/logos/view.png"  alt="icono-ver" (click)="group.cambiarEstado()"> -->
+                  
+                  <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg" (click)="group.cambiarEstado()">
+                    <circle cx="19.5" cy="19.5" r="19.5" fill="#67B4C0"/>
+                    <path d="M9 19.5001C9 19.5001 12.5484 24.0354 19 24.0354C25.4516 24.0354 29 19.5001 29 19.5001C29 19.5001 25.4516 14.9648 19 14.9648C12.5484 14.9648 9 19.5001 9 19.5001Z" stroke="white" stroke-width="1.51175" stroke-miterlimit="10"/>
+                    <path d="M19 21.6165C20.2471 21.6165 21.2581 20.6689 21.2581 19.5C21.2581 18.3311 20.2471 17.3835 19 17.3835C17.7529 17.3835 16.7419 18.3311 16.7419 19.5C16.7419 20.6689 17.7529 21.6165 19 21.6165Z" stroke="white" stroke-width="1.51175" stroke-miterlimit="10"/>
+                  </svg>
+  
+                  <!-- <img src="assets/logos/edit.png"  alt="icono-edit" (click)="redirrecionar('departamentos/editar-grupo/' + group.id)"> -->
+                  
+
+                  <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg" (click)="redirrecionar('departamentos/editar-grupo/' + group.id)">
+                    <circle cx="19.5" cy="19.5" r="19.5" fill="#67B4C0"/>
+                    <path d="M11 27H29.75" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M25.7698 7.72579C26.2345 7.26107 26.8648 7 27.522 7C27.8474 7 28.1697 7.0641 28.4703 7.18863C28.7709 7.31316 29.0441 7.49568 29.2742 7.72579C29.5043 7.95589 29.6868 8.22906 29.8114 8.5297C29.9359 8.83035 30 9.15257 30 9.47799C30 9.8034 29.9359 10.1256 29.8114 10.4263C29.6868 10.7269 29.5043 11.0001 29.2742 11.2302L14.6725 25.8319L10 27L11.1681 22.3275L25.7698 7.72579Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                  <!--img src="assets/logos/trash.png" alt="icono-delete" type="button" data-bs-toggle="modal" data-bs-target="#id_modal_delete" (click)="seleccionaGrupo(gruposDep[i])"-->
+                  <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="modal" data-bs-target="#id_modal_delete" (click)="seleccionaGrupo(gruposDep[i])">
+                    <circle cx="19.5" cy="19.5" r="19.5" fill="#67B4C0"/>
+                    <path d="M12.5 14H14.1667H27.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M25.8334 14.0001V25.6667C25.8334 26.1088 25.6578 26.5327 25.3453 26.8453C25.0327 27.1578 24.6088 27.3334 24.1667 27.3334H15.8334C15.3914 27.3334 14.9675 27.1578 14.6549 26.8453C14.3423 26.5327 14.1667 26.1088 14.1667 25.6667V14.0001M16.6667 14.0001V12.3334C16.6667 11.8914 16.8423 11.4675 17.1549 11.1549C17.4675 10.8423 17.8914 10.6667 18.3334 10.6667H21.6667C22.1088 10.6667 22.5327 10.8423 22.8453 11.1549C23.1578 11.4675 23.3334 11.8914 23.3334 12.3334V14.0001" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18.3333 18.1667V23.1667" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21.6667 18.1667V23.1667" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
                 </div>
               </div>
             </td>

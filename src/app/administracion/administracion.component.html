@@ -12,37 +12,36 @@
       <li class="breadcrumb-item active" aria-current="page">Gestion de socios</li>
     </ol>
   </nav>
-  <div>
-    <h1
-      class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl py-6 justify-center"
-    >
-      Gestion de socios
+  <div class="container-box">
+    <h1 class="header-title-page">
+        Gestion de Socios
     </h1>
   </div>
 
-    <div class="rounded-none bg-white relative overflow-x-auto pt-2">
-
-      <div class = "flex mx-auto w-full py-3 justify-between">
-          <button class = "text-white font-Monserrat bg-ligth-blue text-sm px-2 py-3 flex" (click)="agregarSocio()" >
-              AGREGAR NUEVO SOCIO
-          </button>
-
-          <!--<button class = "text-white font-Monserrat bg-ligth-blue text-sm px-2 py-3 flex" (click)="insertarUsuarioDePrueba()" >
-              Agregar usuario de prueba //SE USABA PARA INSERTAR AUTOMATICAMENTE UN USUARIO HARCODEADO SIN PASAR POR EL FORM
-          </button>-->
-
-
-          <select #teams class = "text-white font-Monserrat bg-ligth-blue text-m flex px-10" (change)="buscarPorArea(teams.value)">
-            <option default class="text-white"> Filtrar por area</option>
-            <option class="text-white" *ngFor="let area of areas" [value]="area.id">{{area.area}}</option>
-          </select>
-
-          <div class="flex justify-center">
-            <input type="text" placeholder="Buscar por nombre" id="buscar" class="form-control font-Monserrat border-1 border-ligth-blue pl-2 contrast-more:border-ligth-blue 
+    <div class="rounded-none bg-white relative overflow-x-auto ">
+      <!--button class = "text-white font-Monserrat bg-ligth-blue text-sm px-3 py-3 flex" (click)="agregarSocio()" >
+        AGREGAR NUEVO SOCIO
+      </button-->
+      <div class="container-buttons my-2">
+        <button class="btn btn-copal-d font-Monserrat"  (click)="agregarSocio()" >AGREGAR NUEVO SOCIO</button>    
+      </div>
+      <div id="panel-busqueda" class = "flex items-end w-full py-2 gap-5 bg-gray-200 px-4">
+          <div class="flex flex-column">
+            <span>Area</span>
+            <select #teams class = "font-Monserrat text-m h-10 flex px-10" (change)="buscarPorArea(teams.value)">
+              <option default class="" value="">Todos</option>
+              <option class=""
+                      *ngFor="let area of areas" [value]="area.id">{{area.area}}</option>
+            </select>
+          </div>
+          <div class="flex flex-column">
+            <span>Nombre de socio</span>
+            <input type="text" placeholder="Ingrese nombre" id="buscar" class="h-10 form-control font-Monserrat border-1 border-ligth-blue pl-2 contrast-more:border-ligth-blue 
             focus:border-ligth-blue focus:outline-none" [(ngModel)] = "searchText" >
-            <button class="flex justify-items-center" (click)="buscarPorNombre()">
-                <i class="fa-solid fa-magnifying-glass text-white  bg-ligth-blue px-3 py-3 h-full"></i>
-            </button>
+            
+          </div>
+          <div class="flex items-center">
+            <button class="btn btn-copal-d font-Monserrat h-10"  (click)="buscar()" >APLICAR FILTROS</button> 
           </div>
       </div>
     </div>
@@ -86,12 +85,12 @@
           </td>
 
           <td class="py-2">
-            <div class="flex justify-center">
+            <div class="flex justify-center container-boton">
               <button>
                 <img
                   class="px-1"
                   (click)="verSocio(socio.id)"
-                  src="assets/Icono_Ver.png"
+                  src="assets/logos/view.png"
                   alt="Ver Socio"
                 />
                 <!-- redirect a otra pantalla con todos los datos-->
@@ -99,14 +98,14 @@
               <button (click)="updateUser(socio.id)">
                 <img
                   class="px-1"
-                  src="assets/Icono_Editar.png"
+                  src="assets/logos/edit.png"
                   alt="Editar Socio"
                 />
               </button>
               <button (click)="borrarSocio(socio.id)">
                 <img
                   class="px-1"
-                  src="assets/Icono_Eliminar.png"
+                  src="assets/logos/trash.png"
                   alt="Eliminar Socio"
                 />
               </button>
@@ -117,11 +116,15 @@
     </table>
   
 
-  <div
-    class="bg-white font-Monserrat text-sm flex mx-auto w-[90%] py-5 justify-between"
-  >
-    <button name="previous" (click)="cambiarPagina(false)">Previous</button>
-    <a> Estas en la página: {{ paginaActual }}</a>
-    <button name="next" (click)="cambiarPagina(true)">Next</button>
-  </div>
+    <div class="aling-end-position" *ngIf="page.totalElements > 0">
+      <div class="w3-center">
+        <div class="w3-bar">
+          <a class="w3-button sig-page" *ngIf="!page.first" type="button" (click)="llamarPagina(page.number - 1)">&laquo; Anterior</a>
+          <a class="actual-page pagina">{{(page.number + 1)}}</a>
+          <span class="px-3">de</span>
+          <a class="pagina">{{page.totalPages}}</a>
+          <a class="w3-button sig-page" *ngIf="!page.last" type="button" (click)="llamarPagina(page.number + 1)">Siguiente &raquo;</a>
+        </div>
+      </div>
+    </div>
 </div>

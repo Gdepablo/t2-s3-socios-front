@@ -39,31 +39,35 @@
       </mat-select>
     </mat-form-field>
   </div> -->
-  <div class="container">
-    <div class="box">
-      <!-- <a clas="linkBack" href="">Regresar</a> -->
-      <!-- <div class="filaFiltro">
-        <select class="w3-select input-custom caja-input" name="rol-user">
-          <option disabled selected  class="custom-option">Selecciona un rol</option>
-          <option *ngFor="let elemento of opcionesTipoReserva; let i=index" [ngValue]="elemento" class="custom-option">{{elemento.viewValue}}</option>
-        </select> 
-        <select class="w3-select input-custom caja-input" name="rol-user">
-          <option disabled selected value="" class="custom-option">Selecciona un rol</option>
-          <option *ngFor="let elemento of opcionesTipoReserva; let i=index" [ngValue]="elemento" class="custom-option">{{elemento.viewValue}}</option>
-        </select> 
-        <select class="w3-select input-custom caja-input" name="rol-user">
-          <option disabled selected value="" class="custom-option">Selecciona un rol</option>
-          <option *ngFor="let elemento of opcionesTipoReserva; let i=index" [ngValue]="elemento" class="custom-option">{{elemento.nombre}}</option>
-        </select> 
-          <input type="text" placeholder="Buscar.." class="search-input"/>
-      </div> -->
-      <div class="filaCard">
-
+      <div class="container-filter flex items-end w-full py-2 gap-5 bg-gray-200 px-4 mb-3" >
+        <div class="flex flex-column">
+          <span>Espacio fisico</span>
+          <select class="font-Monserrat text-m h-10 flex px-10" [(ngModel)]="selectEspacio">
+            <option value=0 >Todos</option>
+            <option *ngFor="let dep of espacios" [value]="dep.id">{{dep.nombre}}</option>
+          </select>
+        </div>
+        <div class="flex items-center">
+          <button class="btn btn-copal-d font-Monserrat h-10"  (click)="buscar()" >APLICAR FILTRO</button> 
+        </div>
       </div>
-    </div>
+
+  
+  <div class="container">
     <div class="box1">
       <app-card-reservas *ngFor="let reserva of reservasCopal" [infoReservas]="reserva" ></app-card-reservas>
     </div>
-      
+    <div class="aling-end-position" *ngIf="page.totalElements > 0">
+      <div class="w3-center">
+        <div class="w3-bar">
+          <a class="w3-button sig-page" *ngIf="!page.first" type="button" (click)="llamarPagina(page.number - 1)">&laquo; Anterior</a>
+          <a class="actual-page pagina">{{(page.number + 1)}}</a>
+          <span class="px-3">de</span>
+          <a class="pagina">{{page.totalPages}}</a>
+          <a class="w3-button sig-page" *ngIf="!page.last" type="button" (click)="llamarPagina(page.number + 1)">Siguiente &raquo;</a>
+        </div>
+      </div>
+    </div>
   </div>
+  
 </div>

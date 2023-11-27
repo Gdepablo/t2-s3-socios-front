@@ -1,7 +1,7 @@
 .conteiner-cards{
     display: grid;
     justify-content: space-between;
-    grid-template-columns: repeat(3,32%);
+    grid-template-columns: repeat(3,33%);
 }
 .conteiner-cards .card{
     margin-bottom: 50px;

@@ -6,8 +6,13 @@
             <li class="breadcrumb-item active" aria-current="page">Ver socio</li>
         </ol>
     </nav>
-    <div class="flex w-full max-w-[1126px] mx-auto bg-ligth-blue text-dark-blue font-Monserrat text-2xl pl-2 py-6">
-        <h1 class="font-medium">Gestion de socios</h1>
+    <div class="container-box">
+        <h1 class="header-title-page">
+            Gestion de Socios
+        </h1>
+    </div>
+    <div class="back-container mb-3">
+        <a href="/eventos" class="btn btn-copal"> Regresar</a>
     </div>
 
     <section class="w-full max-w-[1126px] mx-auto py-2 xl:px-0">
@@ -41,9 +46,8 @@
                 <h2 class="text-xl text-center font-bold bg-dark-blue text-white py-2 px-2">
                     Datos de asociado
                 </h2>
-                <!--div *ngIf='!loading'-->
-                <div>
-                    <!--img *ngIf="formData.urlLogo!==null && !formData.urlLogo.endsWith('no_imagen_socio.png')"  class="mx-auto my-2 h-28" src="{{formData.urlLogo}}" alt="Icono Empresa"/-->
+                <div *ngIf="!loading">
+                    <img *ngIf="formData.urlLogo!==null && !formData.urlLogo.endsWith('no_imagen_socio.png')"  class="mx-auto my-2 h-28" src="{{formData.urlLogo}}" alt="Icono Empresa">
                     <div class="flex flex-column gap-y-4 my-2 px-2">
                         <div class="flex font-medium text-dark-blue pt-2 w-full">
                             <span class="pr-1">
