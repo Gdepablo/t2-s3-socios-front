@@ -1,5 +1,10 @@
 <div  class="relative max-w-[1126px] mx-auto container-global mt-3">
-    <div class="box2 mb-3 font-Monserrat">Reservar un lugar</div>
+    <img src="assets/logos/copal.png" alt="">
+        <div class="container-box">
+        <h1 class="header-title-page">
+          Reservacion de Espacio
+        </h1>
+    </div>
     <div class="box3"  *ngIf="!isLoadding && eventoAsociado!==null">
         <!-- <div class="box3-children">  
             <img class="img-box3" [src]="eventoCompleto.flyer.urlPublica" alt="Flyer del evento"/>
@@ -94,8 +99,8 @@
             </div>
             <div class="fila3">
                 <div class="fila3-1">
-                    <button id="miBoton"class=" btnInscripcion" (click)="enviarDatos()"  >INSCRIPCIÓN</button>
                     <button class="btnCancelar" (click)="regresar()">CANCELAR</button>
+                    <button id="miBoton"class=" btnInscripcion" (click)="enviarDatos()"  >INSCRIPCIÓN</button>
                 </div>
             </div>
         </div>
