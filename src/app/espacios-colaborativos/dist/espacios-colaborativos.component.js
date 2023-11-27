@@ -54,13 +54,10 @@ var EspaciosColaborativosComponent = /** @class */ (function () {
     //Obtener reservas API
     EspaciosColaborativosComponent.prototype.getReservas = function () {
         var _this = this;
-        this.apiService.obtenerReservas(function (data) {
-            // Lógica para manejar los datos exitosos
-            // Aquí puedes asignar los datos a una propiedad de tu componente si es necesario
-            _this.reservasCopal = data;
-        }, function () {
-            // Lógica para manejar errores
-            console.log('Error al obtener reservas');
+        this.apiService.getReservas().subscribe(function (data) {
+            _this.page = data;
+            console.log("Reservas traidas: ", data);
+            _this.reservasCopal = data.content;
         });
     };
     EspaciosColaborativosComponent.prototype.getReservasEstado = function () {
