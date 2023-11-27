@@ -7,8 +7,12 @@
 }
 .container-buttons{
     display: flex;
-    justify-content: center;
-    gap: 30px;
+    flex-direction: row;
+}
+/*Estilos para el Box 3 */
+
+.box3{
+   height: 400px;
 }
 
 .custom-input, .custom-label, .custom-select, .custom-textarea{
