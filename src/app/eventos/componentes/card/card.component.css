@@ -11,6 +11,9 @@
 
 .image-evento{
     width: 100%;
+    padding-left: 15px;
+    padding-right: 15px;
+    box-sizing: border-box;
     height: 120px;
     object-fit: fill;
 }
@@ -27,23 +30,27 @@
     justify-content: center;
     align-items: center;
 }
+.container-zone{
+    width: 300px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 .state-zone{
     width: auto;
     height: auto;
     display: flex;
+    justify-content: center;
     align-items: center;
     border-radius: 5px;
 }
 .state-event{
-    width: 160px;
-    height: 40px;
+    width: auto;
+    height: auto;
     padding-left: 10px;
     padding-right: 10px;
-    text-align: center;
     font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     border-radius: 3px;
 }
 
