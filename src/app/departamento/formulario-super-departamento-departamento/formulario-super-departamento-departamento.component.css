@@ -59,3 +59,100 @@
     background-color: #67B4C0;
     color: white;
 }
+
+.users-add-dep{
+    width: 100%;
+    height: auto;
+}
+.row-li-users{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.row-li-users > span{
+    width: 300px;
+}
+
+/*Modal*/
+.text-message{
+    font-size: 18px;
+}
+.center-info{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.center-body{
+    width: 85%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+}
+.visibleModal{
+    display: block;
+    background-color: rgba(0, 0, 0, 0.5); /* Color de fondo con transparencia */
+}
+.text-bold{
+    font-weight: bold;
+}
+.btn-close-copal{
+    background-color: #67b4c0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: white;
+}
+.row-input-copy{
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+.adaptarse{
+    flex: 1;
+}
+.custom-icon{
+    font-size: 23;
+}
+.text-center{
+    text-align: center;
+}
+.centered-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+.text-danger{
+    color: red;
+}
+.text-link{
+    color: blue;
+}
+.icono_exito{
+    width: 100px;
+    height: 100px;
+    object-fit: fill;
+}
+.centered{
+    width: 600px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-title-page{
+    background-color: #67B4C0;
+    color: #283549;
+    font-size: 23px;
+    font-weight: bold;
+    padding: 20px;
+    text-align: center;
+}
