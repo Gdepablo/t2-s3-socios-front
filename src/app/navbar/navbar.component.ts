@@ -27,7 +27,7 @@ export class NavbarComponent implements OnInit {
 
     //agregar aqui las urls que quiere verificar
     let lista = [urlLocalEventos, urlProdEventos, urlLocalEspacios, urlProdEspacios, urlLocalReservacion, urlProdEReservacion]
-    if (lista.includes(currentURL)) {
+    if (lista.includes(currentURL) || (currentURL.startsWith(urlLocalEventos) || currentURL.startsWith(urlProdEventos))) {
       const navElement = document.getElementById('nav');
       const mainElement = document.getElementById('main');
       if (navElement) {
