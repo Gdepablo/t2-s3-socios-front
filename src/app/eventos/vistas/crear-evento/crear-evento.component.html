@@ -1,19 +1,25 @@
 <div class="relative overflow-x-auto max-w-[1126px] mx-auto">
-    <div>
-        <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6 justify-center">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb ml-2 mb-0">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item active"><a href="/eventos">Eventos</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Crear Evento</li>
+        </ol>
+    </nav>
+    <div class="container-box">
+        <h1 class="header-title-page">
           Gestion de Eventos
         </h1>
     </div>
 </div>
-<br>
 <!--Zona del formulario-->
 <div class="relative overflow-x-auto max-w-[1126px] mx-auto">
     <div class="back-container mb-3">
         <a href="/eventos" class="btn btn-copal"> Regresar</a>    
     </div>
 
-    <div class="container-title">
-        <h1 class="flex w-full mx-auto font-Monserrat  justify-center title-form">
+    <div class="container-box">
+        <h1 class="header-title">
           Agregar Evento
         </h1>
     </div>
@@ -76,7 +82,7 @@
             </div>
             <!--CARGA DE LA IMAGEN-->
             <div class="container-imagen">
-                <label  class="text-nowrap size-text-23 font-Monserrat">Imagen del Evento</label>
+                <label  class="text-nowrap size-text-23 font-Monserrat mb-3">Imagen del Evento</label>
                 <!--<button class="btn btn-copal"> CARGAR IMAGEN DEL EVENTO </button>-->
                 <input class="" type="file" (change)="onFileSelected($event)" accept="image/png, image/jpeg, image/jpg" title="Seleccione imagen" />
             </div>
@@ -93,8 +99,8 @@
     </div>
     <br>
     <!--DONDE SE REALIZARA EL EVENTO-->
-    <div class="container-title">
-        <h1 class="flex w-full mx-auto font-Monserrat  justify-center title-form">
+    <div class="container-box">
+        <h1 class="header-title">
           Lugar del Evento
         </h1>
     </div>
@@ -178,8 +184,8 @@
     <br>
     <div class="container-send">
         <div class="container-actions">
-            <button class="btn btn-copal-2 custom-send" type="submit" (click)="enviarFormulario()">CREAR EVENTO</button>
             <button class="btn btn-copal custom-send" (click)="redireccionar('/eventos')" >CANCELAR</button>
+            <button class="btn btn-copal-2 custom-send" type="submit" (click)="enviarFormulario()">CREAR EVENTO</button>
         </div>
     </div>
 </div>

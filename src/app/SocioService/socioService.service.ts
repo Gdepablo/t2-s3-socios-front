@@ -31,12 +31,12 @@ export class SocioService implements OnInit,OnDestroy{
     this.areasArray = [];
   }
 
-  public saveUser(formData: any): Observable<Object> {
+  public saveUser(formData: any): Observable<any> {
     let formJSON = this.formatearJSON(formData);
     return this.http.post<any>(`${environment.APIURL}/socios`, formJSON); //Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
   }
 
-  public saveImagen(formData: any, id : string): Observable<Object> {
+  public saveImagen(formData: any, id : number): Observable<Object> {
     return this.http.post<any>(`${environment.APIURL}/socios/${id}/imagen`, formData); //Cuando haya auth vamos a tener que cambiar esto y mandar los headers de la auth
   }
 

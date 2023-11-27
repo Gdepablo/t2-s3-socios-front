@@ -16,7 +16,7 @@ import {concatMap, debounceTime, distinctUntilChanged, switchMap} from 'rxjs/ope
 })
 export class AdministracionComponent implements OnInit, OnDestroy {
   searchText: string = '';
-  cantElementosPorPagina: number = 1; //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
+  cantElementosPorPagina: number = 4; //Default. Puede cambiarse si se quiere para mostrar más o menos elementos por página.
   paginaActual: number = 0;
   sociosTotales: number = 0;
   socios: any[] = [];
@@ -89,13 +89,13 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   }
 
   updateUser(id: String): void {
-    console.log(this.socioService.editMode);
-    this.router.navigate(["/gestion-de-socios/editar-socio"]);
-    this.socioService.getUserById(id).subscribe((usuario: any) => {
-      this.socioService.editMode = true;
-      this.usuarioAEditar = usuario;
-      this.socioService.patchearFormulario(this.formData, this.usuarioAEditar);
-    });
+    this.socioService.editMode = true;
+    this.router.navigate([`/gestion-de-socios/editar-socio/${id}`]);
+    // this.socioService.getUserById(id).subscribe((usuario: any) => {
+    //   this.socioService.editMode = true;
+    //   this.usuarioAEditar = usuario;
+    //   this.socioService.patchearFormulario(this.formData, this.usuarioAEditar);
+    // });
   }
 
   borrarSocio(id: String): void {
@@ -103,13 +103,13 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   }
 
   verSocio(id: String) {
-    this.socioService.editMode = false
-    this.socioService.getUserById(id).subscribe((item: any) => {
-      this.usuarioAEditar = item; //Guardo el item que me devuelve el servicio en editdata
-      this.socioService.notificarVistaSocio.emit(this.usuarioAEditar)
-      this.socioService.patchearFormulario(this.formData, this.usuarioAEditar);
-    });
-	  this.router.navigate(["/gestion-de-socios/ver-socio"]);
+    // this.socioService.editMode = false
+    // this.socioService.getUserById(id).subscribe((item: any) => {
+    //   this.usuarioAEditar = item; //Guardo el item que me devuelve el servicio en editdata
+    //   this.socioService.notificarVistaSocio.emit(this.usuarioAEditar)
+    //   this.socioService.patchearFormulario(this.formData, this.usuarioAEditar);
+    // });
+	  this.router.navigate([`/gestion-de-socios/ver-socio/${id}`]);
   }
 
   public insertarUsuarioDePrueba(): void {
@@ -234,22 +234,32 @@ export class AdministracionComponent implements OnInit, OnDestroy {
   } o sea se ve que esto hace algo pero no es lo que busco*/
 
   buscarPorArea(seleccionado: string) {
-    if (seleccionado != 'Seleccione un area') {
-    return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,'', seleccionado).subscribe((socios) =>
-    {this.socios = socios.content
-    this.ngAfterViewInit()} //Llamo al afterView para skipear la asignacion de socios que hace en el onInit y quedarme con los que ya tengo
+    if (seleccionado !== 'Filtrar por area') {
+      return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,'', seleccionado).subscribe((socios) =>
+        {
+          this.socios = socios.content
+          //this.ngAfterViewInit()
+        } //Llamo al afterView para skipear la asignacion de socios que hace en el onInit y quedarme con los que ya tengo
     );} else {
-      return this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
-        this.socios = socios.content
-      })
+        return this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
+          this.socios = socios.content
+        })
     }
   }
 
   buscarPorNombre() {
-    return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,this.searchText, '').subscribe((socios) =>
-    {this.socios = socios.content
-    this.ngAfterViewInit()} //Llamo al afterView para skipear la asignacion de socios que hace en el onInit y quedarme con los que ya tengo
-    );
+    if(this.searchText !== ""){
+      return this.socioService.buscarSegun(this.paginaActual, this.cantElementosPorPagina,this.searchText, '').subscribe(
+        (socios) => {
+          this.socios = socios.content
+          this.ngAfterViewInit()
+        } //Llamo al afterView para skipear la asignacion de socios que hace en el onInit y quedarme con los que ya tengo
+      );
+    } else {
+      return this.socioService.getSociosPorPagina(this.paginaActual, this.cantElementosPorPagina).subscribe((socios: any) => {
+        this.socios = socios.content
+      })
+    }
   }
   
   

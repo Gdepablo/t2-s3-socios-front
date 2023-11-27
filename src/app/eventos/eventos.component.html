@@ -1,6 +1,12 @@
-<div class="relative overflow-x-auto max-w-[1126px] mx-auto">
-    <div>
-        <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6 justify-center">
+<div class="relative max-w-[1126px] mx-auto">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb ml-2 mb-0">
+      <li class="breadcrumb-item"><a href="/">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Eventos</li>
+    </ol>
+  </nav>
+    <div class="container-box">
+        <h1 class="header-title-page">
           Gestion de Eventos
         </h1>
     </div>
@@ -26,18 +32,10 @@
         <option [value]="0" selected>Por estado</option>
         <option *ngFor="let estado of opcionesEstados" [value]="estado.id">{{estado.nombre}}</option> 
       </select>
-
     </div>
-    <div class="container-select">
-      <div class="input-group">
-        <!--<input type="text" class="form-control" placeholder="Buscar..." [(ngModel)]="inputNombre">-->
-        <span class="input-group-text btn btn-primary" (click)="resetearFiltros()"> Resetear Filtros </span>
-        <input type="text" disabled class="form-control">
-        <span class="input-group-text">
-          <i class="material-icons search-icon" type="button" (click)="enviarFiltros()">search</i>
-        </span>
-      </div>
-      
+    <div class="container-select custom-flex">
+        <span class="btn btn-copal" (click)="resetearFiltros()">Resetear Filtros</span>
+        <span class="btn btn-copal-d" (click)="enviarFiltros()">Buscar</span>
     </div>
   </div>
 </div>

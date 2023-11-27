@@ -1,103 +1,187 @@
-<div class="relative overflow-x-auto max-w-[1126px] mx-auto">
+<div class="relative max-w-[1126px] mx-auto">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb ml-2 mb-0">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item active"><a href="/departamentos">Gestion de departamentos</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Crear SubDepartamento</li>
+        </ol>
+    </nav>
     <div>
-        <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6 justify-center">
-          <a href="/departamentos">Gestion de Departamentos |  </a> Crear Departamento 
+        <h1 class="header-title-page">
+          Gestion de Departamentos 
         </h1>
     </div>
-    <br>
-    <div class="container-button-back">
-        <a href="departamentos">
-            <button class="btn btn-back"> Regresar</button>
-        </a>
+    <div class="container-box mb-3">
+            <button class="btn btn-back" onclick="retroceder()"> Regresar</button>
     </div>
-    <div class="font-Monserrat max-w-[1126px]">
-        <div class="container-form">
-            <div class="container-dep">
-                <div class="container-dep-title">
-                    <h1 class="font-Monserrat">
-                    Datos del Departamento
-                    </h1>
-                </div>
-                <br>
-                <div class="dep-zone">
-                    <div class="image-dep">
-                        <div class="image-upload-container">
-                            <label for="image-input" class="image-upload-label">
-                              <img *ngIf="icono" [src]="getSelectedImageURL()" class="uploaded-image">
-                              <div class="camera-icon">
-                                <i class="material-icons">photo_camera</i> <!-- Puedes usar un icono de cámara FontAwesome o similar -->
-                              </div>
-                            </label>
-                            <input type="file" id="image-input" (change)="onFileSelected($event)" accept="image/*">
-                          </div>
-                    </div>
-                
-                    <div class="container-inputs">
-                        <div class="select-row">
-                            <label for="group-dep" class="select-group-dep">Grupo: </label>
-                            <input type="text" name="group-dep" class="w3-input input-custom"  [(ngModel)]="formulario.grupo.nombre" [value]="formulario.grupo.nombre" disabled >
-                        
-                        </div>
-                        <div class="input-row">
-                            <label for="name-dep" class="input-name-dep">Nombre Departamento: </label>
-                            <input type="text" name="name-dep" class="w3-input input-custom" [(ngModel)]="formulario.nombreDeDepartamento" [value]="formulario.nombreDeDepartamento" placeholder="Ingrese el nombre">
-                        </div>
-                        <div class="input-row">
-                            <label for="description-dep" class="input-desc-dep">Descripcion: </label>
-                            <input type="text" name="description-dep" class="w3-input input-custom" [(ngModel)]="formulario.descripcion" [value]="formulario.descripcion" placeholder="Ingrese la descripcion">
-                        </div>
-                    </div>
+</div>
+<div class="relative max-w-[1126px] mx-auto">
+    <div class="container-box">
+       <p class="header-title">Datos del Departamento</p> 
+    </div>
+    <div class="container-form-dep">
+        <!--ZONA IMAGEN-->
+        <div class="image-dep">
+            <div class="image-upload-container">
+                <label for="image-input" class="image-upload-label">
+                  <img *ngIf="icono" [src]="getSelectedImageURL()" class="uploaded-image">
+                  <div class="camera-icon">
+                    <i class="material-icons">photo_camera</i> <!-- Puedes usar un icono de cámara FontAwesome o similar -->
+                  </div>
+                </label>
+                <input type="file" id="image-input" (change)="onFileSelected($event)" accept="image/*">
+            </div>
+        </div>
+        <!--ZONA SUBDEPARTAMENTO-->
+        <div class="container-box custom-box">
+            <div class="row mb-3">
+                <!--Seleccion del espacio-->
+                <div class="col-12">
+                    <div class="input-group custom-group mb-1">
+                        <label class="input-group-text custom-label">Grupo: </label>
+                        <input type="text" class="form-control custom-input" [value]="nombreGrupo" disabled>                   
+                    </div> 
                 </div>
             </div>
-            <br>
-            <div class="container-user">
-                <div class="container-user-title">
-                    <h1 class="font-Monserrat">
-                    Autoridades del Departamento
-                    </h1>
-                </div>
-                <br>
-                <div class="users-add-dep">
-                    <ul>
-                        <li *ngFor="let usuario of listarUsuarios()">
-                            <div class="row-li-users">
-                                <span><strong>Usuario: </strong>{{usuario.usuario.nombre}}</span>
-                                <span><strong>Rol Asignado: </strong>{{usuario.rol.rol}}</span>
-                                <span class="material-icons" type="button" (click)="eliminarUsuarioCargado(usuario.usuario.id)">cancel</span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <br>
-                <hr>
-                <br>
-                <div class="container-inputs">
-                    <div class="input-row">
-                        <label for="user" class="select-user custom-option">Usuario: </label>
-                        <select class="w3-select input-custom custom-option" name="user" [(ngModel)]="inputUsuario">
-                            <option *ngFor="let usuario of opcionesUsuarios; let i=index" [ngValue]="usuario" class="custom-option">{{usuario.nombre}}</option>
-                        </select>
-                    </div>                   
-                    <div class="select-row">
-                        <label for="rol-user" class="select-rol-user">Rol del Usuario: </label>
-                        <select class="w3-select input-custom custom-option" name="rol-user" [(ngModel)]="inputUsuarioRol">
-                            <option *ngFor="let rol of opcionesRol; let i=index" [ngValue]="rol" class="custom-option">{{rol.rol}}</option>
-                        </select> 
+            <div class="row mb-3">
+                <!--Seleccion del espacio-->
+                <div class="col-12">
+                    <div class="input-group custom-group mb-1">
+                        <label class="input-group-text custom-label">* Nombre: </label>
+                        <input type="text" class="form-control custom-input" [(ngModel)]="formulario.campos['nombreDeDepartamento'].valorInicial" (blur)="formulario.campos['nombreDeDepartamento'].fieldTouched()">                   
                     </div>
-                </div> 
-                <br>
-                <div class="add-user">
-                    <button class="btn btn-add-user" (click)="agregarUsuario()"><i class="material-icons align-in-button">add_circle_outline</i>
-                        Agregar Nuevo Usuario</button>
-                </div>               
-            </div>
-            <div class="container-buttons-form">
-                <div class="container-buttons">
-                    <button class="btn btn-add-group" (click)="enviarFormulario()">Agregar Departamento</button>
-                    <button class="btn btn-cancel" (click)="redirecionar('/departamentos')">Cancelar</button>
+                    <div *ngIf="formulario.tieneErrores('nombreDeDepartamento')" class="alert alert-danger" role="alert">
+                        {{formulario.validarCampos()['nombreDeDepartamento']}}
+                    </div>  
                 </div>
             </div>
-        </div>    
+            <div class="row mb-3">
+                <!--Seleccion del espacio-->
+                <div class="col-12">
+                    <div class="input-group custom-group mb-1">
+                        <label class="input-group-text custom-label">* Descripción: </label>
+                        <input type="text" class="form-control custom-input" [(ngModel)]="formulario.campos['descripcion'].valorInicial" (blur)="formulario.campos['descripcion'].fieldTouched()">                   
+                    </div>
+                    <div *ngIf="formulario.tieneErrores('descripcion')" class="alert alert-danger" role="alert">
+                        {{formulario.validarCampos()['descripcion']}}
+                    </div>  
+                </div>
+            </div>
+        </div>        
     </div>
 </div>
 
+<div class="relative max-w-[1126px] mx-auto">
+    <div class="container-box">
+        <p class="header-title">Autoridades del Departamento</p>   
+    </div>
+    <div class="users-add-dep">
+        <ul>
+            <li class="mb-2" *ngFor="let autoridad of listaAutoridades">
+                <div class="row-li-users">
+                    <span><strong>Usuario: </strong>{{buscarUsuarioPorId(autoridad.usuarioId)}}</span>
+                    <span><strong>Rol Asignado: </strong>{{buscarRolPorId(autoridad.rolId)}}</span>
+                    <span class="material-icons" type="button" (click)="eliminarUsuarioPorIdYRol(autoridad.usuarioId, autoridad.rolId)">cancel</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <hr>
+    <div class="container-box mt-3">
+        <div class="row mb-3">
+            <div class="col-6">
+                <div class="input-group custom-group mb-1">
+                    <label class="input-group-text custom-label">* Usuario: </label>
+                    <select class="form-select custom-select" [(ngModel)]="autoridades.campos['usuarioId'].valorInicial" (blur)="autoridades.campos['usuarioId'].fieldTouched()">
+                        <option selected value="0" disabled>NINGUNO</option>
+                        <option *ngFor="let user of usuarios" [value]="user.id">{{user.nombre}}</option>
+                    </select>                    
+                </div>
+                <div *ngIf="autoridades.tieneErrores('usuarioId')" class="alert alert-danger" role="alert">
+                    {{autoridades.validarCampos()['usuarioId']}}
+                </div>
+            </div>
+    
+            <div class="col-6">
+                <div class="input-group custom-group mb-1">
+                    <label class="input-group-text custom-label">* Tipo Rol:</label>
+                    <select class="form-select custom-select" [(ngModel)]="autoridades.campos['rolId'].valorInicial" (blur)="autoridades.campos['rolId'].fieldTouched()">
+                        <option *ngFor="let rol of roles; let i = index" [value]="rol.id" [disabled]="i===0">{{rol.rol}}</option>
+                    </select>                    
+                </div>
+                <div *ngIf="autoridades.tieneErrores('rolId')" class="alert alert-danger" role="alert">
+                    {{autoridades.validarCampos()['rolId']}}
+                </div>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="btn btn-copal btn-content" style="width: 300px;" (click)="agregarAutoridad()">
+        <i class="material-icons">add_circle_outline</i><span>AGREGAR AUTORIDAD</span>
+    </button>
+    <!--Zona de Usuarios-->
+    <div class="container-box mt-3">
+        <p class="header-title">Usuarios del Departamento</p>   
+    </div>
+    <div class="users-add-dep">
+        <ul>
+            <li class="mb-2" *ngFor="let usuario of listaUsuarios">
+                <div class="row-li-users">
+                    <span><strong>Usuario: </strong>{{buscarUsuarioPorId(usuario)}}</span>
+                    <span class="material-icons" type="button" (click)="eliminarUsuarioPorId(usuario.usuarioId)">cancel</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <hr>
+    <div class="container-box mt-3">
+        <div class="row mb-3">
+            <div class="col-6">
+                <div class="input-group custom-group mb-1">
+                    <label class="input-group-text custom-label">* Usuario: </label>
+                    <select class="form-select custom-select" [(ngModel)]="usuariosForm.campos['usuarioId'].valorInicial" (blur)="usuariosForm.campos['usuarioId'].fieldTouched()">
+                        <option selected value="0" disabled>NINGUNO</option>
+                        <option *ngFor="let user of usuarios" [value]="user.id">{{user.nombre}}</option>
+                    </select>                    
+                </div>
+                <div *ngIf="usuariosForm.tieneErrores('usuarioId')" class="alert alert-danger" role="alert">
+                    {{usuariosForm.validarCampos()['usuarioId']}}
+                </div>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="btn btn-copal btn-content" style="width: 300px;" (click)="agregarUsuario()">
+        <i class="material-icons">add_circle_outline</i><span>AGREGAR USUARIO</span>
+    </button>
+    <!--Fin zona de usuarios-->
+    <div class="container-box container-buttons mt-3">
+        <button type="button" class="btn btn-copal" onclick="retroceder()">CANCELAR</button>
+        <button type="button" class="btn btn-copal-active" (click)="enviarFormularioGrupo()">AGREGAR GRUPO</button>
+    </div>
+
+</div>
+<div *ngIf="showModal" class="modal fade centered-modal" tabindex="-1" aria-labelledby="exampleModalLabel" [ngClass]="{ 'show visibleModal': showModal }">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5 text-bold size-text-23 font-Monserrat" id="exampleModalLabel">Solicitud Para Crear Subdepartamento</h1>
+          <button type="button" class="btn-close-copal" (click)="ocultarModal()" aria-label="Close">X</button>
+        </div>
+        <div class="modal-body center-info">
+          <div *ngIf="exitoEnvio" class="center-body">
+              <div class="centered">
+                 <img src="/assets/logos/exito.png" alt="logo_exito" class="icono_exito">  
+              </div>
+              <p class="text-message">Se ha creado el Subdepartamento con exito.</p>
+          </div>
+          <div *ngIf="fallaEnvio" class="center-body">
+            <div class="centered">
+               <img src="/assets/logos/alert-triangle.png" alt="logo_exito" class="icono_exito">  
+            </div>
+            <p class="text-message">Ocurrio un error al crear el Subdepartamento.</p>
+        </div>
+        </div>
+        <div class="modal-footer">
+        </div>
+      </div>
+    </div>
+  </div>

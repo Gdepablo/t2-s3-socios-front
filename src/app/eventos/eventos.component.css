@@ -1,3 +1,7 @@
+*:not(.material-icons){
+    font-family: "Montserrat";
+}
+
 .btn-copal{
     background-color: white;
     color: #67b4c0;
@@ -86,4 +90,21 @@
     margin-right: auto;
     box-sizing: border-box;
     background-color: #67b4c0;
+}
+.custom-flex{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title-page{
+    background-color: #67B4C0;
+    color: #283549;
+    font-size: 23px;
+    font-weight: bold;
+    padding: 20px;
+    text-align: center;
+}
+.container-box{
+    width: 100%;
 }

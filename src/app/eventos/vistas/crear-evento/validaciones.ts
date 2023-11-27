@@ -1,5 +1,5 @@
 import { Ubicacion } from './../ver-evento/ver-evento.component';
-import { Formulario } from "src/app/departamento/formulario-departamento/formulario-departamento.component";
+import { Formularios } from "src/app/departamento/formulario-departamento/formulario-departamento.component";
 
 export function baseErrors(){
     return {

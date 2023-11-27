@@ -1,9 +1,12 @@
-:root {
-    --color-fondo: #283549; /* Define la variable --color-fondo y asigna un valor de color */
-  }
+*:not(.material-icons){
+    font-family: "Montserrat";
+}
 .input-custom{
     border-color: #67b4c0;
     border-width: 2px;
+}
+.custom-option{
+   font-size: 18px; 
 }
 .container-form{
     width: 100%;
@@ -91,13 +94,13 @@
 .input-name-user{
     width: 200px;
 }
-.input-User{
-    width: 100px;
-}
 .input-resp-user{
     width: 230px;
 }
 .select-rol-user{
+    width: 200px;
+}
+.select-user{
     width: 100px;
 }
 /*BUTTONS*/
@@ -107,20 +110,14 @@
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    gap: 20px;
 }
-.btn-adding-user{
+.btn-add-user{
     background-color: white;
     color: #67b4c0;
     border: 1px solid #67b4c0;
 }
-.btn-adding-user:hover{
+.btn-add-user:hover{
     background-color: #67b4c0;
-    color: white;
-}
-
-.mode-edit{
-    background-color: #ffbf42;
     color: white;
 }
 .align-in-button{
@@ -151,11 +148,12 @@
     align-items: center;
 }
 .container-buttons{
-    width: 350px;
+    width: 100%;
     height: auto;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    gap: 20px;
 }
 .btn-add-group{
     background-color: #67b4c0;
@@ -258,13 +256,146 @@
   #image-input {
     display: none;
   }
-
-.btn-agregar-user{
-    background-color: white;
-    border: 1px solid #67b4c0;
-    color: #67b4c0;
+  .header-title-page{
+    background-color: #67B4C0;
+    color: #283549;
+    font-size: 23px;
+    font-weight: bold;
+    padding: 20px;
+    text-align: center;
 }
-.btn-agregar-user:hover{
-    background-color: #67b4c0;
+.header-title{
+    background-color: #283549;
     color: white;
+    font-size: 19px;
+    font-weight: bold;
+    text-align: center;
+    padding: 5px;
+}
+
+.btn-copal-active{
+    background-color: #67B4C0;
+    color: white;
+    width: 200px;
+}
+.btn-copal-active:hover{
+    background-color: white;
+    border: 1px solid #67B4C0;
+    color: #67B4C0;
+}
+.btn-copal{
+    background-color: white;
+    border: 1px solid #67B4C0;
+    color: #67B4C0;
+    width: 200px;
+}
+.btn-copal:hover{
+    background-color: #67B4C0;
+    color: white;
+}
+.container-box{
+    width: 100%;
+}
+
+.custom-input, .custom-label, .custom-select, .custom-textarea{
+    font-size: 18px;
+    border: none;
+    background-color: white;
+}
+.custom-input, .custom-select, .custom-textarea{
+    border-bottom: 2px solid #67B4C0;
+}
+.btn-content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.container-form-dep{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px
+}
+.custom-box{
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/*Modal*/
+.text-message{
+    font-size: 18px;
+}
+.center-info{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.center-body{
+    width: 85%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+}
+.visibleModal{
+    display: block;
+    background-color: rgba(0, 0, 0, 0.5); /* Color de fondo con transparencia */
+}
+.text-bold{
+    font-weight: bold;
+}
+.btn-close-copal{
+    background-color: #67b4c0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: white;
+}
+.row-input-copy{
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+.adaptarse{
+    flex: 1;
+}
+.custom-icon{
+    font-size: 23;
+}
+.text-center{
+    text-align: center;
+}
+.centered-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+.text-danger{
+    color: red;
+}
+.text-link{
+    color: blue;
+}
+.icono_exito{
+    width: 100px;
+    height: 100px;
+    object-fit: fill;
+}
+.centered{
+    width: 600px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }

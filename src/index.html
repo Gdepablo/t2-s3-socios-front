@@ -32,12 +32,14 @@
       <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
 </head>
   </head>
   <body class="mat-typography">
     <app-root></app-root>
 
     <script>
+      function retroceder() {window.history.back();}
       function toggleSidebar() {
         const sidebar = document.querySelector("#sidebar");
         const main = document.querySelector("#main");

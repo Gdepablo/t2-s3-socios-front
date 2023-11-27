@@ -20,7 +20,7 @@ export class DialogConfirmDeleteComponent {
     let id = this.data;
     this.socioService.deleteSocio(id).subscribe();
     this.dialogRef.closeAll(); //Ojo que esto cierra TODOS los modals.
-    this.router.navigate(["/gestion-de-socios"]);
+    //this.router.navigate(["/gestion-de-socios"]);
     location.reload();
   }
 }

@@ -34,12 +34,11 @@
 
           <select #teams class = "text-white font-Monserrat bg-ligth-blue text-m flex px-10" (change)="buscarPorArea(teams.value)">
             <option default class="text-white"> Filtrar por area</option>
-            <option class="text-white"
-                    *ngFor="let areas of areas" >{{areas.area}}</option>
+            <option class="text-white" *ngFor="let area of areas" [value]="area.id">{{area.area}}</option>
           </select>
 
           <div class="flex justify-center">
-            <input type="text" placeholder="Buscar por palabra clave" id="buscar" class="form-control font-Monserrat border-1 border-ligth-blue pl-2 contrast-more:border-ligth-blue 
+            <input type="text" placeholder="Buscar por nombre" id="buscar" class="form-control font-Monserrat border-1 border-ligth-blue pl-2 contrast-more:border-ligth-blue 
             focus:border-ligth-blue focus:outline-none" [(ngModel)] = "searchText" >
             <button class="flex justify-items-center" (click)="buscarPorNombre()">
                 <i class="fa-solid fa-magnifying-glass text-white  bg-ligth-blue px-3 py-3 h-full"></i>
@@ -68,7 +67,7 @@
             <img
               class="mx-auto h-20"
               src="{{socio.urlLogo}}"
-              alt="Icono Empresa"
+              alt="Logo socio"
             />
             <!--{{socio.logoUrl}}-->
             <!-- cambiar el url por {socio.logoUrl}-->
