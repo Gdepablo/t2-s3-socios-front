@@ -16,8 +16,6 @@ var CardReservasComponent = /** @class */ (function () {
         this.estado = 0;
         this.horaInicioSinSegundo = '';
         this.horaFinSinSegundo = '';
-        var fechaString = "2023-11-30";
-        this.fechaFormateada = this.formatearFecha(fechaString);
     }
     CardReservasComponent.prototype.getClasePorEstado = function (estado) {
         switch (estado) {
@@ -66,13 +64,21 @@ var CardReservasComponent = /** @class */ (function () {
         var diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
         var meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
         // Obtener el día de la semana, el día del mes y el mes
-        var diaSemana = diasSemana[fecha.getDay()];
-        var diaMes = fecha.getDate();
+        var diaSemana = diasSemana[fecha.getDay() + 1];
+        var diaMes = fecha.getDate() + 1;
         var mes = meses[fecha.getMonth()];
         var anio = fecha.getFullYear();
         // Construir la cadena de fecha formateada
         var fechaFormateada = diaSemana + ', ' + diaMes + ' de ' + mes + ' ' + anio;
         return fechaFormateada;
+    };
+    CardReservasComponent.prototype.ver = function () {
+        if (this.infoReservas) {
+            window.location.href = '/espacios-colaborativos/ver-reserva/' + this.infoReservas.id;
+        }
+    };
+    CardReservasComponent.prototype.editar = function () {
+        window.location.href = '/espacios-colaborativos/edit-reserva/' + this.infoReservas.id;
     };
     __decorate([
         core_1.Input()

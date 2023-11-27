@@ -15,6 +15,9 @@ interface Food {
 })
 export class EspaciosColaborativosComponent implements OnInit{
   
+ 
+  //
+  page:any;
   reservasCopal: any;
   loadding: boolean;
   infoCargada: boolean;
@@ -77,17 +80,14 @@ export class EspaciosColaborativosComponent implements OnInit{
 
   //Obtener reservas API
   getReservas(){
-    this.apiService.obtenerReservas(
-      data => {
-        // Lógica para manejar los datos exitosos
-        // Aquí puedes asignar los datos a una propiedad de tu componente si es necesario
-        this.reservasCopal=data;
-      },
-      () => {
-        // Lógica para manejar errores
-        console.log('Error al obtener reservas');
+
+    this.apiService.getReservas().subscribe(
+      (data : any) => {
+        this.page = data
+        console.log("Reservas traidas: ",data);
+        this.reservasCopal = data.content
       }
-    );
+    )
   }
   getReservasEstado(){
     this.apiService.obtenerReservasEstados(
@@ -103,4 +103,5 @@ export class EspaciosColaborativosComponent implements OnInit{
       }
     );
   }
+  
 }

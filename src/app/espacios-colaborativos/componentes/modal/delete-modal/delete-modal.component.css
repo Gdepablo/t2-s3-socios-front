@@ -14,11 +14,11 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 400px;
-    height: 400px;
+    width: 100%;
+    height: 100%;
     background-color: rgb(255, 255, 255);
     padding: 20px;
-    border-radius: 5px;
+    
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     z-index: 2000; /* Asegúrate de que sea mayor que el z-index del overlay */
   }
@@ -84,4 +84,7 @@
 .estado-desconocido {
   background-color: #67B4C0; /* El color que desees para cualquier otro estado desconocido */
   color: white;
+}
+p{
+  font-size: 20px;
 }

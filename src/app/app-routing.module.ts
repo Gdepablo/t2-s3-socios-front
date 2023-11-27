@@ -22,6 +22,8 @@ import { RegistarseFormularioEventoComponent } from "./eventos/vistas/registarse
 import { CrearEventov1Component } from "./eventos/vistas/crear-eventov1/crear-eventov1.component";
 import { EspaciosColaborativosComponent } from "./espacios-colaborativos/espacios-colaborativos.component";
 import { FormularioReservacionComponent } from "./espacios-colaborativos/vistas/formulario-reservacion/formulario-reservacion.component";
+import { ViewModalComponent } from "./espacios-colaborativos/componentes/modal/view-modal/view-modal.component";
+import { EditModalComponent } from "./espacios-colaborativos/componentes/modal/edit-modal/edit-modal.component";
 
 const routes: Routes = [
   //Inicio gestion de Socios
@@ -59,7 +61,9 @@ const routes: Routes = [
   // Fin gestion de socios
   {path:"espacios-colaborativos",children:[
     {path:"", component:EspaciosColaborativosComponent},
-    {path:"reservacion-espacio", component:FormularioReservacionComponent}
+    {path:"reservacion-espacio", component:FormularioReservacionComponent},
+    {path:"ver-reserva/:id",component: ViewModalComponent},
+    {path:"edit-reserva/:id",component: EditModalComponent}
   ]},
   { path: "**", component: PageNotFoundComponent }, // Not found
 ];

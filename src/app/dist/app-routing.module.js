@@ -27,6 +27,10 @@ var crear_evento_component_1 = require("./eventos/vistas/crear-evento/crear-even
 var ver_evento_component_1 = require("./eventos/vistas/ver-evento/ver-evento.component");
 var editar_evento_component_1 = require("./eventos/vistas/editar-evento/editar-evento.component");
 var registarse_formulario_evento_component_1 = require("./eventos/vistas/registarse-formulario-evento/registarse-formulario-evento.component");
+var espacios_colaborativos_component_1 = require("./espacios-colaborativos/espacios-colaborativos.component");
+var formulario_reservacion_component_1 = require("./espacios-colaborativos/vistas/formulario-reservacion/formulario-reservacion.component");
+var view_modal_component_1 = require("./espacios-colaborativos/componentes/modal/view-modal/view-modal.component");
+var edit_modal_component_1 = require("./espacios-colaborativos/componentes/modal/edit-modal/edit-modal.component");
 var routes = [
     //Inicio gestion de Socios
     { path: "", redirectTo: "/gestion-de-socios", pathMatch: "full" },
@@ -57,9 +61,15 @@ var routes = [
             { path: "crear-evento", component: crear_evento_component_1.CrearEventoComponent },
             { path: "ver-evento/:id", component: ver_evento_component_1.VerEventoComponent },
             { path: "editar-evento/:id", component: editar_evento_component_1.EditarEventoComponent },
-            { path: "registrarse/:id", component: registarse_formulario_evento_component_1.RegistarseFormularioEventoComponent }
+            { path: "invitacion/:id", component: registarse_formulario_evento_component_1.RegistarseFormularioEventoComponent }
         ] },
     // Fin gestion de socios
+    { path: "espacios-colaborativos", children: [
+            { path: "", component: espacios_colaborativos_component_1.EspaciosColaborativosComponent },
+            { path: "reservacion-espacio", component: formulario_reservacion_component_1.FormularioReservacionComponent },
+            { path: "ver-reserva/:id", component: view_modal_component_1.ViewModalComponent },
+            { path: "edit-reserva/:id", component: edit_modal_component_1.EditModalComponent }
+        ] },
     { path: "**", component: page_not_found_component_component_1.PageNotFoundComponent },
 ];
 //Fin de Departamentos
