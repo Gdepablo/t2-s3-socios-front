@@ -146,7 +146,6 @@
             <input
               matInput
               autocomplete="on"
-              pattern="^(011|11|15|015)\d{8}(?:,(011|11|15|015)\d{8})*$"
               required
               formControlName="telefono"
               maxlength="300"
@@ -226,14 +225,13 @@
         </div>
         <div class="form-field">
           <mat-form-field class="w-full">
-            <mat-label>URL de la empresa</mat-label>
+            <mat-label>Pagina web del socio</mat-label>
             <input
               matInput
               type="url"
-              required
               autocomplete="on"
               formControlName="urlSocio"
-              placeholder="https://www.google.com"
+              placeholder="www.google.com"
               maxlength="500"
               minlength="1"
             />
@@ -303,7 +301,7 @@
             <mat-label class="w-full">Piso</mat-label>
             <input
               matInput
-              
+              required
               autocomplete="on"
               formControlName="piso"
               type="number"
@@ -407,7 +405,7 @@
           <button type="button" mat-raised-button (click)="fileInput.click()">Seleccione una imagen</button>
           <input hidden (change)="onFileSelected($event)" #fileInput type="file" id="file" accept=".png, .jpeg, .jpg">
           <span class="file-name px-2">{{imagenAEnviar?.name}}</span>
-          <span >{{formData.get('urlLogo').value}}</span>
+          <span *ngIf="modoEditar && !imagenAEnviar">{{formData.get('urlLogo').value}}</span>
           
         </div>
       </div>
