@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
   private base = 'https://acc-squad-m1s2-back-dev.dds.disilab.cpci.org.ar';
+  //private base = 'http://localhost:8080';
   private apiUrlRoles = this.base + '/departamentos/roles';
   private apiUrlGrupos = this.base + '/departamentos?formato=basico';
   private apiUrlUsuarios = this.base + '/usuarios?formato=basico';
@@ -138,7 +140,7 @@ export class ApiService {
 
   agregarIcono(id : number, data : FormData, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
     //const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
-    this.http.post(this.apiUrlSubDepartamento + `/${id}/icono` , data).subscribe(
+    this.http.post(this.apiUrlSubDepartamento + `/${id}/imagen` , data).subscribe(
         response => {
           if (successCallback) { successCallback(response); 
             
@@ -241,5 +243,27 @@ export class ApiService {
       );
   }
 
+  public agregarAutoridadAGrupo(idGrupo : number, idUsuario: number, idRol : number): Observable<any> { 
+    const url = `${this.apiUrlDepartamentos}/${idGrupo}/autoridad`;
+    const data = {usuarioId: idUsuario, rolId: idRol};
+    return this.http.post<any>(`${this.apiUrlDepartamentos}/${idGrupo}/autoridad`, data);
+  }
 
+  public agregarAutoridadASubdepartamento(idSubDepto : number, idUsuario: number, idRol : number): Observable<any> { 
+    
+    const data = {usuarioId: idUsuario, rolId: idRol};
+    return this.http.post<any>(`${this.apiUrlSubDepartamento}/${idSubDepto}/autoridad`, data);
+  }
+
+  public agregarUsuarioASubdepartamento(idSubDepto : number, idUsuario:number): Observable<Object> {  
+    return this.http.post<any>(`${this.apiUrlSubDepartamento}/${idSubDepto}/usuario/${idUsuario}`, null);
+  }
+
+  public eliminarAutoridad(idAutoridad: number): Observable<Object> {  
+    return this.http.delete<any>(`${this.base}/autoridad/${idAutoridad}`);
+  }
+
+  public eliminarUsuarioASubdepartamento(idSubDepto : number, idUsuario:number): Observable<Object> {  
+    return this.http.delete<any>(`${this.apiUrlSubDepartamento}/${idSubDepto}/usuario/${idUsuario}`);
+  }
 }

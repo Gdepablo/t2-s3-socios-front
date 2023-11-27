@@ -4,6 +4,9 @@
     --color-text: #333; 
     --color-background: #f5f5f5; 
 }
+*:not(.material-icons){
+    font-family: "Montserrat";
+}
 
 .box{
     font-weight: bold;
@@ -174,6 +177,7 @@ option{
     width: 40%;
     justify-content: center;
     align-items: center;
+    gap: 20px;
 }
 .btnInscripcion{
     background-color: #5fbec9;
@@ -237,4 +241,16 @@ option{
 #fila-input-email #email-validation{
     font-size: 10px;
     color: red;
+}
+
+.header-title-page{
+    background-color: #67B4C0;
+    color: #283549;
+    font-size: 23px;
+    font-weight: bold;
+    padding: 20px;
+    text-align: center;
+}
+.container-box{
+    width: 100%;
 }

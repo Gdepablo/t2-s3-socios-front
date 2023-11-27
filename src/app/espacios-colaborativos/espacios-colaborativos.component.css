@@ -23,7 +23,9 @@
 ::ng-deep .mat-primary .mat-mdc-option:focus:not(.mdc-list-item--disabled){
     background-color: #67B4C0;
 } */ 
-
+*:not(.material-icons) {
+    font-family: "Montserrat";
+}
 .container{
     display: flex;
     flex-direction: column;
@@ -61,4 +63,24 @@
 .container .box1{
     display: grid;
     grid-template-columns: repeat(3,33.0%); 
+}
+
+.header-title-page{
+    background-color: #67B4C0;
+    color: #283549;
+    font-size: 23px;
+    font-weight: bold;
+    padding: 20px;
+    text-align: center;
+}
+.header-title{
+    background-color: #283549;
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    text-align: center;
+    padding: 5px;
+}
+.container-box{
+    width: 100%;
 }

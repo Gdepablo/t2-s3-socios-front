@@ -1,11 +1,17 @@
 <div class="relative overflow-x-auto max-w-[1126px] mx-auto">
-    <div>
-        <h1 class="flex w-full mx-auto bg-ligth-blue text-dark-blue font-Monserrat font-extrabold text-2xl pl-2 py-6 justify-center">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb ml-2 mb-0">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item active"><a href="/eventos">Gestion de Eventos</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Editar Evento</li>
+        </ol>
+    </nav>
+    <div class="container-box">
+        <h1 class="header-title-page">
           Gestion de Eventos
         </h1>
     </div>
 </div>
-<br>
 <div *ngIf="isLoadding" class="relative overflow-x-auto max-w-[1126px] mx-auto">
     <br>
     <app-loading></app-loading>
@@ -16,8 +22,8 @@
         <a href="/eventos" class="btn btn-copal"> Regresar</a>    
     </div>
 
-    <div class="container-title">
-        <h1 class="flex w-full mx-auto font-Monserrat  justify-center title-form">
+    <div class="container-box">
+        <h1 class="header-title">
           Editar Evento
         </h1>
     </div>
@@ -82,7 +88,7 @@
             <div class="container-imagen">
                 <label  class="text-nowrap size-text-23 font-Monserrat">Imagen del Evento</label>
                 <!--<button class="btn btn-copal"> CARGAR IMAGEN DEL EVENTO </button>-->
-                <input class="" type="file" (change)="onFileSelected($event)" accept="image/png, image/jpeg, image/jpg" title="Seleccione imagen" />
+                <input class="mt-3" type="file" (change)="onFileSelected($event)" accept="image/png, image/jpeg, image/jpg" title="Seleccione imagen" />
             </div>
             <!--CARGA DE ESTADO-->
             <div class="row-input">
@@ -107,8 +113,8 @@
     </div>
     <br>
     <!--DONDE SE REALIZARA EL EVENTO-->
-    <div class="container-title">
-        <h1 class="flex w-full mx-auto font-Monserrat  justify-center title-form">
+    <div class="container-box">
+        <h1 class="header-title">
           Lugar del Evento
         </h1>
     </div>
@@ -192,8 +198,8 @@
     <br>
     <div class="container-send">
         <div class="container-actions">
-            <button class="btn btn-copal-2 custom-send" type="submit" (click)="enviarFormulario()">EDITAR EVENTO</button>
             <button class="btn btn-copal custom-send" (click)="redireccionar('/eventos')" >CANCELAR</button>
+            <button class="btn btn-copal-2 custom-send" type="submit" (click)="enviarFormulario()">EDITAR EVENTO</button>
         </div>
     </div>
 </div>

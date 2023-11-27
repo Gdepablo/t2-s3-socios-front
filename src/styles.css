@@ -24,3 +24,31 @@ body {
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.container-buttons{
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.btn-copal{
+  background-color: white;
+  color: #67b4c0;
+  border: 1px solid #67b4c0;
+}
+.btn-copal:hover{
+  background-color: #67b4c0;
+  color: white;
+}
+.btn-copal-d{
+  background-color:#67b4c0;
+  color: white;
+  
+}
+.btn-copal-d:hover{
+  background-color: white;
+  color: #67b4c0;
+  border: 1px solid #67b4c0;
+}
