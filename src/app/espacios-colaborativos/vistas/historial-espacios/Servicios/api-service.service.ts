@@ -43,7 +43,7 @@ export class ApiServiceService {
         }
       }); 
   }
-  public obtenerEspacioPorId(id: any, setter: (data: any[]) => void, setterError: () => void, endCall?:()=>void){
+  public obtenerEspacioPorId(id: any, setter: (data: any) => void, setterError: () => void, endCall?:()=>void){
     this.getEspacioId(id).subscribe({
       next: response => {// Callback para datos
         console.log('Exito llamada: ', response);
