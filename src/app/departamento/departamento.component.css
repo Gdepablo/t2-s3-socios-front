@@ -35,3 +35,8 @@
 .container-box{
     width: 100%;
 }
+.custom-buttons{
+    display: flex;
+    justify-content: flex-end;
+    
+}
