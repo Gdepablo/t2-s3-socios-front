@@ -140,7 +140,7 @@ export class ApiService {
 
   agregarIcono(id : number, data : FormData, successCallback?: (response: any) => void, errorCallback?: (error: any) => void ): void {
     //const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
-    this.http.post(this.apiUrlSubDepartamento + `/${id}/icono` , data).subscribe(
+    this.http.post(this.apiUrlSubDepartamento + `/${id}/imagen` , data).subscribe(
         response => {
           if (successCallback) { successCallback(response); 
             
@@ -254,10 +254,6 @@ export class ApiService {
     const data = {usuarioId: idUsuario, rolId: idRol};
     return this.http.post<any>(`${this.apiUrlSubDepartamento}/${idSubDepto}/autoridad`, data);
   }
-
-  // public agregarAutoridadASubdepartamento(idSubDepto : number, data:any): Observable<Object> {  
-  //   return this.http.post<any>(`${this.apiUrlSubDepartamento}/${idSubDepto}/autoridad`, data);
-  // }
 
   public agregarUsuarioASubdepartamento(idSubDepto : number, idUsuario:number): Observable<Object> {  
     return this.http.post<any>(`${this.apiUrlSubDepartamento}/${idSubDepto}/usuario/${idUsuario}`, null);
