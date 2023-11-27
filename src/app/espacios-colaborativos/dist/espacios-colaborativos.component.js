@@ -56,7 +56,6 @@ var EspaciosColaborativosComponent = /** @class */ (function () {
         var _this = this;
         this.apiService.getReservas().subscribe(function (data) {
             _this.page = data;
-            console.log("Reservas traidas: ", data);
             _this.reservasCopal = data.content;
         });
     };

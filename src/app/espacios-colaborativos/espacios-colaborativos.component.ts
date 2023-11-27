@@ -84,7 +84,6 @@ export class EspaciosColaborativosComponent implements OnInit{
     this.apiService.getReservas().subscribe(
       (data : any) => {
         this.page = data
-        console.log("Reservas traidas: ",data);
         this.reservasCopal = data.content
       }
     )
