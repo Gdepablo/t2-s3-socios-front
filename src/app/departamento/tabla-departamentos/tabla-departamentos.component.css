@@ -26,12 +26,16 @@
     align-items: center;
 }
 .row-data{
-    width: 350px;
+    width: 450px;
     text-align: start;
     height: 2.5rem;
     display: flex;
     justify-content: center;
     align-items: center;
+}
+.row-data-info{
+    width: 450px;
+    text-align: start;
 }
 .row-middle{
     flex: 1;
