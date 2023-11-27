@@ -1,4 +1,4 @@
-import { Formulario } from 'src/app/departamento/formulario-departamento/formulario-departamento.component';
+
 import { Component, OnInit } from '@angular/core';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { ApiServicioService } from '../../servicios/api-servicio.service';
