@@ -1,236 +1,161 @@
-  import { Component } from '@angular/core';
-  import { grupo, atributosGrupo, atributosUsuario } from './usuarios'; 
-  import { NgModule } from '@angular/core';
-  import { FormsModule } from '@angular/forms';
-  import { OnInit } from '@angular/core';
-  import { APIService } from '../ServiciosApi/services-api.service';
-  import { ApiService } from '../ServiciosApi/api.service';
-import { getgroups } from 'process';
+import { Component } from '@angular/core';
+import { OnInit } from '@angular/core';
+import { Formulario, Campo, esRequerido, usuarioValido, rolValido} from './modelo'
+import { ApiServiceService} from './api-service.service'
 import { ActivatedRoute } from '@angular/router';
 
-  export interface Rol{ id:number; rol:string;} 
-  export interface Usuario { id: number; nombre: string; }
-
-  export interface Autoridades {rolId:number; usuarioId:number}
-  export interface FormularioEnviar{
-    nombreDeDepartamento:string;
-    descripcion:string;
-    //autoridades:Array<Autoridades>;
-  }
- 
-
-  @Component({
+@Component({
     selector: 'app-editar-formulario-grupo-departamento',
     templateUrl: './editar-formulario-grupo-departamento.component.html',
     styleUrls: ['./editar-formulario-grupo-departamento.component.css']
-  })
-  export class EditarFormularioGrupoDepartamentoComponent  implements OnInit{
-    inputUsuarioRol:Rol;
-    opcionesRol:Array<Rol>;//rol
-    rolDefecto:Rol = {id:0, rol:"Seleccione el Rol"};
-    parametro: string = "";
-
-    opcionesUsuarios:Array<Usuario>;//usuarios
-    inputUsuario:Usuario;
-    usuarioDefecto:Usuario = {id:0, nombre:"NINGUNO"};//usuarios 
-    
-    inputGrupoNombre:string;
-    inputGrupoDescripcion:string;
-
-    autoridades:any[];
-    formularioEnviarDefecto:FormularioEnviar={
-      nombreDeDepartamento:"",
-      descripcion:"",
-      //autoridades:[]
-    }
-  
-    formularioEnviar:FormularioEnviar={
-      nombreDeDepartamento:this.formularioEnviarDefecto.nombreDeDepartamento,
-      descripcion: this.formularioEnviarDefecto.descripcion,
-      //autoridades:[]
-    }
-    
-    grupoInformacion: any
-
-    constructor(private apiService: APIService, private ApiService:ApiService, private route: ActivatedRoute ){
-      this.opcionesRol = [];
-      this.inputUsuarioRol = this.opcionesRol[0];
-
-      this.opcionesUsuarios = [];
-      this.inputUsuario = this.opcionesUsuarios[0];
-
-      this.grupoInformacion = null;
-
-      this.inputGrupoNombre=grupo.name;
-      this.inputGrupoDescripcion=grupo.description;
-
-      this.autoridades = [];
-    }
-
-
-    //Llamado a las Apis
-    ngOnInit(): void {
-      this.ObtenerRolesApi();
-      this.ObtenerUsuariosApi();
-      this.obtenerId();
-      //const cantidadElementos = this.listarGrupoUsuarios.length;
-    }
-
-    private obtenerId(){
-      this.route.paramMap.subscribe(params => {
-        let id = params.get('id');
-        this.parametro = id? id: "" ; // 'id' es el nombre del parámetro definido en la ruta
-        console.log("mi grupo id: ", this.parametro);
-      });
-      this.ObtenerGrupo(parseInt(this.parametro));
-
-    }
-    private ObtenerGrupo(idHijo: number){
-      // Llamar a la función getRoles del servicio y obtener los datos
-        this.ApiService.getGrupo(
-          idHijo,
-          (data) => { this.grupoInformacion = data; 
-            this.setearAutoridades();
-            console.log("Grupo: ",data); },// Maneja los datos exitosos
-          (error) => { console.error(error); }// Maneja el error (opcional)
+})
+export class EditarFormularioGrupoDepartamentoComponent  implements OnInit{
+  formulario: Formulario;
+  autoridades: Formulario;
+  listaAutoridades: any[];
+  usuarios: any[];
+  roles: any[];
+  showModal: boolean;
+  exitoEnvio: boolean;
+  fallaEnvio: boolean;
+  id: string;
+  constructor(private api: ApiServiceService, private route: ActivatedRoute) {
+    this.formulario = new Formulario({
+      nombreDeDepartamento:new Campo("nombreDeDepartamento", '', [esRequerido]),
+      descripcion:new Campo("descripcion", '', [esRequerido]),
+    });
+    this.autoridades = new Formulario({
+      usuarioId:new Campo("usuarioId", '0', [esRequerido, usuarioValido]),
+      rolId:new Campo("rolId", '1', [esRequerido, rolValido]),
+    });
+    this.usuarios = [];
+    this.roles = [];
+    this.listaAutoridades = [];
+    this.showModal = false;
+    this.exitoEnvio = false;
+    this.fallaEnvio = false;
+    this.id = '';
+  }
+/* AUTORIDADES FUNCIONES */
+  agregarAutoridad(){
+    if (this.autoridades.esValido()) {
+      console.log('Agregando usuario');
+      const idGrupo = parseInt(this.id);
+      const idUsuario = parseInt(this.autoridades.campos['usuarioId'].valorInicial);
+      const idRol = parseInt(this.autoridades.campos['rolId'].valorInicial);
+      this.api.agregarAutoridadAGrupo(idGrupo, idUsuario, idRol,
+        (data) => {
+          this.listaAutoridades.push({usuarioId: idUsuario, rolId: idRol})
+          this.reiniciarFormularioAutoridades();
+        },
+        () => {}
         );
-      
-    }
-    private ObtenerRolesApi(){
-      // Llamar a la función getRoles del servicio y obtener los datos
-      this.apiService.getRoles().subscribe(
-        (data:any) => {
-          // Aquí asumes que data es un array de objetos con propiedades 'value' y 'label'
-          this.opcionesRol = this.opcionesRol.concat(data);
-          console.log("ObtenerRolesApi: ",this.opcionesRol);
-        },
-        (error:any) => {
-          console.error('Error al obtener opciones:', error);
-        }
-      );
-    }
-      //usuarios
-    private ObtenerUsuariosApi(){
-      // Llamar a la función getRoles del servicio y obtener los datos
-      this.apiService.getUsuarios().subscribe(
-        (data:any) => {
-          // Aquí asumes que data es un array de objetos con propiedades 'value' y 'label'
-          this.opcionesUsuarios = this.opcionesUsuarios.concat(data);
-        
-        },
-        (error:any) => {
-        console.error('Error al obtener opciones:', error);
-        } 
-      );
-    }
-
-    //Funcion me permite  agregar los usuarios de grupo.autoridades a formularioEnviar.autoridades 
-    //siguiendo los parametros de rolId y usuarioID
-    // asignarRolesYUsuarios() {
-    //   this.formularioEnviar.autoridades = this.listarGrupoUsuarios.map(listarGrupoUsuarios => {
-    //     const rol = this.opcionesRol.find(opcion => opcion.rol === listarGrupoUsuarios .rol);
-  
-    //     if (rol) {
-    //       return {
-    //         rolId: rol.id,
-    //         usuarioId: listarGrupoUsuarios .id
-    //       };
-    //     } else {
-    //       return {
-    //         usuarioId: listarGrupoUsuarios .id,
-    //         rolId: 0
-    //       };
-    //     }
-    //   });
-    // }
-
-    private setearAutoridades(){
-      let grupo_autoridades = this.grupoInformacion.autoridades;
-      this.autoridades = grupo_autoridades.map((autoridad: any) => (
-        {rol: {id: autoridad.rol.id, rol:autoridad.rol.rol}, usuario: {id: autoridad.usuario.id, nombre: autoridad.usuario.nombreCompleto}, id : autoridad.id}
-        )
-      );
-    }
-    
-
-    // agregarUsuario(){
-    //   if(this.inputUsuario.id !== 0 ){
-    //     this.listarGrupoUsuarios.push({id:this.listarGrupoUsuarios.length+1 ,rol:this.inputUsuarioRol.rol,nombre:this.inputUsuario.nombre});
-    //     console.log("lISTA ROL :",this.inputUsuarioRol);
-    //     console.log("Usuarios Departamentos: ",this.listarGrupoUsuarios);
-    //     this.formularioEnviar.autoridades.push({rolId:this.inputUsuarioRol.id, usuarioId:this.inputUsuario.id});        
-    //     console.log("Autoridades a Enviar: ",this.formularioEnviar.autoridades);
-    //     this.resetearInputUsuario();
-    //   }
-    //   else{
-    //     alert("Usuario a agregar Invalido");
-    //   }
-      
-    // }
-
-    
-  public agregarAutoridad(){
-    if(this.inputUsuario.id !== 0 && this.inputUsuarioRol.id !== 0){
-      
-      this.ApiService.agregarAutoridadAGrupo(parseInt(this.parametro),this.inputUsuario.id, this.inputUsuarioRol.id).subscribe({
-        next: (v) => {
-          this.autoridades.push({usuario: this.inputUsuario, rol: this.inputUsuarioRol, id : v.id})
-          this.resetearInputUsuario();
-        }
-      });
     }
   }
-    
-    resetearInputUsuario(){
-      this.inputUsuario = this.usuarioDefecto;
-      this.inputUsuarioRol=this.rolDefecto;
-    }
-    // eliminarUsuarioCargado(id:string){
-    //   this.listarGrupoUsuarios = this.listarGrupoUsuarios.filter( usuario => usuario.nombre !== id);
-    //   console.log("Se elimino el usuario: ", id);
-    //   console.log("Id del grupo: ");
-    //   console.log("Nombre del grupo: ",this.inputGrupoNombre);
-    //   console.log("Descripcion del grupo: ",this.inputGrupoDescripcion);
-    //   console.log("Usuarios: ",this.listarGrupoUsuarios);
-    // }
-    
-    editarUsuario(usuario: atributosUsuario) {
-      console.log("Id del grupo: ");
-      console.log("Nombre del grupo: ",this.inputGrupoNombre);
-      console.log("Descripcion del grupo: ",this.inputGrupoDescripcion);
-    }
-
-    eliminarAutoridad(id:number){
-      this.ApiService.eliminarAutoridad(id).subscribe({
-        next: (v) => {
-          this.autoridades = this.autoridades.filter( autoridad => autoridad.id !== id);
-        }
-      });
-    }  
-
-    // listarUsuarios(){
-    //   this.asignarRolesYUsuarios()
-    //   return this.listarGrupoUsuarios;
-    // }
-    enviarGrupo(){
-      console.log("DATOS PARA ENVIAR ");
-      this.formularioEnviar.nombreDeDepartamento=this.grupoInformacion.nombreDeDepartamento;
-      this.formularioEnviar.descripcion=this.grupoInformacion.descripcion;
-      console.log(this.formularioEnviar);
-      this.editarGrupo(1,this.formularioEnviar)
-    }
-
-    editarGrupo(id: number, data: any) {
-      this.ApiService.editarGrupo(id, data, this.successCallback, this.errorCallback);
-    }
-  
-    successCallback(response: any) {
-      console.log("Se hizo un put exitosamente");
-    }
-  
-    errorCallback(error: any) {
-      console.log("No se pudo hacer el put:ERROR");
+  buscarUsuarioPorId(idBuscado: number): string {
+    const usuarioEncontrado = this.usuarios.find(usuario => usuario.id === idBuscado);
+    return usuarioEncontrado? usuarioEncontrado.nombre: 'No encontrado';
+  }
+  buscarRolPorId(idBuscado: number): string {
+    const usuarioEncontrado = this.roles.find(rol => rol.id === idBuscado);
+    return usuarioEncontrado? usuarioEncontrado.rol: 'No encontrado';
+  }
+  eliminarUsuarioPorIdYRol(usuarioId: number, rolId: number): void {
+    const nuevaLista = this.listaAutoridades.filter(usuarioRol => !(usuarioRol.usuarioId === usuarioId && usuarioRol.rolId === rolId));
+    this.listaAutoridades = nuevaLista;
+  }
+  eliminarAutoridadLista(usuarioId: number, rolId: number, idAutoridad: number){
+    this.api.eliminarAutoridadGrupo(idAutoridad,
+      () => {this.eliminarUsuarioPorIdYRol(usuarioId, rolId);},
+      () => {}
+      );
+  }
+  reiniciarFormularioAutoridades(){
+    this.autoridades.reiniciarValores();
+    this.autoridades.campos['usuarioId'].valorInicial = '0';
+    this.autoridades.campos['rolId'].valorInicial = '1';
+  }
+  /* FIN AUTORIDADES FUNCIONES */
+  /* GRUPO FUNCIONES */
+  enviarFormularioGrupo(){
+    if(this.formulario.esValido()){
+      let formulario = this.formulario.obtenerObjeto();
+      formulario = {...formulario, autoridades: []}
+      console.log('Esto se va a enviar: ', formulario);
+      const id = parseInt(this.id);
+      this.actaulizarDepartamento(id,formulario);
     }
   }
- 
-  
+  reinicairEstados(){ this.exitoEnvio = false; this.fallaEnvio = false; }
+  /* FIN GRUPO FUNCIONES */
+  /* FUNCIONES MODAL */
+  ocultarModal(){ this.showModal = false; this.reinicairEstados(); }
+  /* FIN FUNCIONES MODAL */
+  ngOnInit(): void {
+      this.obtenerId();
+      this.obtenerUsuarios();
+      this.obtenerRoles();
+  }
+  private obtenerId(){
+    this.route.paramMap.subscribe(params => {
+      let parametro = params.get('id');
+      this.id = parametro? parametro: "" ; // 'id' es el nombre del parámetro definido en la ruta
+      console.log("Id Depto: ", this.id);
+      this.obtenerInformacionDepartamento();
+    });
+  }
+  /* LLAMADAS API */
+  obtenerUsuarios(){
+    this.api.obtenerUsuarios(
+      (data)=>{ this.usuarios = data;},
+      ()=>{}
+    );
+  }
+  obtenerRoles(){
+    this.api.obtenerRoles(
+      (data)=>{ this.roles = data; },
+      ()=>{}
+    );
+  }
+  obtenerInformacionDepartamento(){
+    this.api.obtenerDepartamento(
+      this.id,
+      (data)=>{
+        this.formulario.campos['nombreDeDepartamento'].valorInicial = data.nombreDeDepartamento;
+        this.formulario.campos['descripcion'].valorInicial = data.descripcion;
+        data.autoridades.forEach((autoridad: any) => {
+          this.listaAutoridades.push({usuarioId: autoridad.usuario.id, rolId: autoridad.rol.id, id: autoridad.id});
+        });
+      },
+      ()=>{}
+    );
+  }
+  crearGrupoDepartamento(formulario: any){
+    this.api.crearDepartamento(
+      formulario,
+      (response)=>{ this.showModal = true; this.exitoEnvio = true; this.formulario.reiniciarValores(); },
+      ()=>{ this.showModal = true; this.fallaEnvio = true; }
+    );
+  }
+  actaulizarDepartamento(id: number, formulario: any){
+    this.api.actualizarDepartamento(
+      id,
+      formulario,
+      (data)=>{this.showModal = true; this.exitoEnvio = true;},
+      ()=>{this.showModal = true; this.fallaEnvio = true;}
+    )
+  }
+  agregarAutoridadGrupo(idGrupo: number, idUsuario: number, idRol: number){
+    this.api.agregarAutoridadAGrupo(idGrupo, idUsuario, idRol,
+      (data) => {},
+      () => {}
+      );
+  }
+  eliminarAutoridadGrupo(idAutoridad: number){
+    this.api.eliminarAutoridadGrupo(idAutoridad,
+      () => {},
+      () => {}
+      );
+  }
+  /* FIN LLAMADAS API */
+}
